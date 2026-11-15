@@ -974,24 +974,6 @@ fetch('/api/config').then((r) => r.json()).then((c) => { hot = c.hot; renderHot(
 setInterval(renderHot, 30000);
 document.addEventListener('langchange', renderHot);
 
-// ---------- Mientras buscas: invitar a un amigo a entrar ya ----------
-let inviteTimer = null;
-function showInviteNow(on) {
-  clearTimeout(inviteTimer);
-  $('inviteNow').hidden = true;
-  if (on) inviteTimer = setTimeout(() => { if (running && !connected) $('inviteNow').hidden = false; }, 12000);
-}
-$('inviteNow').addEventListener('click', async () => {
-  let link = `${location.origin}/`;
-  const info = await api('/api/invite').catch(() => null);
-  if (info?.link) link = info.link;
-  const text = t('inv.shareText');
-  try {
-    if (navigator.share) { await navigator.share({ title: 'La Ruleta Caliente', text, url: link }); return; }
-  } catch { return; }
-  window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`, '_blank', 'noopener');
-});
-
 // ---------- Mensajes ----------
 function setStatus(key, vars, searching = false) {
   statusKey = { key, vars };
@@ -1000,7 +982,6 @@ function setStatus(key, vars, searching = false) {
   $('statusText').textContent = key ? t(key, vars) : '';
   // Anuncio de la caja del chat: siempre que no estés en una videollamada
   window.AdSlots?.wait(!!key);
-  showInviteNow(!!key && searching);
 }
 
 // En vista amplia el chat de texto no se ve: los mensajes salen un momento sobre el vídeo
