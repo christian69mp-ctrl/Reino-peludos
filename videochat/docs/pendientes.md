@@ -23,9 +23,10 @@ Marca cada cosa cuando la hagas. Lo de arriba es lo más urgente.
 - [x] **Prueba real de videollamada** con un amigo: uno con datos móviles (4G/5G) y otro con wifi.
 
 - [x] **Web lista para anuncios**: 4 huecos (apagados), ads.txt y verificación en /admin, privacidad actualizada.
-- [ ] **Gestoría**: ExoClick ha retenido los pagos hasta recibir el **Modelo 036/037** (alta en el censo de Hacienda) con
-      el epígrafe (para publicidad suele ser el 844; que lo confirme la gestoría) y preguntar si hace falta también
-      alta de autónomo. Luego enviar el documento a ExoClick (mismos datos que en el perfil) y poner el NIF.
+- [x] **Alta en Hacienda (036)** presentada el 26/11/2026: epígrafes 769 (suscripciones) y 844 (publicidad), IVA general,
+      IRPF estimación directa simplificada. NIF y web puestos en el perfil de ExoClick.
+- [ ] **Enviar el PDF del 036 a ExoClick** (respuesta a Peter) para que liberen los pagos.
+- [ ] **Tu madre**: primer IVA (303), IRPF (130) y resumen anual (390) **del 1 al 30 de enero de 2027**, aunque salgan a 0.
 - [x] **ExoClick**: cuenta de editor, web verificada, zona «Caja del chat 300×250» puesta y subdominio ads. listo.
 - [x] **Anuncio de la caja del chat funcionando** (ExoClick).
 - [x] **Las 4 zonas de ExoClick puestas**: caja del chat 300×250, lateral 160×600, portada 728×90 y portada móvil.
@@ -45,7 +46,8 @@ Marca cada cosa cuando la hagas. Lo de arriba es lo más urgente.
 
 - [ ] **Verotel**: esperar respuesta a las 5 preguntas. Cuando terminen de revisar, **borrar la cuenta de prueba**
       christian69mp+verotel@gmail.com (Mi cuenta → Privacidad → Borrar cuenta).
-- [ ] **Segpay**: sin respuesta. Si pasan 10 días, mandar recordatorio (pedir a Claude el texto).
+- [ ] **Segpay**: mandar el email nuevo con el 036 (está en el chat). **Decidir el 15/12**: si Segpay no contesta, firmar con
+      Verotel antes del **31/12/2026** para mantener la oferta de 500 €/año.
 - [ ] **AlternativeTo**: esperar a que aprueben la ficha (pueden tardar semanas).
 - [ ] **SaaSHub**: esperar a que aprueben la ficha (1-12 semanas). Te avisan por email.
 
@@ -60,7 +62,7 @@ Marca cada cosa cuando la hagas. Lo de arriba es lo más urgente.
 ## ⚪ Cuando haya movimiento diario (para empezar a ganar dinero)
 
 - [ ] **Darte de alta como autónomo** (o consultar a una gestoría qué conviene).
-- [ ] Poner **NIF y dirección** en las páginas legales (pedírselo a Claude).
+- [x] **NIF y dirección** en las páginas legales (aviso legal, privacidad y términos).
 - [ ] **Activar Premium de pago** (Segpay o Verotel) y quitar `PREMIUM_MODE=free`.
 - [ ] **Anuncios**: cuenta en ExoClick y activar huecos en /admin → Publicidad (pedir a Claude el hueco
       «mientras busca»).
