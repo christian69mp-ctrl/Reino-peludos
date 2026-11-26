@@ -31,6 +31,10 @@ Marca cada cosa cuando la hagas. Lo de arriba es lo más urgente.
 - [x] **Anuncio de la caja del chat funcionando** (ExoClick).
 - [x] **Las 4 zonas de ExoClick puestas**: caja del chat 300×250, lateral 160×600, portada 728×90 y portada móvil.
 - [x] **ExoClick – Payment Settings**: transferencia a Trade Republic, EUR, mensual.
+- [x] **Stripcash aprobado**: cobro por transferencia en euros (mínimo 100 $), widget de modelos en directo en el **lateral
+      160×600** (antes ExoClick). Mirar clics y registros en Stripcash → Analítica cada semana.
+- [ ] **Stripchat en el ROI**: cuando llegue el primer pago de Stripcash (Chipre), presentar un 036 de modificación
+      para darse de alta en el ROI (pedir los pasos a Claude).
 
 ## 🟡 Cada semana (rutina)
 
