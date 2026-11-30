@@ -319,7 +319,54 @@ def swing_jugueteria(d, bpm=132):
     return out[: int(SR * d)]
 
 
-MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria}
+def danza_medieval(d, bpm=118):
+    """Danza medieval en re dórico: bordón de gaita, flauta con vibrato, laúd y pandero (serie Edad Media)."""
+    beat = 60 / bpm
+    bar = beat * 3                                         # compás ternario (saltarello lento)
+    mel = [74, 76, 77, 79, 77, 76, 74, 72, 74, 76, 74, 72, 69, 71, 72, 74,
+           77, 79, 81, 79, 77, 76, 77, 79, 76, 74, 72, 71, 72, 74, 74, 74]
+    lute_roots = [50, 50, 48, 50, 53, 48, 50, 50]
+    n = int(SR * d) + SR * 2
+    drone, flute, lute, perc = (np.zeros(n) for _ in range(4))
+    t = np.arange(n) / SR
+    for f, a in ((_midi(38), 1.0), (_midi(45), 0.7), (_midi(50), 0.5)):    # bordón continuo
+        drone += a * (np.sin(2 * np.pi * f * t) + 0.3 * np.sin(4 * np.pi * f * t) + 0.15 * np.sin(6 * np.pi * f * t))
+    drone *= 0.85 + 0.15 * np.sin(2 * np.pi * 0.2 * t)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        r = lute_roots[k % len(lute_roots)]
+        for b in range(3):
+            for m in ((r, r + 7) if b == 0 else (r + 12, r + 15 if b == 1 else r + 19)):
+                _place(lute, _pluck(_midi(m), 0.5, 0.55) * (0.8 if b else 1.0), t0 + b * beat)
+        if (k // 8) % 2 == 0 or k % 2 == 0:
+            for i in range(3):
+                m = mel[(k * 3 + i) % len(mel)]
+                ln = beat * (1.0 if i < 2 else 0.95)
+                tt = np.arange(int(SR * ln)) / SR
+                f = _midi(m) * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * tt) * np.minimum(1, tt * 4))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                sig = (np.sin(ph) + 0.08 * np.sin(2 * ph)) * np.minimum(1, tt / 0.04) * np.minimum(1, (ln - tt) / 0.05)
+                rng = np.random.default_rng(k * 3 + i)
+                sig += 0.03 * rng.standard_normal(len(sig)) * np.minimum(1, tt / 0.04)
+                _place(flute, sig, t0 + i * beat)
+        rng = np.random.default_rng(k + 7)
+        for b, g in ((0, 1.0), (1, 0.45), (2, 0.6)):         # pandero: golpe grave + sonajas
+            ln = int(SR * 0.12)
+            tt = np.arange(ln) / SR
+            hit = np.sin(2 * np.pi * 90 * tt) * np.exp(-tt * 30) * (1.0 if b == 0 else 0.3)
+            jing = rng.standard_normal(ln) * np.exp(-tt * 35)
+            _place(perc, g * (hit + 0.5 * (jing - _lowpass(jing, 4000.0))), t0 + b * beat)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.035 * norm(drone) + 0.065 * norm(flute) + 0.07 * norm(lute) + 0.05 * norm(perc)
+    return out[: int(SR * d)]
+
+
+MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
+           "danza_medieval": danza_medieval}
 
 
 def music(style, d):
