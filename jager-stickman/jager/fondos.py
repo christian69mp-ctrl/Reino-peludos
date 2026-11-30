@@ -782,3 +782,166 @@ def taller(ctx, lt):
     _outline(ctx, 4)
     ctx.rectangle(1560, 640, 180, 120); ctx.set_source_rgb(1, 0.5, 0.15); ctx.fill()
     ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.30, 0.24, 0.20); ctx.fill()
+
+
+def scroll(ctx, x, y, u, lt, lines, title="EDICTO", w=470, hmax=330):
+    """Pergamino genérico que se desenrolla. lines: [(texto, tamaño, color)]."""
+    if u <= 0:
+        return
+    k = ease_out(u)
+    h = hmax * k
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.radians(2 * math.sin(lt * 1.3)))
+    ctx.rectangle(-w / 2, 0, w, h)
+    ctx.set_source_rgb(0.95, 0.89, 0.72); ctx.fill_preserve(); _outline(ctx, 4)
+    ctx.save(); ctx.rectangle(-w / 2, 0, w, h); ctx.clip()
+    text_center(ctx, title, 0, 55, 46, (0.35, 0.12, 0.08), "Inter Display")
+    yy = 115
+    for s, size, col in lines:
+        text_center(ctx, s, 0, yy, size, col)
+        yy += size * 1.45
+    ctx.restore()
+    for yy in (0, h):
+        ctx.rectangle(-w / 2 - 6, yy - 9, w + 12, 18)
+        ctx.set_source_rgb(0.80, 0.68, 0.45); ctx.fill_preserve(); _outline(ctx, 3)
+    ctx.restore()
+
+
+def aldea_nevada(ctx, lt):
+    """Aldea islandesa de noche: casas de turba con luz."""
+    islandia(ctx, lt, 0, 0)
+    for i, x in enumerate((420, 900, 1450)):
+        ctx.rectangle(x - 110, 760, 220, 110); ctx.set_source_rgb(0.35, 0.28, 0.22); ctx.fill_preserve()
+        _outline(ctx, 3)
+        ctx.move_to(x - 135, 766); ctx.curve_to(x - 70, 670, x + 70, 670, x + 135, 766); ctx.close_path()
+        ctx.set_source_rgb(0.25, 0.45, 0.25); ctx.fill_preserve(); _outline(ctx, 3)
+        ctx.rectangle(x - 30, 790, 44, 36); ctx.set_source_rgb(1, 0.8, 0.4); ctx.fill()
+        glow(ctx, x - 8, 808, 70, (1, 0.8, 0.4), 0.4)
+
+
+def alpes(ctx, lt, red=0.0):
+    _grad(ctx, lerp_col((0.06, 0.06, 0.15), (0.25, 0.03, 0.05), red), (0.02, 0.02, 0.05), 0, 900)
+    _STARS_I.draw(ctx, lt)
+    _mountains(ctx, 900, [(0, 820), (200, 420), (420, 640), (700, 260), (980, 600), (1250, 330),
+                          (1500, 620), (1720, 380), (1920, 700)], (0.10, 0.10, 0.18))
+    ctx.rectangle(0, 900, W, 180); ctx.set_source_rgb(0.85, 0.88, 0.95); ctx.fill()
+
+
+# ----------------------------------------------------------------------------
+# Bloque 6: pueblo alpino y calle del desfile
+# ----------------------------------------------------------------------------
+def _chalet(ctx, x, ground, w, h, lt, seed=0):
+    ctx.rectangle(x - w / 2, ground - h, w, h)
+    ctx.set_source_rgb(0.92, 0.88, 0.80); ctx.fill_preserve(); _outline(ctx, 3)
+    ctx.rectangle(x - w / 2, ground - h * 0.45, w, 14); ctx.set_source_rgb(0.45, 0.28, 0.14); ctx.fill()
+    ctx.move_to(x - w / 2 - 40, ground - h); ctx.line_to(x, ground - h - w * 0.5); ctx.line_to(x + w / 2 + 40, ground - h)
+    ctx.close_path(); ctx.set_source_rgb(0.45, 0.28, 0.14); ctx.fill_preserve(); _outline(ctx, 3)
+    ctx.move_to(x - w / 2 - 40, ground - h); ctx.line_to(x, ground - h - w * 0.5); ctx.line_to(x + w / 2 + 40, ground - h)
+    ctx.set_source_rgb(0.97, 0.98, 1); ctx.set_line_width(10); ctx.stroke()
+    for wx in (x - w * 0.25, x + w * 0.25):
+        ctx.rectangle(wx - 22, ground - h * 0.85, 44, 44)
+        ctx.set_source_rgb(1, 0.82, 0.45); ctx.fill_preserve(); _outline(ctx, 3)
+        glow(ctx, wx, ground - h * 0.85 + 22, 60, (1, 0.8, 0.4), 0.3)
+
+
+def pueblo_alpino(ctx, lt):
+    alpes(ctx, lt, 0.0)
+    for i, (x, w, h) in enumerate(((180, 260, 240), (560, 300, 280), (1380, 280, 250), (1760, 260, 230))):
+        _chalet(ctx, x, 900, w, h, lt, i)
+
+
+def calle_fiesta(ctx, lt, red=0.3):
+    WD = W + 400                                              # más ancho: la cámara se desplaza
+    g = cairo.LinearGradient(0, 0, 0, 900)
+    g.add_color_stop_rgb(0, *lerp_col((0.10, 0.08, 0.14), (0.30, 0.06, 0.06), red))
+    g.add_color_stop_rgb(1, 0.05, 0.03, 0.05)
+    ctx.set_source(g); ctx.rectangle(0, 0, WD, 900); ctx.fill()
+    for i, x in enumerate(range(-100, WD + 200, 330)):
+        _chalet(ctx, x, 860, 280, 300 + (i % 2) * 60, lt, i)
+    for k in range(18):                                       # banderines
+        x = k * 140
+        ctx.move_to(x, 120); ctx.line_to(x + 70, 120 + 30); ctx.line_to(x + 140, 120)
+        ctx.set_source_rgb(0.3, 0.3, 0.3); ctx.set_line_width(2); ctx.stroke()
+        ctx.move_to(x + 50, 135); ctx.line_to(x + 90, 135); ctx.line_to(x + 70, 175); ctx.close_path()
+        ctx.set_source_rgb(*((0.86, 0.15, 0.18), (1, 1, 1))[k % 2]); ctx.fill()
+    ctx.rectangle(0, 860, WD, 220); ctx.set_source_rgb(0.75, 0.76, 0.80); ctx.fill()
+    for k in range(40):
+        ctx.rectangle((k * 97) % WD, 880 + (k * 37) % 180, 60, 20)
+        ctx.set_source_rgba(0, 0, 0, 0.12); ctx.fill()
+
+
+def cripta_oscura(ctx, lt):
+    cripta(ctx, lt, 0.0)
+    ctx.set_source_rgba(0, 0, 0, 0.78); ctx.paint()
+
+
+# ----------------------------------------------------------------------------
+# Bloques 5 y 4
+# ----------------------------------------------------------------------------
+def myra(ctx, lt):
+    """Ciudad mediterránea antigua (Myra, Turquía) al atardecer."""
+    _grad(ctx, (0.98, 0.72, 0.45), (0.98, 0.88, 0.70), 0, 860)
+    glow(ctx, 1500, 420, 260, (1, 0.9, 0.6), 0.6)
+    ctx.arc(1500, 420, 90, 0, 2 * math.pi); ctx.set_source_rgb(1, 0.85, 0.55); ctx.fill()
+    ctx.rectangle(0, 700, W, 160); ctx.set_source_rgb(0.35, 0.60, 0.75); ctx.fill()     # mar
+    for k in range(10):
+        ctx.move_to(k * 220, 740 + (k % 2) * 30); ctx.line_to(k * 220 + 80, 740 + (k % 2) * 30)
+        ctx.set_source_rgba(1, 1, 1, 0.5); ctx.set_line_width(4); ctx.stroke()
+    for i, (x, w, h) in enumerate(((140, 200, 260), (380, 160, 200), (1300, 220, 240), (1640, 180, 300))):
+        ctx.rectangle(x - w / 2, 860 - h, w, h)
+        ctx.set_source_rgb(0.96, 0.90, 0.78); ctx.fill_preserve(); _outline(ctx, 3)
+        ctx.rectangle(x - 20, 860 - h * 0.6, 40, 60); ctx.set_source_rgb(0.35, 0.25, 0.18); ctx.fill()
+        if i == 2:                                           # cúpula
+            ctx.arc(x, 860 - h, w / 2.4, math.pi, 2 * math.pi); ctx.set_source_rgb(0.85, 0.55, 0.35)
+            ctx.fill_preserve(); _outline(ctx, 3)
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.85, 0.72, 0.52); ctx.fill()
+
+
+def tejado_nevado(ctx, lt):
+    _grad(ctx, (0.05, 0.06, 0.18), (0.18, 0.15, 0.32), 0, 1080)
+    _STARS_I.draw(ctx, lt)
+    glow(ctx, 300, 180, 90, (0.95, 0.95, 1), 0.3)
+    ctx.arc(300, 180, 44, 0, 2 * math.pi); ctx.set_source_rgb(0.95, 0.95, 0.98); ctx.fill()
+    ctx.move_to(0, 1080); ctx.line_to(0, 900); ctx.line_to(W, 700); ctx.line_to(W, 1080); ctx.close_path()
+    ctx.set_source_rgb(0.55, 0.22, 0.18); ctx.fill_preserve(); _outline(ctx, 4)
+    ctx.move_to(0, 900); ctx.line_to(W, 700)
+    ctx.set_source_rgb(0.97, 0.98, 1); ctx.set_line_width(26); ctx.stroke()
+
+
+def roma(ctx, lt, party=1.0):
+    _grad(ctx, (0.98, 0.75, 0.45), (0.98, 0.90, 0.75), 0, 860)
+    for x in (200, 560, 1360, 1720):
+        from .props import column_classic
+        column_classic(ctx, x, 180, 860, 90)
+    ctx.move_to(100, 180); ctx.line_to(960, 60); ctx.line_to(1820, 180); ctx.close_path()
+    ctx.set_source_rgb(0.95, 0.93, 0.88); ctx.fill_preserve(); _outline(ctx, 4)
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.80, 0.66, 0.48); ctx.fill()
+    for k in range(12):
+        ctx.move_to(k * 170, 860); ctx.line_to(k * 170 - 60, H)
+        ctx.set_source_rgba(0, 0, 0, 0.15); ctx.set_line_width(3); ctx.stroke()
+    if party > 0:
+        for k in range(14):                                  # guirnaldas de fiesta
+            x = k * 140
+            ctx.move_to(x, 230); ctx.curve_to(x + 40, 270, x + 100, 270, x + 140, 230)
+            ctx.set_source_rgba(0.30, 0.60, 0.25, party); ctx.set_line_width(8); ctx.stroke()
+
+
+def villa(ctx, lt):
+    """Villa romana: habitación tranquila separada por un muro."""
+    roma(ctx, lt, 0)
+
+
+def medieval(ctx, lt):
+    _grad(ctx, (0.40, 0.35, 0.38), (0.25, 0.22, 0.25), 0, 860)
+    for k in range(6):
+        for j in range(12):
+            ctx.rectangle(j * 170 + (k % 2) * 85, 60 + k * 120, 160, 110)
+            ctx.set_source_rgba(0.6, 0.55, 0.55, 0.25); ctx.fill()
+    for x in (300, 1620):                                     # estandartes
+        ctx.move_to(x - 70, 120); ctx.line_to(x + 70, 120); ctx.line_to(x + 70, 420); ctx.line_to(x, 380)
+        ctx.line_to(x - 70, 420); ctx.close_path()
+        ctx.set_source_rgb(0.70, 0.12, 0.15); ctx.fill_preserve(); _outline(ctx, 4)
+        from .props import flame
+        flame(ctx, x, 560, 50, lt, int(x))
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.35, 0.28, 0.22); ctx.fill()
