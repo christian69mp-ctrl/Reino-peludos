@@ -8,7 +8,7 @@ Jager es el narrador del canal: un stickman animado 100 % por código (cairo + f
 | Rasgo | Valor |
 |---|---|
 | Cabeza | círculo blanco, contorno negro, radio 40 |
-| Pelo | moño despeinado castaño `#3D291A` con mechas rubias `#FAD161` |
+| Pelo | castaño `#3D291A` peinado hacia atrás con mechas rubias `#FAD161`, sin moño |
 | Camiseta | de fútbol negra, cuello en pico y ribetes blancos, escudo genérico y 69 pequeño delante |
 | Espalda | «NATOS Y WAOR» en arco y dorsal **69** |
 | Pantalón | corto negro a juego con la camiseta (equipación), perneras separadas, bajo y franja lateral blancos, cinturilla verde-roja-verde |

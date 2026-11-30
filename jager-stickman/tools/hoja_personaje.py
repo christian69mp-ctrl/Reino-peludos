@@ -79,7 +79,7 @@ for i, (name, col) in enumerate(pal):
     ctx.stroke()
     text(ctx, name, cx + 85, cy + 160, 34, weight=LIGHT)
 
-notes = ["Moño despeinado castaño con mechas rubias · camiseta de fútbol negra con ribetes blancos",
+notes = ["Pelo castaño peinado hacia atrás con mechas rubias · camiseta de fútbol negra con ribetes blancos",
          "Espalda: «NATOS Y WAOR» y dorsal 69 · pantalón corto beige con franja verde-roja-verde",
          "Zapatillas de bota alta blancas/rojas/negras · calcetines blancos altos · sin logotipos de marca"]
 for k, n in enumerate(notes):

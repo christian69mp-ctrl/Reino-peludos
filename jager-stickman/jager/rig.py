@@ -24,7 +24,7 @@ import cairo
 # ----------------------------------------------------------------------------
 INK = (0.10, 0.10, 0.11)          # trazo negro
 SKIN = (1.0, 1.0, 1.0)            # cabeza blanca
-HAIR = (0.24, 0.16, 0.10)         # castaño oscuro
+HAIR = (0.24, 0.16, 0.10)         # castaño oscuro, peinado hacia atrás
 HAIR_DARK = (0.16, 0.10, 0.06)
 STREAK = (0.98, 0.82, 0.38)       # mechas rubias
 SHIRT = (0.07, 0.07, 0.08)        # camiseta de fútbol negra
@@ -151,7 +151,7 @@ class Pose:
     mouth_open: float = 0.0
     # física secundaria (la rellena jager.fisica.Animador)
     squash: float = 1.0      # <1 aplastado, >1 estirado (sobre el suelo)
-    bun_x: float = 0.0       # desplazamiento del moño (unidades de cabeza)
+    bun_x: float = 0.0       # balanceo de las mechas del pelo (unidades de cabeza)
     bun_y: float = 0.0
     hem: float = 0.0         # balanceo del bajo de la camiseta
     plant: str = ""          # pie de apoyo ("l"/"r"); vacío = el más bajo
@@ -634,11 +634,6 @@ def _draw_head(ctx: cairo.Context, p: Pose):
     mirror = -1 if p.facing == -1 else 1
     back = p.facing == 2
 
-    ctx.save()
-    ctx.scale(R * mirror, R)
-    _draw_bun(ctx, p)
-    ctx.restore()
-
     ctx.arc(0, 0, R, 0, 2 * math.pi)
     ctx.set_source_rgb(*SKIN)
     ctx.fill()
@@ -661,35 +656,6 @@ def _draw_head(ctx: cairo.Context, p: Pose):
 
 def _bun_center(p: Pose):
     return (-0.22 if _profile(p) else 0.04) + p.bun_x, -1.13 + p.bun_y
-
-
-def _draw_bun(ctx, p: Pose):
-    """Moño despeinado con mechas rubias."""
-    lw = LINE / HEAD_R
-    bx, by = _bun_center(p)
-    ctx.save()
-    ctx.translate(bx, by)
-    ctx.move_to(0.36, 0.02)
-    pts = [(0.30, -0.24), (0.08, -0.38), (-0.18, -0.34), (-0.36, -0.12),
-           (-0.34, 0.14), (-0.10, 0.30), (0.20, 0.26)]
-    for (x0, y0), (x1, y1) in zip([(0.36, 0.02)] + pts, pts + [(0.36, 0.02)]):
-        mx, my = (x0 + x1) / 2 * 1.12, (y0 + y1) / 2 * 1.12
-        ctx.curve_to(mx, my, mx, my, x1, y1)
-    ctx.close_path()
-    ctx.set_source_rgb(*HAIR)
-    ctx.fill_preserve()
-    ctx.set_source_rgb(*INK)
-    ctx.set_line_width(lw * 0.7)
-    ctx.stroke()
-    # mechas en el moño
-    for (x0, y0, x1, y1, x2, y2) in ((-0.22, 0.08, -0.12, -0.20, 0.10, -0.26),
-                                     (-0.05, 0.16, 0.10, -0.02, 0.24, -0.10)):
-        ctx.move_to(x0, y0); ctx.curve_to(x1, y1, x1, y1, x2, y2)
-        ctx.set_source_rgb(*STREAK); ctx.set_line_width(0.075); ctx.stroke()
-    ctx.restore()
-    # goma del pelo
-    ctx.move_to(bx - 0.20, by + 0.24); ctx.line_to(bx + 0.20, by + 0.24)
-    ctx.set_source_rgb(*HAIR_DARK); ctx.set_line_width(0.11); ctx.stroke()
 
 
 def _hair_path(ctx, p: Pose):
