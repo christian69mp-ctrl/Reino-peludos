@@ -3,6 +3,7 @@
 `anim.html` es la animación (función `render(t)`) y `render.js` la graba con Playwright + ffmpeg:
 
     node render.js lrc-ruleta.mp4 30 12
+    PAGE=anim-en.html node render.js lrc-spin-en.mp4 30 12   (versión en inglés)
 
 Para otro idioma o texto, cambia los textos de `anim.html` y vuelve a grabar. Sin música: se añade un sonido
 en tendencia al publicar.

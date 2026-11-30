@@ -4,7 +4,7 @@ const { spawn } = require('child_process');
   const [,, out, fps='30', dur='12', only] = process.argv;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + __dirname + '/anim.html');
+  await p.goto('file://' + __dirname + '/' + (process.env.PAGE || 'anim.html'));
   await p.waitForFunction(() => window.ready);
   await p.evaluate(() => document.fonts.ready);
   if (only) { for (const t of only.split(',')) { await p.evaluate(t => render(+t), t); await p.screenshot({ path: `${out}-${t}.jpg`, type: 'jpeg', quality: 80 }); } await b.close(); return; }
