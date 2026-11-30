@@ -1,64 +1,60 @@
-"""Clip de prueba (~12 s) para validar el rig en movimiento."""
+"""Clip de prueba (~24 s) para validar el rig, la ropa y los gestos."""
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from jager import (Pose, VideoWriter, blink_at, breathe, draw_jager, paper_background,  # noqa: E402
-                   pose, shadow, talk_open, text, walk, world_joints)
+from jager import (Pose, VideoWriter, blink_at, breathe, clap, dance, draw_jager,  # noqa: E402
+                   gesticulate, jump, laugh, paper_background, pose, shadow, text, walk,
+                   world_joints)
 from jager.anim import ease_in_out  # noqa: E402
 from jager.rig import mix_pose  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "salida", "jager_prueba.mp4")
-FPS, DUR = 30, 13.0
-GY = 880
-base = Pose(x=960, ground=GY, scale=1.8)
+FPS = 30
+GY = 900
+B = Pose(x=960, ground=GY, scale=2.0)
 
-# Escenas: (inicio, fin, función que devuelve pose y texto)
-def at(t):
-    if t < 3.0:                                   # entra andando
-        u = t / 3.0
-        x = -150 + (960 + 150) * u
-        p = walk(base.copy(x=x), t * 0.96, facing=1)
-        return p.copy(blink=blink_at(t)), ""
-    if t < 3.4:                                   # se gira de frente
-        u = (t - 3.0) / 0.4
-        return mix_pose(walk(base, 3.3, 1), base, ease_in_out(u)), ""
-    if t < 5.2:                                   # saluda
-        u = ease_in_out(min(1, (t - 3.4) / 0.35))
-        p = mix_pose(base, pose("saludo", base), u)
-        p = p.copy(arm_r_lo=p.arm_r_lo + 22 * u * math.sin((t - 3.4) * 14))
-        return p.copy(blink=blink_at(t)), "¡Hola! Soy Jager"
-    if t < 7.8:                                   # habla
-        u = ease_in_out(min(1, (t - 5.2) / 0.4))
-        p = mix_pose(pose("saludo", base), pose("presentar", base, expr="hablando"), u)
-        p = breathe(p, t)
-        return p.copy(mouth_open=talk_open(t), blink=blink_at(t)), "y te voy a contar la historia..."
-    if t < 9.6:                                   # piensa
-        u = ease_in_out(min(1, (t - 7.8) / 0.45))
-        p = mix_pose(pose("presentar", base), pose("pensando", base), u)
-        return breathe(p, t).copy(blink=blink_at(t)), "...que nadie te contó"
-    if t < 11.3:                                  # sorpresa con rebote
-        u = min(1, (t - 9.6) / 0.25)
-        p = mix_pose(pose("pensando", base), pose("sorpresa", base), ease_in_out(u))
-        hop = max(0.0, 30 * (1 - abs((t - 9.75) / 0.15))) if t < 9.9 else 0
-        return p.copy(hip_lift=hop, blink=blink_at(t)), "¿¡Qué!?"
-    u = ease_in_out(min(1, (t - 11.3) / 0.4))      # se encoge de hombros
-    p = mix_pose(pose("sorpresa", base), pose("encogerse", base), u)
-    return breathe(p, t).copy(blink=blink_at(t)), ""
 
+def blend(a, b, t0, t, dur=0.35):
+    return mix_pose(a, b, ease_in_out((t - t0) / dur))
+
+
+# (inicio, duración, texto, función(t local) -> Pose)
+SCENES = [
+    (0.0, 3.0, "", lambda u: walk(B.copy(x=-150 + 1110 * u / 3.0), u * 0.9, 1)),
+    (3.0, 2.0, "¡Ey! Soy Jager", lambda u: blend(walk(B, 0, 1), pose("saludo", B), 0, u).copy(
+        arm_r_lo=48 + 22 * math.sin(u * 14) * min(1, u / 0.35))),
+    (5.0, 4.5, "y hoy te cuento algo que nadie te contó...",
+     lambda u: gesticulate(B, u, seed=2, every=1.4)),
+    (9.5, 2.0, "Mira mi camiseta", lambda u: blend(pose("senalarse", B), B.copy(facing=2), 0.6, u,
+                                                   0.25) if u > 0.6 else pose("senalarse", B)),
+    (11.5, 1.6, "NATOS Y WAOR · 69", lambda u: breathe(B.copy(facing=2, arm_l_up=-40, arm_r_up=40,
+                                                             arm_l_lo=-30, arm_r_lo=30), u)),
+    (13.1, 1.5, "", lambda u: blend(B.copy(facing=2), pose("chulo", B), 0, u, 0.25)),
+    (14.6, 1.5, "¿¡En serio!?", lambda u: blend(pose("chulo", B), pose("flipando", B), 0, u, 0.2)),
+    (16.1, 1.3, "", lambda u: blend(pose("flipando", B), pose("facepalm", B), 0, u, 0.3)),
+    (17.4, 1.6, "jajaja", lambda u: laugh(B, u)),
+    (19.0, 1.2, "", lambda u: jump(B.copy(expr="feliz"), u / 1.2)),
+    (20.2, 1.5, "", lambda u: clap(B, u)),
+    (21.7, 2.4, "¡Dale a like!", lambda u: dance(B, u) if u < 1.6 else
+     blend(dance(B, 1.6), pose("pulgar_arriba", B), 1.6, u, 0.3)),
+]
+DUR = SCENES[-1][0] + SCENES[-1][1] + 0.6
 
 vw = VideoWriter(OUT, fps=FPS)
 for f in range(int(DUR * FPS)):
     t = f / FPS
+    sc = [s for s in SCENES if s[0] <= t] or SCENES[:1]
+    t0, d, cap, fn = sc[-1]
+    p = fn(min(t - t0, d))
+    p = p.copy(blink=min(p.blink, blink_at(t)))
     ctx = vw.context()
     paper_background(ctx, vw.w, vw.h, ground_y=GY + 2)
-    p, caption = at(t)
-    j = world_joints(p)
-    shadow(ctx, j["hip"][0], GY + 4, 110, 0.15)
+    shadow(ctx, world_joints(p)["hip"][0], GY + 4, 120, 0.15)
     draw_jager(ctx, p)
-    if caption:
-        text(ctx, caption, 960, 1010, 54)
+    if cap:
+        text(ctx, cap, 960, 1020, 56)
     vw.write()
 vw.close()
 print("ok", os.path.abspath(OUT))

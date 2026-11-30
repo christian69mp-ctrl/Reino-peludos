@@ -8,24 +8,27 @@ Jager es el narrador del canal: un stickman animado 100 % por código (cairo + f
 | Rasgo | Valor |
 |---|---|
 | Cabeza | círculo blanco, contorno negro, radio 40 |
-| Cuerpo | trazo negro redondeado de 9 px (escala 1), manos en bola |
-| Sombrero | tirolés verde `#2E6B3D`, cinta marrón, ala con puntas levantadas |
-| Pluma | roja `#D9352B`, siempre en el lado derecho del sombrero |
-| Ojos | óvalos negros con brillo blanco; arcos `^ ^` cuando está feliz |
+| Pelo | moño despeinado castaño `#3D291A` con mechas rubias `#FAD161` |
+| Camiseta | de fútbol negra, cuello en pico y ribetes blancos, escudo genérico y 69 pequeño delante |
+| Espalda | «NATOS Y WAOR» en arco y dorsal **69** |
+| Pantalón | corto beige `#CCAD80` con franja lateral verde-roja-verde |
+| Calcetines | blancos altos con canalé gris |
+| Zapatillas | bota alta blanca, roja y negra |
+| Cuerpo | trazo negro redondeado de 9 px (escala 1); los brazos llevan un borde gris donde cruzan la camiseta |
+| Vistas | de frente, perfil izquierdo/derecho y de espaldas (`facing` 0, -1, 1, 2) |
 | Fondo estándar | papel cálido `#F5F0E6` con viñeta suave |
-| Altura | ~340 unidades (escala 1.8 ≈ 610 px en 1080p) |
 
-Los accesorios de temporada (gorro navideño, bufanda, etc.) se añaden encima del rig, pero el sombrero verde con pluma es la seña de identidad.
+Las marcas solo se evocan por estilo (pantalón tipo Gucci, zapatillas tipo Jordan 1, calcetines tipo Nike) **sin logotipos**, para evitar reclamaciones de marca y la desmonetización del canal.
 
 ## Estructura
 - `jager/rig.py`: esqueleto, expresiones y dibujo.
-- `jager/poses.py`: poses (`saludo`, `senalar`, `senalar_arriba`, `pensando`, `sorpresa`, `encogerse`, `presentar`, `jarras`, `miedo`, `triste`, `celebrar`), ciclo de andar, parpadeo, respiración y boca para hablar.
+- `jager/poses.py`: 41 poses (ver `salida/jager_poses.png`), cinemática inversa `ik()` para llevar la mano a cualquier punto, y acciones animadas: `walk`, `run`, `jump`, `clap`, `dance`, `laugh`, `gesticulate` (alterna gestos mientras narra), parpadeo y respiración.
 - `jager/anim.py`: interpolación con suavizado, `Timeline`, `VideoWriter` (a MP4 H.264, con audio opcional), fondo y texto.
-- `tools/hoja_personaje.py`: genera la hoja de personaje.
-- `tools/prueba_animacion.py`: clip de prueba de 13 s.
+- `tools/hoja_personaje.py`: genera las hojas de personaje, expresiones y poses.
+- `tools/prueba_animacion.py`: clip de prueba de 25 s.
 
-## Expresiones
-`neutral`, `feliz`, `sorprendido`, `enfadado`, `triste`, `pensativo`, `asustado`, `picaro`, `hablando` (boca controlada por `mouth_open`, que luego se sincroniza con la voz de ElevenLabs).
+## Expresiones y manos
+23 expresiones (ver `salida/jager_expresiones.png`) más `hablando`, cuya boca se sincroniza con la voz de ElevenLabs. Manos: `bola`, `abierta`, `dedo`, `pulgar`, `paz`, `puno`. Las manos que tocan la cara se dibujan delante de la cabeza.
 
 ## Uso rápido
 ```python

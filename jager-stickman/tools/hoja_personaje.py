@@ -1,86 +1,120 @@
-"""Genera la hoja de personaje de Jager (salida/jager_hoja_personaje.png)."""
+"""Genera las hojas de referencia de Jager en salida/:
+  - jager_hoja_personaje.png  (diseño, vistas, paleta, manos)
+  - jager_expresiones.png     (todas las expresiones)
+  - jager_poses.png           (todas las poses)
+"""
+import math
 import os
 import sys
 
 import cairo
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from jager import EXPRESSIONS, Pose, world_joints, draw_jager, paper_background, pose, shadow, text  # noqa: E402
+from jager import (EXPRESSIONS, HANDS, POSES, Pose, draw_jager, paper_background,  # noqa: E402
+                   pose, shadow, text, world_joints)
 from jager import rig  # noqa: E402
 
-W, H = 3840, 2160   # 4K para revisar detalles
-OUT = os.path.join(os.path.dirname(__file__), "..", "salida", "jager_hoja_personaje.png")
+OUT = os.path.join(os.path.dirname(__file__), "..", "salida")
+W, H = 3840, 2160
+GREY = (0.35, 0.33, 0.30)
+LIGHT = cairo.FONT_WEIGHT_NORMAL
+LABELS = {"senalar": "señalar", "senalar_izq": "señalar izq.", "senalar_arriba": "señalar arriba",
+          "senalar_abajo": "señalar abajo", "senalarse": "señalarse", "picaro": "pícaro",
+          "guino": "guiño", "biceps": "bíceps", "saludo_doble": "saludo doble",
+          "explicar_uno": "explicar (1 mano)", "pulgar_arriba": "pulgar arriba",
+          "doble_pulgar": "doble pulgar", "brazos_cruzados": "brazos cruzados",
+          "mirar_lejos": "mirar lejos", "puno": "puño"}
 
-surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
-ctx = cairo.Context(surf)
-paper_background(ctx, W, H)
 
-text(ctx, "JAGER", 120, 200, 150, align="left", family="Inter Display")
-text(ctx, "Hoja de personaje · narrador del canal", 125, 280, 56,
-     color=(0.35, 0.33, 0.30), weight=cairo.FONT_WEIGHT_NORMAL, align="left")
+def lab(n):
+    return LABELS.get(n, n.replace("_", " "))
 
-# --- Figura principal -----------------------------------------------------
-gy = 1250
-shadow(ctx, 520, gy + 8, 150)
-draw_jager(ctx, Pose(x=520, ground=gy, scale=2.6))
-text(ctx, "De frente · escala de referencia", 520, gy + 110, 40,
-     color=(0.35, 0.33, 0.30), weight=cairo.FONT_WEIGHT_NORMAL)
 
-# Perfiles
-for i, f in enumerate((1, -1)):
-    x = 1100 + i * 380
-    shadow(ctx, x, gy + 6, 100)
-    draw_jager(ctx, Pose(x=x, ground=gy, scale=1.9, facing=f, look_x=f))
-text(ctx, "Perfil derecho / izquierdo", 1290, gy + 110, 40,
-     color=(0.35, 0.33, 0.30), weight=cairo.FONT_WEIGHT_NORMAL)
+def new_sheet(title, subtitle):
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(surf)
+    paper_background(ctx, W, H)
+    text(ctx, title, 120, 190, 140, align="left", family="Inter Display")
+    text(ctx, subtitle, 125, 270, 52, color=GREY, weight=LIGHT, align="left")
+    return surf, ctx
 
-# --- Paleta ---------------------------------------------------------------
-pal = [("Trazo", rig.INK), ("Cabeza", rig.SKIN), ("Sombrero", rig.HAT),
-       ("Cinta", rig.BAND), ("Pluma", rig.FEATHER)]
-text(ctx, "Paleta fija", 125, 1520, 48, align="left")
+
+# --- 1. Diseño ---------------------------------------------------------------
+surf, ctx = new_sheet("JAGER", "Hoja de personaje · narrador del canal")
+gy = 1480
+views = [(0, "De frente"), (1, "Perfil"), (2, "Espalda"), (-1, "Perfil")]
+for i, (f, name) in enumerate(views):
+    x = 380 + i * 620
+    shadow(ctx, x, gy + 8, 150)
+    draw_jager(ctx, Pose(x=x, ground=gy, scale=3.0, facing=f, look_x=f if f in (1, -1) else 0))
+    text(ctx, name, x, gy + 110, 46, color=GREY, weight=LIGHT)
+
+# manos
+text(ctx, "Manos", 2700, 420, 56, align="left")
+for i, h in enumerate(HANDS):
+    col, row = i % 3, i // 3
+    cx, cy = 2800 + col * 330, 600 + row * 330
+    p = Pose(x=0, ground=0, scale=4.0, arm_r_up=90, arm_r_lo=0, hand_r=h)
+    hand = world_joints(p)["hand_r"]
+    p = p.copy(x=cx - hand[0] + 20, ground=cy - hand[1])
+    ctx.save()
+    ctx.rectangle(cx - 140, cy - 120, 300, 230)
+    ctx.clip()
+    draw_jager(ctx, p)
+    ctx.restore()
+    text(ctx, lab(h), cx + 10, cy + 150, 40, weight=LIGHT)
+
+pal = [("Trazo", rig.INK), ("Pelo", rig.HAIR), ("Mechas", rig.STREAK), ("Camiseta", rig.SHIRT),
+       ("Pantalón", rig.SHORTS), ("Franja", rig.WEB_G), ("Franja", rig.WEB_R),
+       ("Zapatilla", rig.SHOE_RED), ("Calcetín", rig.SOCK)]
+text(ctx, "Paleta fija", 2700, 1360, 56, align="left")
 for i, (name, col) in enumerate(pal):
-    x = 125 + i * 270
-    ctx.rectangle(x, 1560, 220, 120)
+    cx = 2700 + (i % 5) * 210
+    cy = 1410 + (i // 5) * 230
+    ctx.rectangle(cx, cy, 170, 110)
     ctx.set_source_rgb(*col)
     ctx.fill_preserve()
     ctx.set_source_rgb(*rig.INK)
     ctx.set_line_width(4)
     ctx.stroke()
-    text(ctx, name, x + 110, 1730, 36, weight=cairo.FONT_WEIGHT_NORMAL)
+    text(ctx, name, cx + 85, cy + 160, 34, weight=LIGHT)
 
-text(ctx, "Rasgo distintivo: sombrero tirolés verde con pluma roja (jäger = cazador).",
-     125, 1860, 40, color=(0.35, 0.33, 0.30), weight=cairo.FONT_WEIGHT_NORMAL, align="left")
-text(ctx, "Trazo redondeado de 9 px a escala 1 · cabeza blanca con contorno · manos en bola.",
-     125, 1920, 40, color=(0.35, 0.33, 0.30), weight=cairo.FONT_WEIGHT_NORMAL, align="left")
+notes = ["Moño despeinado castaño con mechas rubias · camiseta de fútbol negra con ribetes blancos",
+         "Espalda: «NATOS Y WAOR» y dorsal 69 · pantalón corto beige con franja verde-roja-verde",
+         "Zapatillas de bota alta blancas/rojas/negras · calcetines blancos altos · sin logotipos de marca"]
+for k, n in enumerate(notes):
+    text(ctx, n, 125, 1790 + k * 62, 42, color=GREY, weight=LIGHT, align="left")
+surf.write_to_png(os.path.join(OUT, "jager_hoja_personaje.png"))
 
-# --- Expresiones ----------------------------------------------------------
-text(ctx, "Expresiones", 2020, 400, 56, align="left")
+# --- 2. Expresiones ----------------------------------------------------------
 names = [n for n in EXPRESSIONS if n != "hablando"]
+surf, ctx = new_sheet("Expresiones", f"{len(names)} caras + boca sincronizada con la voz")
+cols = 8
 for i, n in enumerate(names):
-    col, row = i % 4, i // 4
-    cx, cy = 2150 + col * 430, 640 + row * 390
+    col, row = i % cols, i // cols
+    cx, cy = 300 + col * 465, 560 + row * 540
+    p = Pose(x=cx, ground=0, scale=4.0, expr=n)
+    p = p.copy(ground=cy - world_joints(p)["head"][1])
     ctx.save()
-    # Solo la cabeza: dibujamos a Jager grande y recortamos
-    p = Pose(x=cx, ground=0, scale=2.5, expr=n)
-    head_y = world_joints(p)["head"][1]
-    p = p.copy(ground=cy - 10 - head_y)          # centra la cabeza en cy-10
-    ctx.rectangle(cx - 190, cy - 230, 380, 330)
+    ctx.rectangle(cx - 215, cy - 245, 430, 440)
     ctx.clip()
     draw_jager(ctx, p)
     ctx.restore()
-    label = {"picaro": "pícaro"}.get(n, n)
-    text(ctx, label, cx, cy + 150, 40, weight=cairo.FONT_WEIGHT_NORMAL)
+    text(ctx, lab(n), cx, cy + 250, 44, weight=LIGHT)
+surf.write_to_png(os.path.join(OUT, "jager_expresiones.png"))
 
-# --- Poses ----------------------------------------------------------------
-text(ctx, "Poses", 2020, 1430, 56, align="left")
-pnames = ["saludo", "senalar", "pensando", "sorpresa", "encogerse", "jarras", "miedo", "celebrar"]
-for i, n in enumerate(pnames):
-    cx = 2120 + i * 215
-    gy2 = 1920
-    shadow(ctx, cx, gy2 + 4, 55)
-    draw_jager(ctx, pose(n, Pose(x=cx, ground=gy2, scale=1.05)))
-    label = {"senalar": "señalar"}.get(n, n)
-    text(ctx, label, cx, gy2 + 70, 32, weight=cairo.FONT_WEIGHT_NORMAL)
-
-surf.write_to_png(OUT)
-print("ok", os.path.abspath(OUT))
+# --- 3. Poses ----------------------------------------------------------------
+names = list(POSES)
+surf, ctx = new_sheet("Poses", f"{len(names)} poses + acciones animadas (andar, correr, saltar, "
+                               "aplaudir, bailar, reír, gesticular al hablar)")
+cols = 11
+rows = math.ceil(len(names) / cols)
+for i, n in enumerate(names):
+    col, row = i % cols, i // cols
+    cx = 200 + col * 344
+    gy = 720 + row * 430
+    shadow(ctx, cx, gy + 4, 70)
+    draw_jager(ctx, pose(n, Pose(x=cx, ground=gy, scale=1.05)))
+    text(ctx, lab(n), cx, gy + 62, 34, weight=LIGHT)
+surf.write_to_png(os.path.join(OUT, "jager_poses.png"))
+print("ok")
