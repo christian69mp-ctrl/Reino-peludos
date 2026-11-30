@@ -18,6 +18,7 @@ from .voz import mouth_track
 
 W, H, FPS = 1920, 1080, 30
 TR = 0.32
+MUSIC = "caja_musica"   # estilo de música del vídeo (ver audio.MUSICAS)
 
 
 def shadow(ctx, x, y, w=120, a=0.18):
@@ -77,7 +78,7 @@ def build_audio(voice, scenes, total, out_wav, extra_beds=()):
             ev.append((sc.t0, sfx.boom(0.8), 0.5))
         for t, s, g in sc.sfx():
             ev.append((sc.t0 + t, s, g))
-    return sfx.mix(voice, ev, out_wav, total, music=sfx.music_box(total), beds=list(extra_beds))
+    return sfx.mix(voice, ev, out_wav, total, music=sfx.music(MUSIC, total), beds=list(extra_beds))
 
 
 def montar(scenes, voice, out, total=None, frames=None, beds=()):

@@ -12,7 +12,9 @@ from jager import v2 as V  # noqa: E402
 from jager.extras import draw_extra  # noqa: E402
 from jager.fx import (GOLD, RED, back, chip, coin, ease, ease_out, glow, lerp, pop_text,  # noqa: E402
                       shake_offset, stamp, text_center, vignette, win)
+from jager import montaje as M  # noqa: E402
 from jager.montaje import Scene, montar, stills  # noqa: E402
+M.MUSIC = "vals_oscuro"
 from v2_parte2 import titulo  # noqa: E402
 
 ARM_R = ("arm_r_up", "arm_r_lo")

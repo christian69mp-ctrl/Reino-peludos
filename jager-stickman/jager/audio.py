@@ -220,3 +220,107 @@ def mix(voice_path: str, events, out_wav: str, total: float, music=None, beds=()
         wf.setframerate(SR)
         wf.writeframes((out * 32767).astype(np.int16).tobytes())
     return out_wav
+
+
+# ----------------------------------------------------------------------------
+# Músicas de fondo por estilo (una distinta para cada vídeo)
+# ----------------------------------------------------------------------------
+def _midi(m):
+    return 440 * 2 ** ((m - 69) / 12)
+
+
+def _pluck(f, d=0.6, bright=0.5):
+    t = _t(d)
+    x = sum((bright ** (k - 1)) * np.sin(2 * np.pi * f * k * t) / k for k in range(1, 6))
+    return x * np.exp(-t * (6 + f / 200)) * np.minimum(1, t / 0.002)
+
+
+def _place(out, sig, t0):
+    s = int(t0 * SR)
+    if s < len(out):
+        e = min(len(out), s + len(sig))
+        out[s:e] += sig[: e - s]
+
+
+def vals_oscuro(d, bpm=156):
+    """Vals 3/4 en re menor armónico: pizzicato, celesta y cascabeles (vídeo 2)."""
+    beat = 60 / bpm
+    bar = beat * 3
+    prog = [(50, (62, 65, 69)), (55, (62, 67, 70)), (57, (61, 64, 69)), (50, (62, 65, 69)),
+            (46, (62, 65, 70)), (55, (62, 67, 70)), (57, (61, 64, 67)), (50, (62, 65, 69))]
+    melody = [74, 73, 74, 77, 76, 74, 73, 69, 70, 69, 67, 65, 64, 65, 67, 69,
+              70, 72, 74, 77, 76, 73, 69, 64, 65, 67, 69, 70, 69, 67, 65, 62]
+    n = int(SR * d) + SR * 2
+    bass, chords, mel, bells = (np.zeros(n) for _ in range(4))
+    k = 0
+    while k * bar < d:
+        root, ch = prog[k % len(prog)]
+        t0 = k * bar
+        _place(bass, _pluck(_midi(root - 12), 0.9, 0.35), t0)
+        for b in (1, 2):
+            for m in ch:
+                _place(chords, _pluck(_midi(m), 0.35, 0.6) * 0.5, t0 + b * beat)
+        for i in range(4):                                   # melodía en negras/corcheas
+            m = melody[(k * 4 + i) % len(melody)]
+            if (k // 8) % 2 == 1 or i % 2 == 0:
+                _place(mel, _bell(_midi(m + 12), 0.9) * 0.6, t0 + i * bar / 4)
+        rng = np.random.default_rng(k)
+        for b in range(3):                                   # cascabeles suaves
+            nz = rng.standard_normal(int(SR * 0.08)) * np.exp(-np.arange(int(SR * 0.08)) / SR * 50)
+            _place(bells, _lowpass(nz, 6000.0) - _lowpass(nz, 2500.0), t0 + b * beat)
+        k += 1
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.09 * norm(bass) + 0.05 * norm(chords) + 0.06 * norm(mel) + 0.03 * norm(bells)
+    return out[: int(SR * d)]
+
+
+def swing_jugueteria(d, bpm=132):
+    """Swing retro de juguetería años 50 (marimba, contrabajo, escobillas) con giros
+    cromáticos inquietantes: inocente... pero algo no cuadra (vídeo 3)."""
+    beat = 60 / bpm
+    bar = beat * 4
+    sw = beat * 0.62                                   # corchea con swing
+    prog = [(48, (64, 67, 70)), (45, (64, 67, 72)), (50, (65, 69, 72)), (43, (65, 71, 74)),
+            (48, (64, 67, 70)), (44, (63, 68, 72)), (43, (62, 65, 71)), (48, (64, 67, 72))]
+    walk = [0, 4, 7, 6]
+    riff = [72, 76, 79, 78, 76, 72, 70, 71, 74, 77, 81, 80, 79, 75, 74, 72]
+    n = int(SR * d) + SR * 2
+    bass, comp, mel, br = (np.zeros(n) for _ in range(4))
+    k = 0
+    while k * bar < d:
+        root, ch = prog[k % len(prog)]
+        t0 = k * bar
+        for b in range(4):
+            _place(bass, _pluck(_midi(root - 12 + walk[b]), 0.5, 0.3), t0 + b * beat)
+        for b in (1, 3):
+            for m in ch:
+                _place(comp, _pluck(_midi(m), 0.18, 0.7) * 0.5, t0 + b * beat)
+        if (k // 4) % 2 == 0:
+            for i in range(8):
+                if i in (3, 7) and k % 2:
+                    continue
+                m = riff[(k * 8 + i) % len(riff)]
+                _place(mel, _pluck(_midi(m), 0.35, 0.8) + 0.4 * _pluck(_midi(m + 12), 0.35, 0.5),
+                       t0 + (i // 2) * beat + (i % 2) * sw)
+        else:
+            for i, m in enumerate((ch[2] + 12, ch[1] + 12)):
+                _place(mel, _bell(_midi(m), 1.4) * 0.7, t0 + i * 2 * beat)
+        rng = np.random.default_rng(k + 99)
+        for i in range(8):
+            ln = int(SR * 0.06)
+            nz = rng.standard_normal(ln) * np.exp(-np.arange(ln) / SR * 70) * (1.0 if i % 2 else 0.5)
+            _place(br, nz - _lowpass(nz, 3000.0), t0 + (i // 2) * beat + (i % 2) * sw)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.10 * norm(bass) + 0.04 * norm(comp) + 0.06 * norm(mel) + 0.025 * norm(br)
+    return out[: int(SR * d)]
+
+
+MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria}
+
+
+def music(style, d):
+    return MUSICAS.get(style, music_box)(d)
