@@ -20,7 +20,8 @@ def _stroke(ctx, color=INK, w=LINE):
     ctx.stroke()
 
 
-def draw_extra(ctx: cairo.Context, p: Pose, kind: str = "basico", body=INK, ghost=False):
+def draw_extra(ctx: cairo.Context, p: Pose, kind: str = "basico", body=INK, ghost=False,
+               fat: float = 1.0):
     """Dibuja un personaje secundario. kind: basico, puritano, marinero,
     marinero2, santa, esqueleto."""
     j = skeleton(p)
@@ -54,10 +55,17 @@ def draw_extra(ctx: cairo.Context, p: Pose, kind: str = "basico", body=INK, ghos
             ctx.move_to(-24, y); ctx.line_to(24, y)
             _stroke(ctx, (0.15, 0.25, 0.55) if kind == "marinero" else (0.6, 0.12, 0.12), 5)
     elif kind == "santa":
+        ctx.save(); ctx.scale(fat, 1)
         _coat(ctx, (0.80, 0.10, 0.12), fat=True)
+        ctx.restore()
         ctx.rectangle(-34, -36, 68, 10); ctx.set_source_rgb(0.12, 0.08, 0.05); ctx.fill()
         ctx.rectangle(-7, -38, 14, 14); ctx.set_source_rgb(0.95, 0.78, 0.25); ctx.fill()
         ctx.rectangle(-4, -95, 8, 58); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    elif kind in ("pintor", "nast"):
+        _coat(ctx, (0.92, 0.88, 0.80) if kind == "pintor" else (0.18, 0.16, 0.15))
+        if kind == "nast":
+            ctx.move_to(-12, -92); ctx.line_to(12, -84); ctx.line_to(12, -92); ctx.line_to(-12, -84)
+            ctx.close_path(); ctx.set_source_rgb(0.75, 0.12, 0.12); ctx.fill()
     elif kind == "esqueleto":
         for k in range(4):
             y = -80 + k * 13
@@ -169,7 +177,25 @@ def _head(ctx, p: Pose, kind):
         ctx.fill()
         ctx.move_to(0.6 * R, -0.85 * R); ctx.line_to(1.2 * R, -0.65 * R)
         _stroke(ctx, (0.75, 0.15, 0.15) if kind == "marinero" else (0.15, 0.25, 0.5), 7)
+    elif kind == "pintor":
+        ctx.save(); ctx.translate(-0.1 * R, -0.78 * R); ctx.rotate(-0.25); ctx.scale(1.05 * R, 0.32 * R)
+        ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgb(0.15, 0.15, 0.35); ctx.fill()
+        ctx.arc(-0.1 * R, -1.08 * R, 0.1 * R, 0, 2 * math.pi); ctx.fill()
+        ctx.move_to(fx - 0.3 * R, 0.3 * R); ctx.curve_to(fx - 0.1 * R, 0.18 * R, fx + 0.1 * R, 0.18 * R, fx + 0.3 * R, 0.3 * R)
+        _stroke(ctx, INK, 7)
+    elif kind == "nast":
+        ctx.move_to(-0.8 * R, 0.25 * R)
+        ctx.curve_to(-0.85 * R, 1.15 * R, 0.85 * R, 1.15 * R, 0.8 * R, 0.25 * R)
+        ctx.curve_to(0.4 * R, 0.62 * R, -0.4 * R, 0.62 * R, -0.8 * R, 0.25 * R)
+        ctx.set_source_rgb(0.30, 0.20, 0.12); ctx.fill()
+        ctx.arc(0, -0.2 * R, R * 1.02, math.pi * 1.1, math.pi * 1.9)
+        ctx.set_source_rgb(0.30, 0.20, 0.12); ctx.set_line_width(14); ctx.stroke()
     elif kind == "santa":
+        if p.expr == "feliz":
+            for sx in (-0.5, 0.5):
+                ctx.arc(sx * R + fx, 0.12 * R, 0.16 * R, 0, 2 * math.pi)
+                ctx.set_source_rgba(1, 0.45, 0.45, 0.75); ctx.fill()
         # barba
         ctx.move_to(-0.85 * R, 0.05 * R)
         ctx.curve_to(-0.9 * R, 1.3 * R, 0.9 * R, 1.3 * R, 0.85 * R, 0.05 * R)

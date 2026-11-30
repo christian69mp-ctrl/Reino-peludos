@@ -545,7 +545,7 @@ def salon(ctx, lt, dark=0.0):
 # ----------------------------------------------------------------------------
 # Escenario de la cuenta atrás: focos y «turbiómetro»
 # ----------------------------------------------------------------------------
-def plato(ctx, lt, meter=0.0, number=10):
+def plato(ctx, lt, meter=0.0, number=10, show_meter=True):
     _grad(ctx, (0.06, 0.04, 0.10), (0.14, 0.06, 0.16))
     text_center(ctx, str(number), 1350, 470, 620, (0.35, 0.12, 0.40), "Inter Display",
                 alpha=0.55)
@@ -555,6 +555,8 @@ def plato(ctx, lt, meter=0.0, number=10):
                   ((1, 0.4, 0.5), (1, 0.95, 0.8), (0.5, 0.6, 1))[k])
     ctx.rectangle(0, 900, W, 180); ctx.set_source_rgb(0.08, 0.05, 0.10); ctx.fill()
     glow(ctx, 760, 905, 300, (1, 0.95, 0.85), 0.15)
+    if not show_meter:
+        return
     # turbiómetro
     x, y, w, h = 1000, 760, 820, 70
     rounded(ctx, x, y, w, h, 35)
@@ -617,3 +619,85 @@ def calendar(ctx, x, y, s, lt, circle=0.0, crack=0.0):
     progress_circle(ctx, 0, 70, 190, 150, circle, RED, 14)
     cracks(ctx, 40, 40, crack, seed=7, n=10, length=420, width=6)
     ctx.restore()
+
+
+# ----------------------------------------------------------------------------
+# Bloque 10: estudio 1863, galería de portadas, estudio 1931, plató influencer
+# ----------------------------------------------------------------------------
+def estudio_1863(ctx, lt):
+    """Estudio de dibujante en tonos sepia."""
+    _grad(ctx, (0.80, 0.70, 0.52), (0.62, 0.50, 0.34))
+    for k in range(14):                                   # papel pintado
+        x = k * 150
+        ctx.move_to(x, 0); ctx.line_to(x, 860)
+        ctx.set_source_rgba(0.45, 0.32, 0.18, 0.15); ctx.set_line_width(26); ctx.stroke()
+    ctx.rectangle(1380, 160, 360, 420)                    # ventana
+    ctx.set_source_rgb(0.92, 0.88, 0.74); ctx.fill_preserve(); _outline(ctx, 6, (0.35, 0.22, 0.1))
+    ctx.move_to(1560, 160); ctx.line_to(1560, 580); ctx.move_to(1380, 370); ctx.line_to(1740, 370)
+    _outline(ctx, 8, (0.35, 0.22, 0.1))
+    glow(ctx, 1560, 370, 380, (1, 0.95, 0.8), 0.25)
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.42, 0.28, 0.15); ctx.fill()
+    for k in range(16):
+        ctx.move_to(k * 130, 860); ctx.line_to(k * 130 - 60, H)
+        ctx.set_source_rgba(0, 0, 0, 0.15); ctx.set_line_width(3); ctx.stroke()
+    for i, (x, y) in enumerate(((220, 260), (520, 220))):  # cuadros
+        ctx.rectangle(x, y, 180, 140)
+        ctx.set_source_rgb(0.9, 0.85, 0.7); ctx.fill_preserve(); _outline(ctx, 8, (0.35, 0.22, 0.1))
+
+
+def galeria(ctx, lt):
+    _grad(ctx, (0.93, 0.90, 0.84), (0.85, 0.80, 0.72))
+    ctx.rectangle(0, 760, W, 22); ctx.set_source_rgb(0.55, 0.40, 0.25); ctx.fill()
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.50, 0.34, 0.20); ctx.fill()
+    for k in range(5):
+        spotlight(ctx, 300 + k * 340, -20, 300 + k * 340, 700, 140, 0.10)
+
+
+def timeline(ctx, x0, x1, y, marks, u):
+    """Línea temporal con hitos [(fracción, texto, color)] que se revela (u)."""
+    ctx.move_to(x0, y); ctx.line_to(lerp(x0, x1, ease(u)), y)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+    for f, label, col in marks:
+        if ease(u) >= f:
+            x = lerp(x0, x1, f)
+            ctx.arc(x, y, 14, 0, 2 * math.pi)
+            ctx.set_source_rgb(*col); ctx.fill_preserve(); _outline(ctx, 3)
+            text_center(ctx, label, x, y + 44, 30, INK, "Inter Display")
+
+
+def estudio_1931(ctx, lt):
+    _grad(ctx, (0.98, 0.86, 0.66), (0.90, 0.68, 0.45))
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.55, 0.32, 0.18); ctx.fill()
+    for k in range(12):                                   # lienzos apoyados
+        x = 80 + k * 160
+        if 500 < x < 1500:
+            continue
+        ctx.rectangle(x, 640, 120, 220)
+        ctx.set_source_rgb(0.96, 0.94, 0.9); ctx.fill_preserve(); _outline(ctx, 4)
+        ctx.rectangle(x + 15, 660, 90, 60)
+        ctx.set_source_rgb(*(((0.85, 0.3, 0.3), (0.3, 0.5, 0.8), (0.9, 0.7, 0.3))[k % 3])); ctx.fill()
+    glow(ctx, 960, 200, 600, (1, 0.95, 0.8), 0.3)
+    # taburete
+    ctx.rectangle(1240, 700, 140, 22); ctx.set_source_rgb(0.4, 0.25, 0.12); ctx.fill_preserve(); _outline(ctx, 3)
+
+
+def plato_influencer(ctx, lt):
+    g = cairo.LinearGradient(0, 0, W, H)
+    g.add_color_stop_rgb(0, 0.98, 0.70, 0.80)
+    g.add_color_stop_rgb(0.5, 0.80, 0.70, 0.98)
+    g.add_color_stop_rgb(1, 0.65, 0.85, 0.98)
+    ctx.set_source(g); ctx.paint()
+    for k in range(12):
+        u = (lt * 0.25 + k / 12) % 1
+        heart(ctx, (k * 173) % W, H - u * 1200, 18, (1, 1, 1), 0.35 * (1 - u))
+    ctx.rectangle(0, 880, W, 200); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.fill()
+
+
+def noche_renos(ctx, lt):
+    _grad(ctx, (0.04, 0.05, 0.14), (0.14, 0.10, 0.25), 0, 860)
+    _STARS_I.draw(ctx, lt)
+    glow(ctx, 1600, 160, 90, (0.95, 0.95, 1), 0.25)
+    ctx.arc(1600, 160, 42, 0, 2 * math.pi); ctx.set_source_rgb(0.95, 0.95, 0.98); ctx.fill()
+    _mountains(ctx, 760, [(0, 700), (300, 560), (620, 690), (900, 540), (1250, 700), (1600, 560),
+                          (1920, 680)], (0.16, 0.18, 0.34), snow=True)
+    _grad(ctx, (0.82, 0.86, 0.96), (0.92, 0.95, 1.0), 860, H)

@@ -191,3 +191,212 @@ def paw(ctx, x, y, s=1.0):
         ctx.set_source_rgb(0.95, 0.95, 0.9); ctx.fill()
         ctx.set_source_rgb(0.03, 0.03, 0.06)
     ctx.restore()
+
+
+# ----------------------------------------------------------------------------
+# Bloque 10
+# ----------------------------------------------------------------------------
+def can(ctx, x, y, ang=0.0, s=1.0, label="REFRESCO"):
+    """Lata roja genérica (sin marca)."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.radians(ang))
+    ctx.scale(s, s)
+    ctx.rectangle(-18, -32, 36, 64)
+    ctx.set_source_rgb(0.82, 0.10, 0.12); ctx.fill_preserve(); _o(ctx)
+    for yy in (-32, 32):
+        ctx.save(); ctx.translate(0, yy); ctx.scale(18, 5)
+        ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgb(0.78, 0.78, 0.80); ctx.fill_preserve(); _o(ctx, 2)
+    ctx.move_to(-18, 2); ctx.curve_to(-6, -8, 6, 12, 18, 2)
+    ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(4); ctx.stroke()
+    ctx.restore()
+
+
+def can_en_mano(ctx, j, side, s=1.0):
+    x, y, a = hand_frame(j, side)
+    can(ctx, x, y - 8 * s, 0, s)
+
+
+def candy_cane(ctx, x, y, ang, s=1.0, broken=0.0):
+    """Bastón de caramelo; broken 0..1 lo parte por la mitad."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.radians(ang))
+    ctx.scale(s, s)
+    def stick(path):
+        path()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(18); ctx.stroke()
+        path()
+        ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(12); ctx.stroke()
+        ctx.set_dash([8, 8])
+        path()
+        ctx.set_source_rgb(0.88, 0.12, 0.15); ctx.set_line_width(12); ctx.stroke()
+        ctx.set_dash([])
+    if broken <= 0:
+        stick(lambda: (ctx.move_to(0, 40), ctx.line_to(0, -60),
+                       ctx.arc_negative(-22, -60, 22, 0, math.pi)))
+    else:
+        d = broken * 30
+        stick(lambda: (ctx.move_to(0, 40), ctx.line_to(0, -10)))
+        ctx.save(); ctx.translate(d, -d); ctx.rotate(broken * 0.8)
+        stick(lambda: (ctx.move_to(0, -14), ctx.line_to(0, -60),
+                       ctx.arc_negative(-22, -60, 22, 0, math.pi)))
+        ctx.restore()
+    ctx.restore()
+
+
+def small_phone(ctx, x, y, ang, s=1.0, rec=True, lt=0.0):
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.radians(ang))
+    ctx.scale(s, s)
+    ctx.rectangle(-22, -40, 44, 80)
+    ctx.set_source_rgb(0.1, 0.1, 0.12); ctx.fill_preserve(); _o(ctx)
+    ctx.rectangle(-17, -33, 34, 64)
+    ctx.set_source_rgb(0.35, 0.55, 0.85); ctx.fill()
+    if rec and int(lt * 3) % 2 == 0:
+        ctx.arc(10, -26, 5, 0, 2 * math.pi)
+        ctx.set_source_rgb(1, 0.2, 0.2); ctx.fill()
+    ctx.restore()
+
+
+def ring_light(ctx, x, ground, h=560, lt=0.0):
+    ctx.move_to(x, ground); ctx.line_to(x, ground - h + 120)
+    ctx.set_source_rgb(0.2, 0.2, 0.22); ctx.set_line_width(10); ctx.stroke()
+    for dx in (-60, 60):
+        ctx.move_to(x, ground - 40); ctx.line_to(x + dx, ground)
+        ctx.stroke()
+    cy = ground - h
+    from .fx import glow
+    glow(ctx, x, cy, 260, (1, 0.97, 0.9), 0.35)
+    ctx.arc(x, cy, 110, 0, 2 * math.pi)
+    ctx.set_source_rgb(1, 1, 0.97); ctx.set_line_width(26); ctx.stroke()
+    ctx.arc(x, cy, 110, 0, 2 * math.pi)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.stroke()
+
+
+def santa_icon(ctx, x, y, s=1.0, style="rojo", fat=1.0):
+    """Mini Papá Noel dibujado (para portadas, lienzos y bocetos)."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    red = {"rojo": (0.82, 0.12, 0.14), "boceto": (0.25, 0.22, 0.2),
+           "verde": (0.15, 0.45, 0.25)}[style]
+    lw = 3 if style == "boceto" else 2
+    ctx.save(); ctx.scale(fat, 1)
+    ctx.arc(0, 40, 48, 0, 2 * math.pi); ctx.restore()
+    if style == "boceto":
+        ctx.set_source_rgb(*red); ctx.set_line_width(lw); ctx.stroke()
+    else:
+        ctx.set_source_rgb(*red); ctx.fill_preserve(); _o(ctx, lw)
+        ctx.rectangle(-48 * fat, 34, 96 * fat, 12); ctx.set_source_rgb(0.15, 0.1, 0.05); ctx.fill()
+    ctx.arc(0, -22, 26, 0, 2 * math.pi)
+    ctx.set_source_rgb(1, 0.92, 0.86) if style != "boceto" else ctx.set_source_rgba(0, 0, 0, 0)
+    ctx.fill_preserve(); ctx.set_source_rgb(*INK if style != "boceto" else red)
+    ctx.set_line_width(lw); ctx.stroke()
+    ctx.move_to(-26, -14); ctx.curve_to(-28, 30, 28, 30, 26, -14)
+    if style == "boceto":
+        ctx.set_source_rgb(*red); ctx.stroke()
+    else:
+        ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); _o(ctx, lw)
+    ctx.move_to(-26, -34); ctx.curve_to(-14, -70, 20, -74, 40, -50); ctx.line_to(26, -36)
+    ctx.close_path()
+    if style == "boceto":
+        ctx.set_source_rgb(*red); ctx.stroke()
+    else:
+        ctx.set_source_rgb(*red); ctx.fill_preserve(); _o(ctx, lw)
+        ctx.arc(40, -50, 7, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    for ex in (-9, 9):
+        ctx.arc(ex, -24, 3, 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
+    ctx.restore()
+
+
+def magazine(ctx, x, y, u, title, year, style="rojo", rot=0.0):
+    """Portada de revista antigua que aparece (u 0..1)."""
+    if u <= 0:
+        return
+    from .fx import back, text_center
+    k = back(min(1, u / 0.5))
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.radians(rot))
+    ctx.scale(k, k)
+    ctx.rectangle(-120, -160, 240, 320)
+    ctx.set_source_rgb(0.96, 0.92, 0.80); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.rectangle(-120, -160, 240, 56)
+    ctx.set_source_rgb(0.25, 0.2, 0.18); ctx.fill()
+    text_center(ctx, title, 0, -132, 26, (0.96, 0.92, 0.8), "Inter Display")
+    santa_icon(ctx, 0, 20, 1.15, style)
+    text_center(ctx, year, 0, 135, 30, (0.3, 0.22, 0.15), "Inter Display")
+    ctx.restore()
+
+
+def easel(ctx, x, ground, progress, fat=1.0, blush=0.0):
+    """Caballete con lienzo; progress 0..1 pinta el retrato de Papá Noel."""
+    ctx.set_source_rgb(0.45, 0.30, 0.16); ctx.set_line_width(14)
+    for a, b in (((x - 120, ground), (x - 30, ground - 560)), ((x + 120, ground), (x + 30, ground - 560)),
+                 ((x, ground - 80), (x, ground - 540))):
+        ctx.move_to(*a); ctx.line_to(*b); ctx.stroke()
+    cx, cy = x, ground - 420
+    ctx.rectangle(cx - 170, cy - 200, 340, 380)
+    ctx.set_source_rgb(0.99, 0.98, 0.95); ctx.fill_preserve(); _o(ctx, 6)
+    ctx.save()
+    ctx.rectangle(cx - 170, cy + 180 - 380 * progress, 340, 380 * progress)
+    ctx.clip()
+    santa_icon(ctx, cx, cy + 10, 2.3, "rojo", fat)
+    if blush > 0:
+        for ex in (-36, 36):
+            ctx.arc(cx + ex, cy - 30, 14, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.45, 0.45, 0.7 * blush); ctx.fill()
+    ctx.restore()
+    ctx.rectangle(cx - 190, cy + 175, 380, 20)
+    ctx.set_source_rgb(0.45, 0.30, 0.16); ctx.fill_preserve(); _o(ctx, 3)
+
+
+def reindeer(ctx, x, ground, s=1.0, eyes=1.0, lt=0.0, seed=0):
+    """Silueta de reno con ojos brillantes."""
+    ctx.save()
+    ctx.translate(x, ground)
+    ctx.scale(s, s)
+    bob = math.sin(lt * 2 + seed) * 4
+    ctx.save(); ctx.translate(0, -260 + bob); ctx.scale(170, 80)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    for lx in (-120, -70, 70, 120):
+        ctx.rectangle(lx - 10, -200 + bob, 20, 200 - bob)
+    ctx.move_to(130, -300 + bob); ctx.line_to(200, -420 + bob); ctx.line_to(250, -400 + bob)
+    ctx.line_to(190, -280 + bob); ctx.close_path()
+    ctx.set_source_rgb(0.05, 0.04, 0.08); ctx.fill()
+    ctx.save(); ctx.translate(230, -420 + bob); ctx.scale(55, 38)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    for d in (-1, 1):                                    # cornamenta
+        ctx.move_to(220 + d * 10, -450 + bob); ctx.line_to(200 + d * 40, -560 + bob)
+        ctx.move_to(205 + d * 25, -500 + bob); ctx.line_to(170 + d * 50, -530 + bob)
+        ctx.move_to(200 + d * 40, -560 + bob); ctx.line_to(230 + d * 60, -600 + bob)
+        ctx.set_source_rgb(0.05, 0.04, 0.08); ctx.set_line_width(12); ctx.stroke()
+    if eyes > 0:
+        from .fx import glow
+        for ex in (215, 245):
+            glow(ctx, ex, -428 + bob, 30, (1, 0.9, 0.3), 0.6 * eyes)
+            ctx.arc(ex, -428 + bob, 6, 0, 2 * math.pi)
+            ctx.set_source_rgba(1, 0.9, 0.3, eyes); ctx.fill()
+    ctx.restore()
+
+
+def desk(ctx, x, ground, paper_u, lt=0.0):
+    """Mesa de dibujante con un boceto de Papá Noel que se va dibujando."""
+    ctx.rectangle(x - 230, ground - 300, 460, 26)
+    ctx.set_source_rgb(0.42, 0.27, 0.14); ctx.fill_preserve(); _o(ctx, 4)
+    for lx in (x - 200, x + 200):
+        ctx.rectangle(lx - 10, ground - 275, 20, 275)
+        ctx.fill_preserve(); _o(ctx, 3)
+        ctx.set_source_rgb(0.42, 0.27, 0.14)
+    ctx.save()
+    ctx.translate(x, ground - 300)
+    ctx.rotate(math.radians(-14))
+    ctx.rectangle(-150, -230, 300, 230)
+    ctx.set_source_rgb(0.97, 0.94, 0.85); ctx.fill_preserve(); _o(ctx, 4)
+    ctx.rectangle(-150, -230 + 230 * (1 - paper_u), 300, 230 * paper_u)
+    ctx.clip()
+    santa_icon(ctx, 0, -110, 1.25, "boceto")
+    ctx.restore()
