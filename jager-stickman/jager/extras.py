@@ -61,6 +61,10 @@ def draw_extra(ctx: cairo.Context, p: Pose, kind: str = "basico", body=INK, ghos
         ctx.rectangle(-34, -36, 68, 10); ctx.set_source_rgb(0.12, 0.08, 0.05); ctx.fill()
         ctx.rectangle(-7, -38, 14, 14); ctx.set_source_rgb(0.95, 0.78, 0.25); ctx.fill()
         ctx.rectangle(-4, -95, 8, 58); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    elif kind == "empleado":
+        _coat(ctx, (0.30, 0.34, 0.45))
+        ctx.move_to(0, -92); ctx.line_to(-6, -70); ctx.line_to(0, -50); ctx.line_to(6, -70); ctx.close_path()
+        ctx.set_source_rgb(0.80, 0.15, 0.15); ctx.fill()
     elif kind in ("pintor", "nast"):
         _coat(ctx, (0.92, 0.88, 0.80) if kind == "pintor" else (0.18, 0.16, 0.15))
         if kind == "nast":
@@ -184,6 +188,13 @@ def _head(ctx, p: Pose, kind):
         ctx.arc(-0.1 * R, -1.08 * R, 0.1 * R, 0, 2 * math.pi); ctx.fill()
         ctx.move_to(fx - 0.3 * R, 0.3 * R); ctx.curve_to(fx - 0.1 * R, 0.18 * R, fx + 0.1 * R, 0.18 * R, fx + 0.3 * R, 0.3 * R)
         _stroke(ctx, INK, 7)
+    elif kind == "empleado":
+        for sx in (-0.3, 0.3):
+            ctx.arc(sx * R + fx, 0.02 * R, 0.2 * R, 0, 2 * math.pi)
+            _stroke(ctx, INK, 4)
+        ctx.move_to(fx - 0.1 * R, 0.02 * R); ctx.line_to(fx + 0.1 * R, 0.02 * R); _stroke(ctx, INK, 4)
+        ctx.arc(0, -0.25 * R, R * 1.0, math.pi * 1.08, math.pi * 1.92)
+        ctx.set_source_rgb(0.15, 0.12, 0.1); ctx.set_line_width(16); ctx.stroke()
     elif kind == "nast":
         ctx.move_to(-0.8 * R, 0.25 * R)
         ctx.curve_to(-0.85 * R, 1.15 * R, 0.85 * R, 1.15 * R, 0.8 * R, 0.25 * R)

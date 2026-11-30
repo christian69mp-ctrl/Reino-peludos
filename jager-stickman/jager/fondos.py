@@ -701,3 +701,45 @@ def noche_renos(ctx, lt):
     _mountains(ctx, 760, [(0, 700), (300, 560), (620, 690), (900, 540), (1250, 700), (1600, 560),
                           (1920, 680)], (0.16, 0.18, 0.34), snow=True)
     _grad(ctx, (0.82, 0.86, 0.96), (0.92, 0.95, 1.0), 860, H)
+
+
+# ----------------------------------------------------------------------------
+# Bloque 9: bosque nevado de día
+# ----------------------------------------------------------------------------
+def _pine(ctx, x, ground, h, snow=0.5, col=(0.12, 0.38, 0.22)):
+    ctx.rectangle(x - 12, ground - 40, 24, 40); ctx.set_source_rgb(0.35, 0.22, 0.12); ctx.fill()
+    for k in range(3):
+        w = h * (0.42 - k * 0.1)
+        yb = ground - 30 - k * h * 0.26
+        ctx.move_to(x - w, yb); ctx.line_to(x, yb - h * 0.42); ctx.line_to(x + w, yb); ctx.close_path()
+        ctx.set_source_rgb(*col); ctx.fill_preserve(); _outline(ctx, 3)
+        if snow > 0:
+            ctx.move_to(x - w * 0.5 * snow, yb - h * 0.42 * (1 - 0.5 * snow))
+            ctx.line_to(x, yb - h * 0.42); ctx.line_to(x + w * 0.5 * snow, yb - h * 0.42 * (1 - 0.5 * snow))
+            ctx.close_path(); ctx.set_source_rgb(0.97, 0.98, 1); ctx.fill()
+
+
+_SNOW_F = Snow(200, seed=51, speed=(40, 100), size=(2, 5), wind=10)
+
+
+def bosque_nevado(ctx, lt, winter=0.0):
+    _grad(ctx, lerp_col((0.95, 0.80, 0.60), (0.78, 0.86, 0.95), winter),
+          lerp_col((0.98, 0.92, 0.80), (0.94, 0.96, 1.0), winter))
+    for i, x in enumerate(range(-40, W + 100, 170)):
+        _pine(ctx, x, 700, 300 + (i * 53) % 120, winter, (0.20, 0.42, 0.30))
+    ctx.rectangle(0, 700, W, 160)
+    ctx.set_source_rgb(*lerp_col((0.75, 0.55, 0.30), (0.90, 0.93, 0.98), winter)); ctx.fill()
+    for i, x in enumerate((120, 420, 1560, 1840)):
+        _pine(ctx, x, 880, 520 + (i * 71) % 140, winter)
+    ctx.rectangle(0, 860, W, 220)
+    ctx.set_source_rgb(*lerp_col((0.70, 0.50, 0.28), (0.95, 0.97, 1.0), winter)); ctx.fill()
+
+
+def bosque_fg(ctx, lt, winter):
+    if winter > 0.05:
+        ctx.save()
+        ctx.push_group()
+        _SNOW_F.draw(ctx, lt)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(min(1, winter))
+        ctx.restore()

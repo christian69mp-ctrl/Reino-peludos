@@ -400,3 +400,244 @@ def desk(ctx, x, ground, paper_u, lt=0.0):
     ctx.clip()
     santa_icon(ctx, 0, -110, 1.25, "boceto")
     ctx.restore()
+
+
+# ----------------------------------------------------------------------------
+# Bloque 9: renos, trineo, podio, libro, almacenes, folletos, fuego
+# ----------------------------------------------------------------------------
+BROWN = (0.58, 0.38, 0.22)
+BROWN_D = (0.40, 0.25, 0.13)
+BELLY = (0.86, 0.74, 0.58)
+
+
+def antler(ctx, x, y, s=1.0, side=1, color=(0.45, 0.30, 0.16)):
+    """Una cuerna (para dibujarla suelta, p. ej. cayéndose)."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s * side, s)
+    ctx.move_to(0, 0); ctx.curve_to(10, -40, 30, -70, 60, -100)
+    ctx.move_to(18, -45); ctx.line_to(55, -55)
+    ctx.move_to(35, -72); ctx.line_to(40, -110)
+    ctx.move_to(60, -100); ctx.line_to(90, -110)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(13); ctx.stroke_preserve()
+    ctx.set_source_rgb(*color); ctx.set_line_width(8); ctx.stroke()
+    ctx.restore()
+
+
+def reindeer_toon(ctx, x, ground, s=1.0, facing=1, antlers=True, female=False, rudolph=False,
+                  phase=None, flying=False, lt=0.0, expr="neutral", nose_glow=1.0, medal=False):
+    """Reno de dibujos (de perfil). phase: fase de andar (None = quieto)."""
+    ctx.save()
+    ctx.translate(x, ground)
+    ctx.scale(s * facing, s)
+    bob = 0 if phase is None else abs(math.sin(phase * 2 * math.pi)) * 6
+    if flying:
+        bob = math.sin(lt * 4) * 10
+    ctx.translate(0, -bob)
+    # patas
+    for k, lx in enumerate((-70, -40, 45, 75)):
+        sw = 0 if phase is None else math.sin(phase * 2 * math.pi + (k % 2) * math.pi) * 25
+        if flying:
+            sw = 50 if k < 2 else -50
+        ang = math.radians(sw)
+        x1, y1 = lx + math.sin(ang) * 95, -100 + math.cos(ang) * 95 + (-30 if flying else 0)
+        ctx.move_to(lx, -110); ctx.line_to(x1, y1)
+        ctx.set_source_rgb(*INK); ctx.set_line_width(16); ctx.stroke_preserve()
+        ctx.set_source_rgb(*BROWN_D); ctx.set_line_width(10); ctx.stroke()
+        ctx.arc(x1, y1, 9, 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
+    # cuerpo
+    ctx.save(); ctx.translate(0, -150); ctx.scale(120, 58); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(*BROWN); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.save(); ctx.translate(10, -125); ctx.scale(80, 26); ctx.arc(0, 0, 1, 0, math.pi); ctx.restore()
+    ctx.set_source_rgb(*BELLY); ctx.fill()
+    ctx.move_to(-118, -165); ctx.curve_to(-140, -175, -150, -160, -140, -150)  # cola
+    ctx.set_source_rgb(*BELLY); ctx.set_line_width(14); ctx.stroke()
+    # cuello y cabeza
+    ctx.move_to(80, -180); ctx.line_to(120, -260); ctx.line_to(150, -250); ctx.line_to(120, -165)
+    ctx.close_path(); ctx.set_source_rgb(*BROWN); ctx.fill_preserve(); _o(ctx, 5)
+    if medal:
+        ctx.move_to(95, -200); ctx.line_to(125, -165); ctx.line_to(150, -200)
+        ctx.set_source_rgb(0.2, 0.4, 0.8); ctx.set_line_width(7); ctx.stroke()
+        ctx.arc(125, -160, 18, 0, 2 * math.pi); ctx.set_source_rgb(0.98, 0.78, 0.2); ctx.fill_preserve(); _o(ctx, 3)
+    if antlers:
+        for d in (-12, 12):
+            antler(ctx, 128 + d, -305, 0.85, 1 if d > 0 else -1)
+    ctx.save(); ctx.translate(140, -280); ctx.rotate(0.2); ctx.scale(52, 40)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(*BROWN); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.save(); ctx.translate(182, -268); ctx.scale(28, 22); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(*BELLY); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.move_to(112, -310); ctx.line_to(92, -330); ctx.line_to(120, -318); ctx.close_path()
+    ctx.set_source_rgb(*BROWN); ctx.fill_preserve(); _o(ctx, 3)
+    # ojo
+    blink = (lt * 1.7) % 3.2 < 0.12
+    if blink:
+        ctx.move_to(138, -292); ctx.line_to(156, -292); _o(ctx, 4)
+    else:
+        ctx.arc(147, -292, 10, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); _o(ctx, 3)
+        ctx.arc(150, -292, 5, 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
+    if female:                                         # pestañas y lazo
+        for k in range(3):
+            a = math.radians(-120 + k * 30)
+            ctx.move_to(147 + math.cos(a) * 11, -292 + math.sin(a) * 11)
+            ctx.line_to(147 + math.cos(a) * 20, -292 + math.sin(a) * 20)
+            _o(ctx, 3)
+        ctx.save(); ctx.translate(108, -322)
+        for d in (-1, 1):
+            ctx.move_to(0, 0); ctx.line_to(d * 26, -16); ctx.line_to(d * 26, 16); ctx.close_path()
+            ctx.set_source_rgb(0.95, 0.35, 0.6); ctx.fill_preserve(); _o(ctx, 3)
+        ctx.arc(0, 0, 8, 0, 2 * math.pi); ctx.set_source_rgb(0.95, 0.35, 0.6); ctx.fill_preserve(); _o(ctx, 3)
+        ctx.restore()
+    # boca
+    ctx.move_to(178, -252)
+    if expr == "feliz":
+        ctx.curve_to(186, -240, 198, -240, 204, -252)
+    else:
+        ctx.line_to(200, -252)
+    _o(ctx, 3)
+    # nariz
+    if rudolph:
+        from .fx import glow
+        glow(ctx, 210, -275, 70 * nose_glow + 10, (1, 0.15, 0.1), 0.6 * nose_glow)
+        ctx.arc(210, -275, 16, 0, 2 * math.pi); ctx.set_source_rgb(0.95, 0.12, 0.1)
+    else:
+        ctx.arc(208, -275, 11, 0, 2 * math.pi); ctx.set_source_rgb(0.15, 0.1, 0.08)
+    ctx.fill()
+    ctx.restore()
+
+
+def sleigh(ctx, x, y, s=1.0, lt=0.0):
+    """Trineo con Papá Noel (de perfil, mirando a la derecha)."""
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(-150, 40); ctx.curve_to(-170, 60, -150, 80, -120, 80); ctx.line_to(170, 80)
+    ctx.curve_to(200, 80, 210, 50, 190, 40)
+    ctx.set_source_rgb(0.85, 0.7, 0.2); ctx.set_line_width(10); ctx.stroke()
+    ctx.move_to(-140, -60); ctx.line_to(140, -60); ctx.curve_to(170, -20, 160, 40, 120, 50)
+    ctx.line_to(-130, 50); ctx.curve_to(-160, 20, -160, -30, -140, -60); ctx.close_path()
+    ctx.set_source_rgb(0.80, 0.12, 0.14); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.move_to(-130, -40); ctx.curve_to(-60, -20, 60, -20, 130, -40)
+    ctx.set_source_rgb(0.98, 0.8, 0.25); ctx.set_line_width(6); ctx.stroke()
+    santa_icon(ctx, -20, -110, 1.0, "rojo")
+    ctx.save(); ctx.translate(-110, -90)                 # saco
+    ctx.arc(0, 0, 50, 0, 2 * math.pi); ctx.set_source_rgb(0.55, 0.40, 0.25); ctx.fill_preserve(); _o(ctx, 4)
+    ctx.restore()
+    ctx.restore()
+
+
+def podium(ctx, x, ground, labels=("2", "1", "3")):
+    from .fx import text_center
+    for i, (dx, h, lab) in enumerate(((-220, 160, labels[0]), (0, 240, labels[1]), (220, 120, labels[2]))):
+        ctx.rectangle(x + dx - 110, ground - h, 220, h)
+        ctx.set_source_rgb(*((0.80, 0.80, 0.84), (0.98, 0.80, 0.25), (0.80, 0.55, 0.35))[i])
+        ctx.fill_preserve(); _o(ctx, 5)
+        text_center(ctx, lab, x + dx, ground - h / 2, 70, INK, "Inter Display")
+
+
+def trophy(ctx, x, y, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(-40, -90); ctx.line_to(40, -90); ctx.curve_to(40, -20, 10, -10, 8, 0)
+    ctx.line_to(-8, 0); ctx.curve_to(-10, -10, -40, -20, -40, -90); ctx.close_path()
+    ctx.set_source_rgb(0.98, 0.78, 0.2); ctx.fill_preserve(); _o(ctx, 4)
+    ctx.rectangle(-25, 0, 50, 14); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.set_source_rgb(0.98, 0.78, 0.2)
+    for d in (-1, 1):
+        ctx.arc(d * 48, -65, 16, 0, 2 * math.pi)
+        ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+    ctx.restore()
+
+
+def old_book(ctx, x, y, s=1.0, open_u=1.0, page=None):
+    """Libro antiguo de leyendas. page(ctx, x0, y0) dibuja en la página derecha."""
+    from .fx import text_center
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    w = 230 * open_u
+    ctx.rectangle(-w - 10, -170, w * 2 + 20, 340)
+    ctx.set_source_rgb(0.45, 0.25, 0.12); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.rectangle(-w, -160, w, 320); ctx.set_source_rgb(0.96, 0.92, 0.80); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.rectangle(0, -160, w, 320); ctx.fill_preserve(); _o(ctx, 3)
+    if open_u > 0.6:
+        text_center(ctx, "LEYENDAS", -w / 2, -110, 30, (0.35, 0.2, 0.1), "Inter Display")
+        text_center(ctx, "ANTIGUAS", -w / 2, -72, 30, (0.35, 0.2, 0.1), "Inter Display")
+        for k in range(6):
+            ctx.move_to(-w + 30, -20 + k * 26); ctx.line_to(-30, -20 + k * 26)
+            ctx.set_source_rgba(0.3, 0.2, 0.1, 0.5); ctx.set_line_width(4); ctx.stroke()
+        if page:
+            page(ctx, w / 2, 0)
+    ctx.restore()
+
+
+def store_front(ctx, x, ground, lt=0.0):
+    """Fachada de grandes almacenes de 1939 (genérica)."""
+    from .fx import glow, text_center
+    w, h = 1100, 640
+    ctx.rectangle(x - w / 2, ground - h, w, h)
+    ctx.set_source_rgb(0.72, 0.56, 0.42); ctx.fill_preserve(); _o(ctx, 6)
+    ctx.rectangle(x - w / 2 - 20, ground - h - 40, w + 40, 60)
+    ctx.set_source_rgb(0.30, 0.20, 0.14); ctx.fill_preserve(); _o(ctx, 5)
+    text_center(ctx, "GRANDES ALMACENES · CHICAGO", x, ground - h - 10, 40, (0.98, 0.85, 0.5), "Inter Display")
+    for k in range(4):
+        wx = x - w / 2 + 60 + k * 260
+        ctx.rectangle(wx, ground - 360, 200, 240)
+        ctx.set_source_rgb(0.98, 0.88, 0.6); ctx.fill_preserve(); _o(ctx, 5)
+        glow(ctx, wx + 100, ground - 240, 160, (1, 0.9, 0.6), 0.25)
+        if k % 2 == 0:
+            santa_icon(ctx, wx + 100, ground - 230, 0.8, "rojo")
+    for k in range(5):
+        ctx.rectangle(x - w / 2 + 40 + k * 215, ground - h + 50, 140, 140)
+        ctx.set_source_rgb(0.85, 0.80, 0.70); ctx.fill_preserve(); _o(ctx, 4)
+
+
+def booklet(ctx, x, y, ang, s=1.0):
+    from .fx import text_center
+    ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(ang)); ctx.scale(s, s)
+    ctx.rectangle(-45, -60, 90, 120)
+    ctx.set_source_rgb(0.85, 0.15, 0.18); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.arc(0, -5, 22, 0, 2 * math.pi); ctx.set_source_rgb(0.58, 0.38, 0.22); ctx.fill()
+    ctx.arc(14, 0, 7, 0, 2 * math.pi); ctx.set_source_rgb(1, 0.2, 0.15); ctx.fill()
+    text_center(ctx, "RUDOLPH", 0, 42, 16, (1, 1, 1), "Inter Display")
+    ctx.restore()
+
+
+def flame(ctx, x, y, size, lt, seed=0):
+    """Llama animada (base en x, y)."""
+    from .fx import glow
+    glow(ctx, x, y - size * 0.5, size * 1.4, (1, 0.55, 0.15), 0.45)
+    for k, (col, f) in enumerate((((0.95, 0.25, 0.08), 1.0), ((1.0, 0.6, 0.1), 0.72), ((1.0, 0.92, 0.45), 0.42))):
+        sz = size * f
+        w = math.sin(lt * 9 + seed + k) * sz * 0.12
+        ctx.move_to(x - sz * 0.45, y)
+        ctx.curve_to(x - sz * 0.6, y - sz * 0.5, x - sz * 0.1 + w, y - sz * 0.8, x + w * 2, y - sz * 1.25)
+        ctx.curve_to(x + sz * 0.15 + w, y - sz * 0.75, x + sz * 0.6, y - sz * 0.5, x + sz * 0.45, y)
+        ctx.close_path()
+        ctx.set_source_rgb(*col); ctx.fill()
+
+
+def fire(ctx, x, y, width, height, lt, intensity=1.0, seed=0):
+    """Fuego: varias llamas a lo ancho."""
+    if intensity <= 0:
+        return
+    n = max(2, int(width / 45))
+    for i in range(n):
+        fx = x - width / 2 + (i + 0.5) * width / n
+        h = height * intensity * (0.6 + 0.4 * abs(math.sin(i * 1.7 + seed)))
+        flame(ctx, fx, y, h, lt, seed + i)
+
+
+def smoke(ctx, x, y, lt, amount=1.0, seed=0):
+    from .fx import glow
+    for k in range(8):
+        u = (lt * 0.5 + k / 8 + seed * 0.13) % 1
+        glow(ctx, x + math.sin(u * 5 + k) * 40 + u * 60, y - u * 420, 40 + u * 80, (0.35, 0.33, 0.33),
+             0.5 * (1 - u) * amount)
+
+
+def candle_tree(ctx, x, ground, lt, burning=0.0):
+    """Árbol de Navidad antiguo con velas encendidas."""
+    ctx.save(); ctx.translate(x, ground)
+    ctx.rectangle(-22, -60, 44, 60); ctx.set_source_rgb(0.4, 0.25, 0.12); ctx.fill()
+    tiers = ((240, 0), (200, -150), (150, -290), (100, -410))
+    for wd, yy in tiers:
+        ctx.move_to(-wd, yy - 60); ctx.line_to(0, yy - 260); ctx.line_to(wd, yy - 60); ctx.close_path()
+        ctx.set_source_rgb(0.12, 0.40, 0.20); ctx.fill_preserve(); _o(ctx, 4)
+    for i, (cx, cy) in enumerate(((-170, -90), (160, -95), (-120, -240), (120, -235), (-70, -380), (75, -370), (0, -520))):
+        ctx.rectangle(cx - 7, cy - 34, 14, 34); ctx.set_source_rgb(0.98, 0.96, 0.85); ctx.fill_preserve(); _o(ctx, 2)
+        flame(ctx, cx, cy - 34, 26 * (1 + (2.5 if (burning > 0 and i == 1) else 0) * burning), lt, i)
+    ctx.restore()
