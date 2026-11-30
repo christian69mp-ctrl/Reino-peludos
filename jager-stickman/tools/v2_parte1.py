@@ -451,7 +451,7 @@ class Ve_Misa(Scene):
 class Ve_Calles(Scene):
     """«Se cortan calles al tráfico para que los vecinos vayan patinando.»"""
     t0, t1, trans = 12.8, 20.1, "zoom"
-    B = Pose(x=960, ground=930, scale=1.6)
+    B = Pose(x=1150, ground=930, scale=1.6)
 
     def jager(self, lt):
         ph = lt * 1.4
@@ -470,7 +470,7 @@ class Ve_Calles(Scene):
 
     def mid(self, ctx, lt, jp):
         for k in range(3):
-            p = run(Pose(x=500 + k * 200 + math.sin(lt + k) * 40, ground=930, scale=1.2, expr="feliz"), lt * 1.4 + k * 0.3, 1).copy(expr="feliz")
+            p = run(Pose(x=180 + k * 220 + math.sin(lt + k) * 40, ground=930, scale=1.2, expr="feliz"), lt * 1.4 + k * 0.3, 1).copy(expr="feliz")
             draw_extra(ctx, p, "basico")
             V.skates(ctx, world_joints(p), 1)
 
