@@ -301,3 +301,90 @@ def walk_offset(phase: float, kind: str = "walk", scale: float = 1.0) -> float:
     i0 = int(f)
     i1 = min(n, i0 + 1)
     return (k * xs[-1] + xs[i0] + (xs[i1] - xs[i0]) * (f - i0)) * scale
+
+
+# ----------------------------------------------------------------------------
+# Interacción con el mundo
+# ----------------------------------------------------------------------------
+def _ik_from(shoulder, target, bend=1):
+    """IK de dos huesos desde un hombro cualquiera (coordenadas del esqueleto)."""
+    dx, dy = target[0] - shoulder[0], target[1] - shoulder[1]
+    l1, l2 = UPPER_ARM, LOWER_ARM
+    d = max(abs(l1 - l2) + 1e-3, min(l1 + l2 - 1e-3, math.hypot(dx, dy)))
+    a_t = math.degrees(math.atan2(dx, dy))
+    alpha = math.degrees(math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d)))
+    beta = math.degrees(math.acos((l1 * l1 + l2 * l2 - d * d) / (2 * l1 * l2)))
+    return a_t + bend * alpha, -bend * (180 - beta)
+
+
+def reach(p: Pose, side: str, target: tuple[float, float], bend: int | None = None,
+          tool: float = 0.0) -> Pose:
+    """Lleva la mano `side` ("l"/"r") al punto `target` de la PANTALLA.
+    tool: longitud (unidades de esqueleto) de un objeto en la mano cuya punta
+    debe tocar el objetivo (rotulador, palo…)."""
+    from .rig import _origin, skeleton
+    j = skeleton(p)
+    oy = _origin(p, j)
+    tx, ty = (target[0] - p.x) / p.scale, (target[1] - oy) / p.scale
+    sh = j[f"shoulder_{side}"]
+    if tool:
+        d = math.hypot(tx - sh[0], ty - sh[1]) or 1
+        tx, ty = tx - (tx - sh[0]) / d * tool, ty - (ty - sh[1]) / d * tool
+    if bend is None:
+        bend = 1 if side == "r" else -1
+    up, lo = _ik_from(sh, (tx, ty), bend)
+    return p.copy(**{f"arm_{side}_up": up - p.torso, f"arm_{side}_lo": lo})
+
+
+def walk_phase_for(distance: float, kind: str = "walk", scale: float = 1.0) -> float:
+    """Fase del ciclo de andar que corresponde a haber recorrido `distance` px
+    (inversa de walk_offset): así los pies nunca patinan, vaya a la velocidad
+    que vaya."""
+    cycle = walk_offset(1.0, kind, scale)
+    k = math.floor(distance / cycle)
+    rem = distance - k * cycle
+    lo, hi = 0.0, 1.0
+    for _ in range(22):
+        mid = (lo + hi) / 2
+        if walk_offset(mid, kind, scale) < rem:
+            lo = mid
+        else:
+            hi = mid
+    return k + (lo + hi) / 2
+
+
+class Trayecto:
+    """Desplazamientos de un personaje: [(t, x), ...]. Entre dos claves con x
+    distinta camina (con aceleración y frenada suaves y los pies plantados)."""
+
+    def __init__(self, keys, kind: str = "walk"):
+        self.keys = sorted(keys)
+        self.kind = kind
+
+    def at(self, t: float, scale: float):
+        ks = self.keys
+        dist = 0.0
+        for (t0, x0), (t1, x1) in zip(ks, ks[1:]):
+            if t < t0:
+                break
+            u = min(1.0, (t - t0) / max(1e-6, t1 - t0))
+            k = u * u * (3 - 2 * u)
+            dist += abs(x1 - x0) * k
+            if t <= t1:
+                moving = x0 != x1 and 0 < u < 1
+                return (x0 + (x1 - x0) * k, moving, (1 if x1 > x0 else -1) if x0 != x1 else 0,
+                        walk_phase_for(dist, self.kind, scale), u)
+        return ks[-1][1] if t >= ks[-1][0] else ks[0][1], False, 0, \
+            walk_phase_for(dist, self.kind, scale), 1.0
+
+    def pose(self, t: float, stand: Pose) -> Pose:
+        """Pose final: andando si se mueve, si no la pose de pie `stand`."""
+        x, moving, f, ph, u = self.at(t, stand.scale)
+        base = stand.copy(x=x)
+        if not moving:
+            return base
+        fn = walk if self.kind == "walk" else run
+        w = fn(base, ph, f).copy(expr=stand.expr, look_x=f * 0.6)
+        if u > 0.82:                                    # frenada: vuelve a la pose de pie
+            return mix_pose(w, base, (u - 0.82) / 0.18)
+        return w

@@ -29,6 +29,9 @@ Las marcas solo se evocan por estilo (cinturilla tipo Gucci, zapatillas tipo Jor
 - `jager/fx.py`: cámara (zoom, paneo, temblor), partículas (nieve, estrellas, polvo), rótulos animados (sellos, etiquetas, textos con rebote), monedas, grietas, focos y transiciones (barrido con desenfoque, zoom, destello, glitch).
 - `jager/audio.py`: efectos de sonido y música sintetizados por código (sin derechos de autor) y mezcla con la voz, con atenuación automática de la música mientras habla.
 - `jager/voz.py`: sincronía labial a partir del audio de ElevenLabs.
+- `jager/props.py`: objetos con los que interactúa (hueso, rotulador, mando, monedas, palanca, muñeco de nieve, columna, zarpa, chispas, ondas de toque).
+- Interacción (en `jager/poses.py`): `reach()` lleva la mano de cualquier personaje a un punto exacto de la escena (también con un objeto en la mano), y `Trayecto` lo hace caminar entre posiciones con los pies plantados. El `Animador` acepta articulaciones exactas para los contactos.
+- `tools/gancho_v3.py`: gancho del vídeo 1 con interacción total (Jager paga la multa en mano, se esconde del gato, choca la mano con Papá Noel, empuja el barco, pilla a los marineros, toca y golpea el móvil, baja la palanca, empuja el turbiómetro y rodea el 25 con rotulador).
 - `tools/gancho_v2.py`: el gancho del vídeo 1 montado con escenas, cámara, transiciones y sonido.
 - `jager/anim.py`: interpolación con suavizado, `Timeline`, `VideoWriter` (a MP4 H.264, con audio opcional), fondo y texto.
 - `tools/hoja_personaje.py`: genera las hojas de personaje, expresiones y poses.

@@ -172,7 +172,7 @@ def _mountains(ctx, base, peaks, color, snow=True):
                 ctx.set_source_rgba(0.92, 0.95, 1, 0.95); ctx.fill()
 
 
-def yule_cat(ctx, x, y, s, eye_open, lt, lean=0.0):
+def yule_cat(ctx, x, y, s, eye_open, lt, lean=0.0, look=0.0):
     """Silueta gigante del Gato de Navidad con ojos brillantes."""
     ctx.save()
     ctx.translate(x, y)
@@ -200,14 +200,14 @@ def yule_cat(ctx, x, y, s, eye_open, lt, lean=0.0):
             ctx.arc(0, 0, 46, 0, 2 * math.pi); ctx.restore()
             ctx.set_source_rgb(1, 0.86, 0.15); ctx.fill()
             pupil = 9 + 4 * math.sin(lt * 2)
-            ctx.save(); ctx.translate(ex + 6 * math.sin(lt * 0.7), ey); ctx.scale(1, eye_open)
+            ctx.save(); ctx.translate(ex + 22 * look, ey + 6); ctx.scale(1, eye_open)
             ctx.move_to(0, -40); ctx.curve_to(pupil, -10, pupil, 10, 0, 40)
             ctx.curve_to(-pupil, 10, -pupil, -10, 0, -40); ctx.restore()
             ctx.set_source_rgb(0.05, 0.03, 0.02); ctx.fill()
     ctx.restore()
 
 
-def islandia(ctx, lt, cat_rise=0.0, cat_eyes=0.0, cat_lean=0.0, cat_scale=1.0):
+def islandia(ctx, lt, cat_rise=0.0, cat_eyes=0.0, cat_lean=0.0, cat_scale=1.0, cat_look=0.0):
     _grad(ctx, (0.03, 0.04, 0.14), (0.16, 0.12, 0.30), 0, 760)
     _STARS_I.draw(ctx, lt)
     _aurora(ctx, lt)
@@ -217,7 +217,7 @@ def islandia(ctx, lt, cat_rise=0.0, cat_eyes=0.0, cat_lean=0.0, cat_scale=1.0):
                           (1400, 580), (1620, 380), (1920, 560)], (0.14, 0.15, 0.30))
     # el gato asoma por detrás de las montañas cercanas
     cy = lerp(1150, 560, ease_out(cat_rise))
-    yule_cat(ctx, 1280, cy, 0.95 * cat_scale, cat_eyes, lt, cat_lean)
+    yule_cat(ctx, 1280, cy, 0.95 * cat_scale, cat_eyes, lt, cat_lean, cat_look)
     _mountains(ctx, 820, [(0, 760), (260, 600), (520, 720), (760, 640), (1000, 780), (1300, 690),
                           (1560, 770), (1800, 650), (1920, 700)], (0.22, 0.25, 0.42), snow=False)
     _grad(ctx, (0.80, 0.86, 0.96), (0.92, 0.95, 1.0), 860, H)

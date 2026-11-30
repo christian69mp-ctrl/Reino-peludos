@@ -118,7 +118,9 @@ class Animador:
         )
 
     # -- paso principal ---------------------------------------------------------
-    def step(self, target: Pose, dt: float = 1 / 30) -> Pose:
+    def step(self, target: Pose, dt: float = 1 / 30, exact=()) -> Pose:
+        """exact: articulaciones que deben llegar sin retraso (mano que toca
+        algo concreto: una palanca, la mano de otro personaje…)."""
         self.t += dt
         p = self._alive(target) if self.vivo else target
 
@@ -136,6 +138,10 @@ class Animador:
             if sp is None:
                 sp = self.springs[name] = _Spring(goal)
             kw[name] = sp.step(goal, f, z, dt)
+        for name in exact:
+            kw[name] = getattr(target, name)
+            if name in self.springs:
+                self.springs[name].x, self.springs[name].v = kw[name], 0.0
         p = p.copy(**kw)
 
         # aceleración de la cabeza -> moño y mechón

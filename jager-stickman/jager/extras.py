@@ -136,7 +136,15 @@ def _head(ctx, p: Pose, kind):
             ctx.move_to(sx * R + fx - 0.14 * R, -0.28 * R - d * 0.05 * R)
             ctx.line_to(sx * R + fx + 0.14 * R, -0.28 * R + d * 0.05 * R)
             _stroke(ctx, INK, 4)
-    if kind != "santa":
+    if kind != "santa" and p.expr in ("sorprendido", "asustado", "gritando"):
+        ctx.save(); ctx.translate(fx, 0.45 * R); ctx.scale(0.12 * R, 0.16 * R)
+        ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgb(*INK); ctx.fill()
+    elif kind != "santa" and p.expr in ("feliz", "picaro"):
+        ctx.move_to(fx - 0.26 * R, 0.30 * R); ctx.line_to(fx + 0.26 * R, 0.30 * R)
+        ctx.curve_to(fx + 0.22 * R, 0.66 * R, fx - 0.22 * R, 0.66 * R, fx - 0.26 * R, 0.30 * R)
+        ctx.close_path(); ctx.set_source_rgb(*INK); ctx.fill()
+    elif kind != "santa":
         ctx.move_to(fx - 0.18 * R, 0.42 * R)
         if angry:
             ctx.curve_to(fx - 0.05 * R, 0.30 * R, fx + 0.05 * R, 0.30 * R, fx + 0.18 * R, 0.42 * R)
