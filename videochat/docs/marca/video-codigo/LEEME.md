@@ -6,3 +6,10 @@
 
 Para otro idioma o texto, cambia los textos de `anim.html` y vuelve a grabar. Sin música: se añade un sonido
 en tendencia al publicar.
+
+## Sonido
+`sound.py` sintetiza la banda sonora (música electrónica 124 BPM + efectos sincronizados con la animación, sin
+samples con derechos) y se une al vídeo:
+
+    python3 sound.py banda.wav
+    ffmpeg -i lrc-ruleta.mp4 -i banda.wav -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest lrc-ruleta-sonido.mp4
