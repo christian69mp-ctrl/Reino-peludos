@@ -756,7 +756,9 @@ def _draw_face(ctx, p: Pose, ex: Expr):
             ctx.fill()
 
     mx, my = fx * 0.9, 0.44 + fy
-    _draw_mouth(ctx, ex.mouth, mx, my, p.mouth_open, lw)
+    # si está hablando, la boca sigue a la voz sin perder ojos y cejas de la expresión
+    mouth = "talk" if p.mouth_open > 0.06 else ex.mouth
+    _draw_mouth(ctx, mouth, mx, my, p.mouth_open, lw)
 
     if ex.sweat:
         ctx.save()

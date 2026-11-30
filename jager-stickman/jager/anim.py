@@ -56,7 +56,7 @@ class VideoWriter:
                "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{w}x{h}", "-r", str(fps),
                "-i", "-"]
         if audio:
-            cmd += ["-i", audio, "-c:a", "aac", "-b:a", "192k", "-shortest"]
+            cmd += ["-i", audio, "-c:a", "aac", "-b:a", "192k"]
         cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "18",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", path]
         self.proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
