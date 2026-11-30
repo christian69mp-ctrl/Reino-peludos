@@ -365,8 +365,51 @@ def danza_medieval(d, bpm=118):
     return out[: int(SR * d)]
 
 
+def marcha_romana(d, bpm=100):
+    """Marcha romana: lira arpegiada, fanfarria de bucinas y gran tambor (serie, cap. Roma)."""
+    beat = 60 / bpm
+    bar = beat * 4
+    prog = [(43, (55, 59, 62)), (41, (53, 57, 60)), (43, (55, 59, 62)), (38, (50, 54, 57)),
+            (43, (55, 59, 62)), (36, (48, 52, 55)), (38, (50, 54, 57)), (43, (55, 59, 62))]
+    fanfare = [(0, 67, 1.0), (1, 67, 0.5), (1.5, 71, 0.5), (2, 74, 1.5), (3.5, 72, 0.5),
+               (0, 71, 1.0), (1, 69, 1.0), (2, 67, 2.0)]
+    n = int(SR * d) + SR * 2
+    lyre, brass, drum, bass = (np.zeros(n) for _ in range(4))
+    k = 0
+    while k * bar < d:
+        root, ch = prog[k % len(prog)]
+        t0 = k * bar
+        _place(bass, _pluck(_midi(root), 1.2, 0.3), t0)
+        _place(bass, _pluck(_midi(root), 0.8, 0.3) * 0.7, t0 + 2 * beat)
+        arp = [ch[0], ch[1], ch[2], ch[1] + 12, ch[2], ch[1], ch[0] + 12, ch[2]]
+        for i, m in enumerate(arp):
+            _place(lyre, _pluck(_midi(m + 12), 0.7, 0.45) * (1.0 if i % 2 == 0 else 0.7), t0 + i * beat / 2)
+        if (k // 2) % 2 == 0:
+            half = (k % 2) * 5
+            for (b, m, ln) in fanfare[half:half + 5] if half == 0 else fanfare[5:]:
+                dur = ln * beat
+                tt = np.arange(int(SR * dur)) / SR
+                f = _midi(m)
+                ph = 2 * np.pi * f * tt
+                sig = sum(np.sin(ph * h) / h ** 1.2 for h in range(1, 8))
+                env = np.minimum(1, tt / 0.05) * np.minimum(1, (dur - tt) / 0.08) * (0.9 + 0.1 * np.sin(2 * np.pi * 5 * tt))
+                _place(brass, _lowpass(sig * env, 2200.0), t0 + b * beat)
+        for b in range(4):                                      # gran tambor
+            ln = int(SR * 0.4)
+            tt = np.arange(ln) / SR
+            g = 1.0 if b in (0, 2) else 0.45
+            hit = np.sin(2 * np.pi * (70 - 30 * tt) * tt) * np.exp(-tt * 9) * g
+            _place(drum, hit, t0 + b * beat)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.07 * norm(lyre) + 0.05 * norm(brass) + 0.07 * norm(drum) + 0.06 * norm(bass)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
-           "danza_medieval": danza_medieval}
+           "danza_medieval": danza_medieval, "marcha_romana": marcha_romana}
 
 
 def music(style, d):
