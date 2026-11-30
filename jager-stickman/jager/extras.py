@@ -61,6 +61,12 @@ def draw_extra(ctx: cairo.Context, p: Pose, kind: str = "basico", body=INK, ghos
         ctx.rectangle(-34, -36, 68, 10); ctx.set_source_rgb(0.12, 0.08, 0.05); ctx.fill()
         ctx.rectangle(-7, -38, 14, 14); ctx.set_source_rgb(0.95, 0.78, 0.25); ctx.fill()
         ctx.rectangle(-4, -95, 8, 58); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    elif kind == "abuela":
+        _coat(ctx, (0.55, 0.30, 0.40))
+        ctx.move_to(-28, -92); ctx.line_to(28, -92); ctx.line_to(0, -55); ctx.close_path()
+        ctx.set_source_rgb(0.85, 0.80, 0.70); ctx.fill()
+    elif kind in ("herrero", "inventor"):
+        _coat(ctx, (0.96, 0.96, 0.94) if kind == "inventor" else (0.45, 0.30, 0.18))
     elif kind == "empleado":
         _coat(ctx, (0.30, 0.34, 0.45))
         ctx.move_to(0, -92); ctx.line_to(-6, -70); ctx.line_to(0, -50); ctx.line_to(6, -70); ctx.close_path()
@@ -188,6 +194,22 @@ def _head(ctx, p: Pose, kind):
         ctx.arc(-0.1 * R, -1.08 * R, 0.1 * R, 0, 2 * math.pi); ctx.fill()
         ctx.move_to(fx - 0.3 * R, 0.3 * R); ctx.curve_to(fx - 0.1 * R, 0.18 * R, fx + 0.1 * R, 0.18 * R, fx + 0.3 * R, 0.3 * R)
         _stroke(ctx, INK, 7)
+    elif kind == "abuela":
+        ctx.arc(0, -0.3 * R, R * 1.02, math.pi * 1.05, math.pi * 1.95)
+        ctx.set_source_rgb(0.85, 0.85, 0.88); ctx.set_line_width(18); ctx.stroke()
+        ctx.arc(0, -1.1 * R, 0.32 * R, 0, 2 * math.pi); ctx.fill()
+        for sx in (-0.3, 0.3):
+            ctx.arc(sx * R + fx, 0.02 * R, 0.18 * R, 0, 2 * math.pi)
+            _stroke(ctx, INK, 3)
+    elif kind in ("herrero", "inventor"):
+        ctx.move_to(fx - 0.32 * R, 0.30 * R); ctx.curve_to(fx - 0.1 * R, 0.16 * R, fx + 0.1 * R, 0.16 * R, fx + 0.32 * R, 0.30 * R)
+        _stroke(ctx, (0.35, 0.22, 0.12), 9)
+        if kind == "inventor":
+            ctx.arc(0, -0.3 * R, R * 1.0, math.pi * 1.1, math.pi * 1.9)
+            ctx.set_source_rgb(0.25, 0.20, 0.15); ctx.set_line_width(14); ctx.stroke()
+        else:
+            ctx.arc(0, -0.3 * R, R * 1.0, math.pi * 1.1, math.pi * 1.9)
+            ctx.set_source_rgb(0.15, 0.12, 0.1); ctx.set_line_width(10); ctx.stroke()
     elif kind == "empleado":
         for sx in (-0.3, 0.3):
             ctx.arc(sx * R + fx, 0.02 * R, 0.2 * R, 0, 2 * math.pi)

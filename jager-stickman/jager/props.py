@@ -629,7 +629,7 @@ def smoke(ctx, x, y, lt, amount=1.0, seed=0):
              0.5 * (1 - u) * amount)
 
 
-def candle_tree(ctx, x, ground, lt, burning=0.0):
+def candle_tree(ctx, x, ground, lt, burning=0.0, lit=7, tinsel=None, bulbs=None):
     """Árbol de Navidad antiguo con velas encendidas."""
     ctx.save(); ctx.translate(x, ground)
     ctx.rectangle(-22, -60, 44, 60); ctx.set_source_rgb(0.4, 0.25, 0.12); ctx.fill()
@@ -638,6 +638,205 @@ def candle_tree(ctx, x, ground, lt, burning=0.0):
         ctx.move_to(-wd, yy - 60); ctx.line_to(0, yy - 260); ctx.line_to(wd, yy - 60); ctx.close_path()
         ctx.set_source_rgb(0.12, 0.40, 0.20); ctx.fill_preserve(); _o(ctx, 4)
     for i, (cx, cy) in enumerate(((-170, -90), (160, -95), (-120, -240), (120, -235), (-70, -380), (75, -370), (0, -520))):
+        if bulbs is not None:
+            continue
         ctx.rectangle(cx - 7, cy - 34, 14, 34); ctx.set_source_rgb(0.98, 0.96, 0.85); ctx.fill_preserve(); _o(ctx, 2)
-        flame(ctx, cx, cy - 34, 26 * (1 + (2.5 if (burning > 0 and i == 1) else 0) * burning), lt, i)
+        if i < lit:
+            flame(ctx, cx, cy - 34, 26 * (1 + (2.5 if (burning > 0 and i == 1) else 0) * burning), lt, i)
+    if tinsel is not None:                       # espumillón: color (r, g, b)
+        for k, (yy, wd) in enumerate(((-120, 200), (-270, 150), (-400, 100))):
+            ctx.move_to(-wd, yy)
+            ctx.curve_to(-wd / 2, yy + 40, wd / 2, yy + 40, wd, yy)
+            ctx.set_source_rgb(*tinsel); ctx.set_line_width(12); ctx.set_dash([6, 4]); ctx.stroke()
+            ctx.set_dash([])
+    if bulbs is not None:                        # luces eléctricas: bulbs 0..1 encendidas
+        from .fx import glow
+        for k in range(16):
+            yy = -60 - (k * 31) % 460
+            wd = 220 * (1 - (-yy) / 560)
+            bx = (k % 4 - 1.5) / 1.5 * wd * 0.8
+            col = ((1, 0.3, 0.3), (1, 0.85, 0.3), (0.4, 0.8, 1), (0.5, 1, 0.5))[k % 4]
+            on = bulbs * (0.6 + 0.4 * math.sin(lt * 5 + k))
+            if on > 0.05:
+                glow(ctx, bx, yy, 30, col, 0.6 * on)
+            ctx.arc(bx, yy, 9, 0, 2 * math.pi)
+            ctx.set_source_rgb(*(col if bulbs > 0.05 else (0.6, 0.6, 0.6))); ctx.fill_preserve(); _o(ctx, 2)
     ctx.restore()
+
+
+# ----------------------------------------------------------------------------
+# Bloque 8
+# ----------------------------------------------------------------------------
+CANDLES = ((-170, -90), (160, -95), (-120, -240), (120, -235), (-70, -380), (75, -370), (0, -520))
+
+
+def candle_tip(tree_x, ground, i, s=1.0):
+    cx, cy = CANDLES[i]
+    return tree_x + cx * s, ground + (cy - 40) * s
+
+
+def match(ctx, x, y, ang, s=1.0, lit=True, lt=0.0):
+    """Cerilla larga; (x, y) es la mano. Devuelve la punta."""
+    r = math.radians(ang)
+    tx, ty = x + math.cos(r) * 110 * s, y + math.sin(r) * 110 * s
+    ctx.move_to(x, y); ctx.line_to(tx, ty)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(9 * s); ctx.stroke()
+    ctx.move_to(x, y); ctx.line_to(tx, ty)
+    ctx.set_source_rgb(0.92, 0.80, 0.55); ctx.set_line_width(5 * s); ctx.stroke()
+    ctx.arc(tx, ty, 7 * s, 0, 2 * math.pi); ctx.set_source_rgb(0.7, 0.1, 0.1); ctx.fill()
+    if lit:
+        flame(ctx, tx, ty, 26 * s, lt, 3)
+    return tx, ty
+
+
+def bucket(ctx, x, y, s=1.0, ang=0.0, water=True):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(ang)); ctx.scale(s, s)
+    ctx.move_to(-40, -50); ctx.line_to(40, -50); ctx.line_to(30, 30); ctx.line_to(-30, 30); ctx.close_path()
+    ctx.set_source_rgb(0.6, 0.62, 0.66); ctx.fill_preserve(); _o(ctx, 4)
+    if water:
+        ctx.save(); ctx.translate(0, -50); ctx.scale(40, 9); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgb(0.4, 0.7, 0.95); ctx.fill()
+    ctx.arc(0, -50, 44, math.pi, 2 * math.pi); _o(ctx, 3)
+    ctx.restore()
+
+
+def splash(ctx, x0, y0, x1, y1, u, n=26, seed=2):
+    """Chorro de agua de (x0, y0) a (x1, y1)."""
+    if not 0 < u < 1.2:
+        return
+    import random
+    r = random.Random(seed)
+    for _ in range(n):
+        k = min(1.0, u * r.uniform(0.8, 1.3))
+        x = x0 + (x1 - x0) * k + r.uniform(-30, 30) * k
+        y = y0 + (y1 - y0) * k - math.sin(math.pi * k) * 120 + r.uniform(-20, 20)
+        ctx.arc(x, y, r.uniform(5, 12), 0, 2 * math.pi)
+        ctx.set_source_rgba(0.4, 0.7, 0.98, 0.85 * (1.2 - u)); ctx.fill()
+
+
+def notes(ctx, x, y, lt, n=3, seed=0):
+    """Notas musicales que suben."""
+    for k in range(n):
+        u = (lt * 0.6 + k / n + seed * 0.1) % 1
+        nx, ny = x + math.sin(u * 6 + k) * 30, y - u * 160
+        ctx.arc(nx, ny, 10, 0, 2 * math.pi)
+        ctx.set_source_rgba(*INK, 1 - u); ctx.fill()
+        ctx.move_to(nx + 9, ny); ctx.line_to(nx + 9, ny - 36); ctx.line_to(nx + 22, ny - 28)
+        ctx.set_source_rgba(*INK, 1 - u); ctx.set_line_width(4); ctx.stroke()
+
+
+def exit_sign(ctx, x, y, u, s=1.0):
+    """Cartel verde de evacuación (genérico)."""
+    if u <= 0:
+        return
+    from .fx import back, text_center
+    k = back(min(1, u / 0.5)) * s
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+    ctx.rectangle(-150, -70, 300, 140)
+    ctx.set_source_rgb(0.1, 0.62, 0.3); ctx.fill_preserve(); _o(ctx, 4)
+    ctx.arc(-80, -25, 12, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    ctx.move_to(-82, -12); ctx.line_to(-95, 20); ctx.line_to(-110, 40)
+    ctx.move_to(-95, 20); ctx.line_to(-75, 40)
+    ctx.move_to(-88, 0); ctx.line_to(-110, 5); ctx.move_to(-88, 0); ctx.line_to(-65, -10)
+    ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(7); ctx.stroke()
+    ctx.move_to(-40, 0); ctx.line_to(20, 0); ctx.line_to(5, -15); ctx.move_to(20, 0); ctx.line_to(5, 15)
+    ctx.stroke()
+    text_center(ctx, "SALIDA", 85, 0, 34, (1, 1, 1), "Inter Display")
+    ctx.restore()
+
+
+def anvil(ctx, x, ground):
+    ctx.move_to(x - 120, ground - 160); ctx.line_to(x + 90, ground - 160); ctx.curve_to(x + 150, ground - 160,
+                x + 170, ground - 140, x + 120, ground - 130)
+    ctx.line_to(x + 60, ground - 110); ctx.line_to(x + 50, ground - 40); ctx.line_to(x + 90, ground)
+    ctx.line_to(x - 90, ground); ctx.line_to(x - 50, ground - 40); ctx.line_to(x - 60, ground - 110)
+    ctx.line_to(x - 120, ground - 130); ctx.close_path()
+    ctx.set_source_rgb(0.28, 0.28, 0.32); ctx.fill_preserve(); _o(ctx, 4)
+
+
+def hammer(ctx, x, y, ang, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(ang)); ctx.scale(s, s)
+    ctx.move_to(0, 0); ctx.line_to(80, 0)
+    ctx.set_source_rgb(0.45, 0.28, 0.14); ctx.set_line_width(10); ctx.stroke()
+    ctx.rectangle(70, -22, 30, 44); ctx.set_source_rgb(0.35, 0.35, 0.4); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.restore()
+
+
+def garland(ctx, pts, color, lt, sparkle=1.0):
+    """Tira de espumillón por los puntos dados."""
+    from .fx import glow
+    ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(20); ctx.stroke()
+    ctx.move_to(*pts[0])
+    for p in pts[1:]:
+        ctx.line_to(*p)
+    ctx.set_source_rgb(*color); ctx.set_line_width(14); ctx.set_dash([5, 3]); ctx.stroke(); ctx.set_dash([])
+    if sparkle > 0:
+        for k, (px, py) in enumerate(pts):
+            a = 0.5 + 0.5 * math.sin(lt * 6 + k)
+            glow(ctx, px, py, 18, (1, 1, 1), 0.7 * a * sparkle)
+
+
+def glitter(ctx, x, y, lt, n=40, spread=300, seed=4):
+    import random
+    r = random.Random(seed)
+    for _ in range(n):
+        u = (lt * r.uniform(0.3, 0.7) + r.random()) % 1
+        gx = x + r.uniform(-spread, spread) * u
+        gy = y + u * 500 + r.uniform(-30, 30)
+        ctx.rectangle(gx, gy, 6, 6)
+        ctx.set_source_rgba(*(((1, 0.3, 0.8), (0.3, 1, 0.9), (1, 0.9, 0.2), (0.6, 0.6, 1))[int(gx) % 4]), 1 - u)
+        ctx.fill()
+
+
+def switch(ctx, x, y, on, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.rectangle(-30, -50, 60, 100); ctx.set_source_rgb(0.95, 0.93, 0.88); ctx.fill_preserve(); _o(ctx, 4)
+    ctx.rectangle(-10, -30 if on else 0, 20, 30)
+    ctx.set_source_rgb(0.3, 0.3, 0.32); ctx.fill()
+    ctx.restore()
+    return x, y - 15 * s if on else y + 15 * s
+
+
+def price_tag(ctx, x, y, u, text="CARÍSIMAS", sub="1882"):
+    if u <= 0:
+        return
+    from .fx import back, text_center
+    k = back(min(1, u / 0.5))
+    ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(-10 + 6 * math.sin(u * 8))); ctx.scale(k, k)
+    ctx.move_to(-170, -80); ctx.line_to(150, -80); ctx.line_to(210, 0); ctx.line_to(150, 80)
+    ctx.line_to(-170, 80); ctx.close_path()
+    ctx.set_source_rgb(0.98, 0.85, 0.3); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.arc(150, 0, 14, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); _o(ctx, 3)
+    text_center(ctx, "$$$", -10, -25, 60, (0.2, 0.5, 0.25), "Inter Display")
+    text_center(ctx, text, -10, 38, 40, INK, "Inter Display")
+    ctx.restore()
+
+
+def suitcase(ctx, x, y, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.rectangle(-70, 0, 140, 100); ctx.set_source_rgb(0.75, 0.35, 0.2); ctx.fill_preserve(); _o(ctx, 4)
+    ctx.arc(0, 0, 22, math.pi, 2 * math.pi); _o(ctx, 6)
+    for dx in (-40, 40):
+        ctx.rectangle(dx - 6, 0, 12, 100); ctx.set_source_rgb(0.5, 0.22, 0.12); ctx.fill()
+    ctx.restore()
+
+
+def cat_jaws(ctx, u, w=1920, h=1080):
+    """Fauces gigantes que se cierran sobre la pantalla (u 0..1)."""
+    if u <= 0:
+        return
+    from .fx import ease_in
+    k = ease_in(u)
+    top = -h * 0.55 + k * h * 0.55 + 20
+    bot = h * 1.05 - k * h * 0.55 - 20
+    for y, d in ((top, 1), (bot, -1)):
+        ctx.rectangle(0, y - h if d > 0 else y, w, h)
+        ctx.set_source_rgb(0.04, 0.03, 0.05); ctx.fill()
+        for i in range(12):
+            tx = i * w / 12 + (w / 24 if d < 0 else 0)
+            ctx.move_to(tx, y); ctx.line_to(tx + w / 24, y + d * 90); ctx.line_to(tx + w / 12, y)
+            ctx.close_path(); ctx.set_source_rgb(0.97, 0.96, 0.92); ctx.fill_preserve(); _o(ctx, 3)
+        ctx.rectangle(0, y - 4 if d > 0 else y, w, 4)

@@ -743,3 +743,42 @@ def bosque_fg(ctx, lt, winter):
         ctx.pop_group_to_source()
         ctx.paint_with_alpha(min(1, winter))
         ctx.restore()
+
+
+# ----------------------------------------------------------------------------
+# Bloque 8: casa de madera, taller de Núremberg, salón de 1882
+# ----------------------------------------------------------------------------
+def casa_madera(ctx, lt, dark=0.0, wallpaper=False):
+    top = lerp_col((0.62, 0.42, 0.25), (0.25, 0.15, 0.10), dark)
+    _grad(ctx, top, lerp_col((0.50, 0.32, 0.18), (0.16, 0.09, 0.06), dark), 0, 860)
+    if wallpaper:
+        for k in range(30):
+            for j in range(9):
+                ctx.arc(30 + k * 66 + (j % 2) * 33, 40 + j * 95, 6, 0, 2 * math.pi)
+                ctx.set_source_rgba(1, 0.9, 0.7, 0.25); ctx.fill()
+    else:
+        for k in range(10):                                # troncos
+            y = 40 + k * 86
+            ctx.move_to(0, y); ctx.line_to(W, y)
+            ctx.set_source_rgba(0, 0, 0, 0.25); ctx.set_line_width(5); ctx.stroke()
+            for x in range((k * 137) % 300, W, 420):
+                ctx.arc(x, y + 40, 10, 0, 2 * math.pi)
+                ctx.set_source_rgba(0, 0, 0, 0.12); ctx.fill()
+    ctx.rectangle(0, 860, W, 220)
+    ctx.set_source_rgb(*lerp_col((0.40, 0.25, 0.13), (0.15, 0.09, 0.05), dark)); ctx.fill()
+    for k in range(20):
+        ctx.move_to(k * 110, 860); ctx.line_to(k * 110 - 70, H)
+        ctx.set_source_rgba(0, 0, 0, 0.2); ctx.set_line_width(3); ctx.stroke()
+
+
+def taller(ctx, lt):
+    _grad(ctx, (0.35, 0.28, 0.24), (0.22, 0.17, 0.15), 0, 860)
+    for k in range(6):                                    # ladrillos
+        for j in range(12):
+            ctx.rectangle(j * 170 + (k % 2) * 85, 60 + k * 70, 160, 60)
+            ctx.set_source_rgba(0.5, 0.28, 0.2, 0.35); ctx.fill()
+    glow(ctx, 1650, 650, 300, (1, 0.5, 0.15), 0.4 + 0.1 * math.sin(lt * 7))    # fragua
+    ctx.rectangle(1500, 560, 300, 300); ctx.set_source_rgb(0.25, 0.22, 0.22); ctx.fill_preserve()
+    _outline(ctx, 4)
+    ctx.rectangle(1560, 640, 180, 120); ctx.set_source_rgb(1, 0.5, 0.15); ctx.fill()
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.30, 0.24, 0.20); ctx.fill()
