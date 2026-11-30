@@ -686,11 +686,6 @@ def _draw_bun(ctx, p: Pose):
                                      (-0.05, 0.16, 0.10, -0.02, 0.24, -0.10)):
         ctx.move_to(x0, y0); ctx.curve_to(x1, y1, x1, y1, x2, y2)
         ctx.set_source_rgb(*STREAK); ctx.set_line_width(0.075); ctx.stroke()
-    # mechón suelto
-    sw = p.bun_x * 1.5
-    ctx.move_to(0.22, -0.28)
-    ctx.curve_to(0.38 + sw * 0.5, -0.46, 0.50 + sw, -0.40, 0.52 + sw, -0.30 + abs(sw) * 0.3)
-    ctx.set_source_rgb(*INK); ctx.set_line_width(lw * 0.45); ctx.stroke()
     ctx.restore()
     # goma del pelo
     ctx.move_to(bx - 0.20, by + 0.24); ctx.line_to(bx + 0.20, by + 0.24)
