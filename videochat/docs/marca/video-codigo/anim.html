@@ -1,0 +1,224 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IX;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+@font-face{font-family:IB;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}
+@font-face{font-family:IS;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0C0A0F;font-family:IX,'Noto Color Emoji',sans-serif;color:#F5F2F8}
+#stage{position:absolute;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.grad{background:linear-gradient(90deg,#FF3D6E,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word{display:inline-block;will-change:transform}
+.pill{display:inline-block;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);color:#fff;border-radius:999px;font-family:IB,'Noto Color Emoji';box-shadow:0 10px 40px rgba(255,61,110,.45)}
+/* ruleta */
+#wheelWrap{position:absolute;left:140px;top:640px;width:800px;height:800px}
+#wheel{width:800px;height:800px}
+#pointer{position:absolute;left:50%;top:-40px;transform:translateX(-50%);width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-top:90px solid #FFC53D;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+#hub{position:absolute;left:300px;top:300px;width:200px;height:200px;border-radius:50%;background:#0C0A0F;border:10px solid #FF5A55;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(255,90,85,.7)}
+/* móvil */
+#phone{position:absolute;left:120px;top:430px;width:840px;height:1280px;border-radius:70px;background:#15111b;border:6px solid #2a2333;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 80px rgba(255,61,110,.25);overflow:hidden}
+#video{position:absolute;left:30px;top:40px;width:768px;height:640px;border-radius:44px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#5b2a6e,#1d1028 70%)}
+.av{position:absolute;border-radius:50%}
+#self{position:absolute;right:24px;bottom:24px;width:190px;height:240px;border-radius:28px;background:radial-gradient(circle at 50% 40%,#2c5a7a,#101a28);border:3px solid rgba(255,255,255,.25);overflow:hidden}
+.bubble{position:absolute;padding:26px 34px;border-radius:34px;font-family:IB,'Noto Color Emoji';font-size:44px;line-height:1.15;white-space:nowrap}
+#b1{left:40px;top:720px;background:#2a2333;color:#fff;border-bottom-left-radius:8px}
+#b2{right:40px;top:860px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);color:#fff;border-bottom-right-radius:8px}
+#tag{position:absolute;left:60px;top:690px;font-family:IS;font-size:30px;color:#FFC53D}
+#card{position:absolute;left:90px;top:520px;width:660px;height:430px;border-radius:40px;background:linear-gradient(160deg,#2b1530,#160e1d);border:4px solid #FFC53D;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,197,61,.35);text-align:center;padding-top:50px}
+#card .t{font-size:70px}
+#card .b{display:inline-block;margin:40px 14px 0;padding:24px 54px;border-radius:999px;font-family:IB;font-size:44px}
+#btn{position:absolute;left:30px;bottom:40px;width:440px;height:120px;border-radius:999px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);font-family:IB;font-size:48px;color:#fff;display:flex;align-items:center;justify-content:center;gap:16px}
+#btn2{position:absolute;right:30px;bottom:40px;width:300px;height:120px;border-radius:999px;border:3px solid #3a3242;font-family:IB;font-size:44px;color:#ddd;display:flex;align-items:center;justify-content:center}
+#masc{position:absolute;left:290px;top:300px;width:500px;height:583px}
+#masc svg{width:100%;height:100%}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+
+<!-- ESCENA A: gancho -->
+<div class="scene" id="A">
+  <div class="c" style="top:560px;font-size:150px;line-height:1.08">
+    <div><span class="word" id="a1">¿A quién</span></div>
+    <div><span class="word" id="a2">te tocará</span></div>
+    <div><span class="word grad" id="a3">hoy?</span></div>
+  </div>
+  <div class="c" style="top:1150px;font-size:140px"><span class="word" id="a4">👀</span></div>
+</div>
+
+<!-- ESCENA B: ruleta -->
+<div class="scene" id="B">
+  <div class="c" style="top:300px;font-size:84px" id="bT1">Gira la ruleta…</div>
+  <div class="c" style="top:300px;font-size:84px;opacity:0" id="bT2">¡Te ha tocado <span class="grad">Italia</span>! 🇮🇹</div>
+  <div id="wheelWrap">
+    <svg id="wheel" viewBox="-400 -400 800 800"></svg>
+    <div id="pointer"></div>
+    <div id="hub"><span style="font-size:110px">🌶️</span></div>
+  </div>
+  <div class="c" style="top:1560px;font-size:52px;font-family:IB;color:#cfc6d8" id="bSub">Gente nueva de todo el mundo</div>
+</div>
+
+<!-- ESCENA C: videochat -->
+<div class="scene" id="C">
+  <div class="c" style="top:150px;font-size:80px" id="cT1">El chat se <span class="grad">traduce solo</span></div>
+  <div class="c" style="top:150px;font-size:80px;opacity:0" id="cT2">Y jugáis en <span class="grad">plena llamada</span></div>
+  <div id="phone">
+    <div id="video">
+      <div class="av" style="left:254px;top:150px;width:260px;height:260px;background:radial-gradient(circle at 40% 35%,#ffb37a,#ff6a5b)"></div>
+      <div class="av" style="left:174px;top:430px;width:420px;height:420px;background:radial-gradient(circle at 50% 30%,#ff7a8f,#c22a4e)"></div>
+      <div style="position:absolute;left:28px;top:24px;padding:10px 22px;border-radius:999px;background:rgba(0,0,0,.45);font-family:IB;font-size:32px">🇮🇹 Italia</div>
+      <div id="self"><div class="av" style="left:55px;top:40px;width:80px;height:80px;background:#8fd0ff"></div><div class="av" style="left:25px;top:135px;width:140px;height:140px;background:#4c8fc7"></div></div>
+    </div>
+    <div id="tag">✨ Traducido del italiano</div>
+    <div class="bubble" id="b1">Ciao! Come stai? 😄</div>
+    <div class="bubble" id="b2">¡Genial! ¿Jugamos? 🎲</div>
+    <div id="card"><div class="t">🎲 Verdad o reto</div>
+      <span class="b" style="background:#2a2333;color:#fff">Verdad</span><span class="b" id="reto" style="background:linear-gradient(90deg,#FF3D6E,#FF8A3D);color:#fff">Reto 😏</span></div>
+    <div id="btn">▶ Siguiente</div><div id="btn2">■ Parar</div>
+  </div>
+</div>
+
+<!-- ESCENA D: premium -->
+<div class="scene" id="D">
+  <div class="c" style="top:520px;font-size:160px;line-height:1.05"><span class="word" id="d1">Premium</span><br><span class="word grad" id="d2">GRATIS</span></div>
+  <div class="c" style="top:930px"><span class="pill" id="d3" style="font-size:64px;padding:26px 56px">hasta fin de año 🎁</span></div>
+  <div class="c" style="top:1150px;font-size:58px;font-family:IB;color:#e9e1f0;line-height:1.6" id="d4">Sin registro · Sin email<br>Gratis para empezar</div>
+</div>
+
+<!-- ESCENA E: cierre -->
+<div class="scene" id="E">
+  <div id="masc"></div>
+  <div class="c" style="top:930px;font-size:100px" id="e1">La Ruleta <span class="grad">Caliente</span></div>
+  <div class="c" style="top:1100px"><span class="pill" id="e2" style="font-size:62px;padding:28px 60px">laruletacaliente.com</span></div>
+  <div class="c" style="top:1290px;font-size:50px;font-family:IB;color:#cfc6d8" id="e3">Videochat 1 a 1 · Solo +18</div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const spring=x=>x<=0?0:1-Math.exp(-7*x)*Math.cos(14*x);
+function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+
+// ruleta
+const SEG=['🇪🇸','🎲','🇲🇽','🌶️','🇮🇹','💬','🇫🇷','🔥'];
+(function(){
+  const w=$('wheel');let h='';const n=8,R=380;
+  const cols=['#FF3D6E','#2a1a33','#FF8A3D','#2a1a33','#FF5A55','#2a1a33','#FF6F4A','#2a1a33'];
+  for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2-Math.PI/n,a1=a0+2*Math.PI/n;
+    const x0=R*Math.cos(a0),y0=R*Math.sin(a0),x1=R*Math.cos(a1),y1=R*Math.sin(a1);
+    h+=`<path d="M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z" fill="${cols[i]}" stroke="#0C0A0F" stroke-width="6"/>`;
+    const am=(a0+a1)/2;h+=`<text x="${265*Math.cos(am)}" y="${265*Math.sin(am)}" font-size="86" text-anchor="middle" dominant-baseline="central" font-family="Noto Color Emoji">${SEG[i]}</text>`;}
+  h+=`<circle r="${R}" fill="none" stroke="#FFC53D" stroke-width="14"/>`;
+  for(let i=0;i<24;i++){const a=i/24*2*Math.PI;h+=`<circle cx="${R*Math.cos(a)}" cy="${R*Math.sin(a)}" r="9" fill="#fff"/>`}
+  w.innerHTML=h;
+})();
+// mascota
+$('masc').innerHTML=`
+  <svg class="gl-mascot" viewBox="0 0 120 140" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="glBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset=".55" stop-color="#e8283f"/><stop offset="1" stop-color="#b3122f"/></linearGradient>
+    <linearGradient id="glLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7be06a"/><stop offset="1" stop-color="#2f9e44"/></linearGradient>
+  </defs>
+  <g class="gl-all">
+    <path d="M33 66 Q20 72 24 84" fill="none" stroke="#b3122f" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="24" cy="85" r="5" fill="#e8283f"/>
+    <path d="M34 36 C44 26 76 26 86 38 C96 54 92 84 80 104 C70 122 54 132 40 130 C34 129 34 123 40 121 C56 116 60 100 56 88 C40 80 26 56 34 36 Z" fill="url(#glBody)"/>
+    <path d="M44 40 C50 36 58 35 64 37" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 34 C46 24 74 24 80 34 C72 38 66 34 60 36 C54 34 48 38 40 34 Z" fill="url(#glLeaf)"/>
+    <path d="M60 30 C60 20 64 12 74 8" fill="none" stroke="#2f9e44" stroke-width="5" stroke-linecap="round"/>
+    <g class="gl-eyes">
+      <ellipse cx="50" cy="56" rx="7" ry="8" fill="#fff"/><ellipse cx="72" cy="56" rx="7" ry="8" fill="#fff"/>
+      <g class="gl-pupils"><circle cx="52" cy="57" r="3.6" fill="#2a1420"/><circle cx="74" cy="57" r="3.6" fill="#2a1420"/>
+      <circle cx="53.4" cy="55.4" r="1.2" fill="#fff"/><circle cx="75.4" cy="55.4" r="1.2" fill="#fff"/></g>
+    </g>
+    <path class="gl-brows" d="M44 45 Q50 42 55 45 M67 45 Q72 42 78 45" fill="none" stroke="#7a0f22" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="44" cy="68" rx="5" ry="3" fill="#ff9aa8" opacity=".7"/><ellipse cx="80" cy="68" rx="5" ry="3" fill="#ff9aa8" opacity=".7"/>
+    <path class="gl-smile" d="M53 68 Q61 77 70 68" fill="none" stroke="#5a0b1b" stroke-width="3" stroke-linecap="round"/>
+    <path class="gl-talk" d="M54 68 Q61 81 69 68 Z" fill="#5a0b1b"/>
+    <g class="gl-arm-r">
+      <path d="M86 58 Q98 50 100 38" fill="none" stroke="#b3122f" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="36" r="5.5" fill="#e8283f"/>
+    </g>
+  </g>
+  </svg>`;window.ready=true;
+
+// fondo: bokeh + confeti
+const ctx=$('bg').getContext('2d');
+const R0=rnd(7);const BOK=[...Array(26)].map(()=>({x:R0()*1080,y:R0()*1920,r:40+R0()*140,s:.3+R0()*1,p:R0()*6,c:R0()<.5?'255,61,110':'255,138,61'}));
+const R1=rnd(42);const CONF=[...Array(170)].map(()=>({a:R1()*Math.PI*2,v:500+R1()*1300,r:R1()*Math.PI,vr:(R1()-.5)*14,w:14+R1()*18,h:8+R1()*12,c:['#FF3D6E','#FF8A3D','#FFC53D','#F5F2F8','#7be06a'][Math.floor(R1()*5)],e:R1()<.18}));
+function drawBg(t){
+  ctx.fillStyle='#0C0A0F';ctx.fillRect(0,0,1080,1920);
+  const g=ctx.createRadialGradient(540+Math.sin(t*.7)*200,700+Math.cos(t*.5)*200,0,540,900,1200);
+  g.addColorStop(0,'rgba(255,61,110,.22)');g.addColorStop(.5,'rgba(255,138,61,.07)');g.addColorStop(1,'rgba(12,10,15,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+  for(const b of BOK){const y=(b.y-t*60*b.s+1920*3)%2120-100;const a=.06+.05*Math.sin(t*1.5+b.p);
+    const gg=ctx.createRadialGradient(b.x,y,0,b.x,y,b.r);gg.addColorStop(0,`rgba(${b.c},${a*2})`);gg.addColorStop(1,`rgba(${b.c},0)`);
+    ctx.fillStyle=gg;ctx.beginPath();ctx.arc(b.x,y,b.r,0,7);ctx.fill();}
+  // destello en cortes
+  for(const ct of [0,2.2,5.2,8.4,10.3]){const k=1-prog(t,ct,ct+.35);if(t>=ct&&k>0){ctx.fillStyle=`rgba(255,180,150,${.35*k*k})`;ctx.fillRect(0,0,1080,1920)}}
+  // confeti en D
+  for(const [t0,cx,cy] of [[8.45,540,760],[4.65,540,1040]]){const dt=t-t0;if(dt>0&&dt<2.6){
+    for(const p of CONF){const x=cx+Math.cos(p.a)*p.v*dt*.9;const y=cy+Math.sin(p.a)*p.v*dt*.9+900*dt*dt;
+      ctx.save();ctx.translate(x,y);ctx.rotate(p.r+p.vr*dt);ctx.globalAlpha=clamp(1.6-dt*.7);ctx.fillStyle=p.c;
+      if(p.e){ctx.font='54px "Noto Color Emoji"';ctx.fillText('🌶️',-27,20)}else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(dt*8+p.r)));ctx.restore();}}}
+}
+function scene(id,t,a,b){ // aparece en a, desaparece en b (fundido+zoom)
+  const inP=eo(prog(t,a,a+.28)),outP=prog(t,b-.25,b);
+  const el=$(id);el.style.opacity=t<a||t>b?0:inP*(1-outP);
+  el.style.transform=`scale(${(0.9+.1*inP)*(1+.12*outP)})`;
+}
+function pop(id,t,t0,d=.45,from=0){const p=prog(t,t0,t0+d);const s=from+(1-from)*back(p);const el=$(id);el.style.transform=`scale(${p<=0?from:s})`;el.style.opacity=p<=0?0:clamp(p*3);}
+function render(t){
+  drawBg(t);
+  // sacudida al principio
+  const sh=t<.4?(1-t/.4)*14:0;$('stage').style.transform=`translate(${Math.sin(t*90)*sh}px,${Math.cos(t*77)*sh}px)`;
+  // A
+  scene('A',t,0,2.3);
+  pop('a1',t,.0,.4,2.2);pop('a2',t,.25,.4,2.2);pop('a3',t,.5,.45,2.4);pop('a4',t,.95,.45,0);
+  $('a4').style.transform+=` rotate(${Math.sin(t*6)*8}deg)`;
+  // B
+  scene('B',t,2.2,5.3);
+  const sp=prog(t,2.35,4.65);const target=360*6+180; // Italia arriba
+  let ang=target*eo(sp);if(t>4.65)ang=target+Math.sin((t-4.65)*18)*4*Math.exp(-(t-4.65)*5);
+  $('wheel').style.transform=`rotate(${-ang}deg)`;
+  const won=t>4.65;$('bT1').style.opacity=won?0:1;$('bT2').style.opacity=won?1:0;
+  $('bT2').style.transform=`scale(${won?back(prog(t,4.65,5.0)):1})`;
+  $('hub').style.transform=`scale(${1+.08*Math.sin(t*10)})`;
+  $('pointer').style.transform=`translateX(-50%) rotate(${sp<1?Math.sin(t*40)*10*(1-sp):0}deg)`;
+  // C
+  scene('C',t,5.2,8.45);
+  const ph=back(prog(t,5.2,5.7));$('phone').style.transform=`translateY(${(1-ph)*500}px) scale(${.85+.15*ph})`;
+  pop('b1',t,5.55,.4,0);
+  const tr=prog(t,6.15,6.45);const b1=$('b1');
+  b1.textContent=t<6.3?'Ciao! Come stai? 😄':'¡Hola! ¿Qué tal? 😄';
+  b1.style.transform+=` scaleY(${t>6.15&&t<6.45?1-Math.sin(tr*Math.PI)*.9:1})`;
+  $('tag').style.opacity=prog(t,6.35,6.6);
+  pop('b2',t,6.75,.4,0);
+  const t2=t>7.15;$('cT1').style.opacity=t2?0:1;$('cT2').style.opacity=t2?1:0;
+  pop('card',t,7.15,.5,0);
+  const fadeB=1-prog(t,7.1,7.35);['b1','b2','tag'].forEach(id=>{$(id).style.opacity=parseFloat($(id).style.opacity||1)*fadeB});
+  $('reto').style.transform=`scale(${t>7.7?1+.08*Math.sin((t-7.7)*14):1})`;
+  $('btn').style.transform=`scale(${1+.03*Math.sin(t*8)})`;
+  // D
+  scene('D',t,8.4,10.35);
+  pop('d1',t,8.45,.45,2.5);pop('d2',t,8.7,.5,3);pop('d3',t,9.05,.45,0);
+  $('d4').style.opacity=prog(t,9.4,9.7);$('d4').style.transform=`translateY(${(1-eo(prog(t,9.4,9.7)))*40}px)`;
+  const glow=.5+.5*Math.sin(t*9);$('d2').style.filter=`drop-shadow(0 0 ${20+30*glow}px rgba(255,90,85,.8))`;
+  // E
+  scene('E',t,10.3,12.1);
+  const m=$('masc');const mp=prog(t,10.35,10.85);
+  m.style.transform=`translateY(${Math.abs(Math.sin((t-10.35)*7))*-50*Math.exp(-(t-10.35)*1.5)}px) scale(${back(mp)}) rotate(${Math.sin(t*5)*5}deg)`;
+  m.style.opacity=mp>0?1:0;
+  const eyes=m.querySelectorAll('.gl-eyes ellipse');if(eyes[1]){const wink=t>11.1&&t<11.45;eyes[1].setAttribute('ry',wink?1.2:8);const pu=m.querySelectorAll('.gl-pupils circle');pu.forEach((c,i)=>{if(i%2==1)c.style.opacity=wink?0:1});}
+  const arm=m.querySelector('.gl-arm-r');if(arm){arm.style.transformOrigin='86px 58px';arm.style.transform=`rotate(${Math.sin(t*12)*18}deg)`}
+  pop('e1',t,10.7,.45,0);pop('e2',t,10.95,.45,0);$('e3').style.opacity=prog(t,11.2,11.5);
+}
+window.render=render;
+</script></body></html>
