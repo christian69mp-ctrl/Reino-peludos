@@ -1,0 +1,205 @@
+"""Efectos de sonido y música sintetizados por código (sin muestras externas,
+sin derechos de autor) y mezcla con la voz de ElevenLabs."""
+from __future__ import annotations
+
+import subprocess
+import wave
+
+import numpy as np
+
+SR = 44100
+
+
+def _t(d):
+    return np.arange(int(SR * d)) / SR
+
+
+def _env(n, a=0.005, r=0.2):
+    t = np.arange(n) / SR
+    e = np.minimum(1.0, t / max(a, 1e-4)) * np.exp(-t / max(r, 1e-4))
+    return e
+
+
+def _lowpass(x, cutoff):
+    """Filtro paso bajo de un polo; cutoff puede variar por muestra."""
+    cutoff = np.broadcast_to(cutoff, x.shape)
+    a = np.exp(-2 * np.pi * cutoff / SR)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i in range(len(x)):
+        acc = (1 - a[i]) * x[i] + a[i] * acc
+        y[i] = acc
+    return y
+
+
+def whoosh(d=0.45, up=True):
+    rng = np.random.default_rng(1)
+    n = int(SR * d)
+    noise = rng.standard_normal(n)
+    sweep = np.linspace(400, 5000, n) if up else np.linspace(5000, 400, n)
+    x = _lowpass(noise, sweep) - _lowpass(noise, sweep * 0.25)
+    env = np.sin(np.linspace(0, np.pi, n)) ** 2
+    return 0.6 * x * env / (np.abs(x).max() + 1e-9)
+
+
+def pop(f0=500, f1=1300, d=0.09):
+    t = _t(d)
+    f = np.linspace(f0, f1, len(t))
+    return 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(len(t), 0.002, 0.03)
+
+
+def boom(d=1.4):
+    t = _t(d)
+    f = 70 * np.exp(-t * 2.5) + 38
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.2)
+    rng = np.random.default_rng(2)
+    nz = _lowpass(rng.standard_normal(len(t)), 300.0) * np.exp(-t * 7)
+    x = tone + 0.8 * nz
+    return 0.9 * x / np.abs(x).max()
+
+
+def clink(f=2600, d=0.35):
+    t = _t(d)
+    x = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 2.76, 5.4))
+    return 0.25 * x * np.exp(-t * 14)
+
+
+def coins(n=6, gap=0.07):
+    out = np.zeros(int(SR * (n * gap + 0.4)))
+    rng = np.random.default_rng(3)
+    for i in range(n):
+        c = clink(rng.uniform(2200, 3400))
+        s = int(i * gap * SR)
+        out[s:s + len(c)] += c
+    return out
+
+
+def stamp_hit():
+    t = _t(0.25)
+    rng = np.random.default_rng(4)
+    x = _lowpass(rng.standard_normal(len(t)), 1200.0) * np.exp(-t * 30)
+    x += 0.6 * np.sin(2 * np.pi * 110 * t) * np.exp(-t * 18)
+    return 0.8 * x / np.abs(x).max()
+
+
+def glitch_sfx(d=0.4):
+    rng = np.random.default_rng(5)
+    n = int(SR * d)
+    x = rng.standard_normal(n)
+    gate = np.repeat(rng.random(n // 800 + 1) > 0.4, 800)[:n]
+    sq = np.sign(np.sin(2 * np.pi * np.repeat(rng.uniform(80, 900, n // 1200 + 1), 1200)[:n]
+                        * np.arange(n) / SR))
+    x = (0.5 * x + 0.5 * sq) * gate
+    x = np.round(x * 4) / 4                    # «bitcrush»
+    return 0.35 * x * np.sin(np.linspace(0, np.pi, n))
+
+
+def tick():
+    t = _t(0.04)
+    return 0.4 * np.sin(2 * np.pi * 1800 * t) * np.exp(-t * 120)
+
+
+def riser(d=1.2):
+    t = _t(d)
+    f = np.linspace(200, 1400, len(t))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (t / d) ** 2
+    rng = np.random.default_rng(6)
+    x += 0.4 * _lowpass(rng.standard_normal(len(t)), np.linspace(500, 6000, len(t))) * (t / d) ** 2
+    return 0.35 * x / np.abs(x).max()
+
+
+def cat_growl(d=1.3):
+    t = _t(d)
+    f = 70 + 15 * np.sin(2 * np.pi * 9 * t)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5
+    x = _lowpass(x, 600.0)
+    env = np.minimum(1, t / 0.15) * np.exp(-np.maximum(0, t - 0.7) * 5)
+    return 0.6 * x * env / (np.abs(x).max() + 1e-9)
+
+
+def drone(d, f=55):
+    t = _t(d)
+    x = sum(np.sin(2 * np.pi * f * k * t + k) / k for k in (1, 1.5, 2, 3))
+    x *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.25 * t)
+    fade = np.minimum(1, np.minimum(t / 0.6, (d - t) / 0.6))
+    return 0.12 * x * fade / np.abs(x).max()
+
+
+def _bell(f, d=1.2):
+    t = _t(d)
+    x = np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.0 * t) + \
+        0.18 * np.sin(2 * np.pi * f * 3.01 * t)
+    return x * np.exp(-t * 3.2) * np.minimum(1, t / 0.003)
+
+
+def music_box(d, bpm=104, seed=0):
+    """Base musical original: caja de música en menor con un pad suave."""
+    beat = 60 / bpm / 2
+    notes = [57, 60, 64, 69, 67, 64, 60, 64,  57, 60, 65, 69, 67, 65, 60, 65,
+             55, 59, 62, 67, 65, 62, 59, 62,  52, 56, 59, 64, 62, 59, 56, 59]
+    out = np.zeros(int(SR * d) + SR * 2)
+    i = 0
+    while i * beat < d:
+        midi = notes[i % len(notes)] + 12
+        f = 440 * 2 ** ((midi - 69) / 12)
+        b = _bell(f) * (0.9 if i % 8 == 0 else 0.6)
+        s = int(i * beat * SR)
+        out[s:s + len(b)] += b[: len(out) - s]
+        i += 1
+    t = np.arange(len(out)) / SR
+    chords = [(45, 52, 57), (41, 48, 53), (43, 50, 55), (40, 47, 52)]
+    bar = beat * 8
+    pad = np.zeros_like(out)
+    for k in range(int(d / bar) + 2):
+        s, e = int(k * bar * SR), int((k + 1) * bar * SR)
+        seg = t[s:e] - t[s] if s < len(t) else None
+        if seg is None or len(seg) == 0:
+            break
+        for m in chords[k % 4]:
+            f = 440 * 2 ** ((m - 69) / 12)
+            pad[s:e] += np.sin(2 * np.pi * f * seg) * np.minimum(1, seg / 0.4) * \
+                np.minimum(1, (bar - seg) / 0.4)
+    out = 0.08 * out / np.abs(out).max() + 0.035 * pad / (np.abs(pad).max() + 1e-9)
+    return out[: int(SR * d)]
+
+
+def load(path: str) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR),
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+def mix(voice_path: str, events, out_wav: str, total: float, music=None, beds=()):
+    """events: [(t, señal, ganancia)]; beds: [(t, señal, ganancia)] (sin ducking);
+    music: señal que se atenúa automáticamente mientras habla la voz."""
+    n = int(total * SR)
+    voice = load(voice_path)[:n]
+    out = np.zeros(n)
+    out[: len(voice)] += voice
+    # envolvente de la voz para atenuar la música (ducking)
+    env = np.zeros(n)
+    win = 2048
+    v = np.abs(np.pad(voice, (0, max(0, n - len(voice)))))[:n]
+    for i in range(0, n, win):
+        env[i:i + win] = v[i:i + win].max() if i < len(v) else 0
+    env = np.convolve(env, np.ones(win * 4) / (win * 4), mode="same")
+    duck = 1 - 0.55 * np.clip(env / (env.max() + 1e-9) * 3, 0, 1)
+    if music is not None:
+        m = np.zeros(n)
+        m[: min(n, len(music))] = music[:n]
+        out += m * duck
+    for t0, sig, g in list(events) + list(beds):
+        s = int(t0 * SR)
+        if s >= n:
+            continue
+        e = min(n, s + len(sig))
+        out[s:e] += sig[: e - s] * g
+    peak = np.abs(out).max()
+    if peak > 0.98:
+        out *= 0.98 / peak
+    with wave.open(out_wav, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes((out * 32767).astype(np.int16).tobytes())
+    return out_wav

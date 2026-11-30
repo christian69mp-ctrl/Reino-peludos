@@ -24,6 +24,12 @@ Las marcas solo se evocan por estilo (cinturilla tipo Gucci, zapatillas tipo Jor
 - `jager/rig.py`: esqueleto, expresiones y dibujo.
 - `jager/poses.py`: 41 poses (ver `salida/jager_poses.png`), cinemática inversa `ik()` para llevar la mano a cualquier punto, y acciones animadas: `walk`/`run` con pie de apoyo plantado (usar con `walk_offset()`: el pie no patina), `jump`, `clap`, `dance`, `laugh`, `gesticulate` (alterna gestos mientras narra), parpadeo y respiración.
 - `jager/fisica.py`: `Animador`, la física secundaria que se aplica a cada fotograma: muelles por articulación (el antebrazo y la cabeza llegan tarde y se asientan), moño y camiseta que reaccionan a la aceleración, estirar/aplastar en saltos, micro-movimiento, parpadeo irregular y miradas sacádicas.
+- `jager/fondos.py`: decorados animados por código (Boston 1659 nevado, Islandia con aurora y el Gato de Navidad, escenario con telón, mapa Myra→Bari con barco, cripta con velas, móvil con «filtro» y su versión real, plató con focos y turbiómetro, calendario).
+- `jager/extras.py`: personajes secundarios con el mismo esqueleto y poses (puritano, marineros, Papá Noel, esqueleto).
+- `jager/fx.py`: cámara (zoom, paneo, temblor), partículas (nieve, estrellas, polvo), rótulos animados (sellos, etiquetas, textos con rebote), monedas, grietas, focos y transiciones (barrido con desenfoque, zoom, destello, glitch).
+- `jager/audio.py`: efectos de sonido y música sintetizados por código (sin derechos de autor) y mezcla con la voz, con atenuación automática de la música mientras habla.
+- `jager/voz.py`: sincronía labial a partir del audio de ElevenLabs.
+- `tools/gancho_v2.py`: el gancho del vídeo 1 montado con escenas, cámara, transiciones y sonido.
 - `jager/anim.py`: interpolación con suavizado, `Timeline`, `VideoWriter` (a MP4 H.264, con audio opcional), fondo y texto.
 - `tools/hoja_personaje.py`: genera las hojas de personaje, expresiones y poses.
 - `tools/prueba_animacion.py`: clip de prueba de 26 s.

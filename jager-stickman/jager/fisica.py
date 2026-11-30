@@ -78,6 +78,14 @@ class Animador:
         self.saccade = 0.0
         self.next_saccade = self.rng.uniform(1.2, 2.5)
 
+    def cut(self):
+        """Corte de plano: Jager cambia de sitio sin que la física lo note
+        como un tirón (se conservan muelles, parpadeo y respiración)."""
+        self.prev_head = None
+        self.prev_hip = None
+        self.prev_vel = (0.0, 0.0)
+        self.prev_vy = 0.0
+
     # -- parpadeo ---------------------------------------------------------------
     def _blink(self) -> float:
         if self.t >= self.next_blink and self.blink_t < 0:
