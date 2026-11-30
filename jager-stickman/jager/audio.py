@@ -169,34 +169,51 @@ def load(path: str) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
 
+SFX_LEVEL = 0.32      # bus de efectos respecto a la voz
+MUSIC_LEVEL = 0.55    # bus de música
+DUCK_SFX = 0.30       # mientras habla la voz, efectos al 30 %
+DUCK_MUSIC = 0.35     # y música al 35 %
+
+
 def mix(voice_path: str, events, out_wav: str, total: float, music=None, beds=()):
-    """events: [(t, señal, ganancia)]; beds: [(t, señal, ganancia)] (sin ducking);
-    music: señal que se atenúa automáticamente mientras habla la voz."""
+    """Mezcla con la VOZ SIEMPRE DELANTE.
+    events: [(t, señal, ganancia)] efectos puntuales; beds: fondos largos (drones);
+    music: base musical. Efectos, fondos y música se atenúan cuando habla la voz."""
     n = int(total * SR)
     voice = load(voice_path)[:n]
-    out = np.zeros(n)
-    out[: len(voice)] += voice
-    # envolvente de la voz para atenuar la música (ducking)
-    env = np.zeros(n)
-    win = 2048
-    v = np.abs(np.pad(voice, (0, max(0, n - len(voice)))))[:n]
-    for i in range(0, n, win):
-        env[i:i + win] = v[i:i + win].max() if i < len(v) else 0
-    env = np.convolve(env, np.ones(win * 4) / (win * 4), mode="same")
-    duck = 1 - 0.55 * np.clip(env / (env.max() + 1e-9) * 3, 0, 1)
-    if music is not None:
-        m = np.zeros(n)
-        m[: min(n, len(music))] = music[:n]
-        out += m * duck
+    vbuf = np.zeros(n)
+    vbuf[: len(voice)] = voice
+    # 1) voz normalizada a un nivel fijo (RMS de las partes habladas)
+    active = np.abs(vbuf) > 0.02
+    rms = np.sqrt(np.mean(vbuf[active] ** 2)) if active.any() else 0.1
+    vbuf *= 0.16 / max(rms, 1e-4)
+    # 2) envolvente de voz (ataque rápido, relajación lenta) para el ducking
+    win = 1024
+    env = np.array([np.abs(vbuf[i:i + win]).max() for i in range(0, n, win)])
+    env = np.clip(env / 0.08, 0, 1)
+    sm = np.zeros_like(env)
+    cur = 0.0
+    for i, x in enumerate(env):
+        cur = x if x > cur else cur * 0.93            # ~0.3 s de relajación
+        sm[i] = cur
+    talk = np.repeat(sm, win)[:n]
+    duck_sfx = 1 - (1 - DUCK_SFX) * talk
+    duck_music = 1 - (1 - DUCK_MUSIC) * talk
+    # 3) buses
+    sfx_bus = np.zeros(n)
     for t0, sig, g in list(events) + list(beds):
-        s = int(t0 * SR)
-        if s >= n:
+        st = int(t0 * SR)
+        if st >= n:
             continue
-        e = min(n, s + len(sig))
-        out[s:e] += sig[: e - s] * g
-    peak = np.abs(out).max()
-    if peak > 0.98:
-        out *= 0.98 / peak
+        e = min(n, st + len(sig))
+        sfx_bus[st:e] += sig[: e - st] * g
+    music_bus = np.zeros(n)
+    if music is not None:
+        music_bus[: min(n, len(music))] = music[:n]
+    out = vbuf + sfx_bus * SFX_LEVEL * duck_sfx + music_bus * MUSIC_LEVEL * duck_music
+    # 4) limitador suave (no baja la voz entera por un pico de efecto)
+    out = np.tanh(out * 1.1) / np.tanh(1.1)
+    out *= 0.95 / max(0.95, np.abs(out).max())
     with wave.open(out_wav, "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
