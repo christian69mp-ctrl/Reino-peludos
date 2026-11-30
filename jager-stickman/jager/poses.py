@@ -139,20 +139,35 @@ def pose(name: str, base: Pose | None = None, **kw) -> Pose:
 # ----------------------------------------------------------------------------
 # Acciones procedurales
 # ----------------------------------------------------------------------------
+def _clear_swing(p: Pose, f: int, clearance: float = 2.0) -> Pose:
+    """Dobla más la rodilla de la pierna en el aire si su pie bajaría del suelo."""
+    from .rig import skeleton
+    sw = "r" if p.plant == "l" else "l"
+    for _ in range(45):
+        j = skeleton(p)
+        if j[f"ankle_{sw}"][1] <= j[f"ankle_{p.plant}"][1] - clearance:
+            break
+        p = p.copy(**{f"leg_{sw}_lo": getattr(p, f"leg_{sw}_lo") - f * 2.0})
+    return p
+
+
 def walk(base: Pose, phase: float, facing: int = 1) -> Pose:
-    """Ciclo de andar. phase avanza 1.0 por cada dos pasos."""
+    """Ciclo de andar. phase avanza 1.0 por cada dos pasos. Usar con
+    walk_offset() para que el pie de apoyo no patine."""
     s = math.sin(2 * math.pi * phase)
     c = math.cos(2 * math.pi * phase)
     f = facing
     swing = 26 * s
-    return base.copy(
+    p = base.copy(
         facing=f,
-        leg_l_up=f * swing, leg_l_lo=-f * 38 * max(0.0, -c),
-        leg_r_up=-f * swing, leg_r_lo=-f * 38 * max(0.0, c),
+        leg_l_up=f * swing, leg_l_lo=-f * 38 * max(0.0, c),
+        leg_r_up=-f * swing, leg_r_lo=-f * 38 * max(0.0, -c),
         arm_l_up=-f * 22 * s, arm_l_lo=f * 18,
         arm_r_up=f * 22 * s, arm_r_lo=f * 18,
-        torso=f * 4, hip_lift=4 * abs(c),
+        torso=f * 4, hip_lift=3 * abs(c),
+        plant="l" if c < 0 else "r",
     )
+    return _clear_swing(p, f, clearance=0.5)
 
 
 def run(base: Pose, phase: float, facing: int = 1) -> Pose:
@@ -160,15 +175,17 @@ def run(base: Pose, phase: float, facing: int = 1) -> Pose:
     s = math.sin(2 * math.pi * phase)
     c = math.cos(2 * math.pi * phase)
     f = facing
-    return base.copy(
+    p = base.copy(
         facing=f,
-        leg_l_up=f * 42 * s, leg_l_lo=-f * (20 + 60 * max(0.0, -c)),
-        leg_r_up=-f * 42 * s, leg_r_lo=-f * (20 + 60 * max(0.0, c)),
+        leg_l_up=f * 42 * s, leg_l_lo=-f * (20 + 60 * max(0.0, c)),
+        leg_r_up=-f * 42 * s, leg_r_lo=-f * (20 + 60 * max(0.0, -c)),
         arm_l_up=-f * 45 * s, arm_l_lo=f * 85,
         arm_r_up=f * 45 * s, arm_r_lo=f * 85,
         hand_l="puno", hand_r="puno",
         torso=f * 12, hip_lift=10 * abs(c),
+        plant="l" if c < 0 else "r",
     )
+    return _clear_swing(p, f, clearance=1.0)
 
 
 def jump(base: Pose, u: float) -> Pose:
@@ -182,7 +199,7 @@ def jump(base: Pose, u: float) -> Pose:
     if u < 0.8:
         k = (u - 0.2) / 0.6
         p = mix_pose(base.copy(**crouch), base.copy(**air), min(1, k * 3))
-        return p.copy(hip_lift=160 * 4 * k * (1 - k))
+        return p.copy(hip_lift=110 * 4 * k * (1 - k))
     return mix_pose(base.copy(**crouch), base, (u - 0.8) / 0.2)
 
 
@@ -253,3 +270,34 @@ def breathe(base: Pose, t: float) -> Pose:
     b = math.sin(t * 2 * math.pi / 3.2)
     return base.copy(hip_lift=base.hip_lift + 1.5 * b, head=base.head + 1.2 * b,
                      arm_l_up=base.arm_l_up - 1.5 * b, arm_r_up=base.arm_r_up + 1.5 * b)
+
+
+# ----------------------------------------------------------------------------
+# Pies plantados: distancia que avanza el cuerpo en un ciclo de andar/correr
+# ----------------------------------------------------------------------------
+_STRIDE: dict[str, list[float]] = {}
+
+
+def walk_offset(phase: float, kind: str = "walk", scale: float = 1.0) -> float:
+    """Avance horizontal (px) para una fase de walk()/run(), calculado para que
+    el pie de apoyo no patine. Multiplica por -1 si camina hacia la izquierda."""
+    from .rig import skeleton
+    if kind not in _STRIDE:
+        fn = walk if kind == "walk" else run
+        n = 360
+        xs, prev = [0.0], None
+        for i in range(n + 1):
+            j = skeleton(fn(Pose(), i / n, 1))
+            if prev is not None:
+                s = fn(Pose(), (i - 0.5) / n, 1).plant
+                dx = -(j[f"ankle_{s}"][0] - prev[f"ankle_{s}"][0])
+                xs.append(xs[-1] + max(0.0, dx))
+            prev = j
+        _STRIDE[kind] = xs
+    xs = _STRIDE[kind]
+    n = len(xs) - 1
+    k = math.floor(phase)
+    f = (phase - k) * n
+    i0 = int(f)
+    i1 = min(n, i0 + 1)
+    return (k * xs[-1] + xs[i0] + (xs[i1] - xs[i0]) * (f - i0)) * scale

@@ -29,9 +29,10 @@ HAIR_DARK = (0.16, 0.10, 0.06)
 STREAK = (0.98, 0.82, 0.38)       # mechas rubias
 SHIRT = (0.07, 0.07, 0.08)        # camiseta de fútbol negra
 SHIRT_TRIM = (0.96, 0.96, 0.96)   # ribetes blancos
-ARM_EDGE = (0.42, 0.42, 0.45)     # borde de brazos sobre la camiseta
-SHORTS = (0.80, 0.68, 0.50)       # pantalón corto beige
-SHORTS_DARK = (0.66, 0.54, 0.38)
+ARM_EDGE = (0.50, 0.50, 0.54)
+SLEEVE_EDGE = (0.30, 0.30, 0.33)     # borde de brazos sobre la camiseta
+SHORTS = (0.07, 0.07, 0.08)       # pantalón corto negro, a juego con la camiseta
+SHORTS_DARK = (0.30, 0.30, 0.33)
 WEB_G = (0.12, 0.45, 0.25)        # franja verde-rojo-verde
 WEB_R = (0.80, 0.14, 0.14)
 SOCK = (0.98, 0.98, 0.98)
@@ -60,7 +61,7 @@ SHIN = 60.0
 HAND_R = 7.0
 SHOULDER_DROP = 14.0
 SHOULDER_W = 25.0                 # separación de hombros (de frente)
-HIP_W = 10.0                      # separación de caderas (de frente)
+HIP_W = 12.0                      # separación de caderas (de frente)
 SOLE_H = 6.5                      # la suela queda por debajo del tobillo
 OUTLINE = 2.6                     # contorno de la ropa
 
@@ -148,12 +149,18 @@ class Pose:
     look_y: float = 0.0
     blink: float = 1.0
     mouth_open: float = 0.0
+    # física secundaria (la rellena jager.fisica.Animador)
+    squash: float = 1.0      # <1 aplastado, >1 estirado (sobre el suelo)
+    bun_x: float = 0.0       # desplazamiento del moño (unidades de cabeza)
+    bun_y: float = 0.0
+    hem: float = 0.0         # balanceo del bajo de la camiseta
+    plant: str = ""          # pie de apoyo ("l"/"r"); vacío = el más bajo
 
     def copy(self, **kw) -> "Pose":
         return replace(self, **kw)
 
 
-DISCRETE = ("facing", "expr", "hand_l", "hand_r")
+DISCRETE = ("facing", "expr", "hand_l", "hand_r", "plant")
 NUMERIC = [f.name for f in fields(Pose) if f.name not in DISCRETE]
 
 
@@ -215,7 +222,10 @@ def skeleton(p: Pose) -> dict[str, tuple[float, float]]:
 
 
 def _origin(p: Pose, j) -> float:
-    lowest = max(j["ankle_l"][1], j["ankle_r"][1]) + SOLE_H
+    if p.plant in ("l", "r"):
+        lowest = j[f"ankle_{p.plant}"][1] + SOLE_H
+    else:
+        lowest = max(j["ankle_l"][1], j["ankle_r"][1]) + SOLE_H
     return p.ground - p.hip_lift * p.scale - lowest * p.scale
 
 
@@ -223,7 +233,10 @@ def world_joints(p: Pose) -> dict[str, tuple[float, float]]:
     """Articulaciones en pantalla (para poner objetos en la mano, bocadillos…)."""
     j = skeleton(p)
     oy = _origin(p, j)
-    return {k: (p.x + v[0] * p.scale, oy + v[1] * p.scale) for k, v in j.items()}
+    q = max(0.5, p.squash)
+    sx = 1 / math.sqrt(q)
+    return {k: (p.x + v[0] * p.scale * sx, p.ground + (oy + v[1] * p.scale - p.ground) * q)
+            for k, v in j.items()}
 
 
 # ----------------------------------------------------------------------------
@@ -269,34 +282,41 @@ def _outlined(ctx, build, fill, outline=OUTLINE):
 def draw_jager(ctx: cairo.Context, p: Pose) -> dict[str, tuple[float, float]]:
     """Dibuja a Jager y devuelve sus articulaciones en pantalla."""
     j = skeleton(p)
+    q = max(0.5, p.squash)
     ctx.save()
-    ctx.translate(p.x, _origin(p, j))
+    ctx.translate(p.x, p.ground)
+    ctx.scale(1 / math.sqrt(q), q)            # estirar/aplastar sobre el suelo
+    ctx.translate(0, _origin(p, j) - p.ground)
     ctx.scale(p.scale, p.scale)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
 
     back = p.facing == 2
-    # orden de brazos: en perfil el lejano va detrás del cuerpo
-    far, near = None, ("l", "r")
+    # Capas: lo lejano primero. En perfil el brazo/pierna del otro lado va
+    # detrás; de espaldas los brazos quedan detrás del cuerpo.
     if p.facing == 1:
-        far, near = "l", ("r",)
+        far, near = ["l"], ["r"]
     elif p.facing == -1:
-        far, near = "r", ("l",)
+        far, near = ["r"], ["l"]
+    elif back:
+        far, near = ["l", "r"], []
+    else:
+        far, near = [], ["l", "r"]
+    legs = far + near if _profile(p) else ["l", "r"]
 
-    # Piernas, calcetines y zapatillas
-    for s in ("l", "r"):
+    # Piernas (pierna, calcetín y zapatilla juntos para respetar la capa)
+    for s in legs:
         ctx.move_to(*j[f"hip_{s}"])
         ctx.line_to(*j[f"knee_{s}"])
         ctx.line_to(*j[f"ankle_{s}"])
         _stroke(ctx)
-    for s in ("l", "r"):
         _draw_sock(ctx, j[f"knee_{s}"], j[f"ankle_{s}"])
-    for s, sgn in (("l", -1), ("r", 1)):
+        sgn = -1 if s == "l" else 1
         _draw_shoe(ctx, j[f"ankle_{s}"], p.facing if _profile(p) else sgn, back)
 
+    for s in far:
+        _draw_arm(ctx, p, j, s, edge=False)
     _draw_shorts(ctx, p, j)
-    if far:
-        _draw_arm(ctx, p, j, far)
     _draw_shirt(ctx, p, j)
     for s in near:
         _draw_arm(ctx, p, j, s)
@@ -388,44 +408,61 @@ def _draw_shoe(ctx, ankle, fdir, back):
     ctx.restore()
 
 
-def _draw_shorts(ctx, p: Pose, j):
-    w = 17 if _profile(p) else 25
-
-    def build():
-        ctx.save()
-        ctx.rotate(math.radians(p.torso * 0.5))
-        ctx.rectangle(-w, -14, 2 * w, 18)
-        ctx.restore()
-        for s in ("l", "r"):
-            a, k = j[f"hip_{s}"], j[f"knee_{s}"]
-            _tube(ctx, a, _along(a, k, 0.62), 15)
-    _outlined(ctx, build, SHORTS)
-    # cinturilla
+def _shorts_path(ctx, p: Pose, j):
+    """Pantalón corto: cintura + dos perneras separadas (entrepierna visible)."""
+    prof = _profile(p)
+    w = 15 if prof else 23
     ctx.save()
     ctx.rotate(math.radians(p.torso * 0.5))
-    ctx.move_to(-w, -9); ctx.line_to(w, -9)
-    _stroke(ctx, SHORTS_DARK, 2.0)
+    ctx.rectangle(-w, -15, 2 * w, 13)
+    ctx.restore()
+    for s in ("l", "r"):
+        a, k = j[f"hip_{s}"], j[f"knee_{s}"]
+        _tube(ctx, _along(a, k, -0.12), _along(a, k, 0.55), 13 if prof else 11.5)
+
+
+def _draw_shorts(ctx, p: Pose, j):
+    _outlined(ctx, lambda: _shorts_path(ctx, p, j), SHORTS)
+    prof = _profile(p)
+    w = 15 if prof else 23
+    # cinturilla con franja verde-roja-verde
+    ctx.save()
+    ctx.rotate(math.radians(p.torso * 0.5))
+    for y, col in ((-12.6, WEB_G), (-10.6, WEB_R), (-8.6, WEB_G)):
+        ctx.move_to(-w + 1.5, y); ctx.line_to(w - 1.5, y)
+        _stroke(ctx, col, 1.9)
+    if not prof:   # costura central
+        ctx.move_to(0, -7); ctx.line_to(0, -1)
+        _stroke(ctx, SHORTS_DARK, 1.4)
     ctx.restore()
     for s, side in (("l", -1), ("r", 1)):
         a, k = j[f"hip_{s}"], j[f"knee_{s}"]
-        e = _along(a, k, 0.62)
         dx, dy = k[0] - a[0], k[1] - a[1]
         L = math.hypot(dx, dy) or 1
         nx, ny = -dy / L, dx / L
-        # dobladillo
-        h0 = _along(a, k, 0.55)
-        ctx.move_to(h0[0] + nx * 14, h0[1] + ny * 14)
-        ctx.line_to(h0[0] - nx * 14, h0[1] - ny * 14)
-        _stroke(ctx, SHORTS_DARK, 1.6)
-        if _profile(p):
-            continue
-        # franja lateral verde-rojo-verde en el lado exterior de cada pernera
-        out = 1 if nx * side > 0 else -1
-        for off, col in ((12.5, WEB_G), (10.0, WEB_R), (7.5, WEB_G)):
-            o = off * out
-            ctx.move_to(a[0] + nx * o, a[1] + ny * o - 12)
-            ctx.line_to(e[0] + nx * o, e[1] + ny * o)
-            _stroke(ctx, col, 2.3)
+        hw = 13 if prof else 11.5
+        # bajo blanco
+        h0 = _along(a, k, 0.50)
+        ctx.move_to(h0[0] + nx * (hw - 1), h0[1] + ny * (hw - 1))
+        ctx.line_to(h0[0] - nx * (hw - 1), h0[1] - ny * (hw - 1))
+        _stroke(ctx, SHIRT_TRIM, 2.0)
+        # franja lateral blanca (por fuera; en perfil, centrada)
+        out = 0 if prof else (1 if nx * side > 0 else -1)
+        o = (hw - 2.5) * out
+        t0, t1 = _along(a, k, -0.05), _along(a, k, 0.46)
+        ctx.move_to(t0[0] + nx * o, t0[1] + ny * o)
+        ctx.line_to(t1[0] + nx * o, t1[1] + ny * o)
+        _stroke(ctx, SHIRT_TRIM, 1.5)
+
+
+def _body_clip(ctx, p: Pose, j):
+    """Silueta de la ropa (camiseta + pantalón) para recortar bordes."""
+    ctx.save()
+    ctx.rotate(math.radians(p.torso))
+    _shirt_path(ctx, p)
+    ctx.restore()
+    _shorts_path(ctx, p, j)
+    ctx.clip()
 
 
 def _shirt_path(ctx, p: Pose):
@@ -438,8 +475,9 @@ def _shirt_path(ctx, p: Pose):
         ctx.line_to(11 * k, -97)
     ctx.curve_to(18 * k, -95, 25 * k, -92, 28 * k, -84)
     ctx.line_to(25 * k, -60)
-    ctx.line_to(25 * k, -4)
-    ctx.curve_to(10 * k, 0, -10 * k, 0, -25 * k, -4)
+    h = p.hem
+    ctx.line_to(25 * k + h, -4)
+    ctx.curve_to(10 * k + h, 0, -10 * k + h, 0, -25 * k + h, -4)
     ctx.line_to(-25 * k, -60)
     ctx.line_to(-28 * k, -84)
     ctx.curve_to(-25 * k, -92, -18 * k, -95, -11 * k, -97)
@@ -516,49 +554,55 @@ def _jersey_back(ctx):
     _fit_text(ctx, JERSEY_NUMBER, 0, -17, 34, 34, font="Inter Display")
 
 
-def _draw_arm(ctx, p: Pose, j, s, sleeve=True):
+def _draw_arm(ctx, p: Pose, j, s, sleeve=True, edge=True):
     sh, el, ha = j[f"shoulder_{s}"], j[f"elbow_{s}"], j[f"hand_{s}"]
     fa = math.degrees(math.atan2(ha[0] - el[0], ha[1] - el[1]))
+    kind = getattr(p, f"hand_{s}")
     if not sleeve:     # solo la mano (capa delante de la cara)
-        _draw_hand(ctx, ha, fa, getattr(p, f"hand_{s}"), p.torso)
+        _draw_hand(ctx, ha, fa, kind, p.torso)
         return
-    # borde claro donde el brazo cruza la camiseta (negro sobre negro)
-    ctx.save()
-    ctx.save()
-    ctx.rotate(math.radians(p.torso))
-    _shirt_path(ctx, p)
-    ctx.restore()
-    ctx.clip()
-    ctx.move_to(*sh); ctx.line_to(*el); ctx.line_to(*ha)
-    _stroke(ctx, ARM_EDGE, LINE + 5)
-    ctx.arc(ha[0], ha[1], HAND_R + 6, 0, 2 * math.pi)
-    ctx.set_source_rgb(*ARM_EDGE)
-    ctx.fill()
-    ctx.restore()
+    end = _along(sh, el, 0.55)
+    if edge:
+        # borde gris donde brazo y mano cruzan la ropa negra
+        ctx.save()
+        _body_clip(ctx, p, j)
+        ctx.move_to(*end); ctx.line_to(*el); ctx.line_to(*ha)
+        _stroke(ctx, ARM_EDGE, LINE + 5)
+        ctx.arc(ha[0], ha[1], HAND_R + 5.5, 0, 2 * math.pi)
+        ctx.set_source_rgb(*ARM_EDGE)
+        ctx.fill()
+        _draw_hand(ctx, ha, fa, kind, p.torso, color=ARM_EDGE, grow=2.6)
+        ctx.restore()
     ctx.move_to(*sh); ctx.line_to(*el); ctx.line_to(*ha)
     _stroke(ctx)
     # manga corta con puño blanco
-    end = _along(sh, el, 0.55)
     _outlined(ctx, lambda: _tube(ctx, sh, end, 9.0), SHIRT)
+    crossing = _profile(p) or abs(el[0]) < abs(sh[0]) - 6
+    if edge and crossing:
+        ctx.save()
+        _body_clip(ctx, p, j)
+        _tube(ctx, sh, end, 9.0)
+        _stroke(ctx, SLEEVE_EDGE, 2.2)
+        ctx.restore()
     cuff = _along(sh, el, 0.50)
     dx, dy = el[0] - sh[0], el[1] - sh[1]
     L = math.hypot(dx, dy) or 1
     nx, ny = -dy / L * 8.0, dx / L * 8.0
     ctx.move_to(cuff[0] + nx, cuff[1] + ny); ctx.line_to(cuff[0] - nx, cuff[1] - ny)
     _stroke(ctx, SHIRT_TRIM, 2.2)
-    _draw_hand(ctx, ha, fa, getattr(p, f"hand_{s}"), p.torso)
+    _draw_hand(ctx, ha, fa, kind, p.torso)
 
 
-def _draw_hand(ctx, pos, a, kind, torso):
+def _draw_hand(ctx, pos, a, kind, torso, color=INK, grow=0.0):
     hx, hy = pos
     def finger(ang, length, w=4.6):
         d = _dir(ang)
         ctx.move_to(hx, hy)
         ctx.line_to(hx + d[0] * length, hy + d[1] * length)
-        _stroke(ctx, INK, w)
+        _stroke(ctx, color, w + 2 * grow)
     def palm(r):
-        ctx.arc(hx, hy, r, 0, 2 * math.pi)
-        ctx.set_source_rgb(*INK)
+        ctx.arc(hx, hy, r + grow, 0, 2 * math.pi)
+        ctx.set_source_rgb(*color)
         ctx.fill()
 
     if kind == "abierta":
@@ -616,7 +660,7 @@ def _draw_head(ctx: cairo.Context, p: Pose):
 
 
 def _bun_center(p: Pose):
-    return (-0.22 if _profile(p) else 0.04), -1.13
+    return (-0.22 if _profile(p) else 0.04) + p.bun_x, -1.13 + p.bun_y
 
 
 def _draw_bun(ctx, p: Pose):
@@ -643,7 +687,9 @@ def _draw_bun(ctx, p: Pose):
         ctx.move_to(x0, y0); ctx.curve_to(x1, y1, x1, y1, x2, y2)
         ctx.set_source_rgb(*STREAK); ctx.set_line_width(0.075); ctx.stroke()
     # mechón suelto
-    ctx.move_to(0.22, -0.28); ctx.curve_to(0.38, -0.46, 0.50, -0.40, 0.52, -0.30)
+    sw = p.bun_x * 1.5
+    ctx.move_to(0.22, -0.28)
+    ctx.curve_to(0.38 + sw * 0.5, -0.46, 0.50 + sw, -0.40, 0.52 + sw, -0.30 + abs(sw) * 0.3)
     ctx.set_source_rgb(*INK); ctx.set_line_width(lw * 0.45); ctx.stroke()
     ctx.restore()
     # goma del pelo

@@ -11,30 +11,35 @@ Jager es el narrador del canal: un stickman animado 100 % por código (cairo + f
 | Pelo | moño despeinado castaño `#3D291A` con mechas rubias `#FAD161` |
 | Camiseta | de fútbol negra, cuello en pico y ribetes blancos, escudo genérico y 69 pequeño delante |
 | Espalda | «NATOS Y WAOR» en arco y dorsal **69** |
-| Pantalón | corto beige `#CCAD80` con franja lateral verde-roja-verde |
+| Pantalón | corto negro a juego con la camiseta (equipación), perneras separadas, bajo y franja lateral blancos, cinturilla verde-roja-verde |
 | Calcetines | blancos altos con canalé gris |
 | Zapatillas | bota alta blanca, roja y negra |
 | Cuerpo | trazo negro redondeado de 9 px (escala 1); los brazos llevan un borde gris donde cruzan la camiseta |
 | Vistas | de frente, perfil izquierdo/derecho y de espaldas (`facing` 0, -1, 1, 2) |
 | Fondo estándar | papel cálido `#F5F0E6` con viñeta suave |
 
-Las marcas solo se evocan por estilo (pantalón tipo Gucci, zapatillas tipo Jordan 1, calcetines tipo Nike) **sin logotipos**, para evitar reclamaciones de marca y la desmonetización del canal.
+Las marcas solo se evocan por estilo (cinturilla tipo Gucci, zapatillas tipo Jordan 1, calcetines tipo Nike) **sin logotipos**, para evitar reclamaciones de marca y la desmonetización del canal.
 
 ## Estructura
 - `jager/rig.py`: esqueleto, expresiones y dibujo.
-- `jager/poses.py`: 41 poses (ver `salida/jager_poses.png`), cinemática inversa `ik()` para llevar la mano a cualquier punto, y acciones animadas: `walk`, `run`, `jump`, `clap`, `dance`, `laugh`, `gesticulate` (alterna gestos mientras narra), parpadeo y respiración.
+- `jager/poses.py`: 41 poses (ver `salida/jager_poses.png`), cinemática inversa `ik()` para llevar la mano a cualquier punto, y acciones animadas: `walk`/`run` con pie de apoyo plantado (usar con `walk_offset()`: el pie no patina), `jump`, `clap`, `dance`, `laugh`, `gesticulate` (alterna gestos mientras narra), parpadeo y respiración.
+- `jager/fisica.py`: `Animador`, la física secundaria que se aplica a cada fotograma: muelles por articulación (el antebrazo y la cabeza llegan tarde y se asientan), moño y camiseta que reaccionan a la aceleración, estirar/aplastar en saltos, micro-movimiento, parpadeo irregular y miradas sacádicas.
 - `jager/anim.py`: interpolación con suavizado, `Timeline`, `VideoWriter` (a MP4 H.264, con audio opcional), fondo y texto.
 - `tools/hoja_personaje.py`: genera las hojas de personaje, expresiones y poses.
-- `tools/prueba_animacion.py`: clip de prueba de 25 s.
+- `tools/prueba_animacion.py`: clip de prueba de 26 s.
 
 ## Expresiones y manos
 23 expresiones (ver `salida/jager_expresiones.png`) más `hablando`, cuya boca se sincroniza con la voz de ElevenLabs. Manos: `bola`, `abierta`, `dedo`, `pulgar`, `paz`, `puno`. Las manos que tocan la cara se dibujan delante de la cabeza.
 
 ## Uso rápido
 ```python
-from jager import Pose, pose, draw_jager, walk
+from jager import Animador, Pose, pose, draw_jager, walk
 p = pose("saludo", Pose(x=960, ground=880, scale=1.8))
 draw_jager(ctx, p)   # ctx = cairo.Context
+
+# En vídeo, pasa siempre la pose por el Animador para que no sea robótico:
+anim = Animador()
+p = anim.step(pose_objetivo, dt=1/30)
 ```
 
 Requisitos: `pip install pycairo` y `ffmpeg`.
