@@ -945,3 +945,67 @@ def medieval(ctx, lt):
         from .props import flame
         flame(ctx, x, 560, 50, lt, int(x))
     ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.35, 0.28, 0.22); ctx.fill()
+
+
+# ----------------------------------------------------------------------------
+# Bloques 3, 2, 1
+# ----------------------------------------------------------------------------
+def parlamento(ctx, lt):
+    _grad(ctx, (0.30, 0.22, 0.18), (0.20, 0.14, 0.12), 0, 860)
+    for k in range(7):                                         # arcos góticos
+        x = 140 + k * 280
+        ctx.move_to(x - 90, 860); ctx.line_to(x - 90, 300); ctx.curve_to(x - 90, 180, x, 120, x, 120)
+        ctx.curve_to(x, 120, x + 90, 180, x + 90, 300); ctx.line_to(x + 90, 860)
+        ctx.set_source_rgba(0.95, 0.85, 0.6, 0.15); ctx.fill()
+    for r in range(3):                                         # bancadas verdes
+        ctx.rectangle(0, 640 + r * 70, W, 50); ctx.set_source_rgb(0.15, 0.40, 0.25); ctx.fill_preserve()
+        _outline(ctx, 3)
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.30, 0.20, 0.14); ctx.fill()
+
+
+def canterbury(ctx, lt, red=0.2):
+    calle_fiesta(ctx, lt, red)
+    ctx.move_to(W / 2 - 160, 860); ctx.line_to(W / 2 - 160, 280); ctx.line_to(W / 2, 120)
+    ctx.line_to(W / 2 + 160, 280); ctx.line_to(W / 2 + 160, 860); ctx.close_path()
+    ctx.set_source_rgba(0.55, 0.50, 0.45, 0.6); ctx.fill()
+
+
+def puerto(ctx, lt):
+    _grad(ctx, (0.75, 0.82, 0.92), (0.92, 0.94, 0.97), 0, 700)
+    ctx.rectangle(0, 620, W, 300); ctx.set_source_rgb(0.30, 0.45, 0.62); ctx.fill()
+    for k in range(12):
+        ctx.move_to(k * 170 + (lt * 20) % 170, 680 + (k % 3) * 40); ctx.line_to(k * 170 + 60 + (lt * 20) % 170, 680 + (k % 3) * 40)
+        ctx.set_source_rgba(1, 1, 1, 0.4); ctx.set_line_width(4); ctx.stroke()
+    ctx.rectangle(0, 860, W, 220); ctx.set_source_rgb(0.55, 0.42, 0.30); ctx.fill()
+    for k in range(20):
+        ctx.move_to(k * 100, 860); ctx.line_to(k * 100, H)
+        ctx.set_source_rgba(0, 0, 0, 0.2); ctx.set_line_width(3); ctx.stroke()
+
+
+def trincheras(ctx, lt, dark=1.0, snow=True):
+    _grad(ctx, lerp_col((0.55, 0.58, 0.62), (0.06, 0.08, 0.15), dark),
+          lerp_col((0.70, 0.72, 0.74), (0.15, 0.15, 0.22), dark), 0, 760)
+    if dark > 0.5:
+        _STARS_I.draw(ctx, lt)
+    ctx.rectangle(0, 700, W, 380)
+    ctx.set_source_rgb(*lerp_col((0.45, 0.38, 0.30), (0.30, 0.28, 0.30), dark)); ctx.fill()
+    if snow:
+        ctx.rectangle(0, 700, W, 30); ctx.set_source_rgba(0.95, 0.96, 1, 0.8); ctx.fill()
+    for x0 in (0, W - 520):                                   # sacos terreros
+        for r in range(3):
+            for c in range(7):
+                ctx.save(); ctx.translate(x0 + 40 + c * 70 + (r % 2) * 35, 700 - r * 40); ctx.scale(36, 22)
+                ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+                ctx.set_source_rgb(0.62, 0.55, 0.42); ctx.fill_preserve(); _outline(ctx, 2)
+    for k in range(3):                                        # alambradas en tierra de nadie
+        x = 700 + k * 180
+        ctx.move_to(x - 50, 720); ctx.line_to(x + 50, 680); ctx.move_to(x - 50, 680); ctx.line_to(x + 50, 720)
+        _outline(ctx, 3, (0.3, 0.3, 0.32))
+        for j in range(8):
+            ctx.arc(x - 60 + j * 15, 700 + math.sin(j) * 8, 6, 0, 2 * math.pi)
+        _outline(ctx, 2, (0.3, 0.3, 0.32))
+
+
+def templo_sol(ctx, lt):
+    roma(ctx, lt, 0)
+    ctx.set_source_rgba(1, 0.75, 0.3, 0.18); ctx.paint()

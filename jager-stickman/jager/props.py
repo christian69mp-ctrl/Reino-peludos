@@ -1344,3 +1344,217 @@ def poem_book(ctx, x, y, u, title, year, col=(0.25, 0.45, 0.30)):
         text_center(ctx, s, 0, -100 + i * 44, 34, (0.98, 0.9, 0.7), "Inter Display")
     text_center(ctx, year, 0, 140, 36, (0.98, 0.85, 0.4), "Inter Display")
     ctx.restore()
+
+
+# ----------------------------------------------------------------------------
+# Bloques 3, 2, 1 y cierre
+# ----------------------------------------------------------------------------
+def gavel(ctx, x, y, ang, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(ang)); ctx.scale(s, s)
+    ctx.move_to(0, 0); ctx.line_to(70, 0)
+    ctx.set_source_rgb(0.45, 0.28, 0.14); ctx.set_line_width(9); ctx.stroke()
+    ctx.rectangle(60, -24, 44, 48); ctx.set_source_rgb(0.40, 0.24, 0.12); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.restore()
+
+
+def holly(ctx, x, y, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    for d in (-1, 1):
+        ctx.save(); ctx.rotate(d * 0.5); ctx.scale(36, 16); ctx.arc(d * 0.9, 0, 1, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgb(0.15, 0.50, 0.25); ctx.fill_preserve(); _o(ctx, 2)
+    for k in range(3):
+        ctx.arc(-8 + k * 8, -6 + (k % 2) * 6, 8, 0, 2 * math.pi)
+        ctx.set_source_rgb(0.86, 0.12, 0.15); ctx.fill_preserve(); _o(ctx, 2)
+    ctx.restore()
+
+
+def ship_big(ctx, x, y, s=1.0, lt=0.0):
+    ctx.save(); ctx.translate(x, y + math.sin(lt * 2) * 6); ctx.scale(s, s)
+    ctx.move_to(-200, 0); ctx.line_to(200, 0); ctx.line_to(150, 80); ctx.line_to(-160, 80); ctx.close_path()
+    ctx.set_source_rgb(0.45, 0.28, 0.14); ctx.fill_preserve(); _o(ctx, 4)
+    for mx, h in ((-60, 260), (70, 300)):
+        ctx.move_to(mx, 0); ctx.line_to(mx, -h); _o(ctx, 6)
+        ctx.move_to(mx + 5, -h + 20); ctx.curve_to(mx + 110, -h + 70, mx + 110, -60, mx + 5, -30); ctx.close_path()
+        ctx.set_source_rgb(0.97, 0.95, 0.88); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.restore()
+
+
+def helmet(ctx, x, y, s=1.0, kind="brit"):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    if kind == "brit":                       # plato
+        ctx.save(); ctx.scale(70, 14); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+        ctx.set_source_rgb(0.42, 0.45, 0.30); ctx.fill_preserve(); _o(ctx, 3)
+        ctx.arc(0, 0, 38, math.pi, 2 * math.pi); ctx.fill_preserve(); _o(ctx, 3)
+    else:                                    # gorra de visera
+        ctx.arc(0, 0, 40, math.pi, 2 * math.pi); ctx.set_source_rgb(0.40, 0.42, 0.45); ctx.fill_preserve(); _o(ctx, 3)
+        ctx.rectangle(-44, -4, 88, 10); ctx.set_source_rgb(0.75, 0.15, 0.15); ctx.fill()
+    ctx.restore()
+
+
+def football(ctx, x, y, s=1.0, spin=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(spin); ctx.scale(s, s)
+    ctx.arc(0, 0, 22, 0, 2 * math.pi); ctx.set_source_rgb(0.92, 0.88, 0.78); ctx.fill_preserve(); _o(ctx, 3)
+    ctx.move_to(-22, 0); ctx.line_to(22, 0); ctx.move_to(0, -22); ctx.line_to(0, 22); _o(ctx, 2)
+    ctx.restore()
+
+
+def small_tree(ctx, x, ground, lt, s=1.0):
+    ctx.save(); ctx.translate(x, ground); ctx.scale(s, s)
+    ctx.rectangle(-8, -30, 16, 30); ctx.set_source_rgb(0.4, 0.25, 0.12); ctx.fill()
+    ctx.move_to(-60, -30); ctx.line_to(0, -170); ctx.line_to(60, -30); ctx.close_path()
+    ctx.set_source_rgb(0.15, 0.42, 0.22); ctx.fill_preserve(); _o(ctx, 3)
+    for cx, cy in ((-30, -50), (30, -55), (0, -110)):
+        flame(ctx, cx, cy, 14, lt, cx)
+    ctx.restore()
+
+
+def bible(ctx, x, y, s=1.0, open_u=1.0, lt=0.0):
+    from .fx import text_center
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    w = 200 * open_u
+    ctx.rectangle(-w - 10, -140, w * 2 + 20, 280); ctx.set_source_rgb(0.25, 0.12, 0.08); ctx.fill_preserve(); _o(ctx, 5)
+    for sx in (-w, 0):
+        ctx.rectangle(sx, -130, w, 260); ctx.set_source_rgb(0.98, 0.95, 0.86); ctx.fill_preserve(); _o(ctx, 3)
+    if open_u > 0.6:
+        for k in range(7):
+            for sx in (-w + 20, 20):
+                ctx.move_to(sx, -100 + k * 30); ctx.line_to(sx + w - 40, -100 + k * 30)
+                ctx.set_source_rgba(0.3, 0.2, 0.1, 0.45); ctx.set_line_width(4); ctx.stroke()
+    ctx.restore()
+
+
+def magnifier(ctx, x, y, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(0, 0); ctx.line_to(60, -60)
+    ctx.set_source_rgb(0.4, 0.25, 0.12); ctx.set_line_width(14); ctx.stroke()
+    ctx.arc(95, -95, 50, 0, 2 * math.pi)
+    ctx.set_source_rgba(0.75, 0.9, 1, 0.35); ctx.fill_preserve(); _o(ctx, 8)
+    ctx.restore()
+
+
+def sun(ctx, x, y, r, lt, face=True):
+    from .fx import glow
+    glow(ctx, x, y, r * 2.2, (1, 0.85, 0.3), 0.5)
+    for k in range(12):
+        a = lt * 0.5 + k * math.pi / 6
+        ctx.move_to(x + math.cos(a) * r * 1.15, y + math.sin(a) * r * 1.15)
+        ctx.line_to(x + math.cos(a) * r * 1.55, y + math.sin(a) * r * 1.55)
+        ctx.set_source_rgb(1, 0.75, 0.2); ctx.set_line_width(14); ctx.stroke()
+    ctx.arc(x, y, r, 0, 2 * math.pi); ctx.set_source_rgb(1, 0.82, 0.25); ctx.fill_preserve(); _o(ctx, 5)
+    if face:
+        for ex in (-0.3, 0.3):
+            ctx.arc(x + ex * r, y - 0.1 * r, 0.09 * r, 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
+        ctx.arc(x, y + 0.1 * r, 0.35 * r, 0.2, math.pi - 0.2); _o(ctx, 5)
+
+
+def birthday_cake(ctx, x, ground, lt, s=1.0, candles=3):
+    ctx.save(); ctx.translate(x, ground); ctx.scale(s, s)
+    for k, (w, h, col) in enumerate(((240, 90, (0.95, 0.75, 0.80)), (180, 80, (1, 0.95, 0.9)))):
+        y = -90 * (k + 1) + (10 if k else 0)
+        ctx.rectangle(-w / 2, y, w, h if k == 0 else 80); ctx.set_source_rgb(*col); ctx.fill_preserve(); _o(ctx, 4)
+    for k in range(candles):
+        cx = -60 + k * 60
+        ctx.rectangle(cx - 6, -230, 12, 50); ctx.set_source_rgb(0.4, 0.7, 1); ctx.fill_preserve(); _o(ctx, 2)
+        flame(ctx, cx, -230, 20, lt, k)
+    ctx.restore()
+
+
+def caganer(ctx, x, ground, s=1.0, censored=1.0):
+    """Muñequito en cuclillas (con bandita de censura)."""
+    from .fx import text_center
+    ctx.save(); ctx.translate(x, ground); ctx.scale(s, s)
+    ctx.move_to(-30, 0); ctx.line_to(-10, -40); ctx.line_to(-35, -60)
+    ctx.move_to(30, 0); ctx.line_to(10, -40); ctx.line_to(35, -60)
+    ctx.move_to(0, -50); ctx.line_to(0, -120); _o(ctx, 8)
+    ctx.arc(0, -150, 30, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.move_to(-30, -165); ctx.line_to(0, -200); ctx.line_to(30, -165); ctx.close_path()   # barretina
+    ctx.set_source_rgb(0.86, 0.15, 0.18); ctx.fill_preserve(); _o(ctx, 3)
+    if censored > 0:
+        ctx.rectangle(-70, -70, 140, 40); ctx.set_source_rgba(0.1, 0.1, 0.11, censored); ctx.fill()
+        text_center(ctx, "CENSURADO", 0, -50, 20, (1, 1, 1), "Inter Display", alpha=censored)
+    ctx.restore()
+
+
+def tio(ctx, x, ground, s=1.0, blanket=1.0, squash=1.0):
+    """Tronco con cara, patitas, barretina y manta."""
+    ctx.save(); ctx.translate(x, ground); ctx.scale(s, s * squash)
+    for lx in (-80, 80):
+        ctx.move_to(lx, -60); ctx.line_to(lx, 0); _o(ctx, 12)
+    ctx.save(); ctx.translate(0, -110); ctx.scale(170, 70); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(0.55, 0.36, 0.20); ctx.fill_preserve(); _o(ctx, 5)
+    ctx.save(); ctx.translate(170, -110); ctx.scale(30, 70); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+    ctx.set_source_rgb(0.85, 0.70, 0.50); ctx.fill_preserve(); _o(ctx, 4)
+    for r in (15, 32, 50):
+        ctx.save(); ctx.translate(170, -110); ctx.scale(r * 0.6, r * 1.3 if r < 60 else r)
+        ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); _o(ctx, 2)
+    for ex in (125, 150):
+        ctx.arc(ex, -125, 7, 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
+    ctx.arc(140, -95, 14, 0.2, math.pi - 0.2); _o(ctx, 4)
+    ctx.move_to(100, -170); ctx.line_to(140, -230); ctx.line_to(175, -165); ctx.close_path()
+    ctx.set_source_rgb(0.86, 0.15, 0.18); ctx.fill_preserve(); _o(ctx, 3)
+    if blanket > 0:
+        ctx.move_to(-150, -150); ctx.curve_to(-60, -200, 60, -200, 110, -150)
+        ctx.line_to(120 * blanket, -40); ctx.line_to(-160, -40); ctx.close_path()
+        ctx.set_source_rgb(0.85, 0.20, 0.25); ctx.fill_preserve(); _o(ctx, 4)
+        for k in range(4):
+            ctx.move_to(-140 + k * 60, -170); ctx.line_to(-150 + k * 60, -45)
+            ctx.set_source_rgb(0.98, 0.85, 0.35); ctx.set_line_width(6); ctx.stroke()
+    ctx.restore()
+
+
+def turron(ctx, x, y, s=1.0, ang=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
+    ctx.rectangle(-45, -18, 90, 36); ctx.set_source_rgb(0.95, 0.90, 0.75); ctx.fill_preserve(); _o(ctx, 3)
+    for k in range(5):
+        ctx.arc(-30 + k * 15, (k % 2) * 8 - 4, 5, 0, 2 * math.pi)
+        ctx.set_source_rgb(0.75, 0.55, 0.30); ctx.fill()
+    ctx.restore()
+
+
+def stick(ctx, x, y, ang, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(ang)); ctx.scale(s, s)
+    ctx.move_to(0, 0); ctx.line_to(140, 0)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(13); ctx.stroke_preserve()
+    ctx.set_source_rgb(0.55, 0.38, 0.20); ctx.set_line_width(8); ctx.stroke()
+    ctx.restore()
+
+
+def like_button(ctx, x, y, u, pressed=0.0):
+    from .fx import back, rounded, text_center
+    if u <= 0:
+        return
+    k = back(min(1, u / 0.5)) * (1 - 0.12 * pressed)
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+    rounded(ctx, -150, -60, 300, 120, 60)
+    ctx.set_source_rgb(*((0.86, 0.16, 0.18) if pressed > 0.5 else (0.95, 0.95, 0.96))); ctx.fill_preserve(); _o(ctx, 5)
+    col = (1, 1, 1) if pressed > 0.5 else INK
+    ctx.move_to(-95, 20); ctx.line_to(-95, -15); ctx.line_to(-75, -15); ctx.line_to(-60, -45); ctx.line_to(-50, -40)
+    ctx.line_to(-55, -15); ctx.line_to(-30, -15); ctx.line_to(-35, 20); ctx.close_path()
+    ctx.set_source_rgb(*col); ctx.fill()
+    text_center(ctx, "LIKE", 50, 0, 50, col, "Inter Display")
+    ctx.restore()
+
+
+def sub_button(ctx, x, y, u, pressed=0.0):
+    from .fx import back, rounded, text_center
+    if u <= 0:
+        return
+    k = back(min(1, u / 0.5)) * (1 - 0.12 * pressed)
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+    rounded(ctx, -230, -60, 460, 120, 20)
+    ctx.set_source_rgb(*((0.55, 0.55, 0.58) if pressed > 0.5 else (0.86, 0.16, 0.18))); ctx.fill_preserve(); _o(ctx, 5)
+    text_center(ctx, "SUSCRITO" if pressed > 0.5 else "SUSCRÍBETE", 0, 0, 50, (1, 1, 1), "Inter Display")
+    ctx.restore()
+
+
+def comment_bubble(ctx, x, y, u, txt):
+    from .fx import back, rounded, text_center
+    if u <= 0:
+        return
+    k = back(min(1, u / 0.5))
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+    rounded(ctx, -200, -55, 400, 110, 30); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); _o(ctx, 4)
+    ctx.move_to(-120, 55); ctx.line_to(-150, 95); ctx.line_to(-80, 55); ctx.close_path()
+    ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); _o(ctx, 4)
+    text_center(ctx, txt, 0, 0, 34, INK, "Inter Display")
+    ctx.restore()
