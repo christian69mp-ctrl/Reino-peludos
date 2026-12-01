@@ -323,6 +323,8 @@ def versalles(ctx, lt):
 def palazzo(ctx, lt):
     """Italia renacentista."""
     _grad(ctx, (0.75, 0.85, 0.95), (0.95, 0.90, 0.80), 0, 700)
+    ctx.rectangle(0, 620, W, 260); ctx.set_source_rgb(0.90, 0.80, 0.66); ctx.fill()
+    ctx.move_to(0, 620); ctx.line_to(W, 620); _outline(ctx, 3)
     for x in (100, 1500):
         ctx.rectangle(x, 160, 320, 720); ctx.set_source_rgb(0.92, 0.78, 0.60); ctx.fill_preserve(); _outline(ctx, 3)
         for yy in (240, 480):
