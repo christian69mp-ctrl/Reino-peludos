@@ -646,9 +646,46 @@ def polka_asco(d, bpm=120):
     return out[: int(SR * d)]
 
 
+def vals_titanic(d, bpm=138):
+    """Vals eduardiano de orquesta de barco: violín, piano en «um-pa-pa» y contrabajo; agridulce (cap. Titanic)."""
+    beat = 60 / bpm
+    bar = beat * 3
+    prog = [(50, (62, 66, 69)), (45, (61, 64, 69)), (47, (62, 66, 71)), (43, (62, 67, 71)),
+            (50, (62, 66, 69)), (42, (61, 66, 69)), (43, (59, 62, 67)), (45, (61, 64, 67))]
+    mel = [74, 76, 78, 76, 74, 73, 71, 73, 74, 69, None, 69, 71, 73, 74, 76, 78, 81,
+           79, 78, 76, 74, 73, 71, 74, 73, 71, 69, None, None]
+    n = int(SR * d) + SR * 2
+    vio, piano, bass = (np.zeros(n) for _ in range(3))
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        root, ch = prog[k % len(prog)]
+        _place(bass, _pluck(_midi(root - 12), 0.9, 0.35), t0)
+        for b in (1, 2):
+            for m in ch:
+                _place(piano, _pluck(_midi(m), 0.5, 0.6) * 0.5, t0 + b * beat)
+        for i in range(3):
+            m = mel[(k * 3 + i) % len(mel)]
+            if m is None:
+                continue
+            dur = beat * 0.98
+            tt = np.arange(int(SR * dur)) / SR
+            f = _midi(m) * (1 + 0.007 * np.sin(2 * np.pi * 5.5 * tt) * np.minimum(1, tt / 0.15))
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            saw = sum(np.sin(ph * h) / h for h in range(1, 9))
+            env = np.minimum(1, tt / 0.06) * np.minimum(1, (dur - tt) / 0.05)
+            _place(vio, _lowpass(saw * env, 3200.0), t0 + i * beat)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.055 * norm(vio) + 0.04 * norm(piano) + 0.06 * norm(bass)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic}
 
 
 def music(style, d):
