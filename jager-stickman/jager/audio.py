@@ -590,9 +590,65 @@ def lofi_insomnio(d, bpm=82):
     return out[: int(SR * d)]
 
 
+def polka_asco(d, bpm=120):
+    """Polka cómica: tuba oom-pah, clarinete pícaro, caja y un «plof» de trombón de vez en cuando
+    (serie «Los trabajos más asquerosos de la historia»)."""
+    beat = 60 / bpm
+    bar = beat * 2
+    prog = [(43, (59, 62, 67)), (38, (57, 60, 66)), (38, (57, 60, 66)), (43, (59, 62, 67)),
+            (48, (60, 64, 67)), (43, (59, 62, 67)), (38, (57, 60, 66)), (43, (55, 59, 62))]
+    mel = [67, 71, 74, 71, 72, 69, 66, 69, 67, 69, 71, 72, 74, None, 74, 76,
+           76, 74, 72, 71, 72, 69, 66, 62, 67, 66, 67, 69, 67, None, None, None]
+    n = int(SR * d) + SR * 2
+    tuba, chords, clar, drums, trom = (np.zeros(n) for _ in range(5))
+    rng = np.random.default_rng(5)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        root, ch = prog[k % len(prog)]
+        for b, m in ((0, root - 12), (1, root - 5)):           # oom… pah
+            ln = int(SR * beat * 0.8); tt = np.arange(ln) / SR
+            f = _midi(m)
+            x = sum(np.sin(2 * np.pi * f * h * tt) / h ** 1.3 for h in range(1, 6))
+            _place(tuba, x * np.minimum(1, tt / 0.02) * np.exp(-tt * 3.5), t0 + b * beat)
+        for b in (0.5, 1.5):                                  # acordes «pah»
+            ln = int(SR * beat * 0.35); tt = np.arange(ln) / SR
+            x = sum(np.sign(np.sin(2 * np.pi * _midi(m) * tt)) for m in ch)
+            _place(chords, _lowpass(x * np.exp(-tt * 12), 2500.0), t0 + b * beat)
+            l3 = int(SR * 0.12)
+            nz = rng.standard_normal(l3) * np.exp(-np.arange(l3) / SR * 30)
+            _place(drums, _lowpass(nz, 4000.0) * 0.6, t0 + b * beat)
+        l2 = int(SR * 0.25); t2 = np.arange(l2) / SR
+        _place(drums, np.sin(2 * np.pi * (80 - 30 * t2) * t2) * np.exp(-t2 * 14), t0)
+        if (k // 8) % 2 == 0:                                 # clarinete
+            for i in range(4):
+                m = mel[(k * 4 + i) % len(mel)]
+                if m is None:
+                    continue
+                dur = beat * 0.45
+                t4 = np.arange(int(SR * dur)) / SR
+                f = _midi(m) * (1 + 0.004 * np.sin(2 * np.pi * 5.5 * t4))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                x = np.sin(ph) + 0.45 * np.sin(3 * ph) + 0.2 * np.sin(5 * ph)
+                e4 = np.minimum(1, t4 / 0.015) * np.minimum(1, (dur - t4) / 0.03)
+                _place(clar, _lowpass(x * e4, 3500.0), t0 + i * beat / 2)
+        if k % 16 == 15:                                      # «plof» de trombón descendente
+            ln = int(SR * 0.9); tt = np.arange(ln) / SR
+            f = _midi(50) * (1 - 0.35 * tt / 0.9)
+            ph = 2 * np.pi * np.cumsum(f) / SR
+            x = sum(np.sin(ph * h) / h for h in range(1, 7))
+            _place(trom, x * np.minimum(1, tt / 0.03) * np.minimum(1, (0.9 - tt) / 0.2), t0)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.065 * norm(tuba) + 0.025 * norm(chords) + 0.05 * norm(clar) + 0.05 * norm(drums) + 0.05 * norm(trom)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco}
 
 
 def music(style, d):

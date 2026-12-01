@@ -1,9 +1,9 @@
-# Vídeo 9 · Para el canal JAGER EXPLICA · «¿Qué pasaría si…?»: 7 días sin dormir
+# Vídeo 9 · Jager stickman · Especial: 7 días sin dormir (vídeo suelto, fuera de la serie «¿Qué pasaría si…?» de Jager explica)
 
 Duración: 8:13 · -14.9 LUFS
 
 ## Combinación recomendada (A)
-**Título:** ¿Qué pasaría si NO DURMIERAS en 7 días?
+**Título:** Estuve 7 DÍAS SIN DORMIR (y esto le pasó a mi cuerpo)
 **Miniatura:** `salida/v9_miniatura_A.png` (Jager destrozado + batería al 1 % + «7 DÍAS SIN DORMIR»)
 
 ## Alternativa para probar y comparar (B)
@@ -25,12 +25,12 @@ Lunes, 7:00. Jager decide no volver a dormir en 7 días. ¿Qué le pasa a tu cue
 6:23 Por fin a dormir: la recuperación
 7:12 El veredicto
 
-¿Qué quieres para el próximo «¿Qué pasaría si…?»: comida rápida un mes, un agujero que atraviese la Tierra o una semana sin internet? 👇
-#curiosidades #stickman #jagerstickman #quepasariasi #sueño #ciencia
+¿Qué reto le pongo a Jager la próxima vez: comida rápida un mes, un agujero que atraviese la Tierra o una semana sin internet? 👇
+#curiosidades #stickman #jagerstickman #sueño #ciencia
 
 ## Etiquetas
 qué pasaría si no durmieras, 7 días sin dormir, sin dormir, privación de sueño, microsueños, randy gardner, peter tripp, alucinaciones, para qué dormimos, qué pasaría si, jager stickman
 
 ## Publicación
 - Música propia: «lo-fi insomnio» (piano eléctrico, ritmo suave, vinilo y campanita).
-- Sello de la serie: chip «DÍA HORA» + contador «H DESPIERTO» + barra de BATERÍA (en lugar de VIDA).
+- Sello del vídeo: chip «DÍA HORA» + contador «H DESPIERTO» + barra de BATERÍA (en lugar de VIDA).
