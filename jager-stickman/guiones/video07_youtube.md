@@ -29,5 +29,5 @@ Te despiertas en una hamaca en el Caribe, en 1720, rodeado de cien piratas. Un d
 piratas, sobrevivirías un día como pirata, mitos piratas, barbanegra, tesoro enterrado, caminar por la tabla, anne bonny, mary read, edad de oro de la piratería, jager
 
 ## Publicación
-- Duración: ≈8:30 · Música propia: «jiga pirata» (violín, acordeón y bombo).
+- Duración: 8:30 · Música propia: «jiga pirata» (violín, acordeón y bombo).
 - Sello: campana de a bordo con la hora + barra de VIDA.
