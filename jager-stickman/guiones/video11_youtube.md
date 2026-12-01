@@ -29,5 +29,5 @@ Domingo, 14 de abril de 1912. Te despiertas en un camarote de tercera clase del 
 titanic, sobrevivirías en el titanic, tercera clase titanic, hundimiento del titanic, iceberg, botes salvavidas titanic, californian, carpathia, violet jessop, curiosidades del titanic, jager stickman
 
 ## Publicación
-- Música propia: «vals del Titanic» (violín, piano «um-pa-pa» y contrabajo).
+- Duración: 8:15 · -15.0 LUFS · Música propia: «vals del Titanic» (violín, piano «um-pa-pa» y contrabajo).
 - Sello: reloj de a bordo (timón) con fecha y hora + barra de VIDA; Jager con gorra de tercera clase.
