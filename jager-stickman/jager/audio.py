@@ -450,8 +450,50 @@ def saga_nordica(d, bpm=84):
     return out[: int(SR * d)]
 
 
+def jiga_pirata(d, bpm=126):
+    """Jiga marinera en 6/8 (re menor): violín, acordeón, contrabajo y bombo (cap. piratas)."""
+    beat = 60 / bpm / 2                                     # corchea
+    bar = beat * 6
+    mel = [62, 65, 69, 67, 65, 64, 62, 64, 65, 64, 62, 61, 62, 65, 69, 74, 72, 70, 69, 67, 65, 64, 62, 62]
+    prog = [(50, (62, 65, 69)), (48, (60, 64, 67)), (46, (58, 62, 65)), (45, (57, 61, 64))]
+    n = int(SR * d) + SR * 2
+    fid, acc, bass, drum = (np.zeros(n) for _ in range(4))
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        root, ch = prog[k % len(prog)]
+        _place(bass, _pluck(_midi(root - 12), 0.6, 0.3), t0)
+        _place(bass, _pluck(_midi(root - 5), 0.5, 0.3) * 0.7, t0 + 3 * beat)
+        ln = int(SR * bar * 0.95)
+        tt = np.arange(ln) / SR
+        a = sum(np.sign(np.sin(2 * np.pi * _midi(m) * tt * (1 + 0.004 * j))) for j, m in enumerate(ch))
+        env = np.minimum(1, tt / 0.05) * (0.7 + 0.3 * np.abs(np.sin(np.pi * tt / (beat * 3))))
+        _place(acc, _lowpass(a * env, 1600.0), t0)
+        if (k // 4) % 2 == 0 or k % 2 == 0:
+            for i in range(6):
+                m = mel[(k * 6 + i) % len(mel)]
+                dur = beat * 0.95
+                t3 = np.arange(int(SR * dur)) / SR
+                f = _midi(m + 12) * (1 + 0.006 * np.sin(2 * np.pi * 6 * t3))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                saw = sum(np.sin(ph * h) / h for h in range(1, 8))
+                e3 = np.minimum(1, t3 / 0.02) * np.minimum(1, (dur - t3) / 0.03)
+                _place(fid, _lowpass(saw * e3, 3000.0), t0 + i * beat)
+        for b, g in ((0, 1.0), (3, 0.7)):
+            l2 = int(SR * 0.35)
+            t2 = np.arange(l2) / SR
+            _place(drum, np.sin(2 * np.pi * (65 - 25 * t2) * t2) * np.exp(-t2 * 10) * g, t0 + b * beat)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.06 * norm(fid) + 0.035 * norm(acc) + 0.07 * norm(bass) + 0.07 * norm(drum)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
-           "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica}
+           "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
+           "jiga_pirata": jiga_pirata}
 
 
 def music(style, d):
