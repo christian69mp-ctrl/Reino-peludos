@@ -491,9 +491,56 @@ def jiga_pirata(d, bpm=126):
     return out[: int(SR * d)]
 
 
+def tribal_hielo(d, bpm=104):
+    """Tambores tribales, maraca de semillas, bordón grave y flauta de hueso pentatónica (cap. prehistoria)."""
+    beat = 60 / bpm
+    bar = beat * 4
+    mel = [69, 72, 74, 76, 74, 72, 69, None, 76, 79, 76, 74, 72, 74, 69, None,
+           64, 67, 69, 72, 69, 67, 64, None, 69, 72, 74, 72, 69, 67, 69, None]
+    n = int(SR * d) + SR * 2
+    flute, drone, toms, shak = (np.zeros(n) for _ in range(4))
+    rng = np.random.default_rng(8)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        if k % 2 == 0:                                          # bordón (quinta grave)
+            ln = int(SR * bar * 2)
+            tt = np.arange(ln) / SR
+            dr = sum(np.sin(2 * np.pi * _midi(m) * tt * (1 + 0.003 * j)) for j, m in enumerate((45, 52)))
+            env = np.minimum(1, tt / 0.6) * np.minimum(1, (bar * 2 - tt) / 0.6)
+            _place(drone, dr * env, t0)
+        for b, g, f0 in ((0, 1.0, 90), (1.5, 0.6, 130), (2, 0.85, 90), (3, 0.5, 160), (3.5, 0.55, 130)):
+            l2 = int(SR * 0.4)
+            t2 = np.arange(l2) / SR
+            _place(toms, np.sin(2 * np.pi * (f0 - 40 * t2) * t2) * np.exp(-t2 * 9) * g, t0 + b * beat)
+        for i in range(8):                                      # maraca de semillas
+            l3 = int(SR * 0.06)
+            nz = rng.standard_normal(l3) * np.exp(-np.arange(l3) / SR * 60) * (1.0 if i % 2 else 0.5)
+            _place(shak, _lowpass(nz, 6000.0) - _lowpass(nz, 2500.0), t0 + i * beat / 2)
+        if (k // 4) % 2 == 1 or k % 4 < 2:                      # flauta de hueso (con aire)
+            for i in range(8):
+                m = mel[(k * 8 + i) % len(mel)]
+                if m is None:
+                    continue
+                dur = beat * 0.48
+                t4 = np.arange(int(SR * dur)) / SR
+                f = _midi(m + 12) * (1 + 0.008 * np.sin(2 * np.pi * 5 * t4))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                tone = np.sin(ph) + 0.15 * np.sin(2 * ph)
+                air = _lowpass(rng.standard_normal(len(t4)), 3000.0) * 0.25
+                e4 = np.minimum(1, t4 / 0.03) * np.minimum(1, (dur - t4) / 0.05)
+                _place(flute, (tone + air) * e4, t0 + i * beat / 2)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.055 * norm(flute) + 0.03 * norm(drone) + 0.08 * norm(toms) + 0.025 * norm(shak)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo}
 
 
 def music(style, d):
