@@ -29,5 +29,5 @@ Te despiertas en el norte de España hace 18.000 años, en plena Edad de Hielo. 
 prehistoria, sobrevivirías un día en la prehistoria, cavernícolas, edad de hielo, neandertales, altamira, mamut, mitos de la prehistoria, hombre de las cavernas, jager stickman
 
 ## Publicación
-- Duración: ≈8:32 · Música propia: «tribal del hielo» (tambores, maraca de semillas, bordón y flauta de hueso).
+- Duración: 8:36 · Música propia: «tribal del hielo» (tambores, maraca de semillas, bordón y flauta de hueso).
 - Sello: chip del sol (sin relojes: AMANECER → NOCHE) + barra de VIDA.
