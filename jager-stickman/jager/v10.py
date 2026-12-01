@@ -33,17 +33,17 @@ def rank_chip(ctx, x, y, n):
     text_center(ctx, f"{n} / 10" if n else "TOP 10", x + 30, y + 16, 44, (1, 1, 1), "Inter Display", outline=0)
 
 
-def asco_meter(ctx, x, y, w, u, lt=0.0):
+def asco_meter(ctx, x, y, w, u, lt=0.0, label="ASQUERÓMETRO", col_hi=None):
     """Asquerómetro: verde → marrón; carita que cambia."""
     u = max(0.0, min(1.0, u))
     rounded(ctx, x, y, w, 56, 28); ctx.set_source_rgba(0, 0, 0, 0.6); ctx.fill()
     if u > 0:
-        col = lerp_col((0.55, 0.85, 0.35), POO, u)
+        col = lerp_col((0.55, 0.85, 0.35), col_hi or POO, u)
         rounded(ctx, x + 6, y + 6, max(44, (w - 12) * u), 44, 22); ctx.set_source_rgb(*col); ctx.fill()
         for k in range(int(6 * u)):                           # burbujas
             bx = x + 30 + ((k * 53 + lt * 40) % max(1, (w - 60) * u))
             ctx.arc(bx, y + 28 + 6 * math.sin(lt * 3 + k), 5, 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.fill()
-    text_center(ctx, f"ASQUERÓMETRO {int(round(u * 100))} %", x + w / 2, y + 38, 26, (1, 1, 1), "Inter Display", outline=4)
+    text_center(ctx, f"{label} {int(round(u * 100))} %", x + w / 2, y + 38, 26, (1, 1, 1), "Inter Display", outline=4)
     fx, fy = x - 36, y + 28
     ctx.arc(fx, fy, 30, 0, 2 * math.pi); ctx.set_source_rgb(*lerp_col((1.0, 0.85, 0.3), (0.55, 0.75, 0.30), u)); ctx.fill_preserve(); _o(ctx, 3)
     for sgn in (-1, 1):

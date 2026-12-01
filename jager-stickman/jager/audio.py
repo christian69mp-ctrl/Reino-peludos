@@ -683,9 +683,43 @@ def vals_titanic(d, bpm=138):
     return out[: int(SR * d)]
 
 
+def minueto_moda(d, bpm=126):
+    """Minueto barroco de pasarela: clavecín punteado, fagot pícaro y pandereta suave (rankings de modas)."""
+    beat = 60 / bpm
+    bar = beat * 3
+    prog = [(43, (67, 71, 74)), (48, (64, 67, 72)), (50, (66, 69, 74)), (43, (67, 71, 74)),
+            (40, (64, 67, 71)), (45, (64, 69, 72)), (50, (66, 69, 72)), (43, (62, 67, 71))]
+    mel = [79, 78, 79, 76, 74, 72, 74, 76, 78, 79, 81, 79, 83, 81, 79, 78, 76, 78, 79, 74, 71, 72, 74, 76]
+    n = int(SR * d) + SR * 2
+    harp, fag, tamb = (np.zeros(n) for _ in range(3))
+    rng = np.random.default_rng(12)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        root, ch = prog[k % len(prog)]
+        for i in range(3):
+            m = mel[(k * 3 + i) % len(mel)]
+            _place(harp, _pluck(_midi(m), 0.4, 0.9), t0 + i * beat)
+            _place(harp, _pluck(_midi(ch[i % 3]), 0.3, 0.8) * 0.45, t0 + i * beat + beat / 2)
+        ln = int(SR * bar * 0.9); tt = np.arange(ln) / SR
+        f = _midi(root - 12) * (1 + 0.003 * np.sin(2 * np.pi * 5 * tt))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = sum(np.sin(ph * h) * (0.8 ** h) for h in range(1, 7))
+        _place(fag, _lowpass(x * np.minimum(1, tt / 0.05) * np.exp(-tt * 1.2), 1500.0), t0)
+        l3 = int(SR * 0.08)
+        nz = rng.standard_normal(l3) * np.exp(-np.arange(l3) / SR * 40)
+        _place(tamb, nz - _lowpass(nz, 5000.0), t0)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.07 * norm(harp) + 0.05 * norm(fag) + 0.025 * norm(tamb)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda}
 
 
 def music(style, d):
