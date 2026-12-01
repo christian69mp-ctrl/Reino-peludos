@@ -11,4 +11,6 @@ Ritmo: un vídeo cada 4 días, a las 18:00 (hora de España). Primero los que no
 | Lun 21 dic | 2 · Tradiciones terroríficas | Hay una señora que TE ABRE LA TRIPA en Navidad (y otras 9 tradiciones terroríficas) |
 | Vie 25 dic | 3 · Regalos peligrosos | En 1950 regalaban URANIO a los niños por Navidad (y otros 9 regalos peligrosísimos) |
 | Mar 29 dic | 8 · Prehistoria | Los cavernícolas NO vivían en cuevas: ¿sobrevivirías un día en la Prehistoria? |
-| Sáb 2 ene 2027 | 9 · ¿Qué pasaría si no durmieras en 7 días? | ¿Qué pasaría si NO DURMIERAS en 7 días? |
+| Sáb 2 ene 2027 | 10 · Los 10 trabajos más asquerosos de la historia | (en producción) |
+
+> El vídeo 9 («¿Qué pasaría si no durmieras en 7 días?») es para el canal **Jager explica**, donde ya existe esa serie.

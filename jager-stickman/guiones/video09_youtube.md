@@ -1,4 +1,6 @@
-# Vídeo 9 · Serie «¿Qué pasaría si…?» · Cap. 1: 7 días sin dormir
+# Vídeo 9 · Para el canal JAGER EXPLICA · «¿Qué pasaría si…?»: 7 días sin dormir
+
+Duración: 8:13 · -14.9 LUFS
 
 ## Combinación recomendada (A)
 **Título:** ¿Qué pasaría si NO DURMIERAS en 7 días?
