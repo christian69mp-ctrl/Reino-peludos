@@ -30,15 +30,15 @@ def _ell(ctx, x, y, rx, ry):
 # HUD: reloj de a bordo (timón) + fecha
 # =============================================================================
 def ship_clock(ctx, x, y, day, hour, night=False):
-    rounded(ctx, x - 200, y - 46, 400, 92, 46); ctx.set_source_rgba(0.05, 0.08, 0.16, 0.9); ctx.fill()
-    cx, cy = x - 150, y
+    rounded(ctx, x - 210, y - 46, 450, 92, 46); ctx.set_source_rgba(0.05, 0.08, 0.16, 0.9); ctx.fill()
+    cx, cy = x - 160, y
     for k in range(8):
         a = k * math.pi / 4
         ctx.move_to(cx, cy); ctx.line_to(cx + math.cos(a) * 30, cy + math.sin(a) * 30)
         ctx.set_source_rgb(*GOLD); ctx.set_line_width(5); ctx.stroke()
     ctx.arc(cx, cy, 20, 0, 2 * math.pi); ctx.set_source_rgb(*GOLD); ctx.set_line_width(5); ctx.stroke()
     ctx.arc(cx, cy, 6, 0, 2 * math.pi); ctx.fill()
-    text_center(ctx, f"{day} · {hour}", x + 30, y + 15, 40, (1, 1, 1), "Inter Display", outline=0)
+    text_center(ctx, f"{day} · {hour}", x + 50, y + 15, 38, (1, 1, 1), "Inter Display", outline=0)
 
 
 def flat_cap(ctx, jp, col=(0.42, 0.32, 0.22)):
@@ -125,6 +125,8 @@ def small_ship(ctx, x, y, s=1.0, lights=True, name=None):
 
 
 def iceberg(ctx, x, y, s=1.0, lt=0.0, under=True):
+    if s <= 0.01:
+        return
     ctx.save(); ctx.translate(x, y + 4 * math.sin(lt)); ctx.scale(s, s)
     ctx.move_to(-180, 0); ctx.line_to(-120, -160); ctx.line_to(-60, -120); ctx.line_to(0, -260); ctx.line_to(70, -150)
     ctx.line_to(140, -190); ctx.line_to(200, 0); ctx.close_path(); ctx.set_source_rgb(*ICE); ctx.fill_preserve(); _o(ctx, 4)
@@ -271,7 +273,7 @@ def violinist(ctx, x, ground, lt=0.0, s=1.4):
     """Músico de la orquesta con violín (sobre un personaje base)."""
     from .extras import draw_extra
     from .rig import Pose, world_joints
-    from .anim import reach
+    from .poses import reach
     p = Pose(x=x, ground=ground, scale=s, expr="neutral")
     p = reach(p, "l", (x - 40 * s, ground - 330 * s / 1.4))
     p = reach(p, "r", (x + 40 * s + 20 * math.sin(lt * 6), ground - 300 * s / 1.4))
