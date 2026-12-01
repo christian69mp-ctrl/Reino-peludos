@@ -15,3 +15,4 @@ Ritmo: un vídeo cada 4 días, a las 18:00 (hora de España). Primero los que no
 | Mié 6 ene 2027 | 10 · Los 10 trabajos más asquerosos de la historia | Los 10 trabajos más ASQUEROSOS de la historia (el Nº 1 te quitará las ganas de comer) |
 | Dom 10 ene 2027 | 11 · Titanic | Había BOTES PARA LA MITAD: ¿sobrevivirías un día en el Titanic? |
 | Jue 14 ene 2027 | 12 · Las 10 modas más peligrosas de la historia | Las 10 modas más PELIGROSAS de la historia (la Nº 1 brillaba en la oscuridad) |
+| Lun 18 ene 2027 | 13 · Antiguo Egipto | Me PAGABAN EN CERVEZA: ¿sobrevivirías un día en el antiguo Egipto? |

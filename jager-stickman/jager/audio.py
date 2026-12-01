@@ -717,9 +717,54 @@ def minueto_moda(d, bpm=126):
     return out[: int(SR * d)]
 
 
+def arena_egipto(d, bpm=100):
+    """Ambiente egipcio: laúd (oud) en escala hijaz, darbuka «dum-tek» y dron grave del Nilo."""
+    beat = 60 / bpm
+    bar = beat * 4
+    # escala hijaz sobre Re: Re Mib Fa# Sol La Sib Do Re
+    sc = [62, 63, 66, 67, 69, 70, 72, 74]
+    mel = [0, 1, 2, 1, 3, 2, 1, 0, 4, 5, 4, 3, 2, 3, 1, 0, 2, 3, 4, 6, 7, 6, 4, 3, 2, 1, 2, 0]
+    n = int(SR * d) + SR * 2
+    oud, drum, dron = (np.zeros(n) for _ in range(3))
+    rng = np.random.default_rng(21)
+    i = 0
+    t = 0.0
+    while t < d:
+        m = sc[mel[i % len(mel)]]
+        dur = beat / 2 if i % 4 in (1, 2) else beat
+        _place(oud, _pluck(_midi(m), 0.5, 0.75), t)
+        if i % 8 == 0:
+            _place(oud, _pluck(_midi(m - 12), 0.7, 0.6) * 0.5, t)
+        t += dur
+        i += 1
+    k = 0
+    pat = [("dum", 0), ("tek", 1), ("tek", 1.5), ("dum", 2), ("tek", 3), ("ka", 3.5)]
+    while k * bar < d:
+        for kind, pos in pat:
+            t0 = k * bar + pos * beat
+            if kind == "dum":
+                ln = int(SR * 0.3); tt = np.arange(ln) / SR
+                f = 70 + 60 * np.exp(-tt * 30)
+                _place(drum, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9), t0)
+            else:
+                ln = int(SR * 0.07); tt = np.arange(ln) / SR
+                nz = rng.standard_normal(ln)
+                x = (nz - _lowpass(nz, 2500.0)) * np.exp(-tt * 55) * (0.7 if kind == "tek" else 0.45)
+                x += 0.4 * np.sin(2 * np.pi * 900 * tt) * np.exp(-tt * 60)
+                _place(drum, x, t0)
+        k += 1
+    tt = np.arange(n) / SR
+    dron = (np.sin(2 * np.pi * _midi(38) * tt) + 0.5 * np.sin(2 * np.pi * _midi(45) * tt)) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.1 * tt))
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.07 * norm(oud) + 0.05 * norm(drum) + 0.025 * norm(dron)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto}
 
 
 def music(style, d):
