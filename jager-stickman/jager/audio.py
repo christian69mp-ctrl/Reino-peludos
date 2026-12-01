@@ -408,8 +408,50 @@ def marcha_romana(d, bpm=100):
     return out[: int(SR * d)]
 
 
+def saga_nordica(d, bpm=84):
+    """Saga nórdica: tambor de marco, bordón grave, coro de pads y fídula con arco (cap. vikingos)."""
+    beat = 60 / bpm
+    bar = beat * 4
+    mel = [62, 65, 67, 69, 67, 65, 64, 62, 60, 62, 65, 64, 62, 60, 57, 62]
+    roots = [38, 38, 36, 41, 38, 43, 41, 38]
+    n = int(SR * d) + SR * 2
+    drum, drone, pad, fid = (np.zeros(n) for _ in range(4))
+    t = np.arange(n) / SR
+    drone += np.sin(2 * np.pi * _midi(38) * t) + 0.5 * np.sin(2 * np.pi * _midi(45) * t) + 0.2 * np.sin(4 * np.pi * _midi(38) * t)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        r = roots[k % len(roots)]
+        ln = int(SR * bar)
+        tt = np.arange(ln) / SR
+        ch = sum(np.sin(2 * np.pi * _midi(m) * tt * (1 + 0.003 * j)) for j, m in enumerate((r + 12, r + 15, r + 19, r + 24)))
+        env = np.minimum(1, tt / 0.6) * np.minimum(1, (bar - tt) / 0.6)
+        _place(pad, ch * env, t0)
+        for b, g in ((0, 1.0), (1.5, 0.5), (2, 0.8), (3.5, 0.4)):
+            l2 = int(SR * 0.5)
+            t2 = np.arange(l2) / SR
+            hit = np.sin(2 * np.pi * (60 - 20 * t2) * t2) * np.exp(-t2 * 7) * g
+            _place(drum, hit, t0 + b * beat)
+        if (k // 4) % 2 == 1 or k % 4 >= 2:
+            for i in range(2):
+                m = mel[(k * 2 + i) % len(mel)]
+                dur = beat * 2
+                t3 = np.arange(int(SR * dur)) / SR
+                f = _midi(m) * (1 + 0.008 * np.sin(2 * np.pi * 5 * t3) * np.minimum(1, t3 * 2))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                saw = sum(np.sin(ph * h) / h for h in range(1, 10))
+                env3 = np.minimum(1, t3 / 0.15) * np.minimum(1, (dur - t3) / 0.2)
+                _place(fid, _lowpass(saw * env3, 1800.0), t0 + i * dur)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.09 * norm(drum) + 0.03 * norm(drone) + 0.035 * norm(pad) + 0.055 * norm(fid)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
-           "danza_medieval": danza_medieval, "marcha_romana": marcha_romana}
+           "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica}
 
 
 def music(style, d):
