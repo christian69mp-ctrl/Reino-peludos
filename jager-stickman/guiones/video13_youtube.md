@@ -13,14 +13,14 @@ Año 29 del faraón Ramsés III. Te despiertas en Deir el-Medina, el pueblo secr
 
 0:00 Te despiertas en el antiguo Egipto
 0:39 El pueblo de los obreros y el pan con arena
-1:23 Calvo, con kohl y un cono de grasa
-2:08 Al trabajo: la tumba del faraón
-2:51 Las excusas reales para no ir a trabajar
-3:36 El sueldo: trigo, cebada… y cerveza
-4:19 Escorpiones, hipopótamos y medicina con caca de cocodrilo
-5:04 «¡Tenemos hambre!»: la primera huelga de la historia
-5:46 El gato sagrado y la momificación
-6:34 Veredicto
+1:24 Calvo, con kohl y un cono de grasa
+2:09 Al trabajo: la tumba del faraón
+2:52 Las excusas reales para no ir a trabajar
+3:38 El sueldo: trigo, cebada… y cerveza
+4:21 Escorpiones, hipopótamos y medicina con caca de cocodrilo
+5:06 «¡Tenemos hambre!»: la primera huelga de la historia
+5:49 El gato sagrado y la momificación
+6:37 Veredicto
 
 ¿Lejano Oeste, Japón samurái o la antigua Grecia para el próximo «¿Sobrevivirías…?»? 👇
 #curiosidades #historia #stickman #jagerstickman #antiguoegipto #datoscuriosos
@@ -29,5 +29,5 @@ Año 29 del faraón Ramsés III. Te despiertas en Deir el-Medina, el pueblo secr
 antiguo egipto, sobrevivirías en el antiguo egipto, deir el-medina, valle de los reyes, primera huelga de la historia, ramsés iii, kohl, momificación, cerveza egipcia, obreros de las pirámides, curiosidades de egipto, jager stickman
 
 ## Publicación
-- Música propia: «arena de Egipto» (laúd en escala hijaz, darbuka «dum-tek» y dron grave).
+- Duración: 7:30 · -14.8 LUFS · Música propia: «arena de Egipto» (laúd en escala hijaz, darbuka «dum-tek» y dron grave).
 - Sello de la serie: sol que marca la hora + barra de VIDA; Jager con falda de lino, collar y kohl.
