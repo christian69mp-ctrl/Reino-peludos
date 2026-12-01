@@ -31,5 +31,5 @@
 trabajos más asquerosos de la historia, peores trabajos de la historia, gong farmer, groom of the stool, toshers, ladrones de cadáveres, burke y hare, momias, sanguijuelas, curiosidades de la historia, jager stickman
 
 ## Publicación
-- Música propia: «polka del asco» (tuba, clarinete y trombón «plof»).
+- Duración: 9:15 · -14.9 LUFS · Música propia: «polka del asco» (tuba, clarinete y trombón «plof»).
 - Sello de la serie de rankings: chip «Nº X / 10» + ASQUERÓMETRO (en lugar de VIDA).

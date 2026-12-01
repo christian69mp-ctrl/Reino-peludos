@@ -12,4 +12,4 @@ Ritmo: un vídeo cada 4 días, a las 18:00 (hora de España). Primero los que no
 | Vie 25 dic | 3 · Regalos peligrosos | En 1950 regalaban URANIO a los niños por Navidad (y otros 9 regalos peligrosísimos) |
 | Mar 29 dic | 8 · Prehistoria | Los cavernícolas NO vivían en cuevas: ¿sobrevivirías un día en la Prehistoria? |
 | Sáb 2 ene 2027 | 9 · 7 días sin dormir | Estuve 7 DÍAS SIN DORMIR (y esto le pasó a mi cuerpo) |
-| Mié 6 ene 2027 | 10 · Los 10 trabajos más asquerosos de la historia | (en producción) |
+| Mié 6 ene 2027 | 10 · Los 10 trabajos más asquerosos de la historia | Los 10 trabajos más ASQUEROSOS de la historia (el Nº 1 te quitará las ganas de comer) |
