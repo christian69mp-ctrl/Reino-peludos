@@ -1,4 +1,6 @@
-# Canal de Jager · Logo, descripción SEO y hashtags
+# Canal «Jager stickman» · Logo, descripción SEO y hashtags
+
+Estado: canal creado con logo, banner y descripción ya puestos.
 
 ## Logo
 - `canal/logo_jager_800.png`: foto de perfil de YouTube (800×800; YouTube la recorta en círculo y Jager entero cabe dentro).
@@ -20,11 +22,11 @@ Animación stickman, humor y historia de verdad, en español.
 Y en los comentarios, dime: ¿adónde viajamos después?
 
 ## Palabras clave del canal (YouTube Studio → Configuración → Canal → Palabras clave)
-curiosidades, historia, curiosidades de la historia, historia animada, stickman, stickman español, animación stickman, sobrevivirías, sobrevivirías un día, edad media, antigua roma, vikingos, piratas, mitos de la historia, datos curiosos, historia en español, cosas que no sabías, jager
+curiosidades, historia, curiosidades de la historia, historia animada, stickman, stickman español, animación stickman, sobrevivirías, sobrevivirías un día, edad media, antigua roma, vikingos, piratas, mitos de la historia, datos curiosos, historia en español, cosas que no sabías, jager, jager stickman
 
 ## Hashtags
 Hashtags fijos para todos los vídeos (YouTube muestra los 3 primeros sobre el título):
-#curiosidades #historia #stickman
+#curiosidades #historia #stickman #jagerstickman
 
 Hashtags de la serie «¿Sobrevivirías…?»:
 #sobrevivirias #historiaanimada #datoscuriosos #edadmedia #antiguaroma #vikingos #piratas
