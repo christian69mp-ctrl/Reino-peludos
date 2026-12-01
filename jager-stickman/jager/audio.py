@@ -538,9 +538,61 @@ def tribal_hielo(d, bpm=104):
     return out[: int(SR * d)]
 
 
+def lofi_insomnio(d, bpm=82):
+    """Lo-fi nocturno: piano eléctrico con acordes de séptima, bombo y caja suaves, crujido de vinilo y
+    una campanita de despertador lejana (serie «¿Qué pasaría si…?»)."""
+    beat = 60 / bpm
+    bar = beat * 4
+    prog = [(57, (60, 64, 67, 71)), (53, (57, 60, 64, 67)), (55, (59, 62, 65, 69)), (52, (55, 59, 62, 66))]
+    mel = [76, None, 74, 72, None, 71, 72, None, 74, None, 76, 79, None, 76, 74, None]
+    n = int(SR * d) + SR * 2
+    keys, bass, drums, vinyl, mel_t = (np.zeros(n) for _ in range(5))
+    rng = np.random.default_rng(3)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        root, ch = prog[k % len(prog)]
+        for hit in (0, 2.5):
+            ln = int(SR * beat * 1.4)
+            tt = np.arange(ln) / SR
+            a = sum(np.sin(2 * np.pi * _midi(m) * tt) * (1 + 0.3 * np.sin(2 * np.pi * 4.5 * tt)) for m in ch)
+            env = np.minimum(1, tt / 0.01) * np.exp(-tt * 1.6)
+            _place(keys, _lowpass(a * env, 2200.0), t0 + hit * beat + 0.02 * (k % 2))
+        _place(bass, _pluck(_midi(root - 12), 1.2, 0.2), t0)
+        _place(bass, _pluck(_midi(root - 12), 0.8, 0.2) * 0.7, t0 + 2.5 * beat)
+        for b in (0, 2.5):                                    # bombo
+            l2 = int(SR * 0.3); t2 = np.arange(l2) / SR
+            _place(drums, np.sin(2 * np.pi * (70 - 30 * t2) * t2) * np.exp(-t2 * 12), t0 + b * beat)
+        for b in (1, 3):                                      # caja suave
+            l3 = int(SR * 0.2)
+            nz = rng.standard_normal(l3) * np.exp(-np.arange(l3) / SR * 25) * 0.5
+            _place(drums, _lowpass(nz, 3500.0), t0 + b * beat + 0.015)
+        for i in range(8):                                    # charles con swing
+            l4 = int(SR * 0.04)
+            nz = rng.standard_normal(l4) * np.exp(-np.arange(l4) / SR * 90) * (0.18 if i % 2 else 0.28)
+            _place(drums, nz - _lowpass(nz, 6000.0), t0 + (i * 0.5 + (0.08 if i % 2 else 0)) * beat)
+        if (k // 4) % 2 == 1:                                 # melodía de campanita
+            for i in range(16):
+                m = mel[(k * 16 + i) % len(mel)]
+                if m is None or i % 2:
+                    continue
+                _place(mel_t, _bell(_midi(m + 12), 0.9), t0 + i * beat / 4)
+        k += 1
+    crack = rng.standard_normal(n) * 0.02
+    for _ in range(int(d * 6)):
+        p0 = rng.integers(0, n - 200)
+        crack[p0:p0 + 30] += rng.standard_normal(30) * 0.6
+    vinyl += _lowpass(crack, 5000.0)
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.05 * norm(keys) + 0.06 * norm(bass) + 0.06 * norm(drums) + 0.012 * norm(vinyl) + 0.025 * norm(mel_t)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio}
 
 
 def music(style, d):
