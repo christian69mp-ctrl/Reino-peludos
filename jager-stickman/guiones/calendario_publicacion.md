@@ -3,8 +3,8 @@ Ritmo: un vídeo cada 4 días, a las 18:00 (hora de España). Primero los que no
 
 | Fecha | Vídeo | Título (A) |
 |---|---|---|
-| Mar 1 dic 2026 | 4 · Edad Media | ¿Sobrevivirías UN DÍA en la Edad Media? (la respuesta te va a sorprender) |
-| Sáb 5 dic | 5 · Antigua Roma | ¿Sobrevivirías UN DÍA en la Antigua Roma? (la esponja era compartida) |
+| Mié 2 dic 2026 | 4 · Edad Media | ¿Sobrevivirías UN DÍA en la Edad Media? (la respuesta te va a sorprender) |
+| Vie 4 dic | 5 · Antigua Roma | ¿Sobrevivirías UN DÍA en la Antigua Roma? (la esponja era compartida) |
 | Mié 9 dic | 6 · Vikingos | El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos? |
 | Dom 13 dic | 7 · Piratas | Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata? |
 | Jue 17 dic | 1 · Historia oscura de la Navidad | Jesús NO nació el 25 de diciembre (y 9 secretos más que te ocultaron de la Navidad) |
