@@ -4,7 +4,7 @@
 |---|---|---|
 | Publicación | **Hoy, miércoles 2 de diciembre, 18:00** | **Viernes 4 de diciembre, 18:00** |
 | Archivo de vídeo | `video04_edad_media.mp4` (8:57) | `video05_antigua_roma.mp4` (9:31) |
-| Miniatura | `v4_miniatura_A.png` | `v5_miniatura_A.png` |
+| Miniatura | `v4_miniatura_def.png` (definitiva) | `v5_miniatura_A.png` |
 
 ---
 
