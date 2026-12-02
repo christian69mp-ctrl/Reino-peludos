@@ -801,9 +801,51 @@ def ragtime_inventos(d, bpm=112):
     return out[: int(SR * d)]
 
 
+def western_banjo(d, bpm=104):
+    """Western de caravana: banjo punteado, armónica, contrabajo «um-pa» y trote de cascos (clip-clop)."""
+    beat = 60 / bpm
+    bar = beat * 4
+    prog = [(43, (67, 71, 74)), (43, (67, 71, 74)), (48, (64, 67, 72)), (43, (67, 71, 74)),
+            (50, (66, 69, 74)), (48, (64, 67, 72)), (50, (66, 69, 74)), (43, (67, 71, 74))]
+    mel = [74, 76, 79, 76, 74, 71, 74, None, 72, 71, 69, 67, 69, 71, 67, None]
+    n = int(SR * d) + SR * 2
+    bjo, harm, bass, hoof = (np.zeros(n) for _ in range(4))
+    rng = np.random.default_rng(31)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        root, ch = prog[k % len(prog)]
+        for i in range(8):                                   # banjo: arpegio en corcheas
+            m = ch[(i * 2 + (i // 3)) % 3] + (12 if i % 4 == 3 else 0)
+            _place(bjo, _pluck(_midi(m), 0.25, 0.95) * (0.9 if i % 2 == 0 else 0.6), t0 + i * beat / 2)
+        for b in range(4):
+            _place(bass, _pluck(_midi(root - 12 + (7 if b % 2 else 0)), 0.4, 0.4), t0 + b * beat)
+        if k % 2 == 1:                                       # armónica: notas largas con vibrato
+            for i in range(4):
+                m = mel[(k * 4 + i) % len(mel)]
+                if m is None:
+                    continue
+                ln = int(SR * beat * 0.95); tt = np.arange(ln) / SR
+                f = _midi(m) * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * tt))
+                ph = 2 * np.pi * np.cumsum(f) / SR
+                x = np.sign(np.sin(ph)) * 0.4 + np.sin(ph * 2) * 0.3
+                x = _lowpass(x, 2200.0) * np.minimum(1, tt / 0.04) * np.exp(-tt * 1.5)
+                _place(harm, x, t0 + i * beat)
+        for b in range(8):                                   # cascos
+            ln = int(SR * 0.05); tt = np.arange(ln) / SR
+            c = np.sin(2 * np.pi * (700 if b % 2 else 500) * tt) * np.exp(-tt * 80) + 0.3 * rng.standard_normal(ln) * np.exp(-tt * 120)
+            _place(hoof, c, t0 + b * beat / 2 + (0.04 if b % 2 else 0))
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.07 * norm(bjo) + 0.045 * norm(harm) + 0.05 * norm(bass) + 0.02 * norm(hoof)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto, "ragtime_inventos": ragtime_inventos}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto, "ragtime_inventos": ragtime_inventos, "western_banjo": western_banjo}
 
 
 def music(style, d):
