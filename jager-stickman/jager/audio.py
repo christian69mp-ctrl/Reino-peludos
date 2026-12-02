@@ -762,9 +762,48 @@ def arena_egipto(d, bpm=100):
     return out[: int(SR * d)]
 
 
+def ragtime_inventos(d, bpm=112):
+    """Ragtime de inventor chiflado: piano «stride» (bajo-acorde), melodía sincopada y bloque de madera."""
+    beat = 60 / bpm
+    bar = beat * 4
+    prog = [(48, (64, 67, 72)), (53, (65, 69, 72)), (55, (62, 67, 71)), (48, (64, 67, 72)),
+            (45, (64, 69, 72)), (50, (65, 69, 74)), (55, (65, 67, 71)), (48, (64, 67, 72))]
+    mel = [(0, 76), (0.75, 79), (1.5, 81), (2, 79), (2.75, 76), (3.5, 74),
+           (4, 72), (4.75, 74), (5.5, 76), (6, 79), (6.75, 84), (7.5, 81)]
+    n = int(SR * d) + SR * 2
+    pno, blk = np.zeros(n), np.zeros(n)
+    rng = np.random.default_rng(14)
+    k = 0
+    while k * bar < d:
+        t0 = k * bar
+        root, ch = prog[k % len(prog)]
+        for b in range(4):
+            if b % 2 == 0:
+                _place(pno, _pluck(_midi(root - (0 if b == 0 else 5)), 0.5, 0.55) * 0.9, t0 + b * beat)
+            else:
+                for m in ch:
+                    _place(pno, _pluck(_midi(m - 12), 0.3, 0.7) * 0.35, t0 + b * beat)
+        if k % 2 == 0:
+            for pos, m in mel:
+                tt = t0 + pos * beat / 2 + (0 if k % 4 == 0 else bar * 0)
+                _place(pno, _pluck(_midi(m + (0 if k % 4 == 0 else -2)), 0.35, 0.9) * 0.55, tt)
+        else:
+            for i, pos in enumerate((0, 0.75, 1.5, 2.5, 3.0)):
+                _place(pno, _pluck(_midi(ch[i % 3] + 12), 0.3, 0.9) * 0.4, t0 + pos * beat)
+        for b in (1, 3):
+            ln = int(SR * 0.05); tt = np.arange(ln) / SR
+            _place(blk, np.sin(2 * np.pi * 1300 * tt) * np.exp(-tt * 70) + 0.2 * rng.standard_normal(ln) * np.exp(-tt * 90), t0 + b * beat)
+        k += 1
+
+    def norm(x):
+        return x / (np.abs(x).max() + 1e-9)
+    out = 0.09 * norm(pno) + 0.025 * norm(blk)
+    return out[: int(SR * d)]
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto, "ragtime_inventos": ragtime_inventos}
 
 
 def music(style, d):
