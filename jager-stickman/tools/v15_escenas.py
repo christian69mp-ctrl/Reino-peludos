@@ -61,7 +61,9 @@ def crew(ctx, lt, xs, ground=900, s=1.3, expr="feliz", name=None, facing=-1):
 def riding(ctx, x, ground, lt, s=1.0, facing=1, expr="feliz", name="chulo", mood="odio", walk_u=1.0, kick=0.0, bounce=True):
     """Jager montado en Tostada (se dibuja primero Jager y el caballo le tapa las piernas)."""
     by = abs(math.sin(lt * 7)) * 10 * walk_u if bounce else 0
-    p = pose(name, Pose(x=x + facing * -10 * s, ground=ground - 230 * s - by, scale=1.45 * s, facing=facing), expr=expr)
+    p = pose(name, Pose(x=x + facing * -10 * s, ground=0, scale=1.45 * s, facing=facing), expr=expr)
+    hip_y = world_joints(p)["hip"][1]
+    p = p.copy(ground=(ground - 268 * s - by) - hip_y)
     draw_jager(ctx, p); cw(ctx, p)
     V.tostada(ctx, x, ground, s, lt, facing, walk_u, mood, True, kick)
     return p
@@ -281,7 +283,7 @@ class S01b(Scene):
 
     def ui(self, ctx, lt, jp):
         pop_text(ctx, "GUARDIA NOCTURNA", 1200, 170, win(lt, 0.0, 0.3) * (lt < 5.77), 80, WHITE, 10, -3)
-        pop_text(ctx, "♪ CANTAR A LAS VACAS ♪", 1200, 170, win(lt, 5.77, 6.1) * (lt < 13.3), 64, GOLD, 10, -3)
+        pop_text(ctx, "CANTAR A LAS VACAS", 1200, 170, win(lt, 5.77, 6.1) * (lt < 13.3), 64, GOLD, 10, -3)
         pop_text(ctx, "(PARA QUE ESTÉN TRANQUILAS)", 1200, 270, win(lt, 8.5, 8.8) * (lt < 13.3), 46, WHITE, 6, -3)
         if 16.8 < lt < 22.3:
             stamp(ctx, "¡ESTAMPIDA!", 1200, 230, win(lt, 20.8, 21.1), 110, RED, -6)
