@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07041a">
+  <title>Para ti ❤</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Escena 3D -->
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Pantalla de entrada: un sobre que se abre -->
+  <div id="gate">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter"><span>Para <b class="her-name"></b></span></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">❤</div>
+    </div>
+    <p class="gate-hint">Toca el sobre para abrirlo</p>
+  </div>
+
+  <button id="music-btn" aria-label="Música" hidden>♪</button>
+  <div id="progress"><div></div></div>
+
+  <!-- Contenido que se desplaza sobre la escena 3D -->
+  <main id="story">
+
+    <section class="scene-step intro" data-k="0">
+      <h1 class="script typewriter" data-text=""></h1>
+      <div>
+        <p class="reveal">He preparado algo para ti.<br>Un viaje por nuestra historia.</p>
+        <div class="scroll-hint reveal"><span></span>Desliza hacia abajo</div>
+      </div>
+    </section>
+
+    <section class="scene-step spacer" data-k="1">
+      <p class="big-quote reveal-words">Cierra los ojos un segundo... y ahora entra conmigo.</p>
+    </section>
+
+    <!-- Los capítulos se generan desde config.js -->
+    <div id="chapters"></div>
+
+    <section class="scene-step counter-step" data-k="6">
+      <div class="glass">
+        <p class="eyebrow">Llevamos juntos</p>
+        <div class="counter" id="counter">
+          <div><b data-u="d">0</b><span>días</span></div>
+          <div><b data-u="h">0</b><span>horas</span></div>
+          <div><b data-u="m">0</b><span>minutos</span></div>
+          <div><b data-u="s">0</b><span>segundos</span></div>
+        </div>
+        <p class="small">...y quiero que este contador no pare nunca.</p>
+      </div>
+    </section>
+
+    <section class="scene-step" data-k="7">
+      <p class="big-quote reveal-words">Cada recuerdo contigo es una estrella en mi universo.</p>
+    </section>
+
+    <section class="scene-step game-step" data-k="8">
+      <div class="glass wide">
+        <p class="eyebrow">Mini juego</p>
+        <h2 class="script">Encuentra las parejas</h2>
+        <p class="small">Si las encuentras todas... hay premio 🎁</p>
+        <div class="memory" id="memory"></div>
+        <p class="small moves" id="memory-moves">Movimientos: 0</p>
+      </div>
+    </section>
+
+    <section class="scene-step quiz-step" data-k="9">
+      <div class="glass wide">
+        <p class="eyebrow">Test oficial</p>
+        <h2 class="script">¿Cuánto me conoces?</h2>
+        <div id="quiz"></div>
+      </div>
+    </section>
+
+    <section class="scene-step letter-step" data-k="10">
+      <div class="glass letter" id="letter"></div>
+    </section>
+
+    <section class="scene-step final-step" data-k="11">
+      <div class="final-box">
+        <p class="eyebrow">La sorpresa definitiva</p>
+        <ul class="checklist" id="checklist">
+          <li data-c="memory">Completa el juego de parejas</li>
+          <li data-c="quiz">Termina el test</li>
+        </ul>
+        <button id="open-gift" class="btn" disabled>🔒 Abrir regalo</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Ventanas emergentes -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <button class="btn" id="modal-close">Seguir ❤</button>
+    </div>
+  </div>
+
+  <div id="surprise" class="surprise" hidden>
+    <div class="surprise-inner">
+      <h2 class="surprise-title" id="surprise-title"></h2>
+      <p id="surprise-text"></p>
+    </div>
+  </div>
+
+  <audio id="music" loop preload="none"></audio>
+
+  <script src="js/lib/confetti.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
