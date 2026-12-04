@@ -344,12 +344,32 @@ const lid = new THREE.Group();
   const loopGeo = new THREE.TorusGeometry(0.45, 0.13, 12, 32);
   const b1 = new THREE.Mesh(loopGeo, ribMat); b1.position.set(-0.4, 0.85, 1.4); b1.rotation.set(0, 0.3, 0.6); lid.add(b1);
   const b2 = new THREE.Mesh(loopGeo, ribMat); b2.position.set(0.4, 0.85, 1.4); b2.rotation.set(0, -0.3, -0.6); lid.add(b2);
-  // corazón que sale de la caja
-  const inside = new THREE.Mesh(heartGeo, new THREE.MeshStandardMaterial({ color: "#ff3d8b", emissive: "#ff1f6d", emissiveIntensity: 1.2 }));
-  inside.name = "insideHeart";
-  inside.position.y = 1.2;
-  inside.scale.setScalar(0.01);
-  gift.add(inside);
+  // anillo que sale de la caja
+  const ring = new THREE.Group();
+  ring.name = "ring";
+  const band = new THREE.Mesh(
+    new THREE.TorusGeometry(0.7, 0.11, 24, 64),
+    new THREE.MeshStandardMaterial({ color: "#ffd27a", metalness: 0.7, roughness: 0.2, emissive: "#8a5a00", emissiveIntensity: 0.6 })
+  );
+  ring.add(band);
+  const gem = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.32, 0),
+    new THREE.MeshStandardMaterial({ color: "#ffffff", metalness: 0.1, roughness: 0.05, emissive: "#bfe6ff", emissiveIntensity: 0.9, flatShading: true })
+  );
+  gem.scale.set(1, 1.25, 1);
+  gem.position.y = 0.95;
+  ring.add(gem);
+  const prong = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.08, 0.25, 12), band.material);
+  prong.position.y = 0.72;
+  ring.add(prong);
+  const gemGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: "#ffffff", transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
+  gemGlow.scale.setScalar(1.6);
+  gemGlow.position.y = 0.95;
+  gemGlow.name = "gemGlow";
+  ring.add(gemGlow);
+  ring.position.y = 1.2;
+  ring.scale.setScalar(0.01);
+  gift.add(ring);
 }
 const sparkles = (() => {
   const pos = [], col = [];
@@ -486,12 +506,15 @@ function frame() {
   gift.position.y = GIFT.y + Math.sin(t * 1.3) * 0.12;
   if (giftOpening) giftOpen = Math.min(1, giftOpen + dt * 0.6);
   const go = smooth(giftOpen);
-  lid.rotation.x = -go * 2.1;
-  lid.position.y = 2.2 + go * 1.2;
-  const ih = gift.getObjectByName("insideHeart");
-  ih.scale.setScalar(0.01 + go * 2.2);
-  ih.position.y = 1.2 + go * 3.2;
-  ih.rotation.y = t * 1.5;
+  lid.rotation.x = -go * 2.6;
+  lid.position.y = 2.2 + go * 7;
+  lid.position.z = -1.4 - go * 6;
+  const ring = gift.getObjectByName("ring");
+  ring.scale.setScalar(0.01 + go * 1.15);
+  ring.position.y = 1.2 + go * 2.6 + Math.sin(t * 1.6) * 0.1 * go;
+  ring.rotation.y = t * 1.2;
+  ring.rotation.z = Math.sin(t * 0.8) * 0.15;
+  ring.getObjectByName("gemGlow").material.opacity = 0.5 + 0.5 * Math.abs(Math.sin(t * 3));
   giftLight.intensity = 25 + go * 120 + (giftOpening ? 0 : Math.sin(t * 3) * 6);
   sparkles.rotation.y = t * 0.2;
 
@@ -732,9 +755,80 @@ $("#open-gift").addEventListener("click", () => {
   $("#open-gift").classList.remove("ready");
   $(".final-box").classList.add("hide");
   setTimeout(() => burst(true), 900);
-  setTimeout(() => {
-    $("#surprise-title").textContent = CONFIG.surprise.title;
-    $("#surprise-text").innerHTML = CONFIG.surprise.text;
-    $("#surprise").hidden = false;
-  }, 1600);
+  setTimeout(startProposal, 2200);
 });
+
+// ============================================================
+//  La propuesta 💍
+// ============================================================
+function startProposal() {
+  const P = CONFIG.proposal;
+  const box = $("#surprise");
+  box.hidden = false;
+  const yes = $("#yes-btn"), no = $("#no-btn");
+  let stage = 0, tries = 0;
+
+  function show(st) {
+    $("#surprise-inner").classList.remove("anim");
+    void $("#surprise-inner").offsetWidth;
+    $("#surprise-inner").classList.add("anim");
+    $("#p-pre").innerHTML = st.pre || "";
+    $("#p-question").innerHTML = st.question;
+    $("#p-emoji").textContent = st.emoji || "";
+    yes.textContent = st.yes;
+    if (st.no) { no.textContent = st.no; no.hidden = false; } else no.hidden = true;
+    resetNo();
+  }
+  function resetNo() {
+    tries = 0;
+    no.style.cssText = "";
+    no.classList.remove("loose");
+    yes.style.transform = "";
+  }
+  function runAway(e) {
+    e.preventDefault();
+    tries++;
+    const msgs = P.noMessages;
+    no.textContent = msgs[Math.min(tries - 1, msgs.length - 1)];
+    no.classList.add("loose");
+    const r = no.getBoundingClientRect();
+    const yr = yes.getBoundingClientRect();
+    let x, y, n = 0;
+    do {
+      x = 16 + Math.random() * (innerWidth - r.width - 32);
+      y = 60 + Math.random() * (innerHeight - r.height - 120);
+      n++;
+    } while (n < 40 && x < yr.right + 30 && x + r.width > yr.left - 30 && y < yr.bottom + 40 && y + r.height > yr.top - 40);
+    no.style.left = `${x}px`;
+    no.style.top = `${y}px`;
+    no.style.transform = `scale(${Math.max(0.35, 1 - tries * 0.12)}) rotate(${(Math.random() - 0.5) * 30}deg)`;
+    yes.style.transform = `scale(${Math.min(1.8, 1 + tries * 0.12)})`;
+    if (tries >= msgs.length + 2) no.hidden = true;
+  }
+  no.onpointerdown = runAway;
+  no.onpointerenter = (e) => { if (e.pointerType === "mouse") runAway(e); };
+  no.onclick = (e) => e.preventDefault();
+
+  yes.onclick = () => {
+    burst(true);
+    stage++;
+    if (stage < P.steps.length) {
+      setTimeout(() => show(P.steps[stage]), 900);
+    } else {
+      setTimeout(() => {
+        $("#p-actions").hidden = true;
+        $("#p-pre").innerHTML = "";
+        $("#p-question").innerHTML = P.final.title;
+        $("#p-emoji").textContent = P.final.emoji || "";
+        $("#p-final").innerHTML = P.final.text;
+        $("#p-final").hidden = false;
+        $("#surprise-inner").classList.remove("anim");
+        void $("#surprise-inner").offsetWidth;
+        $("#surprise-inner").classList.add("anim");
+        store.set("dijoSi", true);
+        setInterval(() => burst(false), 2500);
+      }, 900);
+    }
+  };
+  show(P.steps[0]);
+}

@@ -103,9 +103,30 @@ export const CONFIG = {
     "Y esto... esto es solo el principio.",
   ],
 
-  // ---------- Sorpresa definitiva ----------
-  surprise: {
-    title: "SORPRESA",
-    text: "Aquí irá la sorpresa definitiva ✨",
+  // ---------- La propuesta (sorpresa definitiva) ----------
+  proposal: {
+    steps: [
+      {
+        pre: "Ainara,",
+        question: "¿Quieres casarte conmigo?",
+        emoji: "💍",
+        yes: "¡SÍ! ❤️",
+        no: "No",
+      },
+      {
+        pre: "Y ya que estamos...",
+        question: "¿Formamos una familia?",
+        emoji: "👶",
+        yes: "¡Sí! 👶",
+        no: "Primero la boda",
+      },
+    ],
+    // Mensajes del botón "No" cuando intenta pulsarlo (se escapa)
+    noMessages: ["¿Segura? 🤨", "Piénsalo bien...", "¡Ese botón no funciona! 😏", "Error 404 💔", "Que no, que no 😂", "Venga ya 🙈"],
+    final: {
+      title: "¡HA DICHO QUE SÍ!",
+      emoji: "💍❤️👶",
+      text: "10 años a tu lado y lo mejor todavía está por llegar.<br>Te quiero, Ainara. ❤️",
+    },
   },
 };

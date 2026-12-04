@@ -13,6 +13,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 html { scroll-behavior: auto; }
 body {
   background: var(--bg);
@@ -228,18 +229,30 @@ h2.script { font-size: clamp(40px, 11vw, 64px); color: var(--pink-2); margin-bot
 .modal-card p { font-size: 17px; line-height: 1.6; }
 @keyframes modalin { from { opacity: 0; transform: perspective(700px) rotateX(60deg) scale(.6); } }
 
-/* ---------- Sorpresa ---------- */
-.surprise { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; pointer-events: none; }
+/* ---------- Sorpresa: la propuesta ---------- */
+.surprise {
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center;
+  padding: 16px 16px calc(9vh + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(7, 4, 26, .92) 0%, rgba(7, 4, 26, .55) 45%, transparent 70%);
+}
 .surprise[hidden] { display: none; }
-.surprise-inner { text-align: center; animation: surprisein 1.6s cubic-bezier(.2,1.2,.3,1) both; }
-.surprise-title {
-  font-family: var(--sans); font-weight: 700; font-size: clamp(44px, 14vw, 110px); letter-spacing: .08em;
+.surprise-inner { text-align: center; max-width: 560px; width: 100%; }
+.surprise-inner.anim { animation: surprisein 1.4s cubic-bezier(.2,1.2,.3,1) backwards; }
+.p-pre { font-family: var(--script); font-size: clamp(34px, 10vw, 54px); color: var(--pink-2); text-shadow: 0 0 20px rgba(255,95,162,.6); }
+.p-question {
+  font-family: var(--sans); font-weight: 700; font-size: clamp(30px, 8.5vw, 52px); line-height: 1.15; margin: 6px 0 4px;
   background: linear-gradient(90deg, var(--gold), #fff, var(--pink-2), var(--gold)); background-size: 300% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3s linear infinite;
-  filter: drop-shadow(0 0 30px rgba(255, 210, 122, .6));
+  filter: drop-shadow(0 0 24px rgba(255, 210, 122, .5));
 }
-.surprise-inner p { font-size: clamp(20px, 5.5vw, 30px); margin-top: 14px; text-shadow: 0 2px 20px #000; }
-@keyframes surprisein { from { opacity: 0; transform: scale(.2) rotate(-10deg); filter: blur(20px); } }
+.p-emoji { font-size: clamp(40px, 12vw, 60px); line-height: 1.2; animation: bounce 1.4s ease-in-out infinite; }
+@keyframes bounce { 50% { transform: translateY(-8px) scale(1.08); } }
+.p-final { font-size: clamp(18px, 5vw, 24px); line-height: 1.6; margin-top: 14px; text-shadow: 0 2px 16px #000; }
+.p-actions { display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 10px; min-height: 90px; }
+.btn.big { font-size: 22px; padding: 16px 40px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); animation: glow 1.6s ease-in-out infinite; }
+.btn.ghost { background: rgba(255,255,255,.1); border: 1px solid var(--glass-line); box-shadow: none; font-weight: 500; }
+.btn.ghost.loose { position: fixed; margin: 0; z-index: 80; transition: left .25s ease, top .25s ease, transform .25s ease; white-space: nowrap; }
+@keyframes surprisein { from { opacity: 0; transform: scale(.4) translateY(40px); filter: blur(16px); } }
 @keyframes shine { to { background-position: 300% 0; } }
 
 /* ---------- Corazones que siguen el dedo ---------- */
