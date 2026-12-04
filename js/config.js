@@ -59,38 +59,32 @@ export const CONFIG = {
   // wrong: mensaje en broma si falla
   quiz: [
     {
-      q: "¿Cuál es mi comida favorita?",
-      options: ["Pizza", "Sushi", "Lo que me hagas tú", "Ensalada (jajaja)"],
+      q: "¿Qué parte de tu cuerpo me gusta más?",
+      options: ["Culo 🍑", "Tetas 🍒", "Cara 😇", "Dedos 🖐️"],
       correct: 0,
-      wrong: "¿¿En serio?? Después de todo este tiempo... 😤🍕",
+      wrong: "¿¿Cómo que no?? Con lo que te lo miro... 🍑👀",
     },
     {
-      q: "¿Qué es lo primero que me fijé de ti?",
-      options: ["Tu sonrisa", "Tus ojos", "Tu forma de reír", "Todo a la vez"],
-      correct: 3,
-      wrong: "Error. Era TODO. Pregunta trampa, lo sé 😏",
-    },
-    {
-      q: "¿Quién se enfada antes?",
-      options: ["Yo", "Tú", "Los dos a la vez", "Nadie, somos perfectos"],
-      correct: 1,
-      wrong: "Mmm... yo no diría eso delante de testigos 👀",
-    },
-    {
-      q: "¿Qué haría yo un domingo perfecto?",
-      options: ["Sofá, peli y manta contigo", "Correr una maratón", "Limpiar la casa", "Madrugar"],
+      q: "¿Soy más de playa o de montaña?",
+      options: ["Playa 🏖️", "Montaña ⛰️", "Sofá 🛋️"],
       correct: 0,
-      wrong: "¿¿Madrugar?? ¿Tú me conoces o no? 😴",
+      wrong: "¡Playa! Sol, arena y tú en bikini. No hay más que hablar 🏖️☀️",
+    },
+    {
+      q: "¿Cuál es mi bebida favorita?",
+      options: ["Jäger 🦌", "Cerveza 🍺", "Ron 🥃"],
+      correct: 0,
+      wrong: "¡JÄGER! Me ofendes. El ciervo y yo estamos muy decepcionados 🦌💔",
     },
     {
       q: "¿Cuánto te quiero?",
-      options: ["Mucho", "Muchísimo", "Hasta el infinito", "Más que a la pizza"],
+      options: ["Mucho", "Muchísimo", "Hasta el infinito", "Más que al Jäger"],
       correct: 3,
-      wrong: "Casi... pero no. Es MÁS que a la pizza, que ya es decir 🍕❤️",
+      wrong: "Casi... pero no. Es MÁS que al Jäger, que ya es decir 🦌❤️",
     },
   ],
   quizPerfect: {
-    title: "¡10 de 10! 😱",
+    title: "¡Pleno! 😱",
     text: "Lo has acertado TODO... así que ya sabes lo que toca: nos casamos 💍<br><br><b>Pero antes... hazme papá</b> 👶😂",
   },
   quizNotPerfect: "Has acertado {score} de {total}. Nada de boda hasta que saques un 10 😌 ¡Inténtalo otra vez!",
