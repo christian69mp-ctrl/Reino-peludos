@@ -1,5 +1,9 @@
 # Shorts de los vídeos 4 (Edad Media) y 5 (Antigua Roma)
 
+Montados para retención máxima (tools/shorts_v2.py): empiezan por el remate, terminan enlazando con el principio
+(bucle), sin pausas, subtítulos palabra a palabra, zoom y flash en cada corte, barra de progreso.
+Consejo: no pongas nada en los primeros segundos del título que no esté en el vídeo; y responde a los primeros comentarios.
+
 Cómo subirlos (YouTube Studio → Crear → Subir vídeo): el vídeo es vertical y dura menos de 60 s, así que YouTube lo detecta como Short solo.
 En **Vídeo relacionado** (en la pantalla de detalles) elige el vídeo largo correspondiente: aparecerá un enlace directo encima del título del Short. Es la clave para que los Shorts lleven visitas al vídeo largo.
 Audiencia: no es para niños. Categoría: Educación. Contenido alterado o sintético: No.
@@ -15,7 +19,7 @@ Audiencia: no es para niños. Categoría: Educación. Contenido alterado o sint�
 Así el canal publica algo cada día entre vídeos largos y el martes 8 llega el de Navidad con más público.
 
 ---
-## s04a_vaca.mp4 (31 s)
+## s04a_vaca.mp4 (25 s)
 **Título:** En la Edad Media DORMÍAS con la vaca 🐄 #shorts
 **Descripción:**
 ```
@@ -23,7 +27,7 @@ Así el canal publica algo cada día entre vídeos largos y el martes 8 llega el
 #shorts #edadmedia #historia #curiosidades #jagerstickman
 ```
 
-## s04b_cerdo.mp4 (42 s)
+## s04b_cerdo.mp4 (39 s)
 **Título:** En la Edad Media JUZGARON a un cerdo (y lo vistieron de persona) #shorts
 **Descripción:**
 ```
@@ -31,7 +35,7 @@ Falaise, 1386: un cerdo fue detenido, juzgado y condenado. Y hubo juicios hasta 
 #shorts #edadmedia #historia #datoscuriosos #jagerstickman
 ```
 
-## s05a_esponja.mp4 (39 s)
+## s05a_esponja.mp4 (31 s)
 **Título:** En Roma la esponja del váter ERA DE TODOS 🧽 #shorts
 **Descripción:**
 ```
@@ -39,7 +43,7 @@ Letrinas sin paredes, charla con el vecino… y una esponja en un palo para el s
 #shorts #antiguaroma #historia #curiosidades #jagerstickman
 ```
 
-## s05b_orina.mp4 (34 s)
+## s05b_orina.mp4 (31 s)
 **Título:** Se lavaban los dientes CON PIS (y el emperador lo cobraba) #shorts
 **Descripción:**
 ```
