@@ -8,9 +8,6 @@ export const CONFIG = {
   // Nombre o apodo de ella
   herName: "Ainara",
 
-  // Fecha en la que empezasteis (para el contador). Formato: AAAA-MM-DDTHH:MM
-  startDate: "2022-06-15T21:00",
-
   // Música de fondo (pon el archivo en /media y escribe la ruta, p.ej. "media/cancion.mp3")
   music: null,
 

@@ -581,18 +581,21 @@ const io = new IntersectionObserver((entries) => {
 }, { threshold: 0.25 });
 $$(".reveal-words, .scene-step:not(.intro) .reveal").forEach((el) => io.observe(el));
 
-// contador
-const start = new Date(CONFIG.startDate);
-function updateCounter() {
-  let s = Math.max(0, Math.floor((Date.now() - start) / 1000));
-  const d = Math.floor(s / 86400); s -= d * 86400;
-  const h = Math.floor(s / 3600); s -= h * 3600;
-  const m = Math.floor(s / 60); s -= m * 60;
-  const set = (u, v) => ($(`[data-u="${u}"]`).textContent = v.toLocaleString("es-ES"));
-  set("d", d); set("h", h); set("m", m); set("s", s);
-}
-updateCounter();
-setInterval(updateCounter, 1000);
+// "Más de 10 años": los números cuentan hacia arriba al aparecer
+let counted = false;
+new IntersectionObserver((es) => {
+  if (counted || !es[0].isIntersecting) return;
+  counted = true;
+  $$("#counter [data-to]").forEach((el) => {
+    const to = +el.dataset.to, t0 = performance.now(), dur = 2200;
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = "+" + String(Math.round(to * e)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}, { threshold: 0.4 }).observe($("#together"));
 
 // corazones que siguen al dedo
 let lastTrail = 0;
