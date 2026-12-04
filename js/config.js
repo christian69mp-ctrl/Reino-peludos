@@ -6,7 +6,7 @@
 
 export const CONFIG = {
   // Nombre o apodo de ella
-  herName: "mi amor",
+  herName: "Ainara",
 
   // Fecha en la que empezasteis (para el contador). Formato: AAAA-MM-DDTHH:MM
   startDate: "2022-06-15T21:00",
