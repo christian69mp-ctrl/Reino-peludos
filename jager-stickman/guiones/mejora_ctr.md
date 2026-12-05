@@ -27,3 +27,11 @@ Se pueden cambiar título y miniatura en cualquier momento sin perder visitas: Y
 ## Retención (los primeros 30 s)
 - Los vídeos 6+ ya empiezan con el dato más fuerte; desde el 15 con humor cada 8–10 s (ver guia_humor_retencion.md).
 - Añadir a la descripción y a la pantalla final el siguiente capítulo para encadenar visitas.
+
+## Actualización 5 dic: el vídeo 5 también se queda en 0,4 % (819 impresiones)
+Dos vídeos seguidos < 1 % → no es una miniatura concreta, es el formato (muñeco sonriente + fondo plano parece infantil/meme
+al lado de los canales grandes de historia). Probamos 3 formatos distintos a la vez con «Probar y comparar»:
+- F1 `v5_F1_peligro.png` — escena de peligro congelada (llamarada en la letrina), casi sin texto.
+- F2 `v5_F2_comparacion.png` — HOY vs ROMA en pantalla partida verde/rojo.
+- F3 `v5_F3_primerplano.png` — primerísimo plano de la cara + objeto + flecha roja, fondo oscuro.
+Dejar la prueba ~3-4 días (o ~2.000 impresiones) sin tocar nada. El formato ganador se aplica a todos los vídeos siguientes.
