@@ -450,7 +450,7 @@ class S03b(Scene):
 
     def mid(self, ctx, lt, jp):
         if lt < 8.7:
-            V.cowboy(ctx, 1200, 960, lt, 2.0, -1, "chulo", "presentar", sombrero_mex=True, skin=(0.85, 0.65, 0.45), mustache=True)
+            V.cowboy(ctx, 1200, 980, lt, 1.6, -1, "chulo", "presentar", sombrero_mex=True, skin=(0.85, 0.65, 0.45), mustache=True)
             pop_text(ctx, "VAQUEROS MEXICANOS", 1200, 160, win(lt, 0.3, 0.7), 70, GOLD, 10, -3)
             pop_text(ctx, "LOS ORIGINALES", 1200, 280, win(lt, 2.5, 2.9), 60, WHITE, 8, -3)
         else:
