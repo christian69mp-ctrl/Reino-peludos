@@ -18,3 +18,4 @@ Orden pensado para el mejor resultado: los vídeos de Navidad salen con tiempo, 
 | Mié 13 ene 2027 | 12 · Las 10 modas más peligrosas de la historia | Las 10 modas más PELIGROSAS de la historia (la Nº 1 brillaba en la oscuridad) |
 | Dom 17 ene 2027 | 13 · Antiguo Egipto | Me PAGABAN EN CERVEZA: ¿sobrevivirías un día en el antiguo Egipto? |
 | Jue 21 ene 2027 | 14 · Los 10 inventos más absurdos de la historia | Los 10 inventos más ABSURDOS de la historia (y todos fueron reales) |
+| Lun 25 ene 2027 | 15 · Lejano Oeste | El dentista del Oeste era UN PISTOLERO (¿sobrevivirías un día como vaquero?) |
