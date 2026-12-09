@@ -35,3 +35,9 @@ al lado de los canales grandes de historia). Probamos 3 formatos distintos a la 
 - F2 `v5_F2_comparacion.png` — HOY vs ROMA en pantalla partida verde/rojo.
 - F3 `v5_F3_primerplano.png` — primerísimo plano de la cara + objeto + flecha roja, fondo oscuro.
 Dejar la prueba ~3-4 días (o ~2.000 impresiones) sin tocar nada. El formato ganador se aplica a todos los vídeos siguientes.
+
+## Actualización 9 dic: nuevo estilo con fondo ilustrado por IA
+Fondo detallado (ElevenLabs, gpt-image-2.5-sunburst, ~186 créditos/imagen) + Jager enorme con contorno blanco + 2 líneas de texto.
+Script: `tools/miniatura_ia.py fondo.png salida.png "LÍNEA 1" "LÍNEA 2" [pose] [expr] [lado] [x,y,r círculo]`.
+- v4 `v4_mini_IA.png` (TU CAMA / CON LA VACA) · v5 `v5_mini_IA.png` (LA ESPONJA / ERA DE TODOS)
+- v1 `v1_mini_IA.png` (NO NACIÓ / EL 25) · v6 `v6_mini_IA.png` (NUNCA / EXISTIÓ)
