@@ -1,0 +1,305 @@
+"""Shorts NATIVOS verticales (1080x1920), hechos desde cero (no cortes de los largos).
+
+Fórmula de cada Short:
+- Gancho en el segundo 0: la primera frase ya es el dato más bestia, con imagen potente y sin fundido.
+- Un cambio visual cada 1,5-3 s (corte con zoom de golpe + destello + whoosh) para que no se haga scroll.
+- Subtítulos palabra a palabra con los tiempos reales de ElevenLabs.
+- Pegatinas con los datos clave (cifras, nombres) que saltan cuando se dicen.
+- Pregunta para comentarios con tarjeta propia y aviso de «vídeo completo en el canal».
+- Bucle perfecto: la última frase queda a medias y se completa con la primera.
+  Sin barra de progreso y sin cierre: el final engancha con el principio.
+
+Las escenas usan el mundo de 1920x1080 de los vídeos largos; la cámara vertical
+encuadra una ventana de 607x1080 (zoom 1) y la amplía a pantalla completa.
+
+Uso: python3 tools/shorts_nativos.py n01_gato [--stills]
+"""
+from __future__ import annotations
+
+import importlib
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import wave
+
+import cairo
+import numpy as np
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
+from jager import audio as A  # noqa: E402
+from jager.anim import VideoWriter  # noqa: E402
+from jager.fisica import Animador  # noqa: E402
+from jager.fx import back, ease_out, rounded, text_center, win  # noqa: E402
+from jager.montaje import Scene, shadow  # noqa: E402
+from jager.rig import draw_jager, world_joints  # noqa: E402
+from jager.voz import mouth_track  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+K = H / 1080                     # escala mundo -> pantalla con zoom 1
+YEL = (1.0, 0.86, 0.15)
+RED = (0.92, 0.12, 0.16)
+WHITE = (1, 1, 1)
+INK = (0.06, 0.06, 0.07)
+CAP_Y = 1230                     # subtítulos (por encima de la interfaz de YouTube)
+PUNCH = 0.30
+
+
+# -----------------------------------------------------------------------------
+class Timing:
+    """Tiempos por palabra (ElevenLabs) y utilidades para colocar escenas."""
+
+    def __init__(self, sid):
+        d = json.load(open("guiones/shorts_nativos/_tiempos.json"))[sid]
+        self.words = open(f"guiones/shorts_nativos/{sid}.txt").read().split()
+        self.starts = d["starts"]
+        self.end = d["end"]
+        assert len(self.words) == len(self.starts), sid
+
+    @staticmethod
+    def _norm(w):
+        return re.sub(r"[^\wáéíóúñü]", "", w.lower())
+
+    def at(self, phrase, nth=0):
+        """Inicio de la primera palabra de `phrase` (n-ésima aparición)."""
+        ws = [self._norm(w) for w in phrase.split()]
+        hits = 0
+        for i in range(len(self.words) - len(ws) + 1):
+            if [self._norm(w) for w in self.words[i:i + len(ws)]] == ws:
+                if hits == nth:
+                    return self.starts[i]
+                hits += 1
+        raise KeyError(phrase)
+
+    def word_spans(self):
+        out = []
+        for i, w in enumerate(self.words):
+            a = self.starts[i]
+            nxt = self.starts[i + 1] if i + 1 < len(self.words) else self.end
+            b = min(nxt, a + 0.12 + 0.075 * len(w)) if i + 1 < len(self.words) else self.end
+            out.append((a, max(b, a + 0.1), w))
+        return out
+
+
+def caption_groups(spans, maxw=3):
+    gs, cur = [], []
+    for s in spans:
+        if cur and (len(cur) >= maxw or s[0] - cur[-1][1] > 0.35):
+            gs.append(cur); cur = []
+        cur.append(s)
+        if s[2][-1] in ",.:;…?!":
+            gs.append(cur); cur = []
+    if cur:
+        gs.append(cur)
+    return gs
+
+
+# -----------------------------------------------------------------------------
+def draw_caption(ctx, g, t):
+    size = 96
+    ctx.select_font_face("Inter Display", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    texts = [w[2].upper().strip("¿¡") for w in g]
+    texts = [re.sub(r"[,.:;…]+$", "", s) for s in texts]
+
+    def measure(sz):
+        ctx.set_font_size(sz)
+        ws = [ctx.text_extents(s).x_advance * 1.12 + 18 for s in texts]
+        return ws, sum(ws) + 26 * (len(ws) - 1)
+
+    widths, total = measure(size)
+    if total > W - 140:
+        size = int(size * (W - 140) / total)
+        widths, total = measure(size)
+    x = W / 2 - total / 2
+    k_in = back(win(t, g[0][0], g[0][0] + 0.12))
+    for (a, b, _), s, w in zip(g, texts, widths):
+        cur = a <= t < b + 0.04
+        sc = (1.14 if cur else 1.0) * (0.82 + 0.18 * k_in)
+        ctx.save(); ctx.translate(x + w / 2, CAP_Y); ctx.scale(sc, sc)
+        text_center(ctx, s, 0, 0, size, YEL if cur else WHITE, "Inter Display", outline=17, outline_color=INK)
+        ctx.restore()
+        x += w + 26
+
+
+def sticker(ctx, text, x, y, u, size=110, color=YEL, rot=-4, bg=None):
+    """Pegatina que entra con rebote (u = tiempo desde que aparece)."""
+    k = back(min(1.0, u / 0.22))
+    ctx.save(); ctx.translate(x, y); ctx.rotate(math.radians(rot)); ctx.scale(k, k)
+    if bg is not None:
+        ctx.select_font_face("Inter Display", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
+        w = ctx.text_extents(text).x_advance + 70
+        rounded(ctx, -w / 2, -size * 0.78, w, size * 1.45, 28); ctx.set_source_rgb(*bg); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(8); ctx.stroke()
+        text_center(ctx, text, 0, 0, size, color, "Inter Display")
+    else:
+        text_center(ctx, text, 0, 0, size, color, "Inter Display", outline=20, outline_color=INK)
+    ctx.restore()
+
+
+def comment_card(ctx, lines, u):
+    """Tarjeta de pregunta para comentarios (bocadillo + texto)."""
+    k = back(min(1.0, u / 0.25))
+    ctx.save(); ctx.translate(W / 2, 420); ctx.scale(k, k); ctx.rotate(math.radians(-2))
+    w, h = 900, 120 + 92 * len(lines)
+    rounded(ctx, -w / 2, -h / 2, w, h, 40); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(10); ctx.stroke()
+    ctx.move_to(-120, h / 2 - 4); ctx.line_to(-60, h / 2 + 70); ctx.line_to(-20, h / 2 - 4); ctx.close_path()
+    ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.stroke()
+    ctx.rectangle(-140, h / 2 - 14, 140, 12); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    rounded(ctx, -150, -h / 2 - 38, 300, 76, 38); ctx.set_source_rgb(*RED); ctx.fill_preserve()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+    text_center(ctx, "COMENTA", 0, -h / 2, 46, WHITE, "Inter Display")
+    for i, s in enumerate(lines):
+        text_center(ctx, s, 0, -h / 2 + 105 + i * 92, 72, INK, "Inter Display")
+    ctx.restore()
+
+
+def cta_pill(ctx, u):
+    a = min(1.0, u / 0.2)
+    k = back(min(1.0, u / 0.3))
+    ctx.save(); ctx.translate(W / 2, 1420); ctx.scale(k, k)
+    rounded(ctx, -360, -48, 720, 96, 48); ctx.set_source_rgba(*RED, 0.96 * a); ctx.fill()
+    ctx.move_to(-300, -20); ctx.line_to(-268, 0); ctx.line_to(-300, 20); ctx.close_path()
+    ctx.set_source_rgba(1, 1, 1, a); ctx.fill()
+    text_center(ctx, "VÍDEO COMPLETO EN EL CANAL", 22, 0, 40, WHITE, "Inter Display", alpha=a)
+    ctx.restore()
+
+
+# -----------------------------------------------------------------------------
+class VScene(Scene):
+    """Escena vertical: cam() devuelve (cx, cy, zoom) en coordenadas del mundo."""
+    trans = "punch"
+
+    def cam(self, lt):
+        return 960, 540, 1.0
+
+    def ui(self, ctx, lt, jp):
+        pass
+
+
+def render_v(sc, lt, jp, surf, punch=1.0):
+    ctx = cairo.Context(surf)
+    ctx.set_antialias(cairo.ANTIALIAS_BEST)
+    ctx.set_source_rgb(0.05, 0.05, 0.08); ctx.paint()
+    cx, cy, z = sc.cam(lt)[:3]
+    z *= punch
+    vw, vh = W / (K * z), H / (K * z)                      # ventana visible del mundo
+    cx = min(max(cx, vw / 2), 1920 - vw / 2)
+    cy = min(max(cy, vh / 2), 1080 - vh / 2)
+    ctx.save()
+    ctx.translate(W / 2, H / 2); ctx.scale(K * z, K * z); ctx.translate(-cx, -cy)
+    sc.bg(ctx, lt)
+    sc.mid(ctx, lt, jp)
+    if sc.show_jager:
+        shadow(ctx, world_joints(jp)["hip"][0], jp.ground + 4, 120 * jp.scale / 1.9 / (1 + jp.hip_lift / 150))
+        draw_jager(ctx, jp)
+    sc.front(ctx, lt, jp)
+    sc.fg(ctx, lt)
+    ctx.restore()
+    sc.ui(ctx, lt, jp)
+
+
+def build_audio(voice, events, total, out_wav, music_style):
+    mus = A.music(music_style, total + 1.0)
+    # bucle: la música del final se funde con la del principio
+    n = int(total * A.SR); xf = int(0.6 * A.SR)
+    mus = np.asarray(mus, dtype=np.float64)[: n + xf].copy()
+    if len(mus) >= n + xf:
+        tail = mus[n:n + xf]
+        mus[:xf] = mus[:xf] * np.linspace(0, 1, xf) + tail * np.linspace(1, 0, xf)
+    A.mix(voice, events, out_wav, total, music=mus[:n])
+
+
+def montar(mod, sid, frames=None, out=None):
+    tm = Timing(sid)
+    voice = f"salida/voz_shorts/{sid}.mp3"
+    scenes = mod.escenas(tm)
+    total = tm.end + 0.02
+    scenes[-1].t1 = max(scenes[-1].t1, total)
+    track = mouth_track(voice, FPS)
+    gs = caption_groups(tm.word_spans())
+    overlays = mod.overlays(tm)              # [(t0, t1, fn(ctx, u))]
+    events = [(0.0, A.boom(0.8), 0.7)]
+    for sc in scenes[1:]:
+        events.append((sc.t0 - 0.1, A.whoosh(0.3), 0.55))
+    for sc in scenes:
+        for t, s, g in sc.sfx():
+            events.append((sc.t0 + t, s, g))
+    events += mod.sfx(tm)
+    out = out or f"salida/shorts/{sid}.mp4"
+    os.makedirs("salida/shorts", exist_ok=True)
+    wav = out[:-4] + "_mezcla.wav"
+    if frames is None:
+        build_audio(voice, events, total, wav, mod.MUSIC)
+    vw = VideoWriter(out[:-4] + "_v.mp4", W, H, FPS, audio=None) if frames is None else None
+    anim = Animador()
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    last_i = -1
+    rng = frames or range(int(round(total * FPS)))
+    shots = []
+    for f in rng:
+        t = f / FPS
+        i = next((k for k, s in enumerate(scenes) if s.t0 <= t < s.t1), len(scenes) - 1)
+        sc = scenes[i]; lt = t - sc.t0
+        if i != last_i:
+            anim.cut(); last_i = i
+        target, exact = sc.jager(lt)
+        m = float(track[f]) if f < len(track) else 0.0
+        jp = anim.step(target.copy(mouth_open=m), 1 / FPS, exact)
+        punch = 1.0 + 0.12 * (1 - ease_out(min(1.0, lt / PUNCH))) if i > 0 or f > 0 else 1.0
+        render_v(sc, lt, jp, surf, punch)
+        ctx = cairo.Context(surf)
+        if i > 0 and lt < 0.09:                                   # destello del corte
+            ctx.set_source_rgba(1, 1, 1, 0.5 * (1 - lt / 0.09)); ctx.paint()
+        for (a, b, fn) in overlays:
+            if a <= t < b:
+                fn(ctx, t - a)
+        for g in gs:
+            if g[0][0] - 0.02 <= t < g[-1][1] + 0.08:
+                draw_caption(ctx, g, t); break
+        if vw:
+            c = vw.context(); c.set_source_surface(surf, 0, 0); c.paint(); vw.write()
+        else:
+            shots.append((t, bytes(surf.get_data())))
+    if vw:
+        vw.close()
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out[:-4] + "_v.mp4", "-i", wav, "-map", "0:v", "-map", "1:a",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", "loudnorm=I=-14:TP=-1.0:LRA=11",
+                        "-t", f"{total:.3f}", "-movflags", "+faststart", out], check=True)
+        os.remove(out[:-4] + "_v.mp4"); os.remove(wav)
+        print("ok", out, round(total, 2), "s")
+    return shots
+
+
+def stills(mod, sid, times, out_png):
+    from PIL import Image
+    shots = []
+    for t in times:
+        f0 = int(t * FPS)
+        s = montar(mod, sid, frames=list(range(max(0, f0 - 20), f0 + 1)))
+        shots.append(s[-1][1])
+    th = (270, 480)
+    cols = 6
+    rows = (len(shots) + cols - 1) // cols
+    c = Image.new("RGB", (th[0] * cols, th[1] * rows), "white")
+    for k, b in enumerate(shots):
+        im = Image.frombuffer("RGBA", (W, H), b, "raw", "BGRA", 0, 1).convert("RGB").resize(th)
+        c.paste(im, ((k % cols) * th[0], (k // cols) * th[1]))
+    c.save(out_png)
+    print("stills", out_png)
+
+
+if __name__ == "__main__":
+    sid = sys.argv[1]
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    mod = importlib.import_module("sn_" + sid)
+    if "--stills" in sys.argv:
+        tm = Timing(sid)
+        ts = [float(x) for x in sys.argv[sys.argv.index("--stills") + 1:]] or [i * tm.end / 18 for i in range(18)]
+        stills(mod, sid, ts, f"salida/shorts/_stills_{sid}.png")
+    else:
+        montar(mod, sid)
