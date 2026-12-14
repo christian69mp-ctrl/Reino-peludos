@@ -484,8 +484,8 @@ giftLight.position.set(0, 4, 4);
 gift.add(giftLight);
 const lid = new THREE.Group();
 {
-  const boxMat = new THREE.MeshStandardMaterial({ color: "#d6125e", roughness: 0.35, metalness: 0.1 });
-  const ribMat = new THREE.MeshStandardMaterial({ color: "#ffd27a", roughness: 0.2, metalness: 0.8, emissive: "#7a5200", emissiveIntensity: 0.3 });
+  const boxMat = new THREE.MeshStandardMaterial({ color: "#c8102e", roughness: 0.4, metalness: 0.1 }); // rojo Navidad, como la caja de verdad
+  const ribMat = new THREE.MeshStandardMaterial({ color: "#8e0018", roughness: 0.15, metalness: 0.35, emissive: "#3a0008", emissiveIntensity: 0.4 }); // lazo rojo satinado
   const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 2.6), boxMat);
   body.position.y = 1.1;
   gift.add(body);
