@@ -9,6 +9,7 @@ export const CONFIG = {
   herName: "Ainara",
 
   // Música de fondo (pon el archivo en /media y escribe la ruta, p.ej. "media/cancion.mp3")
+  // Baja de volumen sola cuando suena tu mensaje de voz
   music: null,
 
   // ---------- Capítulos de vuestra historia (túnel de recuerdos 3D) ----------
@@ -102,11 +103,22 @@ export const CONFIG = {
 
   // ---------- Carta final ----------
   letter: [
-    "No sé muy bien cómo empezar esto, así que lo diré sin rodeos:",
-    "eres lo mejor que me ha pasado.",
-    "Gracias por cada risa, cada abrazo y cada día a tu lado.",
-    "Y esto... esto es solo el principio.",
+    "Ainara:",
+    "Diez años. Se dice rápido, pero han sido miles de días contigo y no cambiaría ni uno solo.",
+    "Gracias por aguantar mis tonterías, por reírte de mis chistes malos y por estar siempre, en lo bueno y en lo no tan bueno.",
+    "Contigo he aprendido que el mejor plan no depende del sitio: una playa, una fiesta o una bañera llena de espuma... si estás tú, es perfecto.",
+    "Eres mi compañera, mi mejor amiga y mi casa.",
+    "Y todo lo que está por venir, quiero vivirlo contigo.",
+    "Te quiero. Hoy, mañana y siempre.",
+    "— Tu chico ❤️",
   ],
+
+  // ---------- Tu mensaje de voz ----------
+  // Sube el audio a la carpeta media/ y pon aquí la ruta, p.ej. "media/audio-te-quiero.m4a"
+  voice: {
+    src: null,
+    after: "Te quiero, Ainara ❤️",
+  },
 
   // ---------- La propuesta (sorpresa definitiva) ----------
   proposal: {

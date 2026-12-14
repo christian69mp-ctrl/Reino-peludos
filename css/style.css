@@ -207,7 +207,8 @@ h2.script { font-size: clamp(40px, 11vw, 64px); color: var(--pink-2); margin-bot
 @keyframes glow { 50% { box-shadow: 0 0 50px var(--pink), 0 0 90px var(--gold); transform: scale(1.06); } }
 
 /* ---------- Carta ---------- */
-.letter { text-align: left; font-family: var(--script); font-size: clamp(28px, 7.5vw, 40px); line-height: 1.4; }
+.letter { text-align: left; font-family: var(--script); font-size: clamp(26px, 7vw, 36px); line-height: 1.35; }
+.letter p.sign { text-align: right; margin-top: 14px; color: var(--pink-2); }
 .letter p { margin-bottom: 8px; }
 
 /* ---------- Final ---------- */
@@ -371,3 +372,23 @@ body.zoomed #story { opacity: 0; }
 .t-meter { position: relative; height: 26px; border-radius: 13px; margin: 8px 0 6px; background: rgba(0,0,0,.45); border: 2px solid #6b4a24; overflow: hidden; }
 .t-zone { position: absolute; top: 0; bottom: 0; background: linear-gradient(180deg, #ffe9a8, #e0a63c); box-shadow: 0 0 16px rgba(255, 210, 100, .8); }
 .t-needle { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 8px #fff; }
+
+/* ---------- Mensaje de voz ---------- */
+.voice h2.script { margin-bottom: 2px; }
+.vnote {
+  display: flex; align-items: center; gap: 12px; margin: 18px auto 6px; max-width: 360px; padding: 10px 14px 10px 10px;
+  border-radius: 30px; background: linear-gradient(135deg, rgba(255, 95, 162, .25), rgba(138, 92, 255, .25)); border: 1px solid var(--glass-line);
+}
+.vnote.playing { box-shadow: 0 0 30px rgba(255, 95, 162, .45); }
+.v-play {
+  flex: none; width: 50px; height: 50px; border-radius: 50%; border: 0; cursor: pointer; color: #fff; font-size: 18px;
+  background: linear-gradient(135deg, var(--pink), var(--violet)); box-shadow: 0 6px 20px rgba(255, 95, 162, .5);
+  animation: glow 1.8s ease-in-out infinite;
+}
+.vnote.playing .v-play { animation: none; }
+.v-wave { flex: 1; height: 34px; display: flex; align-items: center; gap: 2px; }
+.v-wave i { flex: 1; min-height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .35); transition: transform .08s linear, background .2s; transform-origin: center; }
+.v-wave i.on { background: var(--pink-2); box-shadow: 0 0 6px var(--pink); }
+.v-time { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 36px; text-align: right; }
+.v-after { min-height: 28px; margin-top: 10px; font-family: var(--script); font-size: clamp(26px, 7vw, 34px); color: var(--pink-2); opacity: 0; transform: scale(.6); transition: opacity .8s, transform .8s cubic-bezier(.2,1.4,.4,1); }
+.v-after.in { opacity: 1; transform: none; }

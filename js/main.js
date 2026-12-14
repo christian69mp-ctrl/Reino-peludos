@@ -554,6 +554,7 @@ kf([18, 5, G.z + 8], [G.x, G.y, G.z]); // juego
 kf([14, -4, G.z - 16], [G.x, G.y, G.z]); // test
 kf([-6, 1.5, G.z - 34], [ORB.x, ORB.y - 1.2, ORB.z]); // búsqueda del tesoro
 kf([0, 4, G.z - 34], [0, 0, GIFT.z]); // carta
+kf([0, 3.5, GIFT.z + 24], [0, 0.5, GIFT.z]); // mensaje de voz
 kf([0, 2.2, GIFT.z + 10], [0, -0.6, GIFT.z]); // final
 
 const posCurve = new THREE.CatmullRomCurve3(K.map((k) => k.pos), false, "centripetal");
@@ -658,6 +659,7 @@ function updateZoom(dt, t) {
 //  Bucle de animación
 // ============================================================
 let kNow = 0, kTarget = 0, intro = 1, introStart = 0, started = false;
+let voiceLevel = 0, voiceTarget = () => 0;
 let giftOpen = 0, giftOpening = false, ringVis = 1, ringTarget = 1;
 const clock = new THREE.Clock();
 const tmpLook = new THREE.Vector3();
@@ -696,7 +698,10 @@ function frame() {
 
   scene.traverse((o) => { if (o.isPoints && o !== heart) o.material.uniforms.uTime.value = t; });
 
+  voiceLevel += (voiceTarget() - voiceLevel) * 0.35;
   floaters.forEach((m) => {
+    if (!m.userData.s0) m.userData.s0 = m.scale.x;
+    m.scale.setScalar(m.userData.s0 * (1 + voiceLevel * 0.9));
     m.rotation.y += m.userData.spin * dt;
     m.position.y = m.userData.y + Math.sin(t + m.userData.bob) * 0.4;
   });
@@ -758,7 +763,7 @@ function frame() {
   ring.rotation.y = t * 1.2;
   ring.rotation.z = Math.sin(t * 0.8) * 0.15;
   ring.getObjectByName("gemGlow").material.opacity = 0.5 + 0.5 * Math.abs(Math.sin(t * 3));
-  giftLight.intensity = 25 + go * 120 + (giftOpening ? 0 : Math.sin(t * 3) * 6);
+  giftLight.intensity = 25 + go * 120 + (giftOpening ? 0 : Math.sin(t * 3) * 6) + voiceLevel * 160;
   sparkles.rotation.y = t * 0.2;
 
   progressBar.style.width = `${(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 100}%`;
@@ -773,6 +778,7 @@ requestAnimationFrame(frame);
 // ============================================================
 const music = $("#music");
 const musicBtn = $("#music-btn");
+music.volume = 0.55;
 if (CONFIG.music) {
   music.src = CONFIG.music;
   musicBtn.hidden = false;
@@ -814,7 +820,7 @@ $$(".reveal-words").forEach((el) => {
 });
 
 // carta final
-$("#letter").innerHTML = CONFIG.letter.map((l, i) => `<p class="reveal" style="transition-delay:${0.3 + i * 0.9}s">${l}</p>`).join("");
+$("#letter").innerHTML = CONFIG.letter.map((l, i) => `<p class="reveal${i === CONFIG.letter.length - 1 ? " sign" : ""}" style="transition-delay:.15s">${l}</p>`).join("");
 
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
@@ -989,6 +995,90 @@ refreshChecklist();
     }
   }
   render();
+})();
+
+// ============================================================
+//  Mensaje de voz 🎙️
+// ============================================================
+(function voiceNote() {
+  const V = CONFIG.voice, audio = $("#voice"), wave = $("#v-wave"), btn = $("#v-play");
+  const BARS = 34;
+  const shape = Array.from({ length: BARS }, (_, i) => 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)));
+  wave.innerHTML = shape.map((h) => `<i style="height:${Math.round(h * 100)}%"></i>`).join("");
+  const bars = $$("i", wave);
+  const fmt = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+  if (!V.src) {
+    $("#v-time").textContent = "--:--";
+    btn.onclick = () => showModal("🎙️", "Aquí irá tu mensaje de voz.<br><small>(Falta subir el audio)</small>");
+    return;
+  }
+  audio.src = V.src;
+  audio.onloadedmetadata = () => ($("#v-time").textContent = fmt(audio.duration));
+  let analyser = null, data = null;
+  function setupAnalyser() {
+    if (analyser) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const srcNode = ctx.createMediaElementSource(audio);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      data = new Uint8Array(analyser.frequencyBinCount);
+      srcNode.connect(analyser);
+      analyser.connect(ctx.destination);
+      if (ctx.state === "suspended") ctx.resume();
+    } catch { analyser = null; }
+  }
+  // volumen de la música: baja mientras hablas
+  let musicVol = 0.55;
+  const fadeMusic = (to) => {
+    const from = music.volume, t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / 700);
+      music.volume = from + (to - from) * k;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  let level = 0;
+  voiceTarget = () => (audio.paused ? 0 : level);
+  function tick() {
+    if (audio.paused) return;
+    const p = audio.currentTime / (audio.duration || 1);
+    if (analyser) {
+      analyser.getByteTimeDomainData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+      level = Math.min(1, Math.sqrt(sum / data.length) * 4);
+    } else level = 0.35 + Math.sin(performance.now() / 120) * 0.25;
+    bars.forEach((b, i) => {
+      b.classList.toggle("on", i / BARS <= p);
+      b.style.transform = `scaleY(${1 + (i / BARS <= p + 0.06 && i / BARS >= p - 0.06 ? level * 1.4 : 0)})`;
+    });
+    $("#v-time").textContent = fmt(audio.currentTime);
+    requestAnimationFrame(tick);
+  }
+  btn.onclick = () => {
+    setupAnalyser();
+    if (audio.paused) audio.play(); else audio.pause();
+  };
+  audio.onplay = () => {
+    btn.textContent = "❚❚";
+    $("#vnote").classList.add("playing");
+    if (!music.paused) fadeMusic(0.12);
+    requestAnimationFrame(tick);
+  };
+  audio.onpause = () => {
+    btn.textContent = "▶";
+    $("#vnote").classList.remove("playing");
+    bars.forEach((b) => (b.style.transform = ""));
+    if (!music.paused) fadeMusic(musicVol);
+  };
+  audio.onended = () => {
+    burst(true);
+    if (navigator.vibrate) navigator.vibrate([40, 60, 40, 60, 200]);
+    $("#v-after").innerHTML = V.after || "";
+    $("#v-after").classList.add("in");
+  };
 })();
 
 // ============================================================
