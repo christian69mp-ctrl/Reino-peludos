@@ -119,7 +119,15 @@ export const CONFIG = {
         no: "No",
       },
       {
-        pre: "Y ya que estamos...",
+        pre: "¡Lo sabía! 😏",
+        question: "Pero frena, frena...",
+        emoji: "🛑",
+        text: "Esto era solo para saber tu respuesta 🤭<br>El anillo de verdad... ya llegará.<br><b>O no. No te emociones</b> 😂",
+        yes: "¿¿Cómo que «o no»?? 😤",
+        confetti: false,
+      },
+      {
+        pre: "Vale, vale... una más",
         question: "¿Formamos una familia?",
         emoji: "👶",
         yes: "¡Sí! 👶",
@@ -129,9 +137,35 @@ export const CONFIG = {
     // Mensajes del botón "No" cuando intenta pulsarlo (se escapa)
     noMessages: ["¿Segura? 🤨", "Piénsalo bien...", "¡Ese botón no funciona! 😏", "Error 404 💔", "Que no, que no 😂", "Venga ya 🙈"],
     final: {
-      title: "¡HA DICHO QUE SÍ!",
+      title: "Ahora en serio...",
       emoji: "💍❤️👶",
-      text: "10 años a tu lado y lo mejor todavía está por llegar.<br>Te quiero, Ainara. ❤️",
+      text: "Claro que quiero. Quiero casarme contigo, formar una familia y seguir 10, 20 y 50 años más a tu lado.<br><br>El anillo llegará, te lo prometo. Pero la respuesta ya la tengo, y era la que quería oír.<br><br><b>Te quiero, Ainara.</b> ❤️",
     },
+  },
+
+  // ---------- Búsqueda del tesoro (regalos físicos escondidos) ----------
+  // Cada pista lleva a un regalo. Junto a cada regalo puedes dejar una notita con una palabra clave:
+  //   code: "palabra"  -> tendrá que escribirla para desbloquear la siguiente pista (más misterioso)
+  //   code: null       -> le sale un botón "¡Lo encontré!"
+  hunt: {
+    intro: "He escondido algo para ti en casa. Sigue las pistas... si te atreves 🕵️‍♀️",
+    clues: [
+      {
+        clue: "PISTA DE PRUEBA 1: Donde duermen tus sueños y descansan tus pies, busca debajo y lo verás después 👀",
+        code: null,
+        found: "¡Bien! Has encontrado el primer regalo 👗",
+      },
+      {
+        clue: "PISTA DE PRUEBA 2: Me miras cada mañana y nunca te digo nada, aunque sé que eres la más guapa 🪞",
+        code: null,
+        found: "¡Segundo regalo encontrado! Huele que alimenta... 💐",
+      },
+      {
+        clue: "PISTA DE PRUEBA 3: Donde el frío guarda lo que más te gusta beber... 🦌",
+        code: null,
+        found: "¡Lo tienes todo! 🎉",
+      },
+    ],
+    end: "Misión cumplida, detective 🕵️‍♀️❤️ Pero esto no acaba aquí... sigue bajando.",
   },
 };

@@ -236,7 +236,7 @@ h2.script { font-size: clamp(40px, 11vw, 64px); color: var(--pink-2); margin-bot
 .surprise {
   position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center;
   padding: 16px 16px calc(9vh + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, rgba(7, 4, 26, .92) 0%, rgba(7, 4, 26, .55) 45%, transparent 70%);
+  background: linear-gradient(to top, rgba(7, 4, 26, .95) 0%, rgba(7, 4, 26, .8) 55%, rgba(7, 4, 26, .2) 78%, transparent 88%);
 }
 .surprise[hidden] { display: none; }
 .surprise-inner { text-align: center; max-width: 560px; width: 100%; }
@@ -269,3 +269,33 @@ h2.script { font-size: clamp(40px, 11vw, 64px); color: var(--pink-2); margin-bot
 .tap-hint { margin-top: 22px; font-size: 14px; letter-spacing: .12em; color: var(--gold); text-shadow: 0 0 12px rgba(255, 210, 122, .7); animation: pulse 2s ease-in-out infinite; }
 #story { transition: opacity .5s ease; }
 body.zoomed #story { opacity: 0; }
+
+/* ---------- Búsqueda del tesoro ---------- */
+.mystery { border-color: rgba(255, 210, 122, .35); box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(138, 92, 255, .25), inset 0 1px 0 rgba(255,255,255,.08); }
+.mystery h2.script { color: var(--gold); text-shadow: 0 0 20px rgba(255, 210, 122, .5); }
+.hunt-dots { display: flex; justify-content: center; gap: 14px; margin: 10px 0 14px; font-size: 22px; }
+.hunt-dots span { opacity: .45; transition: transform .4s, opacity .4s; }
+.hunt-dots span.ok { opacity: 1; }
+.hunt-dots span.cur { opacity: 1; animation: bounce 1.4s ease-in-out infinite; filter: drop-shadow(0 0 8px var(--gold)); }
+.hunt-label { font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--pink-2); margin-bottom: 8px; }
+.hunt-paper {
+  position: relative; text-align: left; padding: 18px 18px 20px; border-radius: 6px; margin-bottom: 12px;
+  background: linear-gradient(135deg, #f6e7c8, #e9d3a6); color: #3b2a14;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 0 40px rgba(120, 80, 20, .25);
+  transform: rotate(-1deg); animation: paperin .9s cubic-bezier(.2,1.2,.3,1);
+}
+.hunt-paper::before { content: "📜"; position: absolute; top: -14px; right: 12px; font-size: 24px; }
+@keyframes paperin { from { opacity: 0; transform: perspective(600px) rotateX(70deg) rotate(-1deg); } }
+.hunt-clue { font-family: "Courier New", monospace; font-size: 16px; line-height: 1.55; min-height: 3em; white-space: pre-line; }
+.hunt-clue.typing::after { content: "▍"; animation: blink 1s steps(1) infinite; }
+.hunt-clue.done { font-family: var(--sans); color: var(--ink); text-align: center; font-size: 17px; }
+.hunt-form { display: flex; gap: 8px; margin-top: 4px; }
+.hunt-form input {
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 14px; margin-top: 16px;
+  border: 1px solid var(--glass-line); background: rgba(255,255,255,.08); color: var(--ink); outline: none;
+}
+.hunt-form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 210, 122, .2); }
+.hunt-form input.bad { animation: shake .4s; border-color: #ff4f6d; }
+.hunt-msg { min-height: 22px; margin-top: 10px; color: var(--pink-2); font-size: 15px; }
+#hunt.unlock { animation: unlock .6s ease; }
+@keyframes unlock { 40% { transform: scale(1.04); filter: brightness(1.6) drop-shadow(0 0 20px var(--gold)); } }

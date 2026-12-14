@@ -440,6 +440,41 @@ scene.add(galaxy);
   galaxy.add(core);
 }
 
+// ---------- Orbe misterioso (búsqueda del tesoro) ----------
+const ORB = new THREE.Vector3(-15, 0.5, G.z - 46);
+const orb = new THREE.Group();
+orb.position.copy(ORB);
+scene.add(orb);
+{
+  const gold = new THREE.MeshStandardMaterial({ color: "#ffd27a", metalness: 0.8, roughness: 0.25, emissive: "#6b4400", emissiveIntensity: 0.5 });
+  const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2, 1), new THREE.MeshBasicMaterial({ color: "#ffd27a", wireframe: true, transparent: true, opacity: 0.55 }));
+  shell.name = "shell";
+  orb.add(shell);
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.9, 32, 32), new THREE.MeshStandardMaterial({ color: "#8a5cff", emissive: "#8a5cff", emissiveIntensity: 1.4 }));
+  core.name = "core";
+  orb.add(core);
+  for (let i = 0; i < 3; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(3 + i * 0.55, 0.04, 8, 96), gold);
+    ring.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+    ring.userData.spin = new THREE.Vector3(0.3 + i * 0.15, 0.2 - i * 0.1, 0.1);
+    ring.name = "ring" + i;
+    orb.add(ring);
+  }
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: DOT, color: "#b69cff", transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.scale.setScalar(7);
+  orb.add(glow);
+  const light = new THREE.PointLight("#b69cff", 20, 25);
+  orb.add(light);
+  const pos = [], col = [];
+  for (let i = 0; i < 800; i++) {
+    const a = Math.random() * Math.PI * 2, r = 4 + Math.random() * 6;
+    pos.push(Math.cos(a) * r, (Math.random() - 0.5) * 8, Math.sin(a) * r);
+    const c = Math.random() < 0.5 ? new THREE.Color("#ffd27a") : new THREE.Color("#b69cff");
+    col.push(c.r, c.g, c.b);
+  }
+  orb.add(makePoints(pos, col, { size: 1.0 }));
+}
+
 // ---------- Caja regalo ----------
 const gift = new THREE.Group();
 gift.position.copy(GIFT);
@@ -517,6 +552,7 @@ kf([0, 0.5, lastZ - 18], [0, 0, lastZ - 45]); // contador
 kf([0, 14, G.z + 26], [G.x, G.y, G.z]); // galaxia
 kf([18, 5, G.z + 8], [G.x, G.y, G.z]); // juego
 kf([14, -4, G.z - 16], [G.x, G.y, G.z]); // test
+kf([-6, 1.5, G.z - 34], [ORB.x, ORB.y - 1.2, ORB.z]); // búsqueda del tesoro
 kf([0, 4, G.z - 34], [0, 0, GIFT.z]); // carta
 kf([0, 2.2, GIFT.z + 10], [0, -0.6, GIFT.z]); // final
 
@@ -696,6 +732,17 @@ function frame() {
   });
   updateZoom(dt, t);
 
+  // orbe misterioso
+  orb.getObjectByName("shell").rotation.y = t * 0.3;
+  orb.getObjectByName("shell").rotation.x = t * 0.17;
+  orb.getObjectByName("core").scale.setScalar(1 + Math.sin(t * 2.5) * 0.08);
+  for (let i = 0; i < 3; i++) {
+    const r = orb.getObjectByName("ring" + i);
+    r.rotation.x += r.userData.spin.x * dt;
+    r.rotation.y += r.userData.spin.y * dt;
+  }
+  orb.position.y = ORB.y + Math.sin(t * 0.9) * 0.3;
+
   // regalo
   gift.rotation.y = giftOpening ? gift.rotation.y * 0.95 : Math.sin(t * 0.6) * 0.3;
   gift.position.y = GIFT.y + Math.sin(t * 1.3) * 0.12;
@@ -839,7 +886,7 @@ $("#modal-close").onclick = () => ($("#modal").hidden = true);
 //  Progreso para desbloquear la sorpresa
 // ============================================================
 const done = store.get();
-if (params.has("todo")) { done.memory = done.quiz = true; }
+if (params.has("todo")) { done.memory = done.quiz = done.hunt = true; }
 function complete(what) {
   done[what] = true;
   store.set(what, true);
@@ -847,7 +894,7 @@ function complete(what) {
 }
 function refreshChecklist() {
   $$("#checklist li").forEach((li) => li.classList.toggle("ok", !!done[li.dataset.c]));
-  const ready = done.memory && done.quiz;
+  const ready = done.memory && done.quiz && done.hunt;
   const b = $("#open-gift");
   b.disabled = !ready;
   b.textContent = ready ? "🎁 Abrir regalo" : "🔒 Abrir regalo";
@@ -944,6 +991,81 @@ refreshChecklist();
 })();
 
 // ============================================================
+//  Búsqueda del tesoro
+// ============================================================
+(function hunt() {
+  const H = CONFIG.hunt, box = $("#hunt");
+  const norm = (v) => (v || "").toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let i = Math.min(store.get().huntStep || 0, H.clues.length);
+
+  function dots() {
+    return `<div class="hunt-dots">${H.clues.map((_, j) => `<span class="${j < i ? "ok" : j === i ? "cur" : ""}">${j < i ? "🔓" : "🔒"}</span>`).join("")}</div>`;
+  }
+  function type(el, html, speed = 28) {
+    const text = html;
+    let n = 0;
+    el.textContent = "";
+    el.classList.add("typing");
+    const tick = () => {
+      n++;
+      el.textContent = text.slice(0, n);
+      if (n < text.length) setTimeout(tick, speed);
+      else el.classList.remove("typing");
+    };
+    tick();
+  }
+  function render() {
+    if (i >= H.clues.length) {
+      box.innerHTML = `${dots()}<p class="hunt-clue done">${H.end}</p>`;
+      complete("hunt");
+      return;
+    }
+    const c = H.clues[i];
+    box.innerHTML = `${dots()}
+      <p class="hunt-label">Pista ${i + 1} de ${H.clues.length}</p>
+      <div class="hunt-paper"><p class="hunt-clue" id="hunt-clue"></p></div>
+      ${c.code
+        ? `<div class="hunt-form"><input id="hunt-code" type="text" autocomplete="off" autocapitalize="off" placeholder="Palabra secreta..."><button class="btn" id="hunt-go">Abrir 🔓</button></div>`
+        : `<button class="btn" id="hunt-go">¡Lo encontré! 🎁</button>`}
+      <p class="hunt-msg" id="hunt-msg"></p>`;
+    const clueEl = $("#hunt-clue");
+    if (i === 0 && !box.dataset.introShown) {
+      box.dataset.introShown = "1";
+      clueEl.textContent = H.intro;
+      // la primera pista se escribe cuando ella llega a esta parte
+      const io2 = new IntersectionObserver((es) => {
+        if (!es[0].isIntersecting) return;
+        io2.disconnect();
+        setTimeout(() => type(clueEl, c.clue), 3000);
+      }, { threshold: 0.6 });
+      io2.observe(box);
+    } else type(clueEl, c.clue);
+  }
+  box.addEventListener("click", (e) => {
+    if (e.target.id !== "hunt-go") return;
+    const c = H.clues[i];
+    if (c.code) {
+      const inp = $("#hunt-code");
+      if (norm(inp.value) !== norm(c.code)) {
+        inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad");
+        const fails = ["Mmm... no 🤨 Sigue buscando 🔍", "Frío, frío... 🥶", "Esa no es. ¿Has mirado bien? 👀", "Casi... (mentira) 😂"];
+        $("#hunt-msg").textContent = fails[Math.floor(Math.random() * fails.length)];
+        return;
+      }
+    }
+    box.classList.add("unlock");
+    burst();
+    if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+    showModal("🔓", c.found);
+    i++;
+    store.set("huntStep", i);
+    setTimeout(() => { box.classList.remove("unlock"); render(); }, 600);
+  });
+  box.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "hunt-code") $("#hunt-go").click(); });
+  render();
+})();
+
+// ============================================================
 //  La sorpresa definitiva
 // ============================================================
 $("#open-gift").addEventListener("click", () => {
@@ -973,6 +1095,8 @@ function startProposal() {
     $("#p-pre").innerHTML = st.pre || "";
     $("#p-question").innerHTML = st.question;
     $("#p-emoji").textContent = st.emoji || "";
+    $("#p-final").innerHTML = st.text || "";
+    $("#p-final").hidden = !st.text;
     yes.textContent = st.yes;
     if (st.no) { no.textContent = st.no; no.hidden = false; } else no.hidden = true;
     resetNo();
@@ -1008,7 +1132,7 @@ function startProposal() {
   no.onclick = (e) => e.preventDefault();
 
   yes.onclick = () => {
-    burst(true);
+    if (P.steps[stage].confetti !== false) burst(true);
     stage++;
     if (stage < P.steps.length) {
       setTimeout(() => show(P.steps[stage]), 900);
