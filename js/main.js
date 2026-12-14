@@ -213,9 +213,9 @@ const floaters = [];
   }
 }
 
-// ---------- Polaroids (fotos en 3D) ----------
-const fontReady = document.fonts ? document.fonts.load("40px 'Great Vibes'").catch(() => {}) : Promise.resolve();
+// ---------- Fotos: tarjetas holográficas que se forman con partículas ----------
 const emojis = ["💑", "🌅", "✈️", "🏖️", "🌙", "🎡", "🍷", "🐾", "🌸", "🎶"];
+const FOCUS = 0.3; // 0 = encuadra arriba, 0.5 = centro (0.3 deja ver bien las caras)
 function loadImg(src) {
   return new Promise((res) => {
     if (!src) return res(null);
@@ -225,63 +225,184 @@ function loadImg(src) {
     im.src = src;
   });
 }
-async function polaroidTexture(src, caption, i) {
-  await fontReady;
-  const W = 512, H = 620, P = 30, S = W - P * 2;
+function placeholderCanvas(i) {
   const c = document.createElement("canvas");
-  c.width = W; c.height = H;
+  c.width = 384; c.height = 512;
   const g = c.getContext("2d");
-  g.fillStyle = "#fffaf4";
-  g.fillRect(0, 0, W, H);
-  const im = await loadImg(src);
-  if (im) {
-    const r = Math.max(S / im.width, S / im.height);
-    const w = im.width * r, h = im.height * r;
-    g.save();
-    g.beginPath(); g.rect(P, P, S, S); g.clip();
-    g.drawImage(im, P + (S - w) / 2, P + (S - h) * 0.3, w, h); // 0.3: encuadra más arriba (caras)
-    g.restore();
-  } else {
-    const hue = (i * 47) % 360;
-    const grd = g.createLinearGradient(P, P, P + S, P + S);
-    grd.addColorStop(0, `hsl(${hue},70%,62%)`);
-    grd.addColorStop(1, `hsl(${(hue + 60) % 360},70%,40%)`);
-    g.fillStyle = grd;
-    g.fillRect(P, P, S, S);
-    g.font = "150px serif"; g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText(emojis[i % emojis.length], W / 2, P + S / 2 - 20);
-    g.fillStyle = "rgba(255,255,255,.85)";
-    g.font = "bold 26px Quicksand, sans-serif";
-    g.fillText("Aquí irá una foto", W / 2, P + S - 50);
-  }
-  if (caption) {
-    g.fillStyle = "#b0185a";
-    g.font = "46px 'Great Vibes', cursive";
-    g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillText(caption, W / 2, P + S + (H - P - S) / 2);
-  }
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
+  const hue = (i * 47) % 360;
+  const grd = g.createLinearGradient(0, 0, 384, 512);
+  grd.addColorStop(0, `hsl(${hue},70%,62%)`);
+  grd.addColorStop(1, `hsl(${(hue + 60) % 360},70%,40%)`);
+  g.fillStyle = grd; g.fillRect(0, 0, 384, 512);
+  g.font = "150px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(emojis[i % emojis.length], 192, 256);
+  return c;
 }
-const polaroidGeo = new THREE.PlaneGeometry(3.3, 4);
-function makePolaroid(src, caption, i) {
-  const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true });
-  const mesh = new THREE.Mesh(polaroidGeo, mat);
-  // brillo detrás
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(5, 5.8), new THREE.MeshBasicMaterial({ map: DOT, color: "#ff5fa2", transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-  glow.position.z = -0.05;
+
+const CARD_W = 3, CARD_H = 4;
+const cardGeo = new THREE.PlaneGeometry(CARD_W, CARD_H, 24, 32);
+const CARD_VS = `
+  uniform float uTime, uReveal;
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    vec3 p = position;
+    float w = 1.0 - uReveal;
+    p.z += (sin(p.y * 2.4 + uTime * 3.0) * 0.28 + sin(p.x * 3.0 + uTime * 2.2) * 0.16) * w;
+    p.z += sin(p.y * 1.3 + p.x * 0.6 + uTime * 1.2) * 0.05;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+  }`;
+const CARD_FS = `
+  uniform sampler2D uTex;
+  uniform float uTime, uReveal, uImgAspect, uCardAspect, uSeed, uOpacity, uFocus;
+  varying vec2 vUv;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+  }
+  float sdRound(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
+  void main() {
+    vec2 p = (vUv - 0.5) * vec2(uCardAspect, 1.0);
+    vec2 half_ = vec2(uCardAspect * 0.5, 0.5);
+    float d = sdRound(p, half_ - 0.004, 0.07);
+    float din = sdRound(p, half_ - 0.035, 0.05);
+    if (d > 0.0) discard;
+
+    // disolución mágica
+    float n = noise(vUv * 7.0 + uSeed) * 0.7 + noise(vUv * 24.0 + uSeed) * 0.3;
+    float edge = uReveal * 1.25 - n;
+    if (edge < 0.0) discard;
+
+    // foto con recorte tipo "cover"
+    vec2 uv = vUv;
+    float r = uImgAspect / uCardAspect;
+    if (r > 1.0) uv.x = (uv.x - 0.5) / r + 0.5;
+    else uv.y = 1.0 - (1.0 - uv.y) * r - (1.0 - r) * uFocus;
+    vec3 col = texture2D(uTex, uv).rgb;
+
+    // borde neón animado (rosa, dorado, violeta)
+    float ang = atan(p.y, p.x) / 6.2832 + uTime * 0.12;
+    vec3 c1 = vec3(1.0, 0.37, 0.64), c2 = vec3(1.0, 0.82, 0.48), c3 = vec3(0.54, 0.36, 1.0);
+    float k = fract(ang) * 3.0;
+    vec3 neon = k < 1.0 ? mix(c1, c2, k) : k < 2.0 ? mix(c2, c3, k - 1.0) : mix(c3, c1, k - 2.0);
+    if (din > 0.0) col = neon * 1.25;
+    else col += neon * smoothstep(-0.04, 0.0, din) * 0.3;
+
+    // brillo holográfico que barre la foto
+    float sweep = fract(uTime * 0.12 + uSeed * 0.13) * 4.0 - 2.0;
+    float band = smoothstep(0.18, 0.0, abs(p.x * 0.8 + p.y - sweep));
+    col += band * 0.2 * vec3(1.0, 0.9, 1.0);
+    col += 0.06 * sin(vec3(0.0, 2.0, 4.0) + (p.x + p.y) * 6.0 + uTime) * band;
+
+    // borde encendido mientras aparece
+    float burn = smoothstep(0.09, 0.0, edge) * (1.0 - step(0.999, uReveal));
+    col += mix(vec3(1.0, 0.4, 0.75), vec3(1.0, 0.85, 0.5), n) * burn * 2.2;
+
+    float aa = 1.0 - smoothstep(-0.006, 0.0, d);
+    gl_FragColor = vec4(col, aa * uOpacity);
+  }`;
+
+const POINTS_VS = `
+  attribute vec3 aStart, aTarget;
+  attribute float aDelay;
+  uniform float uProgress, uTime, uPx;
+  varying vec3 vColor;
+  varying float vT;
+  void main() {
+    vColor = color;
+    float t = clamp((uProgress - aDelay * 0.45) / 0.55, 0.0, 1.0);
+    t = 1.0 - pow(1.0 - t, 3.0);
+    vT = t;
+    vec3 s = aStart;
+    float ang = (1.0 - t) * 4.0;
+    s.xz = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * s.xz;
+    vec3 p = mix(s, aTarget, t);
+    p += (1.0 - t) * vec3(sin(uTime * 2.0 + aDelay * 40.0), cos(uTime * 1.7 + aDelay * 30.0), 0.0) * 0.3;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_Position = projectionMatrix * mv;
+    gl_PointSize = uPx * (1.0 + (1.0 - t) * 1.8) / -mv.z;
+  }`;
+const POINTS_FS = `
+  uniform float uFade;
+  varying vec3 vColor;
+  varying float vT;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    if (d > 0.5) discard;
+    vec3 c = mix(vColor + vec3(0.35, 0.15, 0.3), vColor, vT);
+    gl_FragColor = vec4(c, (1.0 - smoothstep(0.3, 0.5, d)) * uFade);
+  }`;
+const assemblers = [];
+
+function buildAssembler(source, card) {
+  const GX = isMobile ? 54 : 72, GY = Math.round(GX * CARD_H / CARD_W);
+  const c = document.createElement("canvas");
+  c.width = GX; c.height = GY;
+  const g = c.getContext("2d");
+  const sw = source.width, sh = source.height;
+  const sc = Math.max(GX / sw, GY / sh);
+  g.drawImage(source, (GX - sw * sc) / 2, (GY - sh * sc) * FOCUS, sw * sc, sh * sc);
+  const px = g.getImageData(0, 0, GX, GY).data;
+  const n = GX * GY;
+  const tgt = new Float32Array(n * 3), st = new Float32Array(n * 3), col = new Float32Array(n * 3), del = new Float32Array(n);
+  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
+    const i = y * GX + x, j = (y * GX + x) * 4;
+    tgt.set([(x / (GX - 1) - 0.5) * CARD_W, (0.5 - y / (GY - 1)) * CARD_H, 0.02], i * 3);
+    const a = Math.random() * Math.PI * 2, r = 3 + Math.random() * 7;
+    st.set([Math.cos(a) * r, (Math.random() - 0.5) * 9, Math.sin(a) * r * 0.6 + 2], i * 3);
+    col.set([px[j] / 255, px[j + 1] / 255, px[j + 2] / 255], i * 3);
+    del[i] = Math.random();
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(tgt, 3));
+  geo.setAttribute("aTarget", new THREE.BufferAttribute(tgt, 3));
+  geo.setAttribute("aStart", new THREE.BufferAttribute(st, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  geo.setAttribute("aDelay", new THREE.BufferAttribute(del, 1));
+  const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
+    vertexShader: POINTS_VS, fragmentShader: POINTS_FS, vertexColors: true, transparent: true, depthWrite: false,
+    uniforms: { uProgress: { value: 0 }, uTime: { value: 0 }, uPx: { value: 300 }, uFade: { value: 1 } },
+  }));
+  pts.frustumCulled = false;
+  card.add(pts);
+  card.userData.points = pts;
+  assemblers.push(pts);
+}
+
+function makeCard(src, i, { assemble = false } = {}) {
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: CARD_VS, fragmentShader: CARD_FS, transparent: true, side: THREE.DoubleSide,
+    uniforms: {
+      uTex: { value: null }, uTime: { value: 0 }, uReveal: { value: assemble ? 0 : 1 },
+      uImgAspect: { value: 0.75 }, uCardAspect: { value: CARD_W / CARD_H }, uSeed: { value: i * 7.31 },
+      uOpacity: { value: 1 }, uFocus: { value: FOCUS },
+    },
+  });
+  const mesh = new THREE.Mesh(cardGeo, mat);
+  mesh.userData.isPhoto = true;
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 6.4), new THREE.MeshBasicMaterial({ map: DOT, color: "#ff5fa2", transparent: true, opacity: assemble ? 0 : 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glow.position.z = -0.08;
   mesh.add(glow);
-  polaroidTexture(src, caption, i).then((t) => { mat.map = t; mat.needsUpdate = true; });
+  mesh.userData.glow = glow;
+  loadImg(src).then((im) => {
+    const source = im || placeholderCanvas(i);
+    const tex = new THREE.Texture(source);
+    tex.colorSpace = THREE.NoColorSpace;
+    tex.anisotropy = 4;
+    tex.needsUpdate = true;
+    mat.uniforms.uTex.value = tex;
+    mat.uniforms.uImgAspect.value = source.width / source.height;
+    if (assemble) buildAssembler(source, mesh);
+  });
   return mesh;
 }
 
 const memMeshes = CONFIG.memories.map((m, i) => {
-  const p = makePolaroid(m.img, m.title, i);
+  const p = makeCard(m.img, i, { assemble: true });
   p.position.copy(memPos[i]);
-  p.rotation.z = (i % 2 ? 1 : -1) * 0.08;
   p.userData.base = memPos[i].clone();
+  p.userData.k = 2 + i; // keyframe de cámara de este capítulo
   scene.add(p);
   return p;
 });
@@ -308,7 +429,7 @@ scene.add(galaxy);
   const srcs = CONFIG.galaxy.length ? CONFIG.galaxy : CONFIG.memories.map((m) => m.img).concat(Array(8).fill(null));
   const n = Math.max(10, srcs.length);
   for (let i = 0; i < n; i++) {
-    const p = makePolaroid(srcs[i % srcs.length], "", i + 3);
+    const p = makeCard(srcs[i % srcs.length], i + 3);
     const r = 6 + (i / n) * 10, a = i * 2.4;
     p.position.set(Math.cos(a) * r, (Math.random() - 0.5) * 2, Math.sin(a) * r);
     p.scale.setScalar(0.55);
@@ -441,6 +562,62 @@ function onOrient(e) {
   tilt.ty = clamp((e.beta - 45) / 30, -1, 1);
 }
 
+// ---------- Tocar una foto: sale de la galaxia y vuela hacia ti ----------
+const raycaster = new THREE.Raycaster();
+const zoom = { card: null, phase: null, from: null, scale: 1 };
+const camDir = new THREE.Vector3();
+let down = null;
+addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; }, { passive: true });
+addEventListener("pointerup", (e) => {
+  if (!down || !started) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dtp = performance.now() - down.t;
+  down = null;
+  if (moved > 10 || dtp > 450) return;
+  if (e.target.closest && e.target.closest(".glass, button, .card, .modal, .surprise, #gate")) return;
+  if (zoom.card && zoom.phase === "in") { zoom.phase = "out"; document.body.classList.remove("zoomed"); return; }
+  if (zoom.card) return;
+  raycaster.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1), camera);
+  const hit = raycaster.intersectObjects(galaxy.children.filter((c) => c.userData.orbit), false)[0];
+  if (!hit) return;
+  const c = hit.object;
+  zoom.card = c;
+  zoom.phase = "in";
+  zoom.from = c.position.clone();
+  zoom.scale = c.scale.x;
+  c.userData.orbit = false;
+  scene.attach(c);
+  document.body.classList.add("zoomed");
+  if (navigator.vibrate) navigator.vibrate(15);
+});
+addEventListener("scroll", () => { if (zoom.card && zoom.phase === "in" && Math.abs(kTarget - kNow) > 0.05) { zoom.phase = "out"; document.body.classList.remove("zoomed"); } }, { passive: true });
+
+function updateZoom(dt, t) {
+  const c = zoom.card;
+  if (!c) return;
+  const f = 1 - Math.pow(0.002, dt);
+  c.material.uniforms.uTime.value = t;
+  if (zoom.phase === "in") {
+    camera.getWorldDirection(camDir);
+    const target = camera.position.clone().add(camDir.multiplyScalar(5.2));
+    c.position.lerp(target, f);
+    c.quaternion.slerp(camera.quaternion, f);
+    const s = c.scale.x + (1 - c.scale.x) * f;
+    c.scale.setScalar(s);
+  } else {
+    const home = galaxy.localToWorld(zoom.from.clone());
+    c.position.lerp(home, f);
+    const s = c.scale.x + (zoom.scale - c.scale.x) * f;
+    c.scale.setScalar(s);
+    if (c.position.distanceTo(home) < 0.15) {
+      galaxy.attach(c);
+      c.position.copy(zoom.from);
+      c.scale.setScalar(zoom.scale);
+      c.userData.orbit = true;
+      zoom.card = null;
+    }
+  }
+}
+
 // ============================================================
 //  Bucle de animación
 // ============================================================
@@ -488,18 +665,36 @@ function frame() {
     m.position.y = m.userData.y + Math.sin(t + m.userData.bob) * 0.4;
   });
 
-  // polaroids miran suavemente a la cámara y flotan
+  // fotos de los capítulos: se forman con partículas según haces scroll
+  const pxScale = (renderer.domElement.height / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 0.075;
   memMeshes.forEach((m, i) => {
     m.position.y = m.userData.base.y + Math.sin(t * 0.8 + i) * 0.15;
     const q = m.quaternion.clone();
     m.lookAt(camera.position);
-    m.rotateZ((i % 2 ? 1 : -1) * 0.06);
-    const target = m.quaternion.clone();
-    m.quaternion.copy(q).slerp(target, 0.06);
+    m.rotateZ((i % 2 ? 1 : -1) * 0.05);
+    m.quaternion.copy(q).slerp(m.quaternion, 0.07);
+    const pr = smooth(clamp((kNow - (m.userData.k - 1.05)) / 0.9, 0, 1));
+    const reveal = smooth(clamp((pr - 0.62) / 0.38, 0, 1));
+    m.material.uniforms.uTime.value = t;
+    m.material.uniforms.uReveal.value = reveal;
+    m.userData.glow.material.opacity = 0.5 * reveal;
+    const pts = m.userData.points;
+    if (pts) {
+      pts.visible = reveal < 0.999;
+      pts.material.uniforms.uProgress.value = pr;
+      pts.material.uniforms.uTime.value = t;
+      pts.material.uniforms.uPx.value = pxScale;
+      pts.material.uniforms.uFade.value = 1 - smooth(clamp((reveal - 0.35) / 0.65, 0, 1));
+    }
   });
 
   galaxy.rotation.y = t * 0.05 + kNow * 0.35;
-  galaxy.children.forEach((c) => { if (c.userData.orbit) c.lookAt(camera.position); });
+  galaxy.children.forEach((c) => {
+    if (!c.userData.orbit) return;
+    c.material.uniforms.uTime.value = t;
+    c.lookAt(camera.position);
+  });
+  updateZoom(dt, t);
 
   // regalo
   gift.rotation.y = giftOpening ? gift.rotation.y * 0.95 : Math.sin(t * 0.6) * 0.3;
@@ -835,3 +1030,14 @@ function startProposal() {
   };
   show(P.steps[0]);
 }
+
+// Solo para pruebas automáticas: posición en pantalla de una foto de la galaxia
+window.__galaxyPoint = () => {
+  const v = new THREE.Vector3();
+  for (const c of galaxy.children) {
+    if (!c.userData.orbit) continue;
+    c.getWorldPosition(v).project(camera);
+    if (Math.abs(v.x) < 0.7 && Math.abs(v.y) < 0.7 && v.z < 1) return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight };
+  }
+  return null;
+};
