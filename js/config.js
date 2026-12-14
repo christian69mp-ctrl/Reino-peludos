@@ -15,37 +15,51 @@ export const CONFIG = {
   // img: ruta de la foto (p.ej. "media/fotos/primera-cita.jpg"). Si es null se usa una de prueba.
   memories: [
     {
-      img: null,
+      img: "media/fotos/marbella.jpg",
       date: "Capítulo 1",
-      title: "Cómo empezó todo",
-      text: "Aquí irá la historia de cómo nos conocimos. Ese momento en el que todo cambió sin que nos diéramos cuenta.",
+      title: "Contigo, a cualquier parte",
+      text: "Da igual el sitio: Marbella, la playa de al lado o el sofá de casa. Si estás tú, ese es mi lugar favorito del mundo.",
     },
     {
-      img: null,
+      img: "media/fotos/pareja-blanco.jpg",
       date: "Capítulo 2",
-      title: "Nuestra primera cita",
-      text: "Los nervios, las risas y esa sensación de que podía quedarme hablando contigo para siempre.",
+      title: "Sol, mar y tú",
+      text: "Tú y yo somos de playa (aunque tú lo sabes mejor que nadie 😏). Cada verano a tu lado es mejor que el anterior.",
     },
     {
-      img: null,
+      img: "media/fotos/fiesta-neon.jpg",
       date: "Capítulo 3",
-      title: "Nuestras aventuras",
-      text: "Viajes, planes improvisados y mil momentos que guardo como un tesoro.",
+      title: "Til death do us party",
+      text: "Diez años de fiestas, risas y Jägers 🦌. Y fíjate en el cartel de detrás... igual era una señal 😉",
     },
     {
-      img: null,
+      img: "media/fotos/beso-playa.jpg",
       date: "Capítulo 4",
       title: "Lo que somos hoy",
-      text: "Un equipo. Mi casa. Mi lugar favorito del mundo eres tú.",
+      text: "Esa sonrisa es mi cosa favorita del mundo. Diez años después sigo queriendo ser el que te la saque cada día.",
     },
   ],
 
-  // Fotos extra para la galaxia de recuerdos (pueden repetirse las de arriba)
-  galaxy: [], // ["media/fotos/1.jpg", "media/fotos/2.jpg", ...]
+  // Fotos para la galaxia de recuerdos
+  galaxy: [
+    "media/fotos/marbella.jpg",
+    "media/fotos/banera-mar.jpg",
+    "media/fotos/fiesta-neon.jpg",
+    "media/fotos/banera-espuma.jpg",
+    "media/fotos/pareja-blanco.jpg",
+    "media/fotos/beso-playa.jpg",
+  ],
 
   // ---------- Mini juego de parejas (memory) ----------
   // Si pones fotos, se usan en las cartas; si no, emojis.
-  memoryCards: ["❤️", "🐶", "🍕", "✈️", "🌙", "💍"],
+  memoryCards: [
+    "media/mini/marbella.jpg",
+    "media/mini/fiesta-neon.jpg",
+    "media/mini/pareja-blanco.jpg",
+    "media/mini/banera-espuma.jpg",
+    "media/mini/banera-mar.jpg",
+    "media/mini/beso-playa.jpg",
+  ],
   memoryPrize: {
     title: "¡Has ganado! 🎉",
     text: "Vale por una cena sorpresa elegida por mí 🍝🕯️",

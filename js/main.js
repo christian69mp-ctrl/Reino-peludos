@@ -239,7 +239,7 @@ async function polaroidTexture(src, caption, i) {
     const w = im.width * r, h = im.height * r;
     g.save();
     g.beginPath(); g.rect(P, P, S, S); g.clip();
-    g.drawImage(im, P + (S - w) / 2, P + (S - h) / 2, w, h);
+    g.drawImage(im, P + (S - w) / 2, P + (S - h) * 0.3, w, h); // 0.3: encuadra más arriba (caras)
     g.restore();
   } else {
     const hue = (i * 47) % 360;
