@@ -33,7 +33,7 @@
   <!-- Contenido que se desplaza sobre la escena 3D -->
   <main id="story">
 
-    <section class="scene-step intro" data-k="0">
+    <section class="scene-step intro" data-k="0" data-music="romantica">
       <h1 class="script typewriter" data-text=""></h1>
       <div>
         <p class="reveal">He preparado algo para ti.<br>Un viaje por nuestra historia.</p>
@@ -67,7 +67,7 @@
       <p class="tap-hint reveal">✨ Toca una foto de la galaxia ✨</p>
     </section>
 
-    <section class="scene-step game-step" data-k="8">
+    <section class="scene-step game-step" data-k="8" data-music="juegos">
       <div class="glass wide">
         <p class="eyebrow">Mini juego</p>
         <h2 class="script">Encuentra las parejas</h2>
@@ -85,7 +85,7 @@
       </div>
     </section>
 
-    <section class="scene-step hunt-step">
+    <section class="scene-step hunt-step" data-music="misterio">
       <div class="glass wide mystery">
         <p class="eyebrow">🗝️ Misión secreta</p>
         <h2 class="script">La búsqueda del tesoro</h2>
@@ -93,7 +93,7 @@
       </div>
     </section>
 
-    <section class="scene-step letter-step" data-k="10">
+    <section class="scene-step letter-step" data-k="10" data-music="emotiva">
       <div class="glass letter" id="letter"></div>
     </section>
 
@@ -155,7 +155,6 @@
     <div class="t-screen" id="t-screen"></div>
   </div>
 
-  <audio id="music" loop preload="none"></audio>
 
   <script src="js/lib/confetti.js"></script>
   <script type="module" src="js/main.js"></script>

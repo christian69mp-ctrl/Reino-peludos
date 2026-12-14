@@ -392,3 +392,4 @@ body.zoomed #story { opacity: 0; }
 .v-time { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 36px; text-align: right; }
 .v-after { min-height: 28px; margin-top: 10px; font-family: var(--script); font-size: clamp(26px, 7vw, 34px); color: var(--pink-2); opacity: 0; transform: scale(.6); transition: opacity .8s, transform .8s cubic-bezier(.2,1.4,.4,1); }
 .v-after.in { opacity: 1; transform: none; }
+#music-btn.off { opacity: .5; text-decoration: line-through; }

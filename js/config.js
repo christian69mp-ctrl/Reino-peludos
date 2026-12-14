@@ -10,7 +10,13 @@ export const CONFIG = {
 
   // Música de fondo (pon el archivo en /media y escribe la ruta, p.ej. "media/cancion.mp3")
   // Baja de volumen sola cuando suena tu mensaje de voz
-  music: null,
+  music: {
+    romantica: "media/musica/romantica.mp3", // intro, historia, contador y galaxia
+    juegos: "media/musica/juegos.mp3",       // juego de parejas y test
+    misterio: "media/musica/misterio.mp3",   // búsqueda del tesoro
+    aventura: "media/musica/aventura.mp3",   // el templo del anillo
+    emotiva: "media/musica/emotiva.mp3",     // carta, mensaje de voz y propuesta
+  },
 
   // ---------- Capítulos de vuestra historia (túnel de recuerdos 3D) ----------
   // img: ruta de la foto (p.ej. "media/fotos/primera-cita.jpg"). Si es null se usa una de prueba.

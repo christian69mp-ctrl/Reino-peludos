@@ -776,23 +776,70 @@ requestAnimationFrame(frame);
 // ============================================================
 //  Interfaz: entrada, textos, contador
 // ============================================================
-const music = $("#music");
+// ---------- Banda sonora: cambia según la sección, con fundido ----------
 const musicBtn = $("#music-btn");
-music.volume = 0.55;
-if (CONFIG.music) {
-  music.src = CONFIG.music;
-  musicBtn.hidden = false;
-  musicBtn.onclick = () => (music.paused ? music.play() : music.pause());
-  music.onplay = () => musicBtn.classList.add("playing");
-  music.onpause = () => musicBtn.classList.remove("playing");
+const MUSIC_VOL = 0.55;
+const tracks = {};
+let curTrack = null, musicOn = true, ducked = false;
+for (const [name, src] of Object.entries(CONFIG.music || {})) {
+  if (!src) continue;
+  const a = new Audio();
+  a.src = src; a.loop = true; a.preload = name === "romantica" ? "auto" : "none"; a.volume = 0;
+  tracks[name] = a;
 }
+const hasMusic = Object.keys(tracks).length > 0;
+function fadeTo(a, to, ms = 1400, then) {
+  clearInterval(a._fade);
+  const from = a.volume, t0 = performance.now();
+  a._fade = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+    if (k >= 1) { clearInterval(a._fade); then && then(); }
+  }, 30);
+}
+const targetVol = () => (musicOn ? (ducked ? 0.1 : MUSIC_VOL) : 0);
+function playTrack(name) {
+  if (!hasMusic || !tracks[name] || name === curTrack) return;
+  const prev = tracks[curTrack];
+  if (prev) fadeTo(prev, 0, 1400, () => prev.pause());
+  curTrack = name;
+  const a = tracks[name];
+  if (musicOn) { a.play().catch(() => {}); fadeTo(a, targetVol(), 1800); }
+}
+function duckMusic(on) { ducked = on; const a = tracks[curTrack]; if (a && musicOn) fadeTo(a, targetVol(), 700); }
+if (hasMusic) {
+  musicBtn.hidden = false;
+  musicBtn.onclick = () => {
+    musicOn = !musicOn;
+    musicBtn.classList.toggle("playing", musicOn);
+    musicBtn.classList.toggle("off", !musicOn);
+    const a = tracks[curTrack];
+    if (!a) return;
+    if (musicOn) { a.play().catch(() => {}); fadeTo(a, targetVol(), 800); }
+    else fadeTo(a, 0, 500, () => a.pause());
+  };
+}
+// qué música toca según dónde está ella
+function musicForScroll() {
+  if (!hasMusic || !started || overrideTrack) return;
+  const i = Math.round(clamp(scrollToK(scrollY), 0, steps.length - 1));
+  let name = "romantica";
+  for (let j = 0; j <= i; j++) if (steps[j].dataset.music) name = steps[j].dataset.music;
+  playTrack(name);
+}
+let overrideTrack = null;
+function setOverride(name) { overrideTrack = name; if (name) playTrack(name); else musicForScroll(); }
+addEventListener("scroll", () => musicForScroll(), { passive: true });
 
 $("#envelope").addEventListener("click", async () => {
   if (started) return;
   if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
     try { if ((await DeviceOrientationEvent.requestPermission()) === "granted") addEventListener("deviceorientation", onOrient); } catch {}
   } else addEventListener("deviceorientation", onOrient);
-  if (CONFIG.music) music.play().catch(() => {});
+  if (hasMusic) {
+    Object.values(tracks).forEach((a) => { a.muted = true; a.play().then(() => { a.pause(); a.muted = false; }).catch(() => { a.muted = false; }); });
+    setTimeout(() => { musicBtn.classList.add("playing"); playTrack("romantica"); }, 120);
+  }
   $("#envelope").classList.add("open");
   setTimeout(() => {
     $("#gate").classList.add("gone");
@@ -1028,17 +1075,6 @@ refreshChecklist();
       if (ctx.state === "suspended") ctx.resume();
     } catch { analyser = null; }
   }
-  // volumen de la música: baja mientras hablas
-  let musicVol = 0.55;
-  const fadeMusic = (to) => {
-    const from = music.volume, t0 = performance.now();
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / 700);
-      music.volume = from + (to - from) * k;
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
   let level = 0;
   voiceTarget = () => (audio.paused ? 0 : level);
   function tick() {
@@ -1064,14 +1100,14 @@ refreshChecklist();
   audio.onplay = () => {
     btn.textContent = "❚❚";
     $("#vnote").classList.add("playing");
-    if (!music.paused) fadeMusic(0.12);
+    duckMusic(true);
     requestAnimationFrame(tick);
   };
   audio.onpause = () => {
     btn.textContent = "▶";
     $("#vnote").classList.remove("playing");
     bars.forEach((b) => (b.style.transform = ""));
-    if (!music.paused) fadeMusic(musicVol);
+    duckMusic(false);
   };
   audio.onended = () => {
     burst(true);
@@ -1193,6 +1229,7 @@ $("#open-gift").addEventListener("click", () => {
 //  La propuesta 💍
 // ============================================================
 function startProposal() {
+  setOverride("emotiva");
   const P = CONFIG.proposal;
   const box = $("#surprise");
   box.hidden = false;
@@ -1284,6 +1321,7 @@ function startProposal() {
 function runTemple(onWin) {
   const T = $("#temple"), S = $("#t-screen");
   T.hidden = false;
+  setOverride("aventura");
   document.body.classList.add("locked");
   // polvo flotando
   $("#t-dust").innerHTML = Array.from({ length: 26 }, () =>
@@ -1448,6 +1486,7 @@ function runTemple(onWin) {
       T.hidden = true;
       T.classList.remove("flash");
       document.body.classList.remove("locked");
+      setOverride("emotiva");
       onWin();
     }, 900);
   }
@@ -1465,3 +1504,4 @@ window.__galaxyPoint = () => {
   }
   return null;
 };
+window.__music = () => ({ track: curTrack, vols: Object.fromEntries(Object.entries(tracks).map(([k, a]) => [k, +a.volume.toFixed(2)])) });
