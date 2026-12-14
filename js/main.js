@@ -998,6 +998,26 @@ refreshChecklist();
   const H = CONFIG.hunt, box = $("#hunt");
   const norm = (v) => (v || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ]/g, "");
   let i = Math.min(store.get().huntStep || 0, H.clues.length);
+  // Se lo ponemos fácil: vale con mayúsculas, sin tildes, con alguna falta o con texto alrededor
+  const lev = (a, b) => {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  };
+  const closeEnough = (got, want) => {
+    if (!got) return false;
+    if (got.includes(want)) return true;
+    const tol = want.length <= 5 ? 1 : 2;
+    if (lev(got, want) <= tol) return true;
+    if (got.length > want.length) {
+      for (let k = 0; k + want.length <= got.length; k++)
+        for (const L of [want.length - 1, want.length, want.length + 1])
+          if (L > 0 && k + L <= got.length && lev(got.slice(k, k + L), want) <= tol) return true;
+    }
+    return false;
+  };
 
   function dots() {
     return `<div class="hunt-dots">${H.clues.map((_, j) => `<span class="${j < i ? "ok" : j === i ? "cur" : ""}">${j < i ? "🔓" : "🔒"}</span>`).join("")}</div>`;
@@ -1047,7 +1067,7 @@ refreshChecklist();
     const c = H.clues[i];
     if (c.code) {
       const inp = $("#hunt-code");
-      if (norm(inp.value) !== norm(c.code)) {
+      if (!closeEnough(norm(inp.value), norm(c.code))) {
         inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad");
         const fails = ["Mmm... no 🤨 Sigue buscando 🔍", "Frío, frío... 🥶", "Esa no es. ¿Has mirado bien? 👀", "Casi... (mentira) 😂"];
         $("#hunt-msg").textContent = fails[Math.floor(Math.random() * fails.length)];
