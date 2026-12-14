@@ -996,7 +996,7 @@ refreshChecklist();
 // ============================================================
 (function hunt() {
   const H = CONFIG.hunt, box = $("#hunt");
-  const norm = (v) => (v || "").toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const norm = (v) => (v || "").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ñ]/g, "");
   let i = Math.min(store.get().huntStep || 0, H.clues.length);
 
   function dots() {
@@ -1026,8 +1026,8 @@ refreshChecklist();
       <p class="hunt-label">Pista ${i + 1} de ${H.clues.length}</p>
       <div class="hunt-paper"><p class="hunt-clue" id="hunt-clue"></p></div>
       ${c.code
-        ? `<div class="hunt-form"><input id="hunt-code" type="text" autocomplete="off" autocapitalize="off" placeholder="Palabra secreta..."><button class="btn" id="hunt-go">Abrir 🔓</button></div>`
-        : `<button class="btn" id="hunt-go">¡Lo encontré! 🎁</button>`}
+        ? `<div class="hunt-form"><input id="hunt-code" type="text" autocomplete="off" autocapitalize="off" placeholder="Palabra de la notita..."><button class="btn" id="hunt-go">Abrir 🔓</button></div>`
+        : `<button class="btn" id="hunt-go">¡La encontré! 🎁</button>`}
       <p class="hunt-msg" id="hunt-msg"></p>`;
     const clueEl = $("#hunt-clue");
     if (i === 0 && !box.dataset.introShown) {

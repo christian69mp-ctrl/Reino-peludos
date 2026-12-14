@@ -161,29 +161,31 @@ export const CONFIG = {
     },
   },
 
-  // ---------- Búsqueda del tesoro (regalos físicos escondidos) ----------
-  // Cada pista lleva a un regalo. Junto a cada regalo puedes dejar una notita con una palabra clave:
-  //   code: "palabra"  -> tendrá que escribirla para desbloquear la siguiente pista (más misterioso)
-  //   code: null       -> le sale un botón "¡Lo encontré!"
+  // ---------- Búsqueda del tesoro (la caja roja con el lazo) ----------
+  // code: palabra escrita en la notita de ese sitio (da igual mayúsculas, tildes o espacios)
+  // code: null -> botón "¡La encontré!"
   hunt: {
-    intro: "He escondido algo para ti en casa. Sigue las pistas... si te atreves 🕵️‍♀️",
+    intro: "He escondido algo para ti en casa 🏠\nCada pista te lleva a una notita con una palabra secreta. Escríbela aquí para desbloquear la siguiente... 🕵️‍♀️",
     clues: [
       {
-        clue: "PISTA DE PRUEBA 1: Donde duermen tus sueños y descansan tus pies, busca debajo y lo verás después 👀",
-        code: null,
-        found: "¡Bien! Has encontrado el primer regalo 👗",
+        // 🧊 Notita 1: dentro del minibar
+        clue: "Tengo frío por dentro y botellas chiquititas,\nguardo lo que te gusta para las noches bonitas 🍾\nSi me abres con cuidado, algo encontrarás:\nuna notita secreta... ¡y la palabra tendrás! 🧊",
+        code: "jager",
+        found: "¡Bien, detective! 🕵️‍♀️<br>Primera pista resuelta... y sin beberte nada, ¿verdad? 🦌",
       },
       {
-        clue: "PISTA DE PRUEBA 2: Me miras cada mañana y nunca te digo nada, aunque sé que eres la más guapa 🪞",
-        code: null,
-        found: "¡Segundo regalo encontrado! Huele que alimenta... 💐",
+        // 😴 Notita 2: debajo de la almohada
+        clue: "Cada noche me abrazas, me aplastas y me babeas 😂\nescucho tus sueños aunque tú no lo creas.\nLevanta de donde tu cabecita sueles posar,\nla siguiente palabra ahí la vas a encontrar 😴",
+        code: "cucharita",
+        found: "¡Eso es! 😴❤️<br>Ya casi lo tienes...",
       },
       {
-        clue: "PISTA DE PRUEBA 3: Donde el frío guarda lo que más te gusta beber... 🦌",
+        // 🎁 Final: dentro del armario está la caja roja
+        clue: "Guardo tus vestidos, tus bolsos y tacones,\ny siempre me quedo pequeño para tantos montones 👗\nÁbreme despacito, que hoy guardo algo especial:\nuna caja roja con lazo... ¡tu regalo final! 🎁",
         code: null,
-        found: "¡Lo tienes todo! 🎉",
+        found: "🎁 ¡LA ENCONTRASTE!<br><br>Ábrela... todo lo que hay dentro es para ti ❤️",
       },
     ],
-    end: "Misión cumplida, detective 🕵️‍♀️❤️ Pero esto no acaba aquí... sigue bajando.",
+    end: "Misión cumplida, detective 🕵️‍♀️❤️<br>Disfruta de tu regalo... y luego sigue bajando, que esto no ha acabado 😏",
   },
 };
