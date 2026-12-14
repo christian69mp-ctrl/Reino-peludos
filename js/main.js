@@ -658,7 +658,7 @@ function updateZoom(dt, t) {
 //  Bucle de animación
 // ============================================================
 let kNow = 0, kTarget = 0, intro = 1, introStart = 0, started = false;
-let giftOpen = 0, giftOpening = false;
+let giftOpen = 0, giftOpening = false, ringVis = 1, ringTarget = 1;
 const clock = new THREE.Clock();
 const tmpLook = new THREE.Vector3();
 const progressBar = $("#progress div");
@@ -752,8 +752,9 @@ function frame() {
   lid.position.y = 2.2 + go * 7;
   lid.position.z = -1.4 - go * 6;
   const ring = gift.getObjectByName("ring");
-  ring.scale.setScalar(0.01 + go * 1.15);
-  ring.position.y = 1.2 + go * 2.6 + Math.sin(t * 1.6) * 0.1 * go;
+  ringVis += (ringTarget - ringVis) * (1 - Math.pow(0.02, dt));
+  ring.scale.setScalar(0.01 + go * 1.15 * ringVis);
+  ring.position.y = 1.2 + go * 2.6 + (1 - ringVis) * 6 + Math.sin(t * 1.6) * 0.1 * go;
   ring.rotation.y = t * 1.2;
   ring.rotation.z = Math.sin(t * 0.8) * 0.15;
   ring.getObjectByName("gemGlow").material.opacity = 0.5 + 0.5 * Math.abs(Math.sin(t * 3));
@@ -1089,6 +1090,8 @@ function startProposal() {
   let stage = 0, tries = 0;
 
   function show(st) {
+    if (st.ring === false) ringTarget = 0;
+    if (st.ring === true) { ringTarget = 1; setTimeout(() => burst(true), 300); }
     $("#surprise-inner").classList.remove("anim");
     void $("#surprise-inner").offsetWidth;
     $("#surprise-inner").classList.add("anim");
@@ -1132,7 +1135,17 @@ function startProposal() {
   no.onclick = (e) => e.preventDefault();
 
   yes.onclick = () => {
-    if (P.steps[stage].confetti !== false) burst(true);
+    const cur = P.steps[stage];
+    if (cur.action === "temple") {
+      box.hidden = true;
+      runTemple(() => {
+        box.hidden = false;
+        stage++;
+        show(P.steps[stage]);
+      });
+      return;
+    }
+    if (cur.confetti !== false) burst(true);
     stage++;
     if (stage < P.steps.length) {
       setTimeout(() => show(P.steps[stage]), 900);
@@ -1153,6 +1166,183 @@ function startProposal() {
     }
   };
   show(P.steps[0]);
+}
+
+// ============================================================
+//  Mini juego: El Templo del Anillo Perdido 🗿
+// ============================================================
+function runTemple(onWin) {
+  const T = $("#temple"), S = $("#t-screen");
+  T.hidden = false;
+  document.body.classList.add("locked");
+  // polvo flotando
+  $("#t-dust").innerHTML = Array.from({ length: 26 }, () =>
+    `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${-Math.random() * 8}s;animation-duration:${6 + Math.random() * 6}s"></i>`).join("");
+  const vib = (p) => navigator.vibrate && navigator.vibrate(p);
+  const shake = () => { T.classList.remove("quake"); void T.offsetWidth; T.classList.add("quake"); vib([60, 40, 60]); };
+  const screen = (html) => { S.innerHTML = html; S.classList.remove("in"); void S.offsetWidth; S.classList.add("in"); };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // ---------- Entrada ----------
+  function intro() {
+    screen(`<p class="t-kicker">Una aventura para Ainara</p>
+      <h2 class="t-title">El Templo del<br>Anillo Perdido</h2>
+      <div class="t-idol">💍</div>
+      <p class="t-text">Tres pruebas te separan del anillo.<br>Si fallas... vuelves a empezar la prueba 😈</p>
+      <button class="t-btn" id="t-go">Entrar al templo 🔥</button>`);
+    $("#t-go").onclick = trial1;
+  }
+
+  // ---------- Prueba 1: el suelo de las trampas ----------
+  function trial1() {
+    const ROWS = 5, COLS = 3;
+    const path = [];
+    let c = Math.floor(Math.random() * COLS);
+    for (let r = 0; r < ROWS; r++) { path.push(c); c = clamp(c + Math.floor(Math.random() * 3) - 1, 0, COLS - 1); }
+    let row = 0, locked = true;
+    screen(`<p class="t-kicker">Prueba 1 de 3</p><h3 class="t-sub">🐍 El suelo de las trampas</h3>
+      <p class="t-text small" id="t-msg">Memoriza las baldosas seguras...</p>
+      <div class="t-floor" id="t-floor">${Array.from({ length: ROWS }, (_, r) =>
+        Array.from({ length: COLS }, (_, cc) => `<button class="t-tile" data-r="${ROWS - 1 - r}" data-c="${cc}"></button>`).join("")).join("")}</div>
+      <p class="t-text small">⬆️ El anillo está al otro lado</p>`);
+    const tile = (r, cc) => $(`.t-tile[data-r="${r}"][data-c="${cc}"]`);
+    async function showPath() {
+      locked = true;
+      $("#t-msg").textContent = "Memoriza las baldosas seguras...";
+      $$(".t-tile").forEach((t) => t.className = "t-tile");
+      await sleep(600);
+      for (let r = 0; r < ROWS; r++) { tile(r, path[r]).classList.add("hint"); await sleep(480); }
+      await sleep(900);
+      $$(".t-tile.hint").forEach((t) => t.classList.remove("hint"));
+      $("#t-msg").textContent = "¡Ahora tú! Empieza por abajo 👇";
+      row = 0; locked = false;
+    }
+    $("#t-floor").onclick = async (e) => {
+      const t = e.target.closest(".t-tile");
+      if (!t || locked) return;
+      const r = +t.dataset.r, cc = +t.dataset.c;
+      if (r !== row) return;
+      if (cc === path[r]) {
+        t.classList.add("safe"); vib(15); row++;
+        if (row === ROWS) {
+          locked = true;
+          $("#t-msg").textContent = "¡Has cruzado! 🎉";
+          await sleep(1100);
+          trial2();
+        }
+      } else {
+        locked = true;
+        t.classList.add("trap"); shake();
+        $("#t-msg").textContent = ["¡Trampa! 🐍 Otra vez...", "¡Uy! Esa se hundía 😵", "¡Serpientes! 🐍🐍 Repite"][Math.floor(Math.random() * 3)];
+        await sleep(1500);
+        showPath();
+      }
+    };
+    showPath();
+  }
+
+  // ---------- Prueba 2: la roca gigante ----------
+  function trial2() {
+    screen(`<p class="t-kicker">Prueba 2 de 3</p><h3 class="t-sub">🪨 ¡La roca gigante!</h3>
+      <p class="t-text small" id="t-msg">Una roca enorme viene rodando...<br><b>¡Toca la pantalla muy rápido para correr!</b></p>
+      <div class="t-run"><div class="t-exit">🚪</div><div class="t-boulder" id="t-boulder"></div><div class="t-runner" id="t-runner">🏃‍♀️</div></div>
+      <div class="t-bar"><div id="t-prog"></div></div>
+      <button class="t-btn big" id="t-tap">¡Empezar!</button>`);
+    let me = 28, rock = 0, running = false, over = false, last = 0, raf;
+    const draw = () => {
+      if (!$("#t-runner")) return;
+      $("#t-runner").style.left = `calc(${me}% - 20px)`;
+      $("#t-boulder").style.left = `calc(${rock}% - 60px)`;
+      $("#t-boulder").style.transform = `rotate(${rock * 14}deg)`;
+      $("#t-prog").style.width = `${me}%`;
+    };
+    draw();
+    const loop = async (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      rock += 11 * dt;
+      draw();
+      if (rock >= me - 4) {
+        running = false;
+        shake();
+        $("#t-msg").innerHTML = "¡Aplastada! 😵 Más rápido...";
+        $("#t-tap").textContent = "Otra vez 💪";
+        me = 28; rock = 0;
+        await sleep(400); draw();
+        return;
+      }
+      if (me >= 92) {
+        running = false;
+        over = true;
+        $("#t-msg").innerHTML = "¡Por los pelos! 😅";
+        vib([30, 30, 30]);
+        await sleep(1100);
+        trial3();
+        return;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    $("#t-tap").onpointerdown = (e) => {
+      e.preventDefault();
+      if (over) return;
+      if (!running) {
+        running = true; me = 28; rock = 0; last = performance.now();
+        $("#t-tap").textContent = "¡CORRE! 👆👆👆";
+        $("#t-msg").innerHTML = "¡Toca, toca, toca!";
+        raf = requestAnimationFrame(loop);
+        return;
+      }
+      me = Math.min(100, me + 4.2);
+      $("#t-runner").classList.remove("step"); void $("#t-runner").offsetWidth; $("#t-runner").classList.add("step");
+    };
+  }
+
+  // ---------- Prueba 3: el pedestal ----------
+  function trial3() {
+    screen(`<p class="t-kicker">Prueba 3 de 3</p><h3 class="t-sub">💍 El pedestal</h3>
+      <p class="t-text small" id="t-msg">Cambia el anillo por la bolsa de arena...<br><b>toca justo cuando la aguja esté en la zona dorada</b></p>
+      <div class="t-pedestal"><div class="t-ring" id="t-ring">💍</div><div class="t-stone"></div></div>
+      <div class="t-meter"><div class="t-zone" id="t-zone"></div><div class="t-needle" id="t-needle"></div></div>
+      <button class="t-btn big" id="t-grab">¡Coger el anillo! 🤏</button>`);
+    let x = 0, dir = 1, speed = 70, raf, done = false, last = performance.now();
+    const zone = { a: 40 + Math.random() * 30, w: 17 };
+    $("#t-zone").style.left = zone.a + "%"; $("#t-zone").style.width = zone.w + "%";
+    const loop = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      x += dir * speed * dt;
+      if (x > 100) { x = 100; dir = -1; } if (x < 0) { x = 0; dir = 1; }
+      $("#t-needle").style.left = x + "%";
+      if (!done) raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    $("#t-grab").onclick = async () => {
+      if (done) return;
+      if (x >= zone.a - 1 && x <= zone.a + zone.w + 1) {
+        done = true;
+        $("#t-ring").classList.add("got");
+        $("#t-msg").innerHTML = "<b>¡LO TIENES!</b> 💍✨";
+        vib([40, 30, 40, 30, 120]);
+        await sleep(1300);
+        win();
+      } else {
+        shake();
+        $("#t-msg").innerHTML = ["¡Casi! El templo tiembla... 😱", "¡Uy! Las paredes se mueven 🧱", "¡Rápido, otra vez! 😬"][Math.floor(Math.random() * 3)];
+        speed = Math.max(50, speed - 5); // un poquito más fácil cada vez
+      }
+    };
+  }
+
+  // ---------- ¡Victoria! ----------
+  function win() {
+    T.classList.add("flash");
+    setTimeout(() => {
+      T.hidden = true;
+      T.classList.remove("flash");
+      document.body.classList.remove("locked");
+      onWin();
+    }, 900);
+  }
+
+  intro();
 }
 
 // Solo para pruebas automáticas: posición en pantalla de una foto de la galaxia

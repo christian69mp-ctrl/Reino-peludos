@@ -299,3 +299,75 @@ body.zoomed #story { opacity: 0; }
 .hunt-msg { min-height: 22px; margin-top: 10px; color: var(--pink-2); font-size: 15px; }
 #hunt.unlock { animation: unlock .6s ease; }
 @keyframes unlock { 40% { transform: scale(1.04); filter: brightness(1.6) drop-shadow(0 0 20px var(--gold)); } }
+
+/* ---------- El Templo del Anillo Perdido ---------- */
+.temple {
+  position: fixed; inset: 0; z-index: 90; overflow: hidden; color: #f7e6c4;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 170, 60, .18), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 92px),
+    linear-gradient(180deg, #3a2614, #1e130a 70%, #120b05);
+}
+.temple[hidden] { display: none !important; }
+.temple.quake { animation: quake .5s; }
+@keyframes quake { 20% { transform: translate(-8px, 4px); } 40% { transform: translate(7px, -5px); } 60% { transform: translate(-5px, -3px); } 80% { transform: translate(4px, 5px); } }
+.temple.flash::after { content: ""; position: fixed; inset: 0; background: #fff8e1; animation: flash .9s ease forwards; }
+@keyframes flash { from { opacity: 0; } 40% { opacity: 1; } to { opacity: 1; } }
+.torch { position: absolute; top: 12%; width: 120px; height: 220px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 190, 80, .55), rgba(255, 110, 30, .15) 45%, transparent 70%);
+  animation: torch 1.3s ease-in-out infinite alternate; }
+.torch.left { left: -40px; } .torch.right { right: -40px; animation-delay: -.6s; }
+@keyframes torch { from { opacity: .7; transform: scale(1); } to { opacity: 1; transform: scale(1.08) translateY(-4px); } }
+.dust i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 220, 160, .55); animation: dust linear infinite; }
+@keyframes dust { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: 1; } to { transform: translate(40px, -120px); opacity: 0; } }
+
+.t-screen { position: relative; width: 100%; max-width: 440px; text-align: center; }
+.t-screen.in { animation: tin .6s cubic-bezier(.2,1.1,.3,1); }
+@keyframes tin { from { opacity: 0; transform: scale(.92) translateY(20px); } }
+.t-kicker { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: #e7b866; margin-bottom: 8px; }
+.t-title { font-family: "Cinzel", serif; font-weight: 900; font-size: clamp(30px, 9vw, 44px); line-height: 1.1;
+  background: linear-gradient(180deg, #fff1c1, #e2a73c 55%, #9b6416); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 #2a1806) drop-shadow(0 0 20px rgba(255, 180, 60, .4)); }
+.t-sub { font-family: "Cinzel", serif; font-weight: 700; font-size: 22px; color: #ffd98a; margin-bottom: 6px; }
+.t-text { font-size: 16px; line-height: 1.55; color: #f1dcb2; margin: 12px 0; }
+.t-text.small { font-size: 15px; min-height: 46px; }
+.t-idol { font-size: 70px; margin: 18px 0 6px; filter: drop-shadow(0 0 25px rgba(255, 220, 120, .9)); animation: bounce 1.6s ease-in-out infinite; }
+.t-btn {
+  font-family: "Cinzel", serif; font-weight: 700; font-size: 17px; color: #2a1806; cursor: pointer;
+  border: 2px solid #ffe7a8; border-radius: 12px; padding: 14px 26px; margin-top: 10px;
+  background: linear-gradient(180deg, #ffe08a, #d69a2c); box-shadow: 0 6px 0 #7a4f12, 0 10px 30px rgba(0,0,0,.5);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.t-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #7a4f12; }
+.t-btn.big { width: 100%; font-size: 20px; padding: 18px; }
+
+.t-floor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px auto; max-width: 300px; perspective: 600px; }
+.t-tile { aspect-ratio: 1.4; border-radius: 6px; border: 2px solid #6b4a24; cursor: pointer;
+  background: linear-gradient(145deg, #8a6a42, #5c4226); box-shadow: inset 0 -4px 0 rgba(0,0,0,.35); transition: transform .3s, background .3s, box-shadow .3s; }
+.t-tile.hint { background: linear-gradient(145deg, #ffe08a, #e0a63c); box-shadow: 0 0 22px rgba(255, 210, 100, .9); }
+.t-tile.safe { background: linear-gradient(145deg, #ffe9a8, #e8b552); box-shadow: 0 0 14px rgba(255, 210, 100, .7); }
+.t-tile.trap { background: #120a04; transform: translateZ(-60px) rotateX(25deg); box-shadow: inset 0 0 20px #000; }
+
+.t-run { position: relative; height: 110px; margin: 16px 0 8px; border-radius: 10px; overflow: hidden;
+  background: linear-gradient(180deg, #2a1a0c, #4a3218 70%, #6b4a24 70%, #5a3d1e); border: 2px solid #6b4a24; }
+.t-exit { position: absolute; right: 4px; bottom: 30px; font-size: 40px; filter: drop-shadow(0 0 14px rgba(255, 240, 200, .9)); }
+.t-runner { position: absolute; bottom: 30px; font-size: 40px; transform: scaleX(-1); transition: left .08s linear; }
+.t-runner.step { animation: step .15s; }
+@keyframes step { 50% { transform: scaleX(-1) translateY(-6px); } }
+.t-boulder { position: absolute; bottom: 30px; width: 76px; height: 76px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a08664, #5e4a33 55%, #2e2418); box-shadow: inset -8px -8px 0 rgba(0,0,0,.3), 0 6px 14px rgba(0,0,0,.5); }
+.t-boulder::after { content: ""; position: absolute; inset: 18px 30px 30px 14px; border-radius: 40%; border-top: 3px solid rgba(0,0,0,.35); }
+.t-bar { height: 10px; border-radius: 5px; background: rgba(0,0,0,.4); overflow: hidden; margin-bottom: 8px; }
+.t-bar div { height: 100%; width: 0; background: linear-gradient(90deg, #e0a63c, #ffe9a8); }
+
+.t-pedestal { position: relative; height: 150px; margin: 10px 0; }
+.t-stone { position: absolute; left: 50%; bottom: 0; width: 90px; height: 90px; transform: translateX(-50%);
+  background: linear-gradient(90deg, #6b5338, #9a7c56, #6b5338); border-radius: 4px 4px 0 0; box-shadow: 0 -6px 0 #b5966b inset; }
+.t-ring { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); font-size: 52px;
+  filter: drop-shadow(0 0 18px rgba(255, 230, 140, .95)); animation: bounce 1.6s ease-in-out infinite; transition: transform .8s cubic-bezier(.3,1.5,.5,1); }
+.t-ring.got { animation: none; transform: translateX(-50%) translateY(-30px) scale(1.6) rotate(360deg); }
+.t-meter { position: relative; height: 26px; border-radius: 13px; margin: 8px 0 6px; background: rgba(0,0,0,.45); border: 2px solid #6b4a24; overflow: hidden; }
+.t-zone { position: absolute; top: 0; bottom: 0; background: linear-gradient(180deg, #ffe9a8, #e0a63c); box-shadow: 0 0 16px rgba(255, 210, 100, .8); }
+.t-needle { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 8px #fff; }

@@ -127,7 +127,25 @@ export const CONFIG = {
         confetti: false,
       },
       {
-        pre: "Vale, vale... una más",
+        pre: "Vaaale...",
+        question: "Si lo quieres... ¡gánatelo!",
+        emoji: "🗺️",
+        text: "El anillo ha huido a lo más profundo de un templo antiguo lleno de trampas.<br>Solo las más valientes salen con él... 🔥",
+        yes: "¡Voy a por él! 🔥",
+        ring: false,          // el anillo 3D se escapa
+        action: "temple",     // abre el mini juego del templo
+        confetti: false,
+      },
+      {
+        pre: "¡Lo has conseguido!",
+        question: "¡Te lo has ganado!",
+        emoji: "💍",
+        text: "<b>Pronto sucederá...</b> 😏",
+        yes: "¡Más te vale! 😤❤️",
+        ring: true,           // el anillo vuelve brillando
+      },
+      {
+        pre: "Y ya que estamos...",
         question: "¿Formamos una familia?",
         emoji: "👶",
         yes: "¡Sí! 👶",
