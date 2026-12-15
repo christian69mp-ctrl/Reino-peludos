@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#cal{position:absolute;left:290px;top:560px;width:500px;height:560px;border-radius:50px;background:#f5f2f8;box-shadow:0 40px 120px rgba(0,0,0,.6);overflow:hidden;text-align:center;color:#2a2333}
+#cal .top{height:150px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);color:#fff;font-size:76px;line-height:150px}
+#cal .d{font-size:300px;line-height:380px}
+.panel{position:absolute;left:90px;width:900px;border-radius:44px;background:#17121d;border:4px solid #2a2333;padding:44px}
+.lbl{font-family:IB;font-size:40px;color:#cfc6d8;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:20px}
+.chip{padding:22px 38px;border-radius:999px;border:4px solid #3a3242;font-family:IB,'Noto Color Emoji';font-size:44px;color:#e9e1f0;background:#211a28}
+.chip.on{background:linear-gradient(90deg,#FF3D6E,#FF8A3D);border-color:transparent;color:#fff;box-shadow:0 10px 40px rgba(255,61,110,.45)}
+#slider{position:relative;height:16px;border-radius:8px;background:#3a3242;margin:50px 20px 20px}
+#sfill{position:absolute;top:0;height:16px;border-radius:8px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D)}
+.knob{position:absolute;top:-22px;width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.row{display:flex;align-items:center;gap:30px;height:150px;border-bottom:3px solid #2a2333}
+.row:last-child{border-bottom:0}
+.ava{width:100px;height:100px;border-radius:50%;position:relative}
+.dot{position:absolute;right:2px;bottom:2px;width:28px;height:28px;border-radius:50%;background:#2ecc71;border:5px solid #17121d}
+.nm{flex:1;font-family:IB,'Noto Color Emoji';font-size:46px}
+.nm small{display:block;font-size:32px;color:#2ecc71}
+.call{width:100px;height:100px;border-radius:50%;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);display:flex;align-items:center;justify-content:center;font-size:50px}
+.perk{position:absolute;left:110px;font-size:66px;font-family:IX,'Noto Color Emoji';opacity:0}
+#masc{position:absolute;left:340px;top:280px;width:400px;height:466px}
+#masc svg{width:100%;height:100%}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+
+<div class="scene" id="A">
+  <div class="c" style="top:300px;font-size:84px;font-family:IB;color:#cfc6d8" id="a0">Solo hasta el…</div>
+  <div id="cal"><div class="top">DICIEMBRE</div><div class="d" id="day">24</div></div>
+  <div class="c" style="top:1240px;font-size:120px;line-height:1.05"><span class="word" id="a1">Premium</span><br><span class="word" id="a2"><span class="grad">GRATIS</span> 🎁</span></div>
+</div>
+
+<div class="scene" id="B">
+  <div class="c" style="top:200px;font-size:92px">Elige <span class="grad">a quién ver</span></div>
+  <div class="panel" style="top:420px">
+    <div class="lbl">Quiero hablar con…</div>
+    <div class="chips"><span class="chip" id="g0">Todos</span><span class="chip" id="g1">Mujeres</span><span class="chip" id="g2">Hombres</span><span class="chip" id="g3">Parejas</span></div>
+  </div>
+  <div class="panel" style="top:830px">
+    <div class="lbl">País</div>
+    <div class="chips"><span class="chip" id="p0">🇪🇸 España</span><span class="chip" id="p1">🇲🇽 México</span><span class="chip" id="p2">📍 Cerca de ti</span></div>
+  </div>
+  <div class="panel" style="top:1250px">
+    <div class="lbl">Edad: <span id="ages" style="color:#fff">18 – 45+</span></div>
+    <div id="slider"><div id="sfill"></div><div class="knob" id="kn1"></div><div class="knob" id="kn2"></div></div>
+  </div>
+</div>
+
+<div class="scene" id="C">
+  <div class="c" style="top:200px;font-size:84px;line-height:1.15">Guarda <span class="grad">amigos</span><br>y vuelve a llamarles</div>
+  <div class="panel" style="top:560px;padding:20px 44px">
+    <div class="row" id="r1"><div class="ava" style="background:radial-gradient(circle at 40% 35%,#ffb37a,#ff6a5b)"><div class="dot"></div></div><div class="nm">Lucía 🇪🇸<small>En línea</small></div><div class="call" id="cl1">📞</div></div>
+    <div class="row" id="r2"><div class="ava" style="background:radial-gradient(circle at 40% 35%,#9ad0ff,#4c8fc7)"><div class="dot"></div></div><div class="nm">Marco 🇮🇹<small>En línea</small></div><div class="call">📞</div></div>
+    <div class="row" id="r3"><div class="ava" style="background:radial-gradient(circle at 40% 35%,#c9a7ff,#7b4cc7)"><div class="dot"></div></div><div class="nm">Sofía 🇦🇷<small>En línea</small></div><div class="call">📞</div></div>
+  </div>
+  <div class="c" style="top:1240px"><span class="pill" id="ring" style="font-size:56px;padding:24px 56px">📞 Llamando a Lucía…</span></div>
+</div>
+
+<div class="scene" id="D">
+  <div class="c" style="top:300px;font-size:84px">Todo esto <span class="grad">GRATIS</span></div>
+  <div class="perk" id="q1" style="top:560px">✅ Filtro de chicas y chicos</div>
+  <div class="perk" id="q2" style="top:720px">✅ País, cercanía y edad</div>
+  <div class="perk" id="q3" style="top:880px">✅ Amigos y llamadas</div>
+  <div class="perk" id="q4" style="top:1040px">✅ Sin tarjeta</div>
+  <div class="c" style="top:1260px"><span class="pill" id="q5" style="font-size:72px;padding:28px 70px">⏳ Hasta el 31/12</span></div>
+</div>
+
+<div class="scene" id="E">
+  <div id="masc"></div>
+  <div class="c" style="top:790px;font-size:96px" id="e1">La Ruleta <span class="grad">Caliente</span></div>
+  <div class="c" style="top:950px;font-size:52px;font-family:IB;color:#FFC53D" id="e4">Entra gratis y sin registro</div>
+  <div class="c" style="top:1080px"><span class="pill" id="e2" style="font-size:62px;padding:28px 60px">laruletacaliente.com</span></div>
+  <div class="c" style="top:1270px;font-size:50px;font-family:IB;color:#cfc6d8" id="e3">Videochat 1 a 1 · Solo +18</div>
+</div>
+</div>
+<script src="lib.js"></script>
+<script>
+const CUTS=[0,2.5,5.2,7.5,9.9];
+function chips(ids,t,t0,step,final){const n=Math.floor(Math.max(0,t-t0)/step);const on=t<t0?-1:Math.min(final,n);
+  ids.forEach((id,i)=>{const el=$(id);el.classList.toggle('on',i===on);el.style.transform=i===on?`scale(${1+.12*Math.max(0,1-((t-t0)%step)/.2)})`:'scale(1)'});}
+function render(t){
+  drawBg(t,CUTS,[[1.55,540,840],[9.35,540,1300]]);
+  $('stage').style.transform=shake(t,0)+' '+shake(t,1.5,16,.35);
+  // A: calendario pasa hojas hasta el 31
+  scene('A',t,0,2.55);
+  fadeUp('a0',t,0);
+  const cp=back(prog(t,.1,.5));$('cal').style.transform=`scale(${cp}) rotate(${(1-prog(t,.1,.5))*-12}deg)`;$('cal').style.opacity=t<.1?0:1;
+  const d=Math.min(31,24+Math.floor(prog(t,.45,1.45)*8));$('day').textContent=d;
+  $('day').style.transform=`scaleY(${d<31?.85+.15*Math.abs(Math.cos(t*30)):1})`;
+  pop('a1',t,1.5,.4,2.4);pop('a2',t,1.7,.45,2.6);
+  // B: filtros
+  scene('B',t,2.5,5.25);
+  chips(['g0','g1','g2','g3'],t,2.7,.38,1);
+  chips(['p0','p1','p2'],t,3.45,.38,0);
+  const sl=eo(prog(t,4.2,4.9));const a=18+Math.round(7*sl),b=45-Math.round(11*sl);
+  $('ages').textContent=`${a} – ${b}`;
+  const W=820;const x1=(a-18)/27*W,x2=(b-18)/27*W;
+  $('kn1').style.left=(x1-30)+'px';$('kn2').style.left=(x2-30)+'px';$('sfill').style.left=x1+'px';$('sfill').style.width=(x2-x1)+'px';
+  // C: amigos
+  scene('C',t,5.2,7.55);
+  ['r1','r2','r3'].forEach((id,i)=>fadeUp(id,t,5.35+i*.18));
+  $('cl1').style.transform=`scale(${t>6.2?1+.15*Math.abs(Math.sin((t-6.2)*8)):1})`;
+  pop('ring',t,6.3,.4,0);$('ring').style.transform+=` rotate(${t>6.3?Math.sin(t*30)*2:0}deg)`;
+  // D: todo gratis
+  scene('D',t,7.5,9.95);
+  ['q1','q2','q3','q4'].forEach((id,i)=>pop(id,t,7.65+i*.32,.4,0));
+  pop('q5',t,9.3,.45,2.5);$('q5').style.filter=`drop-shadow(0 0 ${20+25*(.5+.5*Math.sin(t*9))}px rgba(255,90,85,.7))`;
+  // E
+  scene('E',t,9.9,12.1);mascot(t,9.95);
+  pop('e1',t,10.25,.45,0);fadeUp('e4',t,10.5);pop('e2',t,10.75,.45,0);fadeUp('e3',t,11.0);
+}
+window.render=render;
+</script></body></html>

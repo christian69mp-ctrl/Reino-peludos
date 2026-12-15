@@ -1,0 +1,13 @@
+
+@font-face{font-family:IX;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}
+@font-face{font-family:IB;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}
+@font-face{font-family:IS;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0C0A0F;font-family:IX,'Noto Color Emoji',sans-serif;color:#F5F2F8}
+#stage{position:absolute;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.grad{background:linear-gradient(90deg,#FF3D6E,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word{display:inline-block;will-change:transform}
+.pill{display:inline-block;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);color:#fff;border-radius:999px;font-family:IB,'Noto Color Emoji';box-shadow:0 10px 40px rgba(255,61,110,.45)}

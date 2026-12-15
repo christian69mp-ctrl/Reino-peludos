@@ -14,3 +14,10 @@ samples con derechos) y se une al vídeo:
 
     python3 sound.py banda.wav
     ffmpeg -i lrc-ruleta.mp4 -i banda.wav -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest lrc-ruleta-sonido.mp4
+
+## Vídeos 2 y 3 (comparten `lib.js` y `base.css`)
+- `v2.html` · «Sin registro»: formulario que se rompe, cuenta atrás 5-4-3-2-1, Empezar → conectado, checks.
+- `v3.html` · «Filtros Premium GRATIS hasta el 31/12»: calendario, filtros, amigos y llamadas.
+
+    PAGE=v2.html node render.js v2.mp4 30 12 && python3 sound2.py b2.wav ev2.json
+    ffmpeg -i v2.mp4 -i b2.wav -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest lrc-sin-registro.mp4
