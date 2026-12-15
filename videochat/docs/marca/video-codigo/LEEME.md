@@ -21,3 +21,7 @@ samples con derechos) y se une al vídeo:
 
     PAGE=v2.html node render.js v2.mp4 30 12 && python3 sound2.py b2.wav ev2.json
     ffmpeg -i v2.mp4 -i b2.wav -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -shortest lrc-sin-registro.mp4
+
+## Vídeos 4-6
+- `v4.html` · «POV: son las 2:00» (11 s) · `v5.html` · «Omegle cerró en 2023» (12 s) · `v6.html` · «¿Qué prefieres?» (13 s).
+- El sonido usa la duración de la variable DUR: `DUR=13 python3 sound2.py b6.wav ev6.json`.

@@ -1,6 +1,7 @@
 # Banda sonora sintetizada (sin samples ni música con derechos) para «Gira la ruleta».
 import numpy as np, wave, sys
-SR = 44100; DUR = 12.0
+import os
+SR = 44100; DUR = float(os.environ.get('DUR','12'))
 N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(3)

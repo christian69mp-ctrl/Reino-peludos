@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+#tomb{position:absolute;left:290px;top:620px;width:500px;height:620px;border-radius:250px 250px 30px 30px;background:linear-gradient(180deg,#6b6474,#3e3846);box-shadow:0 40px 100px rgba(0,0,0,.7);text-align:center;color:#1b1720;padding-top:150px}
+#tomb .n{font-size:92px}#tomb .y{font-family:IB;font-size:60px;margin-top:20px;color:#26212c}
+.num{position:absolute;left:0;right:0;top:260px;text-align:center;font-size:150px}
+.ttl{position:absolute;left:60px;right:60px;top:470px;text-align:center;font-size:84px;line-height:1.12}
+.vis{position:absolute;left:0;right:0;top:820px;height:700px}
+.bubble{position:absolute;padding:30px 40px;border-radius:40px;font-family:IB,'Noto Color Emoji';font-size:56px;white-space:nowrap}
+.cardx{position:absolute;left:190px;top:60px;width:700px;height:460px;border-radius:44px;background:linear-gradient(160deg,#2b1530,#160e1d);border:5px solid #FFC53D;box-shadow:0 0 60px rgba(255,197,61,.35);text-align:center;padding-top:60px}
+.cardx .t{font-size:78px}
+.cardx .b{display:inline-block;margin:50px 14px 0;padding:26px 60px;border-radius:999px;font-family:IB;font-size:50px}
+#shield{position:absolute;left:390px;top:40px;width:300px;height:360px}
+#masc{position:absolute;left:340px;top:280px;width:400px;height:466px}
+#masc svg{width:100%;height:100%}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+
+<div class="scene" id="A">
+  <div class="c" style="top:300px;font-size:104px;line-height:1.1" id="a1">Omegle cerró<br>en 2023 🪦</div>
+  <div id="tomb"><div class="n">Omegle</div><div class="y">2009 – 2023</div><div style="font-size:90px;margin-top:40px">🥀</div></div>
+</div>
+<div class="scene" id="A2">
+  <div class="c" style="top:620px;font-size:120px;line-height:1.1" id="a2">Pero esto<br>es <span class="grad">MEJOR</span> 👇</div>
+</div>
+
+<div class="scene" id="R1">
+  <div class="num grad">#1</div>
+  <div class="ttl">El chat se <span class="grad">traduce solo</span> 🌍</div>
+  <div class="vis">
+    <div class="bubble" id="r1a" style="left:110px;top:60px;background:#2a2333">🇫🇷 Salut ! Ça va ?</div>
+    <div class="bubble" id="r1b" style="left:110px;top:60px;background:#2a2333">🇫🇷 ¡Hola! ¿Qué tal?</div>
+    <div class="c" style="top:200px;font-family:IS;font-size:40px;color:#FFC53D" id="r1t">✨ Traducido del francés</div>
+    <div class="bubble" id="r1c" style="right:110px;top:330px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D)">¡Genial! ¿De dónde eres? 😄</div>
+  </div>
+</div>
+
+<div class="scene" id="R2">
+  <div class="num grad">#2</div>
+  <div class="ttl">Juegos en <span class="grad">plena llamada</span> 🎲</div>
+  <div class="vis"><div class="cardx" id="r2c"><div class="t">🎲 Verdad o reto</div>
+    <span class="b" style="background:#2a2333;color:#fff">Verdad</span><span class="b" id="reto" style="background:linear-gradient(90deg,#FF3D6E,#FF8A3D);color:#fff">Reto 😏</span></div></div>
+</div>
+
+<div class="scene" id="R3">
+  <div class="num grad">#3</div>
+  <div class="ttl">Nadie ve <span class="grad">tu IP</span> 🔒</div>
+  <div class="vis">
+    <svg id="shield" viewBox="0 0 100 120"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3D6E"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs>
+      <path d="M50 4 L92 20 V58 C92 88 70 108 50 116 C30 108 8 88 8 58 V20 Z" fill="url(#sg)"/>
+      <path d="M30 60 L45 75 L72 44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" id="chk"/></svg>
+    <div class="c" style="top:450px;font-family:IB;font-size:50px;color:#cfc6d8" id="r3t">Y las denuncias las revisan personas</div>
+  </div>
+</div>
+
+<div class="scene" id="E">
+  <div id="masc"></div>
+  <div class="c" style="top:790px;font-size:96px" id="e1">La Ruleta <span class="grad">Caliente</span></div>
+  <div class="c" style="top:950px;font-size:56px;font-family:IB;color:#FFC53D" id="e4">Gratis y sin registro</div>
+  <div class="c" style="top:1080px"><span class="pill" id="e2" style="font-size:62px;padding:28px 60px">laruletacaliente.com</span></div>
+  <div class="c" style="top:1270px;font-size:50px;font-family:IB;color:#cfc6d8" id="e3">Videochat 1 a 1 · Solo +18</div>
+</div>
+</div>
+<script src="lib.js"></script>
+<script>
+const CUTS=[0,2.1,3.2,5.3,7.4,9.6];
+function render(t){
+  drawBg(t,CUTS,[[3.2,540,900]]);
+  $('stage').style.transform=shake(t,.55,20,.4)+' '+shake(t,2.1,14,.3);
+  scene('A',t,0,2.15);pop('a1',t,0,.45,2.2);
+  const tb=prog(t,.25,.6);$('tomb').style.transform=`translateY(${(1-tb*tb)*-1400}px) rotate(${t>.6?Math.sin((t-.6)*20)*3*Math.exp(-(t-.6)*4):0}deg)`;
+  scene('A2',t,2.1,3.25);pop('a2',t,2.12,.45,2.5);
+  // #1
+  scene('R1',t,3.2,5.35);
+  pop('r1a',t,3.5,.4,0);const sw=t>4.05;$('r1a').style.opacity=sw?0:$('r1a').style.opacity;$('r1b').style.opacity=sw?1:0;
+  $('r1b').style.transform=`scaleY(${sw?back(prog(t,4.05,4.3)):1})`;fadeUp('r1t',t,4.1,.3);if(!sw)$('r1t').style.opacity=0;
+  pop('r1c',t,4.55,.4,0);
+  // #2
+  scene('R2',t,5.3,7.45);
+  const fl=prog(t,5.5,6.0);$('r2c').style.transform=`perspective(1400px) rotateY(${(1-eo(fl))*180}deg) scale(${.8+.2*eo(fl)})`;
+  $('reto').style.transform=`scale(${t>6.2?1+.1*Math.abs(Math.sin((t-6.2)*8)):1})`;
+  // #3
+  scene('R3',t,7.4,9.65);
+  pop('shield',t,7.6,.5,0);const ck=prog(t,8.05,8.4);$('chk').setAttribute('stroke-dasharray','80');$('chk').setAttribute('stroke-dashoffset',80*(1-ck));
+  fadeUp('r3t',t,8.4);
+  // cierre
+  scene('E',t,9.6,12.1);mascot(t,9.65);
+  pop('e1',t,9.95,.45,0);fadeUp('e4',t,10.2);pop('e2',t,10.45,.45,0);fadeUp('e3',t,10.7);
+}
+window.render=render;
+</script></body></html>

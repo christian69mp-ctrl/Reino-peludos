@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.opt{position:absolute;left:70px;right:70px;height:520px;border-radius:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:76px;line-height:1.15;padding:0 40px}
+.opt .e{font-size:150px;font-family:'Noto Color Emoji';margin-bottom:20px}
+.oa{top:380px;background:linear-gradient(150deg,#FF3D6E,#b3122f)}
+.ob{top:1020px;background:linear-gradient(150deg,#FF8A3D,#c2551a)}
+.tag{position:absolute;left:40px;top:30px;width:100px;height:100px;border-radius:50%;background:rgba(0,0,0,.35);font-size:64px;line-height:100px;text-align:center}
+.or{position:absolute;left:0;right:0;top:880px;text-align:center}
+.or span{display:inline-block;width:150px;height:150px;border-radius:50%;background:#0C0A0F;border:8px solid #F5F2F8;font-size:56px;line-height:134px}
+.bar{position:absolute;left:70px;right:70px;top:1590px;height:22px;border-radius:11px;background:#2a2333;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#FFC53D,#FF3D6E)}
+.hd{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:84px}
+#phone{position:absolute;left:150px;top:560px;width:780px;height:1100px;border-radius:70px;background:#15111b;border:6px solid #2a2333;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 80px rgba(255,61,110,.25);overflow:hidden}
+#video{position:absolute;left:30px;top:40px;width:708px;height:640px;border-radius:44px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#2a4a6e,#101a28 70%)}
+.av{position:absolute;border-radius:50%}
+#card{position:absolute;left:60px;top:430px;width:648px;border-radius:40px;background:linear-gradient(160deg,#2b1530,#160e1d);border:4px solid #FFC53D;box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:center;padding:40px 30px}
+#card .t{font-size:58px}
+#card .o{margin:24px 10px 0;padding:22px;border-radius:26px;font-family:IB,'Noto Color Emoji';font-size:42px;background:#2a2333}
+#masc{position:absolute;left:340px;top:280px;width:400px;height:466px}
+#masc svg{width:100%;height:100%}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+
+<div class="scene" id="A">
+  <div class="c" style="top:640px;font-size:130px;line-height:1.08"><span class="word" id="a1">¿Qué</span><br><span class="word grad" id="a2">prefieres?</span></div>
+  <div class="c" style="top:1060px;font-size:64px;font-family:IB;color:#cfc6d8" id="a3">Tienes 3 segundos ⏱️</div>
+</div>
+
+<div class="scene" id="Q1">
+  <div class="hd">Comenta <span class="grad">A o B</span> 👇</div>
+  <div class="opt oa" id="q1a"><div class="tag">A</div><div class="e">🏝️</div>Viajar gratis<br>toda la vida</div>
+  <div class="opt ob" id="q1b"><div class="tag">B</div><div class="e">💸</div>1 millón de euros<br>ahora mismo</div>
+  <div class="or" id="q1o"><span>VS</span></div>
+  <div class="bar"><i id="bar1"></i></div>
+</div>
+
+<div class="scene" id="Q2">
+  <div class="hd">Comenta <span class="grad">A o B</span> 👇</div>
+  <div class="opt oa" id="q2a"><div class="tag">A</div><div class="e">👻</div>Ser invisible</div>
+  <div class="opt ob" id="q2b"><div class="tag">B</div><div class="e">🧠</div>Leer mentes</div>
+  <div class="or" id="q2o"><span>VS</span></div>
+  <div class="bar"><i id="bar2"></i></div>
+</div>
+
+<div class="scene" id="C">
+  <div class="c" style="top:170px;font-size:70px;line-height:1.18">Ahora imagina jugarlo<br>en <span class="grad">videochat</span> con<br>alguien nuevo 😏</div>
+  <div id="phone">
+    <div id="video">
+      <div class="av" style="left:224px;top:130px;width:250px;height:250px;background:radial-gradient(circle at 40% 35%,#9ad0ff,#4c8fc7)"></div>
+      <div class="av" style="left:144px;top:400px;width:420px;height:420px;background:radial-gradient(circle at 50% 30%,#7fd3b0,#2a8a6a)"></div>
+    </div>
+    <div id="card"><div class="t">🤔 ¿Qué prefieres?</div><div class="o" id="co1">👻 Ser invisible</div><div class="o" id="co2">🧠 Leer mentes</div></div>
+  </div>
+</div>
+
+<div class="scene" id="E">
+  <div id="masc"></div>
+  <div class="c" style="top:790px;font-size:96px" id="e1">La Ruleta <span class="grad">Caliente</span></div>
+  <div class="c" style="top:950px;font-size:52px;font-family:IB;color:#FFC53D" id="e4">Juegos en plena llamada · gratis</div>
+  <div class="c" style="top:1080px"><span class="pill" id="e2" style="font-size:62px;padding:28px 60px">laruletacaliente.com</span></div>
+  <div class="c" style="top:1270px;font-size:50px;font-family:IB;color:#cfc6d8" id="e3">Sin registro · Solo +18</div>
+</div>
+</div>
+<script src="lib.js"></script>
+<script>
+const CUTS=[0,1.8,5.0,8.2,10.9];
+function q(id,t,t0){
+  scene(id,t,t0,t0+3.25);
+  const a=$(id.toLowerCase()+'a'),b=$(id.toLowerCase()+'b');
+  const pa=back(prog(t,t0+.05,t0+.4)),pb=back(prog(t,t0+.2,t0+.55));
+  a.style.transform=`translateX(${(1-pa)*-1100}px)`;b.style.transform=`translateX(${(1-pb)*1100}px)`;
+  pop(id.toLowerCase()+'o',t,t0+.45,.35,2.5);
+  $('bar'+id[1]).style.width=(100-prog(t,t0+.4,t0+3.2)*100)+'%';
+  const pulse=1+.025*Math.sin(t*14);a.style.transform+=` scale(${pulse})`;b.style.transform+=` scale(${2-pulse})`;
+}
+function render(t){
+  drawBg(t,CUTS,[[10.95,540,1000]]);
+  $('stage').style.transform=shake(t,0)+' '+shake(t,1.8,12,.3)+' '+shake(t,5.0,12,.3);
+  scene('A',t,0,1.85);pop('a1',t,0,.4,2.2);pop('a2',t,.25,.45,2.4);fadeUp('a3',t,.8);
+  q('Q1',t,1.8);q('Q2',t,5.0);
+  scene('C',t,8.2,10.95);
+  const pp=back(prog(t,8.2,8.6));$('phone').style.transform=`translateY(${(1-pp)*500}px)`;
+  pop('card',t,8.75,.45,0);
+  const pick=t>9.7;$('co2').style.background=pick?'linear-gradient(90deg,#FF3D6E,#FF8A3D)':'#2a2333';
+  $('co2').style.transform=`scale(${pick?back(prog(t,9.7,9.95)):1})`;
+  scene('E',t,10.9,13.1);mascot(t,10.95);
+  pop('e1',t,11.25,.45,0);fadeUp('e4',t,11.5);pop('e2',t,11.75,.45,0);fadeUp('e3',t,12.0);
+}
+window.render=render;
+</script></body></html>
