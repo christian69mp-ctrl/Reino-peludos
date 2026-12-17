@@ -913,21 +913,42 @@ addEventListener("pointermove", (e) => {
 // ============================================================
 //  Confeti y ventanas
 // ============================================================
-let heartShape2D = null;
-try { heartShape2D = confetti.shapeFromText({ text: "❤️", scalar: 2 }); } catch {}
-function burst(big = false) {
-  if (!window.confetti) return;
-  const colors = ["#ff5fa2", "#ff9cc8", "#ffd27a", "#b69cff", "#ffffff"];
-  const shapes = heartShape2D ? [heartShape2D, "circle", "square"] : undefined;
-  confetti({ particleCount: big ? 160 : 90, spread: 100, startVelocity: big ? 55 : 40, origin: { y: 0.6 }, colors, shapes, scalar: heartShape2D ? 1.6 : 1 });
-  if (big) {
-    let n = 0;
-    const iv = setInterval(() => {
-      confetti({ particleCount: 40, angle: 60, spread: 70, origin: { x: 0, y: 0.7 }, colors, shapes, scalar: 1.5 });
-      confetti({ particleCount: 40, angle: 120, spread: 70, origin: { x: 1, y: 0.7 }, colors, shapes, scalar: 1.5 });
-      if (++n > 12) clearInterval(iv);
-    }, 280);
+// Confeti elegante: va DETRÁS del texto (dentro de la ventana que esté abierta),
+// cae desde arriba y entra por los laterales, sin tapar nunca el centro.
+const fxCanvas = document.createElement("canvas");
+fxCanvas.className = "fx-canvas";
+document.body.appendChild(fxCanvas);
+const fx = window.confetti ? confetti.create(fxCanvas, { resize: true, useWorker: false }) : null;
+let fxBusy = 0;
+function fxHost() {
+  for (const id of ["temple", "surprise", "modal"]) {
+    const el = document.getElementById(id);
+    if (el && !el.hidden) return el;
   }
+  return document.body;
+}
+function burst(big = false) {
+  if (!fx) return;
+  requestAnimationFrame(() => {
+    const host = fxHost();
+    if (fxCanvas.parentNode !== host) host.prepend(fxCanvas);
+    fxCanvas.classList.toggle("in-overlay", host !== document.body);
+    const colors = ["#ffd27a", "#f6c453", "#ff9cc8", "#ff5fa2", "#fff4e0"];
+    const base = { colors, shapes: ["square", "circle"], scalar: 0.85, ticks: 260, gravity: 0.7, drift: 0, disableForReducedMotion: true };
+    // cañones suaves desde las esquinas de abajo, hacia los lados
+    const side = big ? 55 : 30;
+    fx({ ...base, particleCount: side, angle: 62, spread: 38, startVelocity: big ? 48 : 40, origin: { x: -0.02, y: 1 } });
+    fx({ ...base, particleCount: side, angle: 118, spread: 38, startVelocity: big ? 48 : 40, origin: { x: 1.02, y: 1 } });
+    if (!big) return;
+    // lluvia fina desde arriba durante 2,5 s
+    const end = performance.now() + 2500, id = ++fxBusy;
+    (function rain() {
+      if (id !== fxBusy || performance.now() > end) return;
+      fx({ ...base, particleCount: 2, angle: 270, spread: 30, startVelocity: 4, gravity: 0.45, scalar: 0.75, ticks: 420,
+           origin: { x: Math.random() < 0.5 ? Math.random() * 0.3 : 0.7 + Math.random() * 0.3, y: -0.05 } });
+      requestAnimationFrame(rain);
+    })();
+  });
 }
 function showModal(title, html) {
   $("#modal-title").textContent = title;
@@ -1308,7 +1329,7 @@ function startProposal() {
         void $("#surprise-inner").offsetWidth;
         $("#surprise-inner").classList.add("anim");
         store.set("dijoSi", true);
-        setInterval(() => burst(false), 2500);
+        setTimeout(() => burst(true), 1200);
       }, 900);
     }
   };
