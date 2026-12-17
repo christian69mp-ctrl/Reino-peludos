@@ -34,14 +34,26 @@ export const CONFIG = {
       text: "Tú y yo somos de playa (aunque tú lo sabes mejor que nadie 😏). Cada verano a tu lado es mejor que el anterior.",
     },
     {
-      img: "media/fotos/fiesta-neon.jpg",
+      img: "media/fotos/atardecer.jpg",
       date: "Capítulo 3",
+      title: "Mi atardecer favorito",
+      text: "Puedo ver mil atardeceres, pero el mejor siempre es el que tengo al lado. Y ese brazo por encima... es mi sitio.",
+    },
+    {
+      img: "media/fotos/fiesta-neon.jpg",
+      date: "Capítulo 4",
       title: "Til death do us party",
       text: "Diez años de fiestas, risas y Jägers 🦌. Y fíjate en el cartel de detrás... igual era una señal 😉",
     },
     {
+      img: "media/fotos/elegantes.jpg",
+      date: "Capítulo 5",
+      title: "Tú y yo contra el mundo",
+      text: "El mejor equipo, la mejor pareja, la mejor socia del crimen. Contigo me siento capaz de todo.",
+    },
+    {
       img: "media/fotos/beso-playa.jpg",
-      date: "Capítulo 4",
+      date: "Capítulo 6",
       title: "Lo que somos hoy",
       text: "Esa sonrisa es mi cosa favorita del mundo. Diez años después sigo queriendo ser el que te la saque cada día.",
     },
@@ -50,11 +62,17 @@ export const CONFIG = {
   // Fotos para la galaxia de recuerdos
   galaxy: [
     "media/fotos/marbella.jpg",
+    "media/fotos/coche.jpg",
     "media/fotos/banera-mar.jpg",
+    "media/fotos/tunel.jpg",
     "media/fotos/fiesta-neon.jpg",
+    "media/fotos/puerto-noche.jpg",
     "media/fotos/banera-espuma.jpg",
+    "media/fotos/selfie-rojo.jpg",
     "media/fotos/pareja-blanco.jpg",
+    "media/fotos/atardecer.jpg",
     "media/fotos/beso-playa.jpg",
+    "media/fotos/elegantes.jpg",
   ],
 
   // ---------- Mini juego de parejas (memory) ----------
