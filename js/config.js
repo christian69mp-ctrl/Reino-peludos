@@ -122,7 +122,7 @@ export const CONFIG = {
   // ---------- Tu mensaje de voz ----------
   // Sube el audio a la carpeta media/ y pon aquí la ruta, p.ej. "media/audio-te-quiero.m4a"
   voice: {
-    src: null,
+    src: "media/voz/mensaje.mp3",
     after: "Te quiero, Ainara ❤️",
   },
 
