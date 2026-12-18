@@ -1330,6 +1330,7 @@ function startProposal() {
         $("#surprise-inner").classList.add("anim");
         store.set("dijoSi", true);
         setTimeout(() => burst(true), 1200);
+        setTimeout(() => { $("#movie-btn").hidden = false; $("#movie-btn").classList.add("in"); }, 4500);
       }, 900);
     }
   };
@@ -1526,3 +1527,31 @@ window.__galaxyPoint = () => {
   return null;
 };
 window.__music = () => ({ track: curTrack, vols: Object.fromEntries(Object.entries(tracks).map(([k, a]) => [k, +a.volume.toFixed(2)])) });
+
+// ============================================================
+//  El clip final 🎬
+// ============================================================
+(() => {
+  const box = $("#movie"), v = $("#movie-video");
+  const musicPause = (on) => {
+    const a = tracks[curTrack];
+    if (!a || !musicOn) return;
+    if (on) fadeTo(a, 0, 400, () => a.pause());
+    else { a.play().catch(() => {}); fadeTo(a, targetVol(), 1200); }
+  };
+  const play = () => { $("#movie-again").hidden = true; v.currentTime = 0; v.play().catch(() => {}); };
+  $("#movie-btn").addEventListener("click", () => {
+    box.hidden = false;
+    musicPause(true);
+    requestAnimationFrame(() => box.classList.add("show"));
+    play();
+  });
+  $("#movie-again").addEventListener("click", play);
+  v.addEventListener("ended", () => { $("#movie-again").hidden = false; burst(true); });
+  $("#movie-close").addEventListener("click", () => {
+    v.pause();
+    box.classList.remove("show");
+    setTimeout(() => (box.hidden = true), 500);
+    musicPause(false);
+  });
+})();
