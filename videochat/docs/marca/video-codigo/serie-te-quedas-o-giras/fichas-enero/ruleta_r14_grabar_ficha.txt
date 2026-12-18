@@ -30,6 +30,17 @@ AJUSTES
 - Comentarios activados.
 - Comentario fijado (publicar a los 10 min y fijarlo): «¿Qué norma añadirías tú? 👇»
 
+PUERTA ANTI-SCROLL (orden «Máquina de alto rendimiento», 18/12)
+- Texto exacto del primer fotograma: 📹❌  «Grabar a alguien NO es gracioso» (NO en blanco sobre rojo) + en amarillo «y aquí no compensa». Arriba: «¿TE QUEDAS O GIRAS? · 14» y «+18».
+- Primera frase (0-2 s, en pantalla; el vídeo no tiene voz): «Grabar a alguien NO es gracioso».
+- Pregunta que mantiene abierto el vídeo: «Entonces, ¿qué es / cómo funciona?», que se resuelve en el último tercio.
+- Rehook de mitad (7.5 s): [text] Respeto / es la regla que más importa
+- Frase de bucle final: «¿Qué norma añadirías tú? 👇», y la vuelta a «¿Te quedas o giras?» (el mismo rótulo de arriba del primer fotograma).
+- En pantalla en 0 s: icono de conflicto 📹❌ + gancho de negación. En 3 s: [shield] Lo que protege la llamada. En la mitad: [text] Respeto / es la regla que más importa.
+- Cambio visual cada 2-4 s (bloques de 2.6, 4.6, 2.6, 5.2 s).
+- Hipótesis medible: Tema de seguridad con icono de cámara tachada. Métrica: compartidos por cada 1.000 vistas frente a R13 (tema enviable).
+- Mejora aplicada respecto a la anterior: icono grande de conflicto en el fotograma 0 (R01-R09 solo tenían texto), para cumplir «imagen con conflicto visible + texto grande» y que la portada se entienda sin sonido en 1 s.
+
 NOTA DE GANCHO
 - Fotograma 0: «Grabar a alguien NO es gracioso» (NO en blanco sobre rojo) + promesa en amarillo. «¿TE QUEDAS O GIRAS? · 14» y «+18» visibles todo el vídeo.
 - Datos comprobados en el código de la web (18/12): guindillas gratis por racha, juegos y retos semanales; Hora caliente de 22 a 23 (Madrid) con guindillas dobles; marca de agua invisible; funciona en el navegador e instalable como app.

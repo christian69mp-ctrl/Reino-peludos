@@ -30,6 +30,17 @@ AJUSTES
 - Comentarios activados.
 - Comentario fijado (publicar a los 10 min y fijarlo): «¿Eres de noche o de mañana? 🌙☀️»
 
+PUERTA ANTI-SCROLL (orden «Máquina de alto rendimiento», 18/12)
+- Texto exacto del primer fotograma: ☀️❌  «La mejor hora NO es por la mañana» (NO en blanco sobre rojo) + en amarillo «es de 22:00 a 23:00 🔥». Arriba: «¿TE QUEDAS O GIRAS? · 13» y «+18».
+- Primera frase (0-2 s, en pantalla; el vídeo no tiene voz): «La mejor hora NO es por la mañana».
+- Pregunta que mantiene abierto el vídeo: «Entonces, ¿qué es / cómo funciona?», que se resuelve en el último tercio.
+- Rehook de mitad (7.9 s): [text] Hora caliente / guindillas dobles durante una hora 🌶️🌶️
+- Frase de bucle final: «¿Eres de noche o de mañana? 👇», y la vuelta a «¿Te quedas o giras?» (el mismo rótulo de arriba del primer fotograma).
+- En pantalla en 0 s: icono de conflicto ☀️❌ + gancho de negación. En 3 s: [count] Cuenta atrás para las 22:00. En la mitad: [text] Hora caliente / guindillas dobles durante una hora 🌶️🌶️.
+- Cambio visual cada 2-4 s (bloques de 2.6, 3.0, 2.6, 2.4, 5.2 s).
+- Hipótesis medible: Gancho con dato concreto (22:00-23:00). Métrica: % tras 3 s frente a R12; si el dato concreto engancha más que la negación genérica, repetir con otras cifras.
+- Mejora aplicada respecto a la anterior: icono grande de conflicto en el fotograma 0 (R01-R09 solo tenían texto), para cumplir «imagen con conflicto visible + texto grande» y que la portada se entienda sin sonido en 1 s.
+
 NOTA DE GANCHO
 - Fotograma 0: «La mejor hora NO es por la mañana» (NO en blanco sobre rojo) + promesa en amarillo. «¿TE QUEDAS O GIRAS? · 13» y «+18» visibles todo el vídeo.
 - Datos comprobados en el código de la web (18/12): guindillas gratis por racha, juegos y retos semanales; Hora caliente de 22 a 23 (Madrid) con guindillas dobles; marca de agua invisible; funciona en el navegador e instalable como app.

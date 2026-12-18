@@ -30,6 +30,17 @@ AJUSTES
 - Comentarios activados.
 - Comentario fijado (publicar a los 10 min y fijarlo): «¿Qué les has pedido a los Reyes? 👑»
 
+PUERTA ANTI-SCROLL (orden «Máquina de alto rendimiento», 18/12)
+- Texto exacto del primer fotograma: 👑❌  «Los Reyes NO te traen a nadie» (NO en blanco sobre rojo) + en amarillo «pero un clic, sí 👑». Arriba: «¿TE QUEDAS O GIRAS? · 15» y «+18».
+- Primera frase (0-2 s, en pantalla; el vídeo no tiene voz): «Los Reyes NO te traen a nadie».
+- Pregunta que mantiene abierto el vídeo: «Entonces, ¿qué es / cómo funciona?», que se resuelve en el último tercio.
+- Rehook de mitad (8.3 s): [connect] Tu regalo de Reyes… / …alguien nuevo 🎁
+- Frase de bucle final: «¿Qué les has pedido? 👇», y la vuelta a «¿Te quedas o giras?» (el mismo rótulo de arriba del primer fotograma).
+- En pantalla en 0 s: icono de conflicto 👑❌ + gancho de negación. En 3 s: [text] Ni carbón / ni calcetines 🧦. En la mitad: [connect] Tu regalo de Reyes… / …alguien nuevo 🎁.
+- Cambio visual cada 2-4 s (bloques de 2.6, 2.4, 3.8, 2.6, 5.2 s).
+- Hipótesis medible: Tema de actualidad (Reyes, publicado el mismo 6/1). Métrica: vistas frente a la mediana de R10-R14 (la actualidad debe dar más alcance).
+- Mejora aplicada respecto a la anterior: icono grande de conflicto en el fotograma 0 (R01-R09 solo tenían texto), para cumplir «imagen con conflicto visible + texto grande» y que la portada se entienda sin sonido en 1 s.
+
 NOTA DE GANCHO
 - Fotograma 0: «Los Reyes NO te traen a nadie» (NO en blanco sobre rojo) + promesa en amarillo. «¿TE QUEDAS O GIRAS? · 15» y «+18» visibles todo el vídeo.
 - Datos comprobados en el código de la web (18/12): guindillas gratis por racha, juegos y retos semanales; Hora caliente de 22 a 23 (Madrid) con guindillas dobles; marca de agua invisible; funciona en el navegador e instalable como app.

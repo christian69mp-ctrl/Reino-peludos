@@ -30,6 +30,17 @@ AJUSTES
 - Comentarios activados.
 - Comentario fijado (publicar a los 10 min y fijarlo): «¿Piedra, papel o tijera? Elige una 👇»
 
+PUERTA ANTI-SCROLL (orden «Máquina de alto rendimiento», 18/12)
+- Texto exacto del primer fotograma: ✊✋✌️  «Piedra, papel o tijera NO es de niños» (NO en blanco sobre rojo) + en amarillo «es el mejor rompehielos ✊✋✌️». Arriba: «¿TE QUEDAS O GIRAS? · 17» y «+18».
+- Primera frase (0-2 s, en pantalla; el vídeo no tiene voz): «Piedra, papel o tijera NO es de niños».
+- Pregunta que mantiene abierto el vídeo: «Entonces, ¿qué es / cómo funciona?», que se resuelve en el último tercio.
+- Rehook de mitad (8.7 s): [card] Ronda 2 / ✋ vs ✊
+- Frase de bucle final: «¿Piedra, papel o tijera? 👇», y la vuelta a «¿Te quedas o giras?» (el mismo rótulo de arriba del primer fotograma).
+- En pantalla en 0 s: icono de conflicto ✊✋✌️ + gancho de negación. En 3 s: [card] Ronda 1 / ✊ vs ✌️. En la mitad: [card] Ronda 2 / ✋ vs ✊.
+- Cambio visual cada 2-4 s (bloques de 2.6, 3.2, 3.2, 3.2, 5.2 s).
+- Hipótesis medible: Juego conocido como gancho (piedra, papel o tijera). Métrica: % tras 3 s y comentarios frente a R16.
+- Mejora aplicada respecto a la anterior: icono grande de conflicto en el fotograma 0 (R01-R09 solo tenían texto), para cumplir «imagen con conflicto visible + texto grande» y que la portada se entienda sin sonido en 1 s.
+
 NOTA DE GANCHO
 - Fotograma 0: «Piedra, papel o tijera NO es de niños» (NO en blanco sobre rojo) + promesa en amarillo. «¿TE QUEDAS O GIRAS? · 17» y «+18» visibles todo el vídeo.
 - Datos comprobados en el código de la web (18/12): guindillas gratis por racha, juegos y retos semanales; Hora caliente de 22 a 23 (Madrid) con guindillas dobles; marca de agua invisible; funciona en el navegador e instalable como app.

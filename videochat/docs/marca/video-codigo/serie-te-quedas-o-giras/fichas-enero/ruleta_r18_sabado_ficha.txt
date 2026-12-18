@@ -30,6 +30,17 @@ AJUSTES
 - Comentarios activados.
 - Comentario fijado (publicar a los 10 min y fijarlo): «¿Sábado de salir o de girar? 👇»
 
+PUERTA ANTI-SCROLL (orden «Máquina de alto rendimiento», 18/12)
+- Texto exacto del primer fotograma: 🛋️😴  «Un sábado en casa NO es aburrido» (NO en blanco sobre rojo) + en amarillo «si sabes dónde girar». Arriba: «¿TE QUEDAS O GIRAS? · 18» y «+18».
+- Primera frase (0-2 s, en pantalla; el vídeo no tiene voz): «Un sábado en casa NO es aburrido».
+- Pregunta que mantiene abierto el vídeo: «Entonces, ¿qué es / cómo funciona?», que se resuelve en el último tercio.
+- Rehook de mitad (8.6 s): [connect] …una vuelta / …y alguien de Chile 🇨🇱
+- Frase de bucle final: «¿Sábado de salir o de girar? 👇», y la vuelta a «¿Te quedas o giras?» (el mismo rótulo de arriba del primer fotograma).
+- En pantalla en 0 s: icono de conflicto 🛋️😴 + gancho de negación. En 3 s: [text] Sofá ✅ Manta ✅ / y ahora…. En la mitad: [connect] …una vuelta / …y alguien de Chile 🇨🇱.
+- Cambio visual cada 2-4 s (bloques de 2.6, 2.4, 3.8, 3.2, 5.2 s).
+- Hipótesis medible: Cierre de tanda en sábado con plan relatable. Métrica: vistas y seguidores ganados frente a la mediana de R10-R17; decidir qué mecanismo escalar en la tanda siguiente.
+- Mejora aplicada respecto a la anterior: icono grande de conflicto en el fotograma 0 (R01-R09 solo tenían texto), para cumplir «imagen con conflicto visible + texto grande» y que la portada se entienda sin sonido en 1 s.
+
 NOTA DE GANCHO
 - Fotograma 0: «Un sábado en casa NO es aburrido» (NO en blanco sobre rojo) + promesa en amarillo. «¿TE QUEDAS O GIRAS? · 18» y «+18» visibles todo el vídeo.
 - Datos comprobados en el código de la web (18/12): guindillas gratis por racha, juegos y retos semanales; Hora caliente de 22 a 23 (Madrid) con guindillas dobles; marca de agua invisible; funciona en el navegador e instalable como app.
