@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+.beat{position:absolute;inset:0;opacity:0}
+.big{position:absolute;left:60px;right:60px;text-align:center;line-height:1.08}
+.sub{position:absolute;left:60px;right:60px;text-align:center;font-family:IB,'Noto Color Emoji';color:#e9e1f0}
+#serie{position:absolute;left:40px;top:76px;z-index:50;padding:10px 24px;border-radius:999px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);font-family:IX;font-size:36px;color:#fff}
+.no{color:#fff;background:#E5243B;padding:0 .18em;border-radius:.12em}
+.ama{color:#FFC53D}
+#b18{position:absolute;right:40px;top:70px;z-index:50;padding:12px 26px;border-radius:999px;border:4px solid #F5F2F8;font-family:IX;font-size:44px;background:rgba(12,10,15,.55)}
+.phone{position:absolute;left:150px;top:560px;width:780px;height:1100px;border-radius:70px;background:#15111b;border:6px solid #2a2333;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 80px rgba(255,61,110,.25);overflow:hidden}
+.video{position:absolute;left:30px;top:40px;width:708px;height:600px;border-radius:44px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#5b2a6e,#1d1028 70%)}
+.av{position:absolute;border-radius:50%}
+.flag{position:absolute;left:24px;top:22px;padding:10px 22px;border-radius:999px;background:rgba(0,0,0,.45);font-family:IB,'Noto Color Emoji';font-size:34px}
+.bubble{position:absolute;padding:24px 32px;border-radius:32px;font-family:IB,'Noto Color Emoji';font-size:42px;white-space:nowrap;opacity:0}
+.them{left:40px;background:#2a2333;border-bottom-left-radius:8px}
+.me{right:40px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);border-bottom-right-radius:8px}
+.trtag{position:absolute;left:60px;font-family:IS;font-size:28px;color:#FFC53D;opacity:0}
+.btnS{position:absolute;left:90px;bottom:70px;width:600px;height:130px;border-radius:999px;background:linear-gradient(90deg,#FF3D6E,#FF8A3D);font-family:IX;font-size:56px;color:#fff;display:flex;align-items:center;justify-content:center}
+.rr{position:absolute;left:50%;top:50%;border-radius:50%;border:6px solid #FF5A55}
+.opt{position:absolute;left:70px;right:70px;height:430px;border-radius:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:72px;line-height:1.12;padding:0 40px}
+.opt .e{font-size:130px;font-family:'Noto Color Emoji';margin-bottom:14px}
+.tag{position:absolute;left:40px;top:28px;width:96px;height:96px;border-radius:50%;background:rgba(0,0,0,.35);font-size:60px;line-height:96px;text-align:center}
+.vs{position:absolute;left:0;right:0;text-align:center}
+.vs span{display:inline-block;width:140px;height:140px;border-radius:50%;background:#0C0A0F;border:8px solid #F5F2F8;font-size:52px;line-height:124px}
+.bar{position:absolute;left:70px;right:70px;height:22px;border-radius:11px;background:#2a2333;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#FFC53D,#FF3D6E)}
+.li{position:absolute;left:100px;right:60px;font-size:70px;font-family:IX,'Noto Color Emoji';opacity:0;line-height:1.1}
+.card{position:absolute;left:110px;right:110px;border-radius:48px;background:linear-gradient(160deg,#2b1530,#160e1d);border:5px solid #FFC53D;box-shadow:0 0 60px rgba(255,197,61,.3);text-align:center;padding:60px 50px}
+.card .k{font-size:64px;margin-bottom:30px}
+.card .q{font-family:IB,'Noto Color Emoji';font-size:62px;line-height:1.2;color:#fff}
+.num{position:absolute;left:0;right:0;text-align:center;font-size:340px;line-height:1}
+#masc{position:absolute;left:390px;top:260px;width:300px;height:350px}
+#masc svg{width:100%;height:100%}
+.endq{position:absolute;left:60px;right:60px;top:680px;text-align:center;font-size:84px;line-height:1.1}
+</style></head>
+<body><div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="beats"></div>
+<div id="b18">+18</div>
+<div id="serie"></div>
+</div>
+<script src="lib.js"></script>
+<script src="spec.js"></script>
+<script>
+const SPEC=window.SPECS[new URLSearchParams(location.search).get('v')];
+const host=$('beats');const BEATS=[];let uid=0;
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+function id(){return 'x'+(uid++)}
+const MK={
+ hook(b){const i=id();const L=b.text.replace(/<[^>]+>/g,'').length;const fs=b.size||(L>34?108:L>24?120:132);
+   b.node=el(`<div class="beat"><div style="position:absolute;left:60px;right:60px;top:${b.top||470}px;display:flex;flex-direction:column;align-items:center;gap:70px"><div id="${i}" style="text-align:center;font-size:${fs}px;line-height:1.1">${b.text}</div><div class="ama" id="${i}s" style="text-align:center;font-size:${b.subSize||74}px;line-height:1.15">${b.sub}</div></div></div>`);
+   b.up=t=>{const p=prog(t,b.t0,b.t0+.6);$(i).style.transform=`scale(${1.08-.08*eo(p)})`;$(i+'s').style.transform=`scale(${1+.04*Math.sin(t*6)})`}},
+ text(b){const i=id();b.node=el(`<div class="beat"><div class="big" id="${i}" style="top:${b.top||700}px;font-size:${b.size||110}px">${b.text}</div>${b.sub?`<div class="sub" id="${i}s" style="top:${b.subTop||1150}px;font-size:${b.subSize||58}px">${b.sub}</div>`:''}</div>`);
+   b.up=t=>{pop(i,t,b.t0,.45,2.2);if(b.sub)fadeUp(i+'s',t,b.t0+.5)}},
+ chat(b){const i=id();let h=`<div class="beat"><div class="big" id="${i}t" style="top:200px;font-size:${b.size||80}px">${b.title}</div><div class="phone" id="${i}p"><div class="video" style="background:${b.bg||'radial-gradient(circle at 30% 30%,#5b2a6e,#1d1028 70%)'}"><div class="av" style="left:224px;top:110px;width:250px;height:250px;background:${b.c1||'radial-gradient(circle at 40% 35%,#ffd27a,#ff9a3d)'}"></div><div class="av" style="left:144px;top:380px;width:420px;height:420px;background:${b.c2||'radial-gradient(circle at 50% 30%,#ff7a8f,#c22a4e)'}"></div><div class="flag">${b.flag}</div></div>`;
+   b.msgs.forEach((m,k)=>{h+=`<div class="bubble ${m.me?'me':'them'}" id="${i}m${k}" style="top:${680+k*130}px">${m.text}</div>`;if(m.tr)h+=`<div class="trtag" id="${i}g${k}" style="top:${650+k*130}px">✨ Traducido ${m.from}</div>`});
+   b.node=el(h+'</div></div>');
+   b.up=t=>{const pp=back(prog(t,b.t0,b.t0+.4));$(i+'p').style.transform=`translateY(${(1-pp)*500}px)`;pop(i+'t',t,b.t0,.4,1.6);
+     b.msgs.forEach((m,k)=>{const t1=b.t0+.5+k*(b.gap||1.1);pop(i+'m'+k,t,t1,.35,0);if(m.tr){const sw=t>t1+.6;$(i+'m'+k).textContent=sw?m.tr:m.text;$(i+'g'+k).style.opacity=sw?1:0}})}},
+ ab(b){const i=id();b.node=el(`<div class="beat"><div class="big" style="top:200px;font-size:84px">${b.title||'Comenta <span class="grad">A o B</span> 👇'}</div>
+   <div class="opt" id="${i}a" style="top:400px;background:linear-gradient(150deg,#FF3D6E,#b3122f)"><div class="tag">A</div><div class="e">${b.a[0]}</div>${b.a[1]}</div>
+   <div class="opt" id="${i}b" style="top:960px;background:linear-gradient(150deg,#FF8A3D,#c2551a)"><div class="tag">B</div><div class="e">${b.b[0]}</div>${b.b[1]}</div>
+   <div class="vs" id="${i}v" style="top:815px"><span>VS</span></div><div class="bar" style="top:1460px"><i id="${i}r"></i></div></div>`);
+   b.up=t=>{const pa=back(prog(t,b.t0,b.t0+.35)),pb=back(prog(t,b.t0+.12,b.t0+.47));const pu=1+.025*Math.sin(t*14);
+     $(i+'a').style.transform=`translateX(${(1-pa)*-1100}px) scale(${pu})`;$(i+'b').style.transform=`translateX(${(1-pb)*1100}px) scale(${2-pu})`;
+     pop(i+'v',t,b.t0+.4,.3,2.5);$(i+'r').style.width=(100-prog(t,b.t0+.4,b.t1-.1)*100)+'%'}},
+ list(b){const i=id();let h=`<div class="beat"><div class="big" id="${i}t" style="top:${b.titleTop||300}px;font-size:${b.size||90}px">${b.title}</div>`;
+   b.items.forEach((x,k)=>h+=`<div class="li" id="${i}l${k}" style="top:${(b.top||620)+k*(b.step||170)}px">${x}</div>`);b.node=el(h+'</div>');
+   b.up=t=>{pop(i+'t',t,b.t0,.4,1.8);b.items.forEach((x,k)=>pop(i+'l'+k,t,b.t0+.5+k*(b.gap||.6),.4,0))}},
+ card(b){const i=id();b.node=el(`<div class="beat"><div class="big" id="${i}t" style="top:240px;font-size:84px">${b.title}</div><div class="card" id="${i}c" style="top:620px"><div class="k">${b.kind}</div><div class="q">${b.q}</div></div>${b.sub?`<div class="sub" id="${i}s" style="top:1350px;font-size:56px">${b.sub}</div>`:''}</div>`);
+   b.up=t=>{pop(i+'t',t,b.t0,.35,1.8);const fl=prog(t,b.t0+.2,b.t0+.7);$(i+'c').style.transform=`perspective(1400px) rotateY(${(1-eo(fl))*180}deg)`;$(i+'c').style.opacity=fl>0?1:0;if(b.sub)fadeUp(i+'s',t,b.t0+1)}},
+ connect(b){const i=id();b.node=el(`<div class="beat"><div class="big" id="${i}t" style="top:200px;font-size:84px">${b.title}</div><div class="big" id="${i}t2" style="top:200px;font-size:84px;opacity:0">${b.title2}</div>
+   <div class="phone" id="${i}p"><div class="video" id="${i}v" style="background:#100c15"><div id="${i}r" style="position:absolute;inset:0"></div><div id="${i}g" style="position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 30% 30%,#2e6a5e,#10231f 70%)"><div class="av" style="left:224px;top:110px;width:250px;height:250px;background:radial-gradient(circle at 40% 35%,#ffe08a,#ffb13d)"></div><div class="av" style="left:144px;top:380px;width:420px;height:420px;background:radial-gradient(circle at 50% 30%,#7fd3b0,#2a8a6a)"></div><div class="flag">${b.flag}</div></div></div><div class="btnS" id="${i}s">▶ Empezar</div></div></div>`);
+   b.up=t=>{const pp=back(prog(t,b.t0,b.t0+.4));$(i+'p').style.transform=`translateY(${(1-pp)*500}px)`;
+     const ts=b.t0+.6,tc=b.t0+1.8;$(i+'s').style.transform=`scale(${t>ts&&t<ts+.15?.92:1+.03*Math.sin(t*8)})`;
+     let rh='';if(t>ts&&t<tc)for(let k=0;k<3;k++){const q=((t-ts)*1.3+k/3)%1;const s=120+q*600;rh+=`<div class="rr" style="width:${s}px;height:${s}px;margin:${-s/2}px 0 0 ${-s/2}px;opacity:${1-q}"></div>`}
+     $(i+'r').innerHTML=rh;$(i+'g').style.opacity=prog(t,tc,tc+.3);const c2=t>tc;$(i+'t').style.opacity=c2?0:1;$(i+'t2').style.opacity=c2?1:0;$(i+'t2').style.transform=`scale(${c2?back(prog(t,tc,tc+.35)):1})`}},
+ count(b){const i=id();b.node=el(`<div class="beat"><div class="big" id="${i}t" style="top:330px;font-size:96px">${b.title}</div><div class="num grad" id="${i}n" style="top:720px">3</div></div>`);
+   b.up=t=>{pop(i+'t',t,b.t0,.4,1.6);const k=prog(t,b.t0+.3,b.t1-.1);const n=b.from-Math.min(b.from-1,Math.floor(k*b.from));$(i+'n').textContent=b.labels?b.labels[b.from-n]:n;$(i+'n').style.transform=`scale(${1+.35*Math.max(0,1-((k*b.from)%1)*4)})`}},
+ shield(b){const i=id();let h=`<div class="beat"><div class="big" id="${i}t" style="top:240px;font-size:88px">${b.title}</div><svg id="${i}s" viewBox="0 0 100 120" style="position:absolute;left:390px;top:480px;width:300px;height:360px"><defs><linearGradient id="sg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3D6E"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><path d="M50 4 L92 20 V58 C92 88 70 108 50 116 C30 108 8 88 8 58 V20 Z" fill="url(#sg${i})"/><path id="${i}c" d="M30 60 L45 75 L72 44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80"/></svg>`;b.items.forEach((x,k)=>h+=`<div class="li" id="${i}l${k}" style="top:${960+k*140}px;font-size:58px">${x}</div>`);b.node=el(h+'</div>');
+   b.up=t=>{pop(i+'t',t,b.t0,.35,1.8);pop(i+'s',t,b.t0+.2,.45,0);$(i+'c').setAttribute('stroke-dashoffset',80*(1-prog(t,b.t0+.6,b.t0+.9)));b.items.forEach((x,k)=>pop(i+'l'+k,t,b.t0+1+k*.7,.4,0))}},
+ end(b){const i=id();b.node=el(`<div class="beat"><div id="masc"></div><div class="endq" id="${i}q">${b.q}</div><div class="c ama" id="${i}n" style="top:${(b.urlTop||1180)-150}px;font-size:50px;font-family:IB">${b.next||''}</div>
+   <div class="c" style="top:${b.urlTop||1180}px"><span class="pill" id="${i}u" style="font-size:56px;padding:24px 56px">laruletacaliente.com</span></div>
+   <div class="c" style="top:${(b.urlTop||1180)+150}px;font-size:46px;font-family:IB;color:#cfc6d8" id="${i}f">${b.foot||'Enlace en la bio · Solo +18'}</div></div>`);
+   b.up=t=>{mascot(t,b.t0);pop(i+'q',t,b.t0+.15,.45,1.8);pop(i+'u',t,b.t0+.7,.4,0);fadeUp(i+'n',t,b.t0+.5);fadeUp(i+'f',t,b.t0+.95)}},
+};
+let acc=0;SPEC.beats.forEach(b=>{b.t0=acc;acc+=b.d;b.t1=acc;MK[b.type](b);host.appendChild(b.node)});$('serie').textContent=`¿TE QUEDAS O GIRAS? · ${SPEC.ep}`;window.DUR=acc;
+const CUTS=SPEC.beats.map(b=>b.t0);const BURSTS=SPEC.beats.filter(b=>b.burst).map(b=>[b.t0+(b.burst===true?.3:b.burst),540,1000]);
+function render(t){
+  drawBg(t,CUTS.slice(1),BURSTS);
+  let sh='';for(const c of CUTS)sh+=shake(t,c,c===0?16:9,.3)+' ';$('stage').style.transform=sh;
+  for(const b of SPEC.beats){const on=t>=b.t0&&t<b.t1+0.0001;const inP=eo(prog(t,b.t0,b.t0+.2)),outP=prog(t,b.t1-.18,b.t1);
+    b.node.style.opacity=on?(b.t0===0?1:inP)*(b===SPEC.beats[SPEC.beats.length-1]?1:(1-outP)):0;if(on)b.up(t)}
+  $('b18').style.transform=`scale(${1+.04*Math.sin(t*3)})`;
+}
+window.render=render;
+</script></body></html>
