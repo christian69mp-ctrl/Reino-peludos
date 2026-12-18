@@ -9,7 +9,7 @@ Orden pensado para el mejor resultado: los vídeos de Navidad salen con tiempo, 
 | Vie 4 dic | 5 · Antigua Roma | ¿Sobrevivirías UN DÍA en la Antigua Roma? (la esponja era compartida) |
 | Mié 9 dic | 1 · Historia oscura de la Navidad | Jesús NO nació el 25 de diciembre (y 9 secretos más que te ocultaron de la Navidad) |
 | Vie 11 dic | 2 · Tradiciones terroríficas | Hay una señora que TE ABRE LA TRIPA en Navidad (y otras 9 tradiciones terroríficas) |
-| Mar 15 dic | 3 · Regalos peligrosos | En 1950 regalaban URANIO a los niños por Navidad (y otros 9 regalos peligrosísimos) |
+| Vie 18 dic (PROGRAMADO, youtu.be/8wdpeM_ZQbI) | 3 · Regalos peligrosos | En 1950 regalaban URANIO a los niños por Navidad (y otros 9 regalos peligrosísimos) |
 | Sáb 19 dic | 6 · Vikingos | El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos? |
 | Mié 23 dic | 7 · Piratas | Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata? |
 | Dom 27 dic | 8 · Prehistoria | Los cavernícolas NO vivían en cuevas: ¿sobrevivirías un día en la Prehistoria? |

@@ -1,17 +1,17 @@
 import re, os, subprocess
 G='/home/user/Reino-peludos/jager-stickman/guiones'; S='/home/user/Reino-peludos/jager-stickman/salida'
-OUT='/tmp/claude-0/-home-user-Reino-peludos/39750015-3eb1-5ac5-abab-174f6a3b2238/scratchpad/largos'
+OUT='/home/user/Reino-peludos/jager-stickman/guiones/fichas_largos'
 W='https://en.wikipedia.org/wiki/'
 SURV='«¿Sobrevivirías…? · Un día en la historia»'
 V={
- '03':dict(n=1,corto='Regalos peligrosos',fecha='Viernes 18-12-2026, 19:00 (Europe/Madrid). Si no llega el APROBADO antes de las 18:35: sábado 19-12-2026, 19:00',carp='vie 18-12 19h',
-  lista='«Navidad oscura» (créala si no existe y añade también el vídeo 1 «Jesús NO nació el 25 de diciembre…»)',
-  final='Vídeo: «Jesús NO nació el 25 de diciembre (y 9 secretos más que te ocultaron de la Navidad)» (público desde el 9-12) + botón Suscribirse',
+ '03':dict(n=1,corto='Regalos peligrosos',fecha='Viernes 18-12-2026, 19:00 (Europe/Madrid) · PROGRAMADO por Jager · https://youtu.be/8wdpeM_ZQbI',carp='vie 18-12 19h',
+  lista='«Navidad oscura» (ya creada por Jager con este vídeo y el del 9-12)',
+  final='Vídeo: «La Navidad que te vendieron es MENTIRA: 10 secretos oscuros» (público desde el 9-12) + botón Suscribirse',
   short='Short 06 «Uranio» (lun 21-12, 13:00 YouTube / 20:00 Instagram). Short gemelo nuevo: «El espumillón NO era de plástico» (mié 23-12), pendiente de voz.',
   fijado='¿Qué regalo es PEOR: el laboratorio con uranio ☢️ o la nieve de amianto ❄️? Elige uno 👇',
   fuentes=['Gilbert_U-238_Atomic_Energy_Laboratory','Lawn_darts','Aqua_Dots','Tinsel','Tickle_Me_Elmo','Cabbage_Patch_Kids']),
  '06':dict(n=2,corto='Vikingos',fecha='Martes 22-12-2026, 19:00 (Europe/Madrid)',carp='mar 22-12 19h',lista=SURV,
-  final='Vídeo: «¿Sobrevivirías UN DÍA en la Antigua Roma?» (mismo formato «¿Sobrevivirías…?») + botón Suscribirse',
+  final='El vídeo de la Antigua Roma de la serie «¿Sobrevivirías…?» (ya público; buscarlo por tema, el título puede variar) + botón Suscribirse',
   short='Short 07 «Vikingos» (mar 22-12, 13:00 YouTube / 20:00 Instagram), el mismo día, 6 h antes del largo.',
   fijado='¿Vikingo o romano? ⚔️ ¿En cuál de los dos durarías más un día? 👇',
   fuentes=['Horned_helmet','Hákarl','Holmgang','Thing_(assembly)',"L'Anse_aux_Meadows"]),
@@ -33,7 +33,7 @@ V={
   fuentes=['Peter_Tripp','Sleep_deprivation','Microsleep']),
  '10':dict(n=6,corto='Trabajos asquerosos',fecha='Sábado 02-01-2027, 19:00 (Europe/Madrid)',carp='sáb 02-01 19h',
   lista='«Los 10 más… de la historia» (nueva; créala con este vídeo)',
-  final='Vídeo: «¿Sobrevivirías UN DÍA en la Edad Media?» + botón Suscribirse',
+  final='El vídeo de la Edad Media de la serie «¿Sobrevivirías…?» (ya público; buscarlo por tema, el título puede variar) + botón Suscribirse',
   short='Short gemelo nuevo: «En Roma NO lavaban con jabón: lavaban con pis» (mié 30-12), pendiente de voz.',
   fijado='¿Qué trabajo harías por 1.000 € al día: limpiar el retrete del rey 🚽 o pisar pis en Roma 🧺? 👇',
   fuentes=['Gong_farmer','Groom_of_the_Stool','Tosher','Burke_and_Hare_murders','Fulling']),
