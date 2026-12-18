@@ -9,7 +9,8 @@ const chatInput = $('chatInput');
 let socket = null;
 let localStream = null;
 let pc = null;
-let iceConfig = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
+// Mientras no llegue /ice, solo relé: nunca se intenta conexión directa (no se expone la IP)
+let iceConfig = { iceServers: [], iceTransportPolicy: 'relay' };
 let pendingCandidates = [];
 let running = false;
 let connected = false;
@@ -1323,9 +1324,9 @@ let startGen = 0;
 
 // Enciende la cámara (si no lo está ya). Devuelve false si no se pudo.
 async function startCamera() {
-  try {
-    iceConfig = await (await fetch('/ice')).json();
-  } catch { /* se usa la configuración por defecto */ }
+  for (let i = 0; i < 2; i++) {
+    try { iceConfig = await (await fetch('/ice', { cache: 'no-store' })).json(); break; } catch { /* reintenta; si falla, sigue solo relé */ }
+  }
   if (localStream) return true;
   const gen = ++startGen;
   setStatus('msg.activatingCam');
