@@ -1,6 +1,6 @@
 // Serie «¿Te quedas o giras?» · Instagram @laruletacaliente · 23–31/12/2026
 // Cada beat: d = duración (s). Primer beat = gancho de negación + promesa amarilla (también es la portada).
-const N = '<span class="no">NO</span>';
+var N = '<span class="no">NO</span>';
 window.SPECS = {
  '1': { ep: 1, beats: [
   { type:'hook', d:2.6, text:`${N} hace falta<br>registrarte`, sub:'y entras en 5 segundos' },
