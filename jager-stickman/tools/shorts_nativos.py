@@ -158,14 +158,14 @@ def comment_card(ctx, lines, u):
     ctx.restore()
 
 
-def cta_pill(ctx, u):
+def cta_pill(ctx, u, text="VÍDEO COMPLETO EN EL CANAL", size=40):
     a = min(1.0, u / 0.2)
     k = back(min(1.0, u / 0.3))
     ctx.save(); ctx.translate(W / 2, 1420); ctx.scale(k, k)
     rounded(ctx, -360, -48, 720, 96, 48); ctx.set_source_rgba(*RED, 0.96 * a); ctx.fill()
     ctx.move_to(-300, -20); ctx.line_to(-268, 0); ctx.line_to(-300, 20); ctx.close_path()
     ctx.set_source_rgba(1, 1, 1, a); ctx.fill()
-    text_center(ctx, "VÍDEO COMPLETO EN EL CANAL", 22, 0, 40, WHITE, "Inter Display", alpha=a)
+    text_center(ctx, text, 22, 0, size, WHITE, "Inter Display", alpha=a)
     ctx.restore()
 
 
