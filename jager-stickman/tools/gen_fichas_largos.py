@@ -1,0 +1,110 @@
+import re, os, subprocess
+G='/home/user/Reino-peludos/jager-stickman/guiones'; S='/home/user/Reino-peludos/jager-stickman/salida'
+OUT='/tmp/claude-0/-home-user-Reino-peludos/39750015-3eb1-5ac5-abab-174f6a3b2238/scratchpad/largos'
+W='https://en.wikipedia.org/wiki/'
+SURV='«¿Sobrevivirías…? · Un día en la historia»'
+V={
+ '03':dict(n=1,corto='Regalos peligrosos',fecha='Viernes 18-12-2026, 19:00 (Europe/Madrid). Si no llega el APROBADO antes de las 18:35: sábado 19-12-2026, 19:00',carp='vie 18-12 19h',
+  lista='«Navidad oscura» (créala si no existe y añade también el vídeo 1 «Jesús NO nació el 25 de diciembre…»)',
+  final='Vídeo: «Jesús NO nació el 25 de diciembre (y 9 secretos más que te ocultaron de la Navidad)» (público desde el 9-12) + botón Suscribirse',
+  short='Short 06 «Uranio» (lun 21-12, 13:00 YouTube / 20:00 Instagram). Short gemelo nuevo: «El espumillón NO era de plástico» (mié 23-12), pendiente de voz.',
+  fijado='¿Qué regalo es PEOR: el laboratorio con uranio ☢️ o la nieve de amianto ❄️? Elige uno 👇',
+  fuentes=['Gilbert_U-238_Atomic_Energy_Laboratory','Lawn_darts','Aqua_Dots','Tinsel','Tickle_Me_Elmo','Cabbage_Patch_Kids']),
+ '06':dict(n=2,corto='Vikingos',fecha='Martes 22-12-2026, 19:00 (Europe/Madrid)',carp='mar 22-12 19h',lista=SURV,
+  final='Vídeo: «¿Sobrevivirías UN DÍA en la Antigua Roma?» (mismo formato «¿Sobrevivirías…?») + botón Suscribirse',
+  short='Short 07 «Vikingos» (mar 22-12, 13:00 YouTube / 20:00 Instagram), el mismo día, 6 h antes del largo.',
+  fijado='¿Vikingo o romano? ⚔️ ¿En cuál de los dos durarías más un día? 👇',
+  fuentes=['Horned_helmet','Hákarl','Holmgang','Thing_(assembly)',"L'Anse_aux_Meadows"]),
+ '07':dict(n=3,corto='Piratas',fecha='Sábado 26-12-2026, 19:00 (Europe/Madrid)',carp='sáb 26-12 19h',lista=SURV,
+  final='Vídeo: «El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?» + botón Suscribirse',
+  short='Short 08 «Piratas» (jue 24-12, 13:00 YouTube / 20:00 Instagram). Short gemelo nuevo: «El parche NO era por un ojo perdido» (vie 25-12), pendiente de voz.',
+  fijado='¿Pirata o vikingo? 🏴‍☠️⚔️ ¿En qué barco te subirías? 👇',
+  fuentes=['Pirate_code','Blackbeard','Anne_Bonny','Mary_Read','Buried_treasure','Walking_the_plank']),
+ '08':dict(n=4,corto='Prehistoria',fecha='Lunes 28-12-2026, 19:00 (Europe/Madrid)',carp='lun 28-12 19h',lista=SURV,
+  final='Vídeo: «Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?» + botón Suscribirse',
+  short='Short 09 «Dinosaurios» (lun 28-12, 13:00 YouTube / 20:00 Instagram), el mismo día. Short gemelo nuevo: «Los cavernícolas NO vivían en cuevas» (sáb 26-12), pendiente de voz.',
+  fijado='¿Cazar un mamut 🦣 o comerte el tuétano crudo? Solo puedes elegir uno 👇',
+  fuentes=['Cave_of_Altamira','Spear-thrower','Neanderthal','Origin_of_the_domestic_dog','Last_Glacial_Maximum']),
+ '09':dict(n=5,corto='7 días sin dormir',fecha='Miércoles 30-12-2026, 19:00 (Europe/Madrid)',carp='mié 30-12 19h',
+  lista='«Retos de Jager» (nueva; créala con este vídeo)',
+  final='Vídeo: «Los cavernícolas NO vivían en cuevas: ¿sobrevivirías un día en la Prehistoria?» + botón Suscribirse',
+  short='Short gemelo nuevo: «A las 72 horas ves gatitos que NO existen» (mar 29-12), pendiente de voz. Short 10 «Sin dormir» (vie 01-01) lo vuelve a anunciar.',
+  fijado='¿Qué aguantarías más: 3 días sin dormir 😵 o 3 días sin móvil 📵? 👇',
+  fuentes=['Peter_Tripp','Sleep_deprivation','Microsleep']),
+ '10':dict(n=6,corto='Trabajos asquerosos',fecha='Sábado 02-01-2027, 19:00 (Europe/Madrid)',carp='sáb 02-01 19h',
+  lista='«Los 10 más… de la historia» (nueva; créala con este vídeo)',
+  final='Vídeo: «¿Sobrevivirías UN DÍA en la Edad Media?» + botón Suscribirse',
+  short='Short gemelo nuevo: «En Roma NO lavaban con jabón: lavaban con pis» (mié 30-12), pendiente de voz.',
+  fijado='¿Qué trabajo harías por 1.000 € al día: limpiar el retrete del rey 🚽 o pisar pis en Roma 🧺? 👇',
+  fuentes=['Gong_farmer','Groom_of_the_Stool','Tosher','Burke_and_Hare_murders','Fulling']),
+ '11':dict(n=7,corto='Titanic',fecha='Martes 05-01-2027, 19:00 (Europe/Madrid)',carp='mar 05-01 19h',lista=SURV,
+  final='Vídeo: «Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?» + botón Suscribirse',
+  short='Short gemelo nuevo: «En el Titanic NO había bañeras para ti: 2 para 700» (dom 27-12), pendiente de voz.',
+  fijado='¿Primera clase en el Titanic 🛳️ o tercera en el Carpathia? Elige billete 👇',
+  fuentes=['RMS_Titanic','Lifeboats_of_the_Titanic','SS_Californian','RMS_Carpathia','Violet_Jessop']),
+ '12':dict(n=8,corto='Modas peligrosas',fecha='Viernes 08-01-2027, 19:00 (Europe/Madrid)',carp='vie 08-01 19h',
+  lista='«Los 10 más… de la historia»',
+  final='Vídeo: «Los 10 trabajos más ASQUEROSOS de la historia (el Nº 1 te quitará las ganas de comer)» + botón Suscribirse',
+  short='Short gemelo nuevo: «La crema de belleza NO te cuidaba: brillaba» (jue 31-12), pendiente de voz.',
+  fijado='¿Qué llevarías un día entero: corsé 🩱 o peinado con barco ⛵? 👇',
+  fuentes=['Radium_Girls','Shoe-fitting_fluoroscope',"Scheele's_green",'Crinoline','Poulaine','Erethism']),
+}
+CANAL='Jager Stickman · @JagerStickman (YouTube)'
+for k,d in V.items():
+    md=open(f'{G}/video{k}_youtube.md').read()
+    tA=re.search(r'\*\*Título:\*\* (.+)',md).group(1).strip()
+    tB=re.findall(r'\*\*Título:\*\* (.+)',md)[1].strip()
+    desc=md.split('## Descripción')[1].split('\n## ')[0].strip()
+    lines=desc.split('\n'); tags_line=[l for l in lines if l.startswith('#')]
+    body='\n'.join(l for l in lines if not l.startswith('#')).strip()
+    src='Fuentes:\n'+'\n'.join(W+f for f in d['fuentes'])
+    hashtags=tags_line[-1] if tags_line else '#curiosidades #historia #jagerstickman'
+    if '#jagerstickman' not in hashtags: hashtags+=' #jagerstickman'
+    descripcion=f"{body}\n\n🔔 Suscríbete para el siguiente capítulo.\n\n{src}\n\n{hashtags}"
+    et=md.split('## Etiquetas')[1].split('\n## ')[0].strip()
+    if 'jager stickman' not in et: et=et.replace(', jager',', jager stickman') if et.endswith('jager') else et+', jager stickman'
+    dur=re.search(r'Duración: ([0-9:]+)',md); dur=dur.group(1) if dur else ''
+    num=int(k)
+    name=f"{d['n']} · {d['corto']} · {d['carp']}"
+    txt=f"""FICHA DE PUBLICACIÓN · YOUTUBE (VÍDEO LARGO)
+Carpeta: {name}
+
+CANAL: {CANAL}
+FECHA Y HORA: {d['fecha']}. Programado, nunca público al momento.
+ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video{k}»). No se vuelve a subir.{(' Duración: '+dur+'.') if dur else ''}
+MINIATURAS (Probar y comparar): v{num}_miniatura_A.jpg y v{num}_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo; confirmar en el APROBADO.
+
+TÍTULO (exacto):
+{tA}
+
+TÍTULO B (solo si Studio deja probar títulos en «Probar y comparar»; si no, ignorar):
+{tB}
+
+DESCRIPCIÓN (exacta, copiar entera):
+{descripcion}
+
+ETIQUETAS (exactas):
+{et}
+
+LISTA DE REPRODUCCIÓN: {d['lista']}
+CONTENIDO ALTERADO O SINTÉTICO / USO DE IA: Sí (voz generada con IA; animación hecha por ordenador)
+AUDIENCIA: No, no es contenido creado para niños
+IDIOMA DEL VÍDEO Y DEL TÍTULO: Español (España)
+CATEGORÍA: Educación
+PANTALLA FINAL: {d['final']}
+TARJETA en el 50 %: mismo vídeo que la pantalla final.
+
+COMENTARIO FIJADO (publicar y fijar a los 10 minutos de hacerse público):
+{d['fijado']}
+
+SHORT QUE LO ANUNCIA: {d['short']}
+
+ENGANCHE (PROTOCOLO_ENGANCHE):
+- Gancho en los primeros 30 s: ya está en el montaje (cifra/dato imposible desde el segundo 0, sin bienvenida).
+- Mejora aplicada respecto a la anterior: título con negación o cifra en los primeros 55 caracteres, miniatura de 2-5 palabras y comentario fijado de dos bandos (según métricas del Short «Gato»).
+- Pendiente para los próximos largos (este ya está montado): la petición de suscripción va al final; en los siguientes irá después del 1:30, unida a un bucle abierto.
+"""
+    open(f"{OUT}/video{k}_ficha.txt",'w').write(txt)
+    for ab in 'AB':
+        subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f'{S}/v{num}_miniatura_{ab}.png','-q:v','3',f'{OUT}/v{num}_miniatura_{ab}.jpg'],check=True)
+    print(k, name, len(tA))

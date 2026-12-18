@@ -1,0 +1,61 @@
+FICHA DE PUBLICACIÓN · YOUTUBE (VÍDEO LARGO)
+Carpeta: 7 · Titanic · mar 05-01 19h
+
+CANAL: Jager Stickman · @JagerStickman (YouTube)
+FECHA Y HORA: Martes 05-01-2027, 19:00 (Europe/Madrid). Programado, nunca público al momento.
+ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video11»). No se vuelve a subir. Duración: 8:15.
+MINIATURAS (Probar y comparar): v11_miniatura_A.jpg y v11_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo; confirmar en el APROBADO.
+
+TÍTULO (exacto):
+Había BOTES PARA LA MITAD: ¿sobrevivirías un día en el Titanic?
+
+TÍTULO B (solo si Studio deja probar títulos en «Probar y comparar»; si no, ignorar):
+¿Sobrevivirías en el Titanic con un billete de TERCERA clase?
+
+DESCRIPCIÓN (exacta, copiar entera):
+Domingo, 14 de abril de 1912. Te despiertas en un camarote de tercera clase del Titanic. Un día completo a bordo: el desayuno del menú que se conserva, las dos bañeras para más de 700 personas, la piscina de los ricos, los avisos de hielo que nadie atendió, los vigías sin prismáticos, el «cállate, estoy ocupado» al Californian, el iceberg a las 23:40, los botes medio vacíos… y quién se salvó y quién no. ¿Sobrevivirías?
+
+0:00 Despiertas en el Titanic
+0:38 La tercera clase (y sus 2 bañeras)
+1:25 La primera clase: un hotel flotante
+2:14 Los avisos de hielo
+3:05 La noche: sin luna y sin prismáticos
+3:54 23:40: el iceberg
+4:51 Los botes salvavidas
+5:38 Supervivientes, la orquesta y los perros
+6:24 El hundimiento y el Carpathia
+7:17 El veredicto
+
+¿Egipto, Lejano Oeste o Japón samurái para el capítulo 7? 👇
+
+🔔 Suscríbete para el siguiente capítulo.
+
+Fuentes:
+https://en.wikipedia.org/wiki/RMS_Titanic
+https://en.wikipedia.org/wiki/Lifeboats_of_the_Titanic
+https://en.wikipedia.org/wiki/SS_Californian
+https://en.wikipedia.org/wiki/RMS_Carpathia
+https://en.wikipedia.org/wiki/Violet_Jessop
+
+#curiosidades #historia #stickman #jagerstickman #titanic #sobrevivirias
+
+ETIQUETAS (exactas):
+titanic, sobrevivirías en el titanic, tercera clase titanic, hundimiento del titanic, iceberg, botes salvavidas titanic, californian, carpathia, violet jessop, curiosidades del titanic, jager stickman
+
+LISTA DE REPRODUCCIÓN: «¿Sobrevivirías…? · Un día en la historia»
+CONTENIDO ALTERADO O SINTÉTICO / USO DE IA: Sí (voz generada con IA; animación hecha por ordenador)
+AUDIENCIA: No, no es contenido creado para niños
+IDIOMA DEL VÍDEO Y DEL TÍTULO: Español (España)
+CATEGORÍA: Educación
+PANTALLA FINAL: Vídeo: «Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?» + botón Suscribirse
+TARJETA en el 50 %: mismo vídeo que la pantalla final.
+
+COMENTARIO FIJADO (publicar y fijar a los 10 minutos de hacerse público):
+¿Primera clase en el Titanic 🛳️ o tercera en el Carpathia? Elige billete 👇
+
+SHORT QUE LO ANUNCIA: Short gemelo nuevo: «En el Titanic NO había bañeras para ti: 2 para 700» (dom 27-12), pendiente de voz.
+
+ENGANCHE (PROTOCOLO_ENGANCHE):
+- Gancho en los primeros 30 s: ya está en el montaje (cifra/dato imposible desde el segundo 0, sin bienvenida).
+- Mejora aplicada respecto a la anterior: título con negación o cifra en los primeros 55 caracteres, miniatura de 2-5 palabras y comentario fijado de dos bandos (según métricas del Short «Gato»).
+- Pendiente para los próximos largos (este ya está montado): la petición de suscripción va al final; en los siguientes irá después del 1:30, unida a un bucle abierto.
