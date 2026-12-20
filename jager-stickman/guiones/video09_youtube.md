@@ -2,13 +2,13 @@
 
 Duración: 8:13 · -14.9 LUFS
 
-## Combinación recomendada (A)
-**Título:** Estuve 7 DÍAS SIN DORMIR (y esto le pasó a mi cuerpo)
-**Miniatura:** `salida/v9_miniatura_A.png` (Jager destrozado + batería al 1 % + «7 DÍAS SIN DORMIR»)
+## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
+**Título:** NO aguantarías ni 3 días sin dormir (esto le pasa a tu cuerpo)
+**Miniatura:** `salida/v9_miniatura_A.png` (Jager destrozado + batería al 1 % + «NO AGUANTARÍAS 72 HORAS»)
 
-## Alternativa para probar y comparar (B)
-**Título:** 72 horas sin dormir: empiezas a ver cosas que NO EXISTEN
-**Miniatura:** `salida/v9_miniatura_B.png` (alucinaciones de gatitos y arañas + «72 HORAS SIN DORMIR»)
+## Alternativa para probar y comparar (B) · el título anterior
+**Título:** Estuve 7 DÍAS SIN DORMIR (y esto le pasó a mi cuerpo)
+**Miniatura:** `salida/v9_miniatura_B.png` (la miniatura A anterior: Jager destrozado + batería al 1 % + «7 DÍAS SIN DORMIR»)
 
 ## Descripción
 Lunes, 7:00. Jager decide no volver a dormir en 7 días. ¿Qué le pasa a tu cuerpo hora a hora? A las 17-19 horas conduces como si hubieras bebido; luego llegan los microsueños, el hambre de pizza, las emociones descontroladas, las alucinaciones… Además: Peter Tripp, el locutor que veía gatitos en Times Square, y Randy Gardner, el chaval que aguantó 11 días despierto. Y qué pasa cuando por fin te duermes.

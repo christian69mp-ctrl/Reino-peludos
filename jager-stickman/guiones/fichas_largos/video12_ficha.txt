@@ -5,13 +5,14 @@ ESTADO: APROBADO por Christian (18-12-2026, 20:47 · buzón: APROBADO_2026-12-18
 CANAL: Jager Stickman · @JagerStickman (YouTube)
 FECHA Y HORA: Viernes 08-01-2027, 19:00 (Europe/Madrid). Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video12»). No se vuelve a subir. Duración: 9:23.
-MINIATURAS (Probar y comparar): v12_miniatura_A.jpg y v12_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+MINIATURAS (Probar y comparar): v12_miniatura_A_20-12.jpg y v12_miniatura_B_20-12.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+*** CAMBIO 20-12 (decisión de Muse): título A y miniatura A NUEVOS con la fórmula de amenaza («TE HABRÍA MATADO»). El título anterior pasa a B y su miniatura pasa a ser la B (misma escena, otro texto: así la prueba mide solo el texto). La antigua miniatura B se descarta. Usa SOLO v12_miniatura_A_20-12.jpg y v12_miniatura_B_20-12.jpg (los v12_miniatura_A.jpg / B.jpg sin fecha son los antiguos). ***
 
 TÍTULO (exacto):
-Las 10 modas más PELIGROSAS de la historia (la Nº 1 brillaba en la oscuridad)
+Estas 10 modas te habrían MATADO (la Nº 1 brillaba en la oscuridad)
 
 TÍTULO B (solo si Studio deja probar títulos en «Probar y comparar»; si no, ignorar):
-Llevaban UN BARCO EN LA CABEZA (y otras 9 modas que te podían matar)
+Las 10 modas más PELIGROSAS de la historia (la Nº 1 brillaba en la oscuridad)
 
 DESCRIPCIÓN (exacta, copiar entera):
 ¿Te quejas de los tacones? Jager repasa las 10 modas más peligrosas de la historia, del 10 al 1, con su peligrómetro: zapatos de punta atados a la rodilla, peinados gigantes con barcos (y piojos), el corsé, gotas de belladona en los ojos, maquillaje de plomo, la crinolina que ardía como una antorcha, los sombreros de mercurio, los rayos X de las zapaterías, el verde de arsénico… y el número 1, que brillaba en la oscuridad. ¿Cuál te habrías atrevido a llevar?
@@ -51,7 +52,7 @@ CONTENIDO ALTERADO O SINTÉTICO / USO DE IA: Sí (voz generada con IA; animació
 AUDIENCIA: No, no es contenido creado para niños
 IDIOMA DEL VÍDEO Y DEL TÍTULO: Español (España)
 CATEGORÍA: Educación
-PANTALLA FINAL: Vídeo: «Los 10 trabajos más ASQUEROSOS de la historia (el Nº 1 te quitará las ganas de comer)» + botón Suscribirse
+PANTALLA FINAL: El vídeo largo de los trabajos asquerosos (público desde el 02-01; su título será «NO aguantarías ni 1 hora en estos 10 trabajos ASQUEROSOS de la historia» o «Los 10 trabajos más ASQUEROSOS de la historia…», según gane la prueba) + botón Suscribirse
 TARJETA en el 50 %: mismo vídeo que la pantalla final.
 
 COMENTARIO FIJADO (publicar y fijar a los 10 minutos de hacerse público):

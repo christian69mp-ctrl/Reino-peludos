@@ -5,13 +5,14 @@ ESTADO: APROBADO por Christian (18-12-2026, 20:47 · buzón: APROBADO_2026-12-18
 CANAL: Jager Stickman · @JagerStickman (YouTube)
 FECHA Y HORA: Martes 05-01-2027, 19:00 (Europe/Madrid). Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video11»). No se vuelve a subir. Duración: 8:15.
-MINIATURAS (Probar y comparar): v11_miniatura_A.jpg y v11_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+MINIATURAS (Probar y comparar): v11_miniatura_A_20-12.jpg y v11_miniatura_B_20-12.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+*** CAMBIO 20-12 (decisión de Muse): título A y miniatura A NUEVOS con la fórmula de amenaza («NO HAY BOTE PARA TI»). El título anterior pasa a B y su miniatura pasa a ser la B (misma escena, otro texto: así la prueba mide solo el texto). La antigua miniatura B se descarta. Usa SOLO v11_miniatura_A_20-12.jpg y v11_miniatura_B_20-12.jpg (los v11_miniatura_A.jpg / B.jpg sin fecha son los antiguos). ***
 
 TÍTULO (exacto):
-Había BOTES PARA LA MITAD: ¿sobrevivirías un día en el Titanic?
+En el Titanic NO había bote para ti: ¿sobrevivirías un día a bordo?
 
 TÍTULO B (solo si Studio deja probar títulos en «Probar y comparar»; si no, ignorar):
-¿Sobrevivirías en el Titanic con un billete de TERCERA clase?
+Había BOTES PARA LA MITAD: ¿sobrevivirías un día en el Titanic?
 
 DESCRIPCIÓN (exacta, copiar entera):
 Domingo, 14 de abril de 1912. Te despiertas en un camarote de tercera clase del Titanic. Un día completo a bordo: el desayuno del menú que se conserva, las dos bañeras para más de 700 personas, la piscina de los ricos, los avisos de hielo que nadie atendió, los vigías sin prismáticos, el «cállate, estoy ocupado» al Californian, el iceberg a las 23:40, los botes medio vacíos… y quién se salvó y quién no. ¿Sobrevivirías?
