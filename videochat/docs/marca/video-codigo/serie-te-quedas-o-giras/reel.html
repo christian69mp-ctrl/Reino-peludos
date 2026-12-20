@@ -44,6 +44,7 @@
 <script src="lib.js"></script>
 <script src="spec.js"></script>
 <script src="spec2.js"></script>
+<script src="spec3.js"></script>
 <script>
 const SPEC=window.SPECS[new URLSearchParams(location.search).get('v')];
 const host=$('beats');const BEATS=[];let uid=0;
@@ -85,9 +86,9 @@ const MK={
  end(b){const i=id();b.node=el(`<div class="beat"><div id="masc"></div><div class="endq" id="${i}q">${b.q}</div><div class="c ama" id="${i}n" style="top:${(b.urlTop||1180)-150}px;font-size:50px;font-family:IB">${b.next||''}</div>
    <div class="c" style="top:${b.urlTop||1180}px"><span class="pill" id="${i}u" style="font-size:56px;padding:24px 56px">laruletacaliente.com</span></div>
    <div class="c" style="top:${(b.urlTop||1180)+150}px;font-size:46px;font-family:IB;color:#cfc6d8" id="${i}f">${b.foot||'Enlace en la bio · Solo +18'}</div></div>`);
-   b.up=t=>{mascot(t,b.t0);pop(i+'q',t,b.t0+.15,.45,1.8);pop(i+'u',t,b.t0+.7,.4,0);fadeUp(i+'n',t,b.t0+.5);fadeUp(i+'f',t,b.t0+.95)}},
+   b.up=t=>{mascot(t,b.t0);pop(i+'q',t,b.t0+.15,.45,1.8);pop(i+'u',t,b.t0+.7,.4,0);if(b.nourl)$(i+'u').style.display='none';fadeUp(i+'n',t,b.t0+.5);fadeUp(i+'f',t,b.t0+.95)}},
 };
-let acc=0;SPEC.beats.forEach(b=>{b.t0=acc;acc+=b.d;b.t1=acc;MK[b.type](b);host.appendChild(b.node)});$('serie').textContent=`¿TE QUEDAS O GIRAS? · ${SPEC.ep}`;window.DUR=acc;
+let acc=0;SPEC.beats.forEach(b=>{b.t0=acc;acc+=b.d;b.t1=acc;MK[b.type](b);host.appendChild(b.node)});$('serie').textContent=`¿TE QUEDAS O GIRAS? · ${SPEC.ep}`;if(SPEC.noserie)$('serie').style.display='none';window.DUR=acc;
 const CUTS=SPEC.beats.map(b=>b.t0);const BURSTS=SPEC.beats.filter(b=>b.burst).map(b=>[b.t0+(b.burst===true?.3:b.burst),540,1000]);
 function render(t){
   drawBg(t,CUTS.slice(1),BURSTS);

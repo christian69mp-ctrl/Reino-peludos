@@ -1,4 +1,4 @@
-global.window={};require('./spec.js');require('./spec2.js');const fs=require('fs');const out={};
+global.window={};require('./spec.js');require('./spec2.js');require('./spec3.js');const fs=require('fs');const out={};
 for(const [v,s] of Object.entries(window.SPECS)){let t=0;const ev=[];
   s.beats.forEach((b,k)=>{const t0=t;t+=b.d;
     if(k===0){ev.push([0,'boom',1],[0,'stamp',.7],[.6,'pop',.4]);return}
