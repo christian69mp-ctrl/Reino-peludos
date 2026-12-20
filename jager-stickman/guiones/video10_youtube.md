@@ -2,11 +2,11 @@
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
 **Título:** NO aguantarías ni 1 hora en estos 10 trabajos ASQUEROSOS de la historia
-**Miniatura:** `salida/v10_miniatura_A.png` (Jager en el pozo negro + medalla Nº 1 + «NO AGUANTARÍAS NI 1 HORA»)
+**Miniatura:** `salida/v10_miniatura_A.png` («POZO NEGRO»: Jager hasta el cuello en un pozo negro + medalla Nº 1)
 
 ## Alternativa para probar y comparar (B) · el título anterior
 **Título:** Los 10 trabajos más ASQUEROSOS de la historia (el Nº 1 te quitará las ganas de comer)
-**Miniatura:** `salida/v10_miniatura_B.png` (la miniatura A anterior: Jager hasta el cuello en un pozo negro + medalla Nº 1 + «EL PEOR TRABAJO DE LA HISTORIA»)
+**Miniatura:** `salida/v10_miniatura_B.png` («CON PIS»: Jager pisando la tina de pis en Roma)
 
 ## Descripción
 ¿Crees que tu trabajo es malo? Jager prueba los 10 trabajos más asquerosos de la historia, del 10 al 1, con su asquerómetro: recolector de sanguijuelas, buscador de caca de perro en Londres, cazador de ratas, lavandero romano (con pis), el mozo del retrete de Enrique VIII, los toshers de las cloacas, el médico que probaba la orina, los ladrones de cadáveres, el embalsamador egipcio… y el número 1. ¿Cuál elegirías tú?

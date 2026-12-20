@@ -2,11 +2,11 @@
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
 **Título:** Con los vikingos NO durarías ni un día (¿o sí?) ⚔️
-**Miniatura:** `salida/v6_miniatura_A.png` (vikingo con hacha + Jager asustado + «NO DURARÍAS NI UN DÍA» + VIDA 8 %)
+**Miniatura:** `salida/v6_miniatura_A.png` («¿TE LO COMES?»: tiburón podrido (hákarl) + Jager con asco + VIDA)
 
 ## Alternativa para probar y comparar (B) · el título anterior
 **Título:** El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?
-**Miniatura:** `salida/v6_miniatura_B.png` (casco con cuernos tachado + «NUNCA EXISTIÓ»)
+**Miniatura:** `salida/v6_miniatura_B.png` («INVENTO DE ÓPERA»: casco con cuernos tachado)
 
 ## Descripción
 Te despiertas en una casa larga de Noruega en el año 900, entre veinte personas y unas vacas. Un sábado cualquiera: peines y día del baño, el mito del casco con cuernos (cortesía de una ópera de 1876), tiburón fermentado, un duelo con reglas, mujeres que podían divorciarse, grafitis en Santa Sofía, América 500 años antes que Colón… y los dioses que siguen en tu calendario. ¿Sobrevivirías?

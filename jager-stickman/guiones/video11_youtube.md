@@ -2,11 +2,11 @@
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
 **Título:** En el Titanic NO había bote para ti: ¿sobrevivirías un día a bordo?
-**Miniatura:** `salida/v11_miniatura_A.png` (Titanic hundiéndose + Jager de tercera + «NO HAY BOTE PARA TI» + VIDA 15 %)
+**Miniatura:** `salida/v11_miniatura_A.png` («TERCERA CLASE»: Titanic hundiéndose + Jager de tercera + VIDA)
 
 ## Alternativa para probar y comparar (B) · el título anterior
 **Título:** Había BOTES PARA LA MITAD: ¿sobrevivirías un día en el Titanic?
-**Miniatura:** `salida/v11_miniatura_B.png` (la miniatura A anterior: Titanic hundiéndose de noche + Jager de tercera + «BOTES PARA LA MITAD» + VIDA 15 %)
+**Miniatura:** `salida/v11_miniatura_B.png` («¿SOBREVIVES?»: billete de 3.ª clase + Titanic)
 
 ## Descripción
 Domingo, 14 de abril de 1912. Te despiertas en un camarote de tercera clase del Titanic. Un día completo a bordo: el desayuno del menú que se conserva, las dos bañeras para más de 700 personas, la piscina de los ricos, los avisos de hielo que nadie atendió, los vigías sin prismáticos, el «cállate, estoy ocupado» al Californian, el iceberg a las 23:40, los botes medio vacíos… y quién se salvó y quién no. ¿Sobrevivirías?

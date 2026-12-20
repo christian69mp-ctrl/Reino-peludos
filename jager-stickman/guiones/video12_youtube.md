@@ -2,11 +2,11 @@
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
 **Título:** Estas 10 modas te habrían MATADO (la Nº 1 brillaba en la oscuridad)
-**Miniatura:** `salida/v12_miniatura_A.png` (Jager con la crema de radio que brilla + medalla Nº 1 + «TE HABRÍA MATADO»)
+**Miniatura:** `salida/v12_miniatura_A.png` («CREMA DE RADIO»: bote de crema de radio que brilla + medalla Nº 1)
 
 ## Alternativa para probar y comparar (B) · el título anterior
 **Título:** Las 10 modas más PELIGROSAS de la historia (la Nº 1 brillaba en la oscuridad)
-**Miniatura:** `salida/v12_miniatura_B.png` (la miniatura A anterior: Jager en la oscuridad con un bote de crema de radio que brilla + medalla Nº 1 + «LA MODA MÁS PELIGROSA ¡BRILLABA!»)
+**Miniatura:** `salida/v12_miniatura_B.png` («UN BARCO»: dama con un barco en el peinado + Jager flipando)
 
 ## Descripción
 ¿Te quejas de los tacones? Jager repasa las 10 modas más peligrosas de la historia, del 10 al 1, con su peligrómetro: zapatos de punta atados a la rodilla, peinados gigantes con barcos (y piojos), el corsé, gotas de belladona en los ojos, maquillaje de plomo, la crinolina que ardía como una antorcha, los sombreros de mercurio, los rayos X de las zapaterías, el verde de arsénico… y el número 1, que brillaba en la oscuridad. ¿Cuál te habrías atrevido a llevar?

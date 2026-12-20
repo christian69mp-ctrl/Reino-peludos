@@ -5,8 +5,8 @@ ESTADO: APROBADO por Christian (18-12-2026, 20:47 · buzón: APROBADO_2026-12-18
 CANAL: Jager Stickman · @JagerStickman (YouTube)
 FECHA Y HORA: Martes 05-01-2027, 19:00 (Europe/Madrid). Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video11»). No se vuelve a subir. Duración: 8:15.
-MINIATURAS (Probar y comparar): v11_miniatura_A_20-12.jpg y v11_miniatura_B_20-12.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
-*** CAMBIO 20-12 (decisión de Muse): título A y miniatura A NUEVOS con la fórmula de amenaza («NO HAY BOTE PARA TI»). El título anterior pasa a B y su miniatura pasa a ser la B (misma escena, otro texto: así la prueba mide solo el texto). La antigua miniatura B se descarta. Usa SOLO v11_miniatura_A_20-12.jpg y v11_miniatura_B_20-12.jpg (los v11_miniatura_A.jpg / B.jpg sin fecha son los antiguos). ***
+MINIATURAS (Probar y comparar): v11_miniatura_A_20-12b.jpg y v11_miniatura_B_20-12b.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+*** CAMBIO 20-12 (decisión de Muse + PUERTA DE CALIDAD de Christian): título A NUEVO con la fórmula de amenaza; el título anterior pasa a B. Miniaturas rehechas con la puerta de calidad (máx. 3 palabras, A y B con escena distinta, el texto completa al título sin repetirlo): A = «TERCERA CLASE», B = «¿SOBREVIVES?». Usa SOLO v11_miniatura_A_20-12b.jpg y v11_miniatura_B_20-12b.jpg (cualquier otro JPG de esta carpeta es antiguo). ***
 
 TÍTULO (exacto):
 En el Titanic NO había bote para ti: ¿sobrevivirías un día a bordo?

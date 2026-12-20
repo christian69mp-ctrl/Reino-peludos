@@ -1,6 +1,5 @@
-"""Miniaturas del vídeo 7 (1280x720).
-A (fórmula amenaza, 20-12): «NO LLEGARÍAS A VIEJO» con cañón y pirata.
-B: cofre vacío + «EL TESORO ERA MENTIRA» (era la A antes del 20-12)."""
+"""Miniaturas del vídeo 7 (1280x720) · Puerta de calidad 20-12: máx. 3 palabras,
+A y B con escena distinta, el texto completa al título (no lo repite)."""
 import os
 import sys
 
@@ -17,7 +16,7 @@ from v7_escenas import jager_hat  # noqa: E402
 
 W, H = 1920, 1080
 
-# A: amenaza en 2.ª persona — cañón disparando, pirata y poca vida
+# A: ¿JUBILACIÓN? (va con el título A de amenaza)
 s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(s)
 V.cubierta(ctx, 1.0, smoke_u=0.6)
 glow(ctx, 900, 760, 420, (1, 0.55, 0.2), 0.45)
@@ -25,20 +24,18 @@ V.pirate(ctx, 1560, 1420, 0.0, s=3.0, facing=-1, expr="gritando")
 V.cannon(ctx, 1040, 1000, 2.2, facing=-1, fire_u=1.0)
 jp = pose("miedo", Pose(x=430, ground=1420, scale=3.2), expr="asustado")
 draw_jager(ctx, jp); jager_hat(ctx, jp)
-big_text(ctx, "NO LLEGARÍAS", 1190, 130, 135, YEL, -4)
-big_text(ctx, "A VIEJO", 1000, 330, 150, (1, 1, 1), -4)
 V4.life_bar(ctx, 120, 300, 560, 0.08)
+big_text(ctx, "¿JUBILACIÓN?", 1300, 170, 160, YEL, -4)
 vignette(ctx, W, H, 0.5)
 save(s, "v7_miniatura_A.png")
 
-# B: cofre del tesoro VACÍO + «ERA MENTIRA»
+# B: ¿Y EL ORO? (va con el título B)
 s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(s)
 V.isla(ctx, 1.0, x_mark=False)
 glow(ctx, 1350, 640, 480, (1, 0.85, 0.4), 0.35)
 V.treasure_chest(ctx, 1350, 900, 2.2, open_=1.0, empty=True)
 jp = pose("stop", Pose(x=420, ground=1420, scale=3.2), expr="chulo")
 draw_jager(ctx, jp); jager_hat(ctx, jp)
-big_text(ctx, "EL TESORO", 1300, 140, 140, YEL, -5)
-big_text(ctx, "ERA MENTIRA", 1320, 300, 130, (1, 1, 1), -4)
+big_text(ctx, "¿Y EL ORO?", 1300, 170, 160, YEL, -4)
 vignette(ctx, W, H, 0.5)
 save(s, "v7_miniatura_B.png")
