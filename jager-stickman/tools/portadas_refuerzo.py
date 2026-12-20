@@ -10,6 +10,7 @@ P = [
     ("n04_perchta", 0.5, ["TE ABRE", "LA TRIPA"], "¿TE SALVARÍAS?"),
     ("n05_mari", 0.5, ["UNA CALAVERA", "EN TU PUERTA"], "¿LE GANARÍAS?"),
     ("n18_cabra", 5.7, ["PEOR QUE", "KRAMPUS"], "¿KRAMPUS O LA CABRA?", 1560),
+    ("n19_kalli", 5.9, ["NO ES", "PAPÁ NOEL"], "¿KRAMPUS O UN KALLIKÁNTZARO?", 1560),
 ]
 RED, YEL, WHITE, DARK = (228, 32, 38), (255, 214, 0), (255, 255, 255), (20, 16, 22)
 
