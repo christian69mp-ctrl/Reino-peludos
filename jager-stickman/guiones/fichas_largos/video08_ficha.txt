@@ -5,13 +5,14 @@ ESTADO: APROBADO por Christian (18-12-2026, 20:47 · buzón: APROBADO_2026-12-18
 CANAL: Jager Stickman · @JagerStickman (YouTube)
 FECHA Y HORA: Lunes 28-12-2026, 19:00 (Europe/Madrid). Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video08»). No se vuelve a subir. Duración: 8:36.
-MINIATURAS (Probar y comparar): v8_miniatura_A.jpg y v8_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+MINIATURAS (Probar y comparar): v8_miniatura_A_20-12.jpg y v8_miniatura_B_20-12.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+*** CAMBIO 20-12 (decisión de Muse): título A y miniatura A NUEVOS con la fórmula de amenaza («NO AGUANTARÍAS NI UN INVIERNO»). El título anterior pasa a B y su miniatura (cueva tachada) pasa a ser la B. La antigua miniatura B («TU CEREBRO ERA MÁS GRANDE») se descarta. Usa SOLO v8_miniatura_A_20-12.jpg y v8_miniatura_B_20-12.jpg (los v8_miniatura_A.jpg / B.jpg sin fecha son los antiguos). ***
 
 TÍTULO (exacto):
-Los cavernícolas NO vivían en cuevas: ¿sobrevivirías un día en la Prehistoria?
+En la Prehistoria NO aguantarías ni un invierno (¿o sí?) 🦣
 
 TÍTULO B (solo si Studio deja probar títulos en «Probar y comparar»; si no, ignorar):
-Hace 18.000 años tu cerebro era MÁS GRANDE (y otras cosas de un día en la Prehistoria)
+Los cavernícolas NO vivían en cuevas: ¿sobrevivirías un día en la Prehistoria?
 
 DESCRIPCIÓN (exacta, copiar entera):
 Te despiertas en el norte de España hace 18.000 años, en plena Edad de Hielo. Un día cualquiera: nada de vivir en cuevas ni de dinosaurios, tuétano para desayunar, caza con propulsor, neandertales que llevas dentro, agujas de hueso, el primer perro, las pinturas de Altamira y una flauta de hueso de buitre junto al fuego. ¿Sobrevivirías?
