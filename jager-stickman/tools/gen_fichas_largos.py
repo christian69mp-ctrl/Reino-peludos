@@ -22,7 +22,9 @@ V={
   final='El vídeo de la Antigua Roma de la serie «¿Sobrevivirías…?» (ya público; buscarlo por tema, el título puede variar) + botón Suscribirse',
   short='Short 07 «Vikingos» (mar 22-12, 13:00 YouTube / 20:00 Instagram), el mismo día, 6 h antes del largo.',
   fijado='¿Vikingo o romano? ⚔️ ¿En cuál de los dos durarías más un día? 👇',
-  fuentes=['Horned_helmet','Hákarl','Holmgang','Thing_(assembly)',"L'Anse_aux_Meadows"]),
+  fuentes=['Horned_helmet','Hákarl','Holmgang','Thing_(assembly)',"L'Anse_aux_Meadows"],
+  cambio='CAMBIO 20-12 (decisión de Muse): título A y miniatura A NUEVOS con la fórmula de amenaza («NO DURARÍAS NI UN DÍA»). El título anterior pasa a B y su miniatura (casco tachado) pasa a ser la B. La antigua miniatura B (tiburón) se descarta. Usa SOLO v6_miniatura_A_20-12.jpg y v6_miniatura_B_20-12.jpg (los v6_miniatura_A.jpg / B.jpg sin fecha son los antiguos).',
+  suf='_20-12'),
  '07':dict(n=3,corto='Piratas',fecha='Sábado 26-12-2026, 19:00 (Europe/Madrid)',carp='sáb 26-12 19h',lista=SURV,
   final='Vídeo: «El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?» + botón Suscribirse',
   short='Short 08 «Piratas» (jue 24-12, 13:00 YouTube / 20:00 Instagram). Vertical V4 «Tesoros piratas» (dom 27-12), el día después del largo.',
@@ -80,8 +82,8 @@ Carpeta: {name}
 CANAL: {CANAL}
 FECHA Y HORA: {d['fecha']}. Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video{k}»). No se vuelve a subir.{(' Duración: '+dur+'.') if dur else ''}
-MINIATURAS (Probar y comparar): v{num}_miniatura_A.jpg y v{num}_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
-
+MINIATURAS (Probar y comparar): v{num}_miniatura_A{d.get('suf','')}.jpg y v{num}_miniatura_B{d.get('suf','')}.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+{('*** '+d['cambio']+' ***'+chr(10)) if d.get('cambio') else ''}
 TÍTULO (exacto):
 {tA}
 

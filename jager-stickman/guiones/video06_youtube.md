@@ -1,12 +1,12 @@
 # Vídeo 6 · Serie «¿Sobrevivirías…?» · Cap. 3: los vikingos
 
-## Combinación recomendada (A)
-**Título:** El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?
-**Miniatura:** `salida/v6_miniatura_A.png` (casco con cuernos tachado + «NUNCA EXISTIÓ»)
+## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
+**Título:** Con los vikingos NO durarías ni un día (¿o sí?) ⚔️
+**Miniatura:** `salida/v6_miniatura_A.png` (vikingo con hacha + Jager asustado + «NO DURARÍAS NI UN DÍA» + VIDA 8 %)
 
-## Alternativa para probar y comparar (B)
-**Título:** Los vikingos comían TIBURÓN PODRIDO (y otras cosas de un día vikingo)
-**Miniatura:** `salida/v6_miniatura_B.png` (hákarl + «¿TE LO COMES?» + barra de VIDA)
+## Alternativa para probar y comparar (B) · el título anterior
+**Título:** El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?
+**Miniatura:** `salida/v6_miniatura_B.png` (casco con cuernos tachado + «NUNCA EXISTIÓ»)
 
 ## Descripción
 Te despiertas en una casa larga de Noruega en el año 900, entre veinte personas y unas vacas. Un sábado cualquiera: peines y día del baño, el mito del casco con cuernos (cortesía de una ópera de 1876), tiburón fermentado, un duelo con reglas, mujeres que podían divorciarse, grafitis en Santa Sofía, América 500 años antes que Colón… y los dioses que siguen en tu calendario. ¿Sobrevivirías?
