@@ -4,7 +4,7 @@ Carpeta: 1 · Regalos peligrosos · vie 18-12 19h
 CANAL: Jager Stickman · @JagerStickman (YouTube)
 FECHA Y HORA: Viernes 18-12-2026, 19:00 (Europe/Madrid) · PROGRAMADO por Jager · https://youtu.be/8wdpeM_ZQbI. Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video03»). No se vuelve a subir. Duración: 10:18.
-MINIATURAS (Probar y comparar): v3_miniatura_A.jpg y v3_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo; confirmar en el APROBADO.
+MINIATURAS (Probar y comparar): v3_miniatura_A.jpg y v3_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
 
 TÍTULO (exacto):
 En 1950 regalaban URANIO a los niños por Navidad (y otros 9 regalos peligrosísimos)
@@ -56,7 +56,7 @@ TARJETA en el 50 %: mismo vídeo que la pantalla final.
 COMENTARIO FIJADO (publicar y fijar a los 10 minutos de hacerse público):
 ¿Qué regalo es PEOR: el laboratorio con uranio ☢️ o la nieve de amianto ❄️? Elige uno 👇
 
-SHORT QUE LO ANUNCIA: Short 06 «Uranio» (lun 21-12, 13:00 YouTube / 20:00 Instagram). Short gemelo nuevo: «El espumillón NO era de plástico» (mié 23-12), pendiente de voz.
+SHORT QUE LO ANUNCIA: Short 06 «Uranio» (lun 21-12, 13:00 YouTube / 20:00 Instagram) y vertical V1 «Espumillón» (mié 23-12).
 
 ENGANCHE (PROTOCOLO_ENGANCHE):
 - Gancho en los primeros 30 s: ya está en el montaje (cifra/dato imposible desde el segundo 0, sin bienvenida).

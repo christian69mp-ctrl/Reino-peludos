@@ -30,3 +30,8 @@ Pollo frito en Japón, misa en patines, un caballo muerto que te reta a rimar…
 ## Publicación
 Unos 5–7 días después del vídeo 1 (por ejemplo, del 17 al 19 de diciembre), a las 18:00.
 Pon una pantalla final que enlace al vídeo 1, y añade este vídeo al final del vídeo 1 cuando esté publicado.
+
+Duración: 9:23
+
+## Etiquetas
+tradiciones navideñas, tradiciones de navidad terroríficas, navidad en el mundo, perchta, krampus, mari lwyd, befana, kalikántzaros, curiosidades navidad, folclore navideño, jager stickman

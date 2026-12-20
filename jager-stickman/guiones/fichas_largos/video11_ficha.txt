@@ -54,7 +54,7 @@ TARJETA en el 50 %: mismo vídeo que la pantalla final.
 COMENTARIO FIJADO (publicar y fijar a los 10 minutos de hacerse público):
 ¿Primera clase en el Titanic 🛳️ o tercera en el Carpathia? Elige billete 👇
 
-SHORT QUE LO ANUNCIA: Short gemelo nuevo: «En el Titanic NO había bañeras para ti: 2 para 700» (dom 27-12), pendiente de voz.
+SHORT QUE LO ANUNCIA: Vertical V2 «Titanic: 2 bañeras» (vie 25-12), como avance con la fecha de estreno.
 
 ENGANCHE (PROTOCOLO_ENGANCHE):
 - Gancho en los primeros 30 s: ya está en el montaje (cifra/dato imposible desde el segundo 0, sin bienvenida).

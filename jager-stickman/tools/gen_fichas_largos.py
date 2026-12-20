@@ -2,13 +2,20 @@ import re, os, subprocess
 G='/home/user/Reino-peludos/jager-stickman/guiones'; S='/home/user/Reino-peludos/jager-stickman/salida'
 OUT='/home/user/Reino-peludos/jager-stickman/guiones/fichas_largos'
 W='https://en.wikipedia.org/wiki/'
+ESTADO02='ESTADO: APROBADO por Christian (20-12-2026, «Apruébalo», vía Operaciones Muse). Jager lo programa en la fecha indicada con las miniaturas A/B de esta carpeta.\n'
 ESTADO='ESTADO: APROBADO por Christian (18-12-2026, 20:47 · buzón: APROBADO_2026-12-18_christian-delega-plan-viral.txt, vía Operaciones Muse). Jager lo programa en la fecha indicada con las miniaturas A/B de esta carpeta.\n'
 SURV='«¿Sobrevivirías…? · Un día en la historia»'
 V={
+ '02':dict(n=0,corto='Tradiciones terroríficas',fecha='Miércoles 23-12-2026, 19:00 (Europe/Madrid)',carp='mié 23-12 19h',
+  lista='«Navidad oscura» (junto al vídeo del 9-12 y al de Regalos peligrosos)',
+  final='Vídeo: «En 1950 regalaban URANIO a los niños por Navidad (y otros 9 regalos peligrosísimos)» (público desde el 18-12) + botón Suscribirse',
+  short='Shorts ya publicados de este vídeo: Perchta (13-12), Mari Lwyd (15-12) y Krampus. Ese mismo día a las 13:00 sale V1 «Espumillón», que anuncia Regalos peligrosos.',
+  fijado='¿Qué visita es PEOR en Nochebuena: Perchta 🔪 o la calavera de la Mari Lwyd 💀? Elige una 👇',
+  fuentes=['Perchta','Mari_Lwyd','Befana','Kallikantzaros','Belsnickel','Christmas_pickle','Christmas_in_Japan']),
  '03':dict(n=1,corto='Regalos peligrosos',fecha='Viernes 18-12-2026, 19:00 (Europe/Madrid) · PROGRAMADO por Jager · https://youtu.be/8wdpeM_ZQbI',carp='vie 18-12 19h',
   lista='«Navidad oscura» (ya creada por Jager con este vídeo y el del 9-12)',
   final='Vídeo: «La Navidad que te vendieron es MENTIRA: 10 secretos oscuros» (público desde el 9-12) + botón Suscribirse',
-  short='Short 06 «Uranio» (lun 21-12, 13:00 YouTube / 20:00 Instagram). Short gemelo nuevo: «El espumillón NO era de plástico» (mié 23-12), pendiente de voz.',
+  short='Short 06 «Uranio» (lun 21-12, 13:00 YouTube / 20:00 Instagram) y vertical V1 «Espumillón» (mié 23-12).',
   fijado='¿Qué regalo es PEOR: el laboratorio con uranio ☢️ o la nieve de amianto ❄️? Elige uno 👇',
   fuentes=['Gilbert_U-238_Atomic_Energy_Laboratory','Lawn_darts','Aqua_Dots','Tinsel','Tickle_Me_Elmo','Cabbage_Patch_Kids']),
  '06':dict(n=2,corto='Vikingos',fecha='Martes 22-12-2026, 19:00 (Europe/Madrid)',carp='mar 22-12 19h',lista=SURV,
@@ -18,35 +25,35 @@ V={
   fuentes=['Horned_helmet','Hákarl','Holmgang','Thing_(assembly)',"L'Anse_aux_Meadows"]),
  '07':dict(n=3,corto='Piratas',fecha='Sábado 26-12-2026, 19:00 (Europe/Madrid)',carp='sáb 26-12 19h',lista=SURV,
   final='Vídeo: «El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?» + botón Suscribirse',
-  short='Short 08 «Piratas» (jue 24-12, 13:00 YouTube / 20:00 Instagram). Short gemelo nuevo: «El parche NO era por un ojo perdido» (vie 25-12), pendiente de voz.',
+  short='Short 08 «Piratas» (jue 24-12, 13:00 YouTube / 20:00 Instagram). Vertical V4 «Tesoros piratas» (dom 27-12), el día después del largo.',
   fijado='¿Pirata o vikingo? 🏴‍☠️⚔️ ¿En qué barco te subirías? 👇',
   fuentes=['Pirate_code','Blackbeard','Anne_Bonny','Mary_Read','Buried_treasure','Walking_the_plank']),
  '08':dict(n=4,corto='Prehistoria',fecha='Lunes 28-12-2026, 19:00 (Europe/Madrid)',carp='lun 28-12 19h',lista=SURV,
   final='Vídeo: «Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?» + botón Suscribirse',
-  short='Short 09 «Dinosaurios» (lun 28-12, 13:00 YouTube / 20:00 Instagram), el mismo día. Short gemelo nuevo: «Los cavernícolas NO vivían en cuevas» (sáb 26-12), pendiente de voz.',
+  short='Short 09 «Dinosaurios» (lun 28-12, 13:00 YouTube / 20:00 Instagram), el mismo día. Vertical V5 «Cavernícolas» (mar 29-12), el día después del largo.',
   fijado='¿Cazar un mamut 🦣 o comerte el tuétano crudo? Solo puedes elegir uno 👇',
   fuentes=['Cave_of_Altamira','Spear-thrower','Neanderthal','Origin_of_the_domestic_dog','Last_Glacial_Maximum']),
  '09':dict(n=5,corto='7 días sin dormir',fecha='Miércoles 30-12-2026, 19:00 (Europe/Madrid)',carp='mié 30-12 19h',
   lista='«Retos de Jager» (nueva; créala con este vídeo)',
   final='Vídeo: «Los cavernícolas NO vivían en cuevas: ¿sobrevivirías un día en la Prehistoria?» + botón Suscribirse',
-  short='Short gemelo nuevo: «A las 72 horas ves gatitos que NO existen» (mar 29-12), pendiente de voz. Short 10 «Sin dormir» (vie 01-01) lo vuelve a anunciar.',
+  short='Vertical V7 «Peter Tripp sin dormir» (jue 31-12), el día después del largo. Short 10 «Sin dormir» (vie 01-01) lo vuelve a anunciar.',
   fijado='¿Qué aguantarías más: 3 días sin dormir 😵 o 3 días sin móvil 📵? 👇',
   fuentes=['Peter_Tripp','Sleep_deprivation','Microsleep']),
  '10':dict(n=6,corto='Trabajos asquerosos',fecha='Sábado 02-01-2027, 19:00 (Europe/Madrid)',carp='sáb 02-01 19h',
   lista='«Los 10 más… de la historia» (nueva; créala con este vídeo)',
   final='El vídeo de la Edad Media de la serie «¿Sobrevivirías…?» (ya público; buscarlo por tema, el título puede variar) + botón Suscribirse',
-  short='Short gemelo nuevo: «En Roma NO lavaban con jabón: lavaban con pis» (mié 30-12), pendiente de voz.',
+  short='Vertical V6 «Roma lavaba con pis» (mié 30-12), como avance con la fecha de estreno.',
   fijado='¿Qué trabajo harías por 1.000 € al día: limpiar el retrete del rey 🚽 o pisar pis en Roma 🧺? 👇',
   fuentes=['Gong_farmer','Groom_of_the_Stool','Tosher','Burke_and_Hare_murders','Fulling']),
  '11':dict(n=7,corto='Titanic',fecha='Martes 05-01-2027, 19:00 (Europe/Madrid)',carp='mar 05-01 19h',lista=SURV,
   final='Vídeo: «Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?» + botón Suscribirse',
-  short='Short gemelo nuevo: «En el Titanic NO había bañeras para ti: 2 para 700» (dom 27-12), pendiente de voz.',
+  short='Vertical V2 «Titanic: 2 bañeras» (vie 25-12), como avance con la fecha de estreno.',
   fijado='¿Primera clase en el Titanic 🛳️ o tercera en el Carpathia? Elige billete 👇',
   fuentes=['RMS_Titanic','Lifeboats_of_the_Titanic','SS_Californian','RMS_Carpathia','Violet_Jessop']),
  '12':dict(n=8,corto='Modas peligrosas',fecha='Viernes 08-01-2027, 19:00 (Europe/Madrid)',carp='vie 08-01 19h',
   lista='«Los 10 más… de la historia»',
   final='Vídeo: «Los 10 trabajos más ASQUEROSOS de la historia (el Nº 1 te quitará las ganas de comer)» + botón Suscribirse',
-  short='Short gemelo nuevo: «La crema de belleza NO te cuidaba: brillaba» (jue 31-12), pendiente de voz.',
+  short='Vertical V3 «Cremas con radio» (sáb 26-12), como avance con la fecha de estreno.',
   fijado='¿Qué llevarías un día entero: corsé 🩱 o peinado con barco ⛵? 👇',
   fuentes=['Radium_Girls','Shoe-fitting_fluoroscope',"Scheele's_green",'Crinoline','Poulaine','Erethism']),
 }
@@ -69,7 +76,7 @@ for k,d in V.items():
     name=f"{d['n']} · {d['corto']} · {d['carp']}"
     txt=f"""FICHA DE PUBLICACIÓN · YOUTUBE (VÍDEO LARGO)
 Carpeta: {name}
-{ESTADO if k!='03' else ''}
+{ESTADO02 if k=='02' else (ESTADO if k!='03' else '')}
 CANAL: {CANAL}
 FECHA Y HORA: {d['fecha']}. Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video{k}»). No se vuelve a subir.{(' Duración: '+dur+'.') if dur else ''}
