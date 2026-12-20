@@ -2,6 +2,7 @@ import re, os, subprocess
 G='/home/user/Reino-peludos/jager-stickman/guiones'; S='/home/user/Reino-peludos/jager-stickman/salida'
 OUT='/home/user/Reino-peludos/jager-stickman/guiones/fichas_largos'
 W='https://en.wikipedia.org/wiki/'
+ESTADO='ESTADO: APROBADO por Christian (18-12-2026, 20:47 · buzón: APROBADO_2026-12-18_christian-delega-plan-viral.txt, vía Operaciones Muse). Jager lo programa en la fecha indicada con las miniaturas A/B de esta carpeta.\n'
 SURV='«¿Sobrevivirías…? · Un día en la historia»'
 V={
  '03':dict(n=1,corto='Regalos peligrosos',fecha='Viernes 18-12-2026, 19:00 (Europe/Madrid) · PROGRAMADO por Jager · https://youtu.be/8wdpeM_ZQbI',carp='vie 18-12 19h',
@@ -68,11 +69,11 @@ for k,d in V.items():
     name=f"{d['n']} · {d['corto']} · {d['carp']}"
     txt=f"""FICHA DE PUBLICACIÓN · YOUTUBE (VÍDEO LARGO)
 Carpeta: {name}
-
+{ESTADO if k!='03' else ''}
 CANAL: {CANAL}
 FECHA Y HORA: {d['fecha']}. Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video{k}»). No se vuelve a subir.{(' Duración: '+dur+'.') if dur else ''}
-MINIATURAS (Probar y comparar): v{num}_miniatura_A.jpg y v{num}_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo; confirmar en el APROBADO.
+MINIATURAS (Probar y comparar): v{num}_miniatura_A.jpg y v{num}_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
 
 TÍTULO (exacto):
 {tA}
