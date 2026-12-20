@@ -9,6 +9,7 @@ P = [
     ("n02_krampus", 0.5, ["TE METE", "EN EL SACO"], "¿REGALO O PALOS?"),
     ("n04_perchta", 0.5, ["TE ABRE", "LA TRIPA"], "¿TE SALVARÍAS?"),
     ("n05_mari", 0.5, ["UNA CALAVERA", "EN TU PUERTA"], "¿LE GANARÍAS?"),
+    ("n18_cabra", 5.7, ["PEOR QUE", "KRAMPUS"], "¿KRAMPUS O LA CABRA?", 1560),
 ]
 RED, YEL, WHITE, DARK = (228, 32, 38), (255, 214, 0), (255, 255, 255), (20, 16, 22)
 
@@ -28,19 +29,20 @@ def centered(d, text, y, f, fill, stroke=10):
     d.text(((1080 - w) / 2, y), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=DARK)
 
 os.makedirs(OUT, exist_ok=True)
-for sid, t, hook, preg in P:
+for sid, t, hook, preg, *rest in P:
+    yq = rest[0] if rest else 1160
     png = f"{OUT}/_{sid}.png"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", f"{R}/salida/shorts/{sid}.mp4",
                     "-frames:v", "1", png], check=True)
     img = Image.open(png).convert("RGBA")
     img = band(None, img, 150, 420, DARK, 250)      # tapa el sticker original: el gancho manda
-    img = band(None, img, 1160, 200, DARK, 240)     # tapa los subtítulos del fotograma
+    img = band(None, img, yq, 200, DARK, 240)       # tapa los subtítulos (o, si yq≠1160, deja ver la escena y los subtítulos)
     d = ImageDraw.Draw(img)
     f1 = fit(max(hook, key=len), 1000, 170)
     centered(d, hook[0], 190, f1, WHITE)
     centered(d, hook[1], 370, f1, YEL if sid != "n04_perchta" else RED)
     f2 = fit(preg, 980, 110)
-    centered(d, preg, 1195, f2, WHITE, 8)
+    centered(d, preg, yq + 35, f2, WHITE, 8)
     img.convert("RGB").save(f"{OUT}/{sid}_portada_IG.jpg", quality=92)
     os.remove(png)
     print(sid)
