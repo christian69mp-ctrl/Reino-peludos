@@ -136,6 +136,7 @@ def overlays(tm):
         (T("y cuando"), T("Al día"), st("…SE LAS COMÍA", 540, 300, 110, RED, -3, DARK)),
         (T("Al día"), T("¿Tú"), st("Y LAS RESUCITABA", 540, 300, 92, YEL, 3)),
     ] + cierre_estreno(T, end, ["¿KRAMPUS", "O LA CABRA?"], "¿Tú", "¿Tú", "Así que", "VIKINGOS: MAÑANA 19:00") + [
+        (T("Comenta."), T("Así que"), st("GUÁRDALO PARA NOCHEBUENA", 540, 1600, 58, YEL, 2, DARK)),
         (T("Así que"), end, st("PEOR QUE KRAMPUS", 540, 280, 96, WHITE, -3, RED)),
     ]
 
