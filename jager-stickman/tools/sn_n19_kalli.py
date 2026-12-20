@@ -179,7 +179,8 @@ def overlays(tm):
         (T("Y pon"), T("¿Por qué?"), st("UN COLADOR", 540, 300, 130, WHITE, -4, DARK)),
         (T("¿Por qué?"), T("Se pasan"), st("NO SABEN PASAR DEL 2", 540, 300, 84, YEL, 3)),
         (T("Se pasan"), T("¿Tú"), st("…HASTA QUE SALE EL SOL", 540, 300, 78, WHITE, -3)),
-    ] + cierre_estreno(T, end, ["¿KRAMPUS O UN", "KALLIKÁNTZARO?"], "¿Tú", "¿Tú", "Así que", "TRADICIONES TERRORÍFICAS: HOY 19:00") + [
+    ] + cierre_estreno(T, end, ["¿KRAMPUS O UN", "KALLIKÁNTZARO?"], "¿Tú", "¿Tú", "Así que", "VÍDEO COMPLETO: HOY 19:00") + [
+        (T("Comenta."), T("Así que"), st("GUÁRDALO PARA NOCHEBUENA", 540, 1600, 58, YEL, 2, DARK)),
         (T("Así que"), end, st("NO ES PAPÁ NOEL", 540, 280, 96, WHITE, -3, RED)),
     ]
 
