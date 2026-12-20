@@ -1,0 +1,51 @@
+FICHA · VERTICAL S3 v2 · La Pisadiella (secuela de Krampus) · Jager Stickman · SUSTITUYE A LA v1
+ESTADO: APROBADO por Christian (20-12-2026, 22:55 · buzón: APROBADO_2026-12-20f, vía Operaciones Muse: «los 6 Shorts secuela»).
+Archivo: n22_pisadiella_v2.mp4 · 1080x1920 · 0:35 · subtítulos y música ya incluidos · final en bucle (no recortar). Usar ESTE archivo, no n22_pisadiella.mp4 (v1).
+Cambio v2 (revisión de Operaciones Muse): quitada la frase «Y de ahí viene la palabra pesadilla: algo pesado encima de ti» y su rótulo «PESADILLA = PESADO». Según el DLE, «pesadilla» viene de «pesado» + «-illa», no de la Pisadiella; el vídeo ya no afirma de dónde viene la palabra. Mismo audio y misma voz, sin la frase.
+Portada (YouTube e Instagram): n22_pisadiella_portada_IG.jpg («NO ABRAS LOS OJOS» + «¿GRITAR O HACERTE EL DORMIDO?»). Si la app no deja subir portada, usar el primer fotograma (n22_pisadiella_v2_portada.jpg).
+Animación 100 % con el personaje (Jager), como todos los anteriores. Sin imágenes externas.
+
+DESTINO Y HORA (Europe/Madrid) · SIN TikTok
+- YouTube Shorts @JagerStickman: Miércoles 30-12-2026, 16:00 (a las 13:00 ya sale V6 «Roma lavaba con pis»)
+- Instagram Reels @jagerstickman: Miércoles 30-12-2026, 21:00 (a las 20:00 ya sale V6 en Instagram)
+- Es el Short secuela del mismo día que el largo de dormir (vídeo 09: «NO aguantarías ni 3 días sin dormir (esto le pasa a tu cuerpo)», 30-12, 19:00). La voz dice «hoy a las siete en el canal» y la píldora pone «VÍDEO COMPLETO: HOY 19:00»: SOLO vale el 30-12. No mover a otro día.
+
+YOUTUBE
+Título: Si de noche te despiertas y NO puedes moverte, no abras los ojos 👁️
+Descripción:
+Sientes que algo se te ha sentado en el pecho. En Asturias la llamaban la Pisadiella. En realidad es la parálisis del sueño: tu cerebro se despierta, pero tu cuerpo sigue dormido y no te deja mover ni un dedo. Casi una de cada diez personas la ha vivido alguna vez.
+Mándaselo a quien duerme fatal 😴 y guárdalo para esta noche.
+Hoy a las 19:00: lo que le pasa a tu cuerpo si no duermes, en el canal 👉 Suscríbete para seguir la serie de monstruos y leyendas.
+#shorts #paralisisdelsueño #pesadilla #asturias #leyendas #curiosidades #jagerstickman
+Fuentes: https://es.wikipedia.org/wiki/Par%C3%A1lisis_del_sue%C3%B1o · https://dle.rae.es/pesadilla
+Vídeo relacionado: el Short de Krampus (ya público). El 30-12 a partir de las 19:00, cambiarlo por el largo de dormir (vídeo 09, el del 30-12).
+Ajustes: No es contenido para niños · Categoría: Educación · Contenido alterado o sintético: Sí (voz con IA, animación por ordenador) · Sin música ni subtítulos de la app.
+
+INSTAGRAM (Reel)
+Si de noche te despiertas y no puedes moverte… NO abras los ojos 👁️
+¿Tú qué harías: gritar o hacerte el dormido? 👇
+Mándaselo a quien duerme fatal 😴 y guárdalo para esta noche 📌
+Lo que le pasa a tu cuerpo si no duermes, ya en YouTube: Jager stickman (enlace en la bio)
+👉 Sígueme para más monstruos y leyendas.
+#paralisisdelsueño #pesadilla #asturias #leyendas #curiosidades #jagerstickman
+Ajustes: Portada: subir n22_pisadiella_portada_IG.jpg · «Compartir también en el feed» activado · Etiqueta IA si la app la pide · Sin música de la app.
+
+COMENTARIO FIJADO (YouTube e Instagram, publicar y fijar nada más salir):
+¿GRITAR 😱 o DORMIDO 😴? Responde con UNA palabra 👇
+Durante la primera hora, responder a los comentarios eligiendo bando con humor.
+El 30-12 a las 19:00, añadir en YouTube una respuesta al fijado: «Ya está: lo que le pasa a tu cuerpo si no duermes 👉 en el canal».
+
+PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
+- Texto del primer fotograma: «NO ABRAS LOS OJOS»
+- Primera frase exacta: «Si de noche te despiertas y no puedes moverte, no abras los ojos.»
+- En pantalla en 0 s: Jager en la cama con los ojos abiertos; a 1–2 s aparece una sombra con ojos rojos detrás.
+- Pregunta abierta: «¿Tú qué harías: gritar o hacerte el dormido?» (tarjeta COMENTA en pantalla)
+- Rehook a mitad: «¿Qué es en realidad?» (~0:10, cerebro ON / cuerpo OFF)
+- Razón para compartir, dicha por la voz: «Y mándaselo a quien duerme fatal» + sticker en pantalla.
+- Frase de bucle: «Así que esta noche, recuerda:» → «Si de noche te despiertas y no puedes moverte, no abras los ojos.»
+- Píldora final: «VÍDEO COMPLETO: HOY 19:00»
+- Referencia: Krampus (48 h): 64,1 % se quedó a verlo. Comparar con Cabra, Kallikántzaros, Kraken y Oso.
+- Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo del 30-12 recibe visitas desde este Short.
+- Correcciones de las métricas del 20-12 21:10 aplicadas desde el guion: amenaza concreta con texto grande en 0–2 s, «mándaselo a…» dicho por la voz y en pantalla, fijado de una palabra, final en bucle + llamada a seguir la serie (en texto).
+
+Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.
