@@ -21,12 +21,14 @@ INSTAGRAM (Reel)
 Si no duermes en 3 días, vas a ver GATITOS que no existen 🐱 Le pasó a un locutor de radio en 1959.
 ¿Cuántas horas has aguantado tú sin dormir? 👇
 Vídeo completo en YouTube: Jager stickman (enlace en la bio)
+👉 Sígueme, que en el próximo: más secretos de la historia en 2027.
 #sueño #curiosidades #historia #insomnio #datoscuriosos #jagerstickman
 Ajustes: «Compartir también en el feed» activado · Portada: el primer fotograma (o subir el JPG de portada) · Etiqueta IA si la app la pide · Sin música de la app.
 
 COMENTARIO FIJADO (YouTube e Instagram, publicar y fijar nada más salir):
 ¿Cuántas horas has aguantado sin dormir? MENOS de 24 😴 o MÁS de 24 🧟 👇
 Durante la primera hora, responder a los comentarios eligiendo bando con humor.
+Solo en Instagram, tras el fijado, un 2.º comentario de la cuenta: «Parte siguiente: más secretos de la historia en 2027 👀 Sígueme para no perdértela».
 
 PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «VAS A VER GATITOS»
@@ -40,6 +42,6 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Píldora final: «7 DÍAS SIN DORMIR»
 - Referencia anterior: Gato (48 h): 54,2 % se quedó a verlo, media 0:23 de 0:40, +2 suscriptores. Perchta (24 h): 62,8 % se quedó, +3 suscriptores. La amenaza personal directa en el gancho retuvo mejor.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 65 % (Perchta 62,8 %, Gato 54,2 %) y duración media ≥ 60 % de 0:36; ≥ 3 comentarios gracias a la pregunta de dos bandos (Gato: 1).
-- Mejora aplicada: gancho de amenaza personal en 2.ª persona (lo que mejor retuvo en Perchta), texto grande de 2–5 palabras desde el fotograma 0, un cambio visual cada 2–3 s, pregunta con dos opciones claras, mención al largo al final y vídeo más corto (0:36 frente a 0:40 de Gato).
+- Mejora aplicada: gancho de amenaza personal en 2.ª persona (lo que mejor retuvo en Perchta), texto grande de 2–5 palabras desde el fotograma 0, un cambio visual cada 2–3 s, pregunta fácil de dos opciones dentro del vídeo (tarjeta COMENTA en pantalla) y en el comentario fijado, llamada a seguir la serie en Instagram (Perchta 48 h: 1.249 vistas IG y 0 seguidores), mención al largo al final y vídeo más corto (0:36 frente a 0:40 de Gato).
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.

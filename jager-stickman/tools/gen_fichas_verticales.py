@@ -117,6 +117,11 @@ def first_sentence(sid):
     t = open(f"{G}/{sid}.txt").read().strip()
     return t.split(". ")[0] + "."
 
+NEXT = {"n11_espumillon": "el Titanic, donde 700 personas compartían bañera", "n14_titanic": "la crema con RADIO que se ponían en la cara",
+        "n17_radio": "los piratas que NO enterraban tesoros", "n12_tesoro": "los cavernícolas que NO vivían en cuevas",
+        "n13_cuevas": "la Roma que lavaba la ropa con pis", "n16_pis": "el hombre que estuvo 8 días sin dormir",
+        "n15_tripp": "más secretos de la historia en 2027"}
+
 def ficha(v):
     d = dur(v["sid"]); mm = f"0:{int(d):02d}"
     titulo, cuando, publicado = v["largo"]
@@ -156,12 +161,14 @@ def ficha(v):
     a(v["ig"])
     a(("Vídeo completo en YouTube: Jager stickman (enlace en la bio)" if publicado else
        f"Vídeo completo el {cuando.split(',')[0]} en YouTube: Jager stickman (enlace en la bio) 🔔"))
+    a(f"👉 Sígueme, que en el próximo: {NEXT[v['sid']]}.")
     a(f"{v['tags']} #jagerstickman")
     a("Ajustes: «Compartir también en el feed» activado · Portada: el primer fotograma (o subir el JPG de portada) · Etiqueta IA si la app la pide · Sin música de la app.")
     a("")
     a("COMENTARIO FIJADO (YouTube e Instagram, publicar y fijar nada más salir):")
     a(v["fijado"])
     a("Durante la primera hora, responder a los comentarios eligiendo bando con humor.")
+    a(f"Solo en Instagram, tras el fijado, un 2.º comentario de la cuenta: «Parte siguiente: {NEXT[v['sid']]} 👀 Sígueme para no perdértela».")
     a("")
     a("PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)")
     a(f"- Texto del primer fotograma: {v['s0'].split('sticker rojo ')[-1].rstrip('.')}")
@@ -177,7 +184,7 @@ def ficha(v):
     a(f"- Hipótesis medible (24 h): «Se quedó a verlo» ≥ 65 % (Perchta 62,8 %, Gato 54,2 %) y duración media ≥ 60 % de {mm}; "
       f"≥ 3 comentarios gracias a la pregunta de dos bandos (Gato: 1).")
     a("- Mejora aplicada: gancho de amenaza personal en 2.ª persona (lo que mejor retuvo en Perchta), texto grande de 2–5 palabras desde el fotograma 0, "
-      f"un cambio visual cada 2–3 s, pregunta con dos opciones claras, mención al largo al final y vídeo más corto ({mm} frente a 0:40 de Gato).")
+      f"un cambio visual cada 2–3 s, pregunta fácil de dos opciones dentro del vídeo (tarjeta COMENTA en pantalla) y en el comentario fijado, llamada a seguir la serie en Instagram (Perchta 48 h: 1.249 vistas IG y 0 seguidores), mención al largo al final y vídeo más corto ({mm} frente a 0:40 de Gato).")
     a("")
     a("Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.")
     return "\n".join(L) + "\n"
