@@ -1,12 +1,12 @@
 # Vídeo 7 · Serie «¿Sobrevivirías…?» · Cap. 4: piratas
 
-## Combinación recomendada (A)
-**Título:** Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?
-**Miniatura:** `salida/v7_miniatura_A.png` (cofre vacío en la isla + «EL TESORO ERA MENTIRA»)
+## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
+**Título:** Si fueras pirata, NO llegarías a viejo 🏴‍☠️
+**Miniatura:** `salida/v7_miniatura_A.png` (cañón disparando + pirata + Jager asustado + «NO LLEGARÍAS A VIEJO» + VIDA 8 %)
 
-## Alternativa para probar y comparar (B)
-**Título:** Los piratas tenían SEGURO MÉDICO (y votaban al capitán)
-**Miniatura:** `salida/v7_miniatura_B.png` (tabla de indemnizaciones + «¿SEGURO MÉDICO?» + barra de VIDA)
+## Alternativa para probar y comparar (B) · el título anterior
+**Título:** Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?
+**Miniatura:** `salida/v7_miniatura_B.png` (cofre vacío en la isla + «EL TESORO ERA MENTIRA»)
 
 ## Descripción
 Te despiertas en una hamaca en el Caribe, en 1720, rodeado de cien piratas. Un día cualquiera: votas a tu capitán, firmas un contrato con seguro por brazo perdido, comes galletas con gusanos, ves rendirse un barco sin disparar ni un cañonazo, conoces a Barbanegra (que intentaba no matar a nadie), a Anne Bonny y Mary Read… y descubres que nadie enterraba tesoros ni hacía caminar por la tabla. ¿Sobrevivirías?

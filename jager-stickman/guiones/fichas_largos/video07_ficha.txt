@@ -5,13 +5,14 @@ ESTADO: APROBADO por Christian (18-12-2026, 20:47 · buzón: APROBADO_2026-12-18
 CANAL: Jager Stickman · @JagerStickman (YouTube)
 FECHA Y HORA: Sábado 26-12-2026, 19:00 (Europe/Madrid). Programado, nunca público al momento.
 ARCHIVO DE VÍDEO: ya subido como BORRADOR en YouTube Studio («video07»). No se vuelve a subir. Duración: 8:30.
-MINIATURAS (Probar y comparar): v7_miniatura_A.jpg y v7_miniatura_B.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+MINIATURAS (Probar y comparar): v7_miniatura_A_20-12.jpg y v7_miniatura_B_20-12.jpg (en esta carpeta). Asignadas expresamente a este vídeo (aprobadas).
+*** CAMBIO 20-12 (decisión de Muse): título A y miniatura A NUEVOS con la fórmula de amenaza («NO LLEGARÍAS A VIEJO»). El título anterior pasa a B y su miniatura (cofre vacío) pasa a ser la B. La antigua miniatura B («¿SEGURO MÉDICO?») se descarta. Usa SOLO v7_miniatura_A_20-12.jpg y v7_miniatura_B_20-12.jpg (los v7_miniatura_A.jpg / B.jpg sin fecha son los antiguos). ***
 
 TÍTULO (exacto):
-Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?
+Si fueras pirata, NO llegarías a viejo 🏴‍☠️
 
 TÍTULO B (solo si Studio deja probar títulos en «Probar y comparar»; si no, ignorar):
-Los piratas tenían SEGURO MÉDICO (y votaban al capitán)
+Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?
 
 DESCRIPCIÓN (exacta, copiar entera):
 Te despiertas en una hamaca en el Caribe, en 1720, rodeado de cien piratas. Un día cualquiera: votas a tu capitán, firmas un contrato con seguro por brazo perdido, comes galletas con gusanos, ves rendirse un barco sin disparar ni un cañonazo, conoces a Barbanegra (que intentaba no matar a nadie), a Anne Bonny y Mary Read… y descubres que nadie enterraba tesoros ni hacía caminar por la tabla. ¿Sobrevivirías?
@@ -49,7 +50,7 @@ CONTENIDO ALTERADO O SINTÉTICO / USO DE IA: Sí (voz generada con IA; animació
 AUDIENCIA: No, no es contenido creado para niños
 IDIOMA DEL VÍDEO Y DEL TÍTULO: Español (España)
 CATEGORÍA: Educación
-PANTALLA FINAL: Vídeo: «El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?» + botón Suscribirse
+PANTALLA FINAL: El vídeo largo de los vikingos (público desde el 22-12; su título será «Con los vikingos NO durarías ni un día (¿o sí?) ⚔️» o «El casco con cuernos NUNCA EXISTIÓ…», según gane la prueba) + botón Suscribirse
 TARJETA en el 50 %: mismo vídeo que la pantalla final.
 
 COMENTARIO FIJADO (publicar y fijar a los 10 minutos de hacerse público):
