@@ -15,6 +15,7 @@ P = [
     ("n21_oso", 2.6, ["NO ENTRES", "EN LA CUEVA"], "¿CUEVA O FUERA?", 1560),
     ("n22_pisadiella", 2.6, ["NO ABRAS", "LOS OJOS"], "¿GRITAR O HACERTE EL DORMIDO?", 1560),
     ("n23_gong", 3.0, ["NO ABRAS", "LA VENTANA"], "¿LO HARÍAS POR MUCHO DINERO?", 1560),
+    ("n24_iceberg", 4.0, ["NO SIGAS", "RECTO"], "¿GIRAR O CHOCAR DE FRENTE?", 1560),
 ]
 RED, YEL, WHITE, DARK = (228, 32, 38), (255, 214, 0), (255, 255, 255), (20, 16, 22)
 
