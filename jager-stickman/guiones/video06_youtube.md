@@ -5,7 +5,7 @@
 **Miniatura:** `salida/v6_miniatura_A.png` («¿TE LO COMES?»: tiburón podrido (hákarl) + Jager con asco + VIDA)
 
 ## Alternativa para probar y comparar (B) · el título anterior
-**Título:** El casco con cuernos NUNCA EXISTIÓ: ¿sobrevivirías un día con los vikingos?
+**Título:** Los vikingos NO llevaban cuernos: así vivían REALMENTE ⚔️
 **Miniatura:** `salida/v6_miniatura_B.png` («INVENTO DE ÓPERA»: casco con cuernos tachado)
 
 ## Descripción
