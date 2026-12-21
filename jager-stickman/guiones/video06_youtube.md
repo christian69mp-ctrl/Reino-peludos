@@ -1,7 +1,7 @@
 # Vídeo 6 · Serie «¿Sobrevivirías…?» · Cap. 3: los vikingos
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
-**Título:** Con los vikingos NO durarías ni un día (¿o sí?) ⚔️
+**Título:** Con los vikingos NO durarías ni un día ⚔️
 **Miniatura:** `salida/v6_miniatura_A.png` («¿TE LO COMES?»: tiburón podrido (hákarl) + Jager con asco + VIDA)
 
 ## Alternativa para probar y comparar (B) · el título anterior

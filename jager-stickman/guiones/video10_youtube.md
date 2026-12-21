@@ -1,7 +1,7 @@
 # Vídeo 10 · Serie de rankings «Los trabajos más…» · Cap. 1: los 10 trabajos más asquerosos de la historia
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
-**Título:** NO aguantarías ni 1 hora en estos 10 trabajos ASQUEROSOS de la historia
+**Título:** Los 10 trabajos más ASQUEROSOS de la historia (no aguantarías ni 1 hora)
 **Miniatura:** `salida/v10_miniatura_A.png` («POZO NEGRO»: Jager hasta el cuello en un pozo negro + medalla Nº 1)
 
 ## Alternativa para probar y comparar (B) · el título anterior

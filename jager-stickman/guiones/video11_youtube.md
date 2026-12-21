@@ -1,7 +1,7 @@
 # Vídeo 11 · Serie «¿Sobrevivirías…?» · Cap. 6: el Titanic
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
-**Título:** En el Titanic NO había bote para ti: ¿sobrevivirías un día a bordo?
+**Título:** En el Titanic NO había bote para ti 🚢
 **Miniatura:** `salida/v11_miniatura_A.png` («TERCERA CLASE»: Titanic hundiéndose + Jager de tercera + VIDA)
 
 ## Alternativa para probar y comparar (B) · el título anterior

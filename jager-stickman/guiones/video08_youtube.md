@@ -1,7 +1,7 @@
 # Vídeo 8 · Serie «¿Sobrevivirías…?» · Cap. 5: la Prehistoria
 
 ## Combinación recomendada (A) · fórmula amenaza (decisión de Muse, 20-12)
-**Título:** En la Prehistoria NO aguantarías ni un invierno (¿o sí?) 🦣
+**Título:** En la Prehistoria NO aguantarías ni un invierno 🦣
 **Miniatura:** `salida/v8_miniatura_A.png` («SIN CALEFACCIÓN»: ventisca + mamut furioso + Jager asustado + VIDA 8 %)
 
 ## Alternativa para probar y comparar (B) · el título anterior
