@@ -5,7 +5,7 @@
 **Miniatura:** `salida/v7_miniatura_A.png` («¿JUBILACIÓN?»: cañón disparando + pirata + Jager asustado + VIDA 8 %)
 
 ## Alternativa para probar y comparar (B) · el título anterior
-**Título:** Los piratas NO enterraban tesoros: ¿sobrevivirías un día como pirata?
+**Título:** Los piratas NO enterraban tesoros: así vivían REALMENTE 🏴‍☠️
 **Miniatura:** `salida/v7_miniatura_B.png` («¿Y EL ORO?»: cofre vacío en la isla)
 
 ## Descripción

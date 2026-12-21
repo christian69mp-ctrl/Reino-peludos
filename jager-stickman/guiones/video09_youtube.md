@@ -7,7 +7,7 @@ Duración: 8:13 · -14.9 LUFS
 **Miniatura:** `salida/v9_miniatura_A.png` («72 HORAS»: Jager destrozado + batería al 1 %)
 
 ## Alternativa para probar y comparar (B) · el título anterior
-**Título:** Estuve 7 DÍAS SIN DORMIR (y esto le pasó a mi cuerpo)
+**Título:** Randy Gardner aguantó 11 DÍAS SIN DORMIR: esto le pasó a su cuerpo
 **Miniatura:** `salida/v9_miniatura_B.png` («VEÍA COSAS»: alucinaciones (gatitos y araña))
 
 ## Descripción
