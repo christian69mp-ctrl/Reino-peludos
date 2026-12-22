@@ -1,0 +1,35 @@
+FICHA VIGENTE · YOUTUBE (VÍDEO LARGO) · L1 «Tu cuerpo»
+ESTADO: PROPUESTA para Operaciones Muse (D-ESTUDIO-036). Sin producir y sin voz. Cuando se apruebe, Muse emite la orden.
+
+FECHA Y HORA PROPUESTAS: Martes 12-01-2027, 19:00 (Europe/Madrid). Programado, nunca público al momento.
+  Motivo: sigue el ritmo de los largos ya programados (sáb 02-01, mar 05-01, vie 08-01). No toca el 24, el 25 ni el 31-12. Deja tiempo para animar el largo y los 8 Shorts.
+
+TÍTULO A: 8 cosas RARAS que hace tu cuerpo (y nadie te explica por qué)
+TÍTULO B: ¿Por qué se te arrugan los DEDOS en el agua? (y otras 7 cosas raras de tu cuerpo)
+MINIATURA A: «DEDOS DE PASA», manos gigantes de Jager arrugadas saliendo de la bañera. No repite el título A.
+MINIATURA B: «¿ESA VOZ?», Jager horrorizado ante un móvil que reproduce su voz grabada. No repite el título B.
+Comprobación (sin vidIQ, con las vistas de la YouTube Data API de Muse del 22-12, 13:05):
+  - «¿Por qué los dedos se arrugan en el agua?»: 36,9 M, 13,9 M y 9,97 M. Por eso abre el vídeo y va en el título B.
+  - «Curiosidades del cuerpo humano»: 56 M (Short) y 33,5 M (recopilatorio de 1 hora).
+  - Voz grabada: 721 K.
+  Puerta: nombre buscable, conflicto en el segundo 1, como mucho 3 palabras en la miniatura, la miniatura no repite el título y A y B con ideas distintas.
+
+ESTRUCTURA: gancho de los dedos en el segundo 0, luego 8 bloques (dedos, voz, cebolla, bostezo, fosfenos, mosquitos, piel de gallina, hipo) y veredicto con pregunta fijada. Dura unos 9-10 minutos.
+GUION: guion_L1_cuerpo.md. Cada dato lleva su fuente. Lo que no está resuelto se cuenta como teoría: el bostezo y el hipo. Los mosquitos van con sus límites dichos en voz.
+
+SHORTS QUE LO ANUNCIAN (verticales, YouTube 16:00 / Instagram 20:00):
+  A Dedos arrugados: mar 12-01, el mismo día del estreno, con el cartel «VÍDEO COMPLETO: HOY 19:00».
+  B Voz grabada: jue 14-01
+  C Cebolla: sáb 16-01
+  D Bostezo: lun 18-01
+  E Fosfenos: mié 20-01
+  F Mosquitos: vie 22-01
+  G Piel de gallina: dom 24-01
+  H Hipo: mar 26-01
+  Del B al H, el cierre dice «VÍDEO COMPLETO EN EL CANAL».
+
+COSTE DE VOZ ESTIMADO (ElevenLabs, Manu Arias, eleven_v4, 1 toma; unos 0,47 créditos por carácter, según las secuelas S5 y S6):
+  8 Shorts: unos 3.800 caracteres, unos 1.800 créditos.
+  Largo: unos 8.000 caracteres, unos 3.800 créditos.
+  Total: unos 5.600 créditos.
+  No he podido consultar el saldo: el conector de ElevenLabs pide volver a conectarlo con más permisos.
