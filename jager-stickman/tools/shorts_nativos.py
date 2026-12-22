@@ -236,6 +236,9 @@ def build_audio(voice, events, total, out_wav, music_style):
 
 
 def montar(mod, sid, frames=None, out=None):
+    global CAP_MODE, RITMO
+    if getattr(mod, "FORMATO", None) == "palabra":           # formato aprobado el 22-12 (D-ESTUDIO-038)
+        CAP_MODE, RITMO = "palabra", True
     tm = Timing(sid)
     voice = f"salida/voz_shorts/{sid}.mp3"
     scenes = mod.escenas(tm)
