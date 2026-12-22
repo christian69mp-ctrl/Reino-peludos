@@ -1,0 +1,72 @@
+ESCAPARATE INSTAGRAM · @laruletacaliente · propuesta 22-12-2026
+Norma D-ESTUDIO-041. Solo propuesta: no se cambia nada sin el APROBADO de Christian. TikTok sigue parado.
+
+ESTADO ACTUAL (perfil público, 22/12)
+- 757 seguidores · 34 publicaciones · sigue a 3.
+- Foto: ruleta con llama naranja-rosa sobre negro. Se lee bien en pequeño.
+- Nombre: «🔥LA RULETA CALIENTE 🌶️».
+- Bio: «Videochat en vivo 1 a 1 con gente de todo el mundo / Juegos en la llamada · Chat traducido · Gratis · Solo mayores de 18 / Empieza ya».
+- Enlace: http://laruletacaliente.com (sin https).
+
+1) FOTO DE PERFIL: SE QUEDA
+Ya es la marca y se reconoce. Cambiarla ahora haría perder reconocimiento. No se toca.
+
+2) NOMBRE (campo «Nombre», sale en la búsqueda de Instagram)
+Propuesta: «La Ruleta Caliente · Videochat 1 a 1»
+Por qué: en Instagram se busca por el campo Nombre. Hoy solo dice la marca. Con «Videochat 1 a 1» aparece a quien busque «videochat». El usuario @laruletacaliente no cambia.
+
+3) BIO: 3 OPCIONES COMPARADAS (límite de Instagram: 150 caracteres)
+A · PROMESA DE ACCIÓN (RECOMENDADA, 122 car.)
+  🎲 Pulsa y en segundos hablas cara a cara con alguien nuevo
+  🌍 Chat traducido · 🎮 Juegos en la llamada
+  🔞 Gratis · Solo +18 👇
+B · CONFIANZA (113 car.)
+  Videochat 1 a 1 al azar 🌶️
+  🔒 Quien te ve no sabe tu IP
+  🌍 Se traduce solo · Gratis · Solo +18
+  👇 Entra sin registro
+C · CITA DIARIA (101 car.)
+  🔥 Cada noche de 22 a 23 h, puntos x2
+  🎲 Videochat 1 a 1 con gente de todo el mundo
+  Gratis · Solo +18 👇
+
+| | A | B | C |
+|---|---|---|---|
+| Promesa clara en 1 s | Sí: qué pasa al pulsar | Media | Media |
+| Quita el miedo | No | Sí (IP) | No |
+| Razón para volver | No | No | Sí (22–23 h) |
+| Riesgo con Instagram | Bajo | Bajo | Bajo |
+
+Por qué A: quien entra al perfil viene de un reel y tiene que entender la promesa en una línea. A dice exactamente qué pasa («pulsas y hablas con alguien nuevo»). La confianza (B) y la cita (C) ya van en las destacadas, que se ven justo debajo.
+Todo lo que dicen las tres está comprobado en el código de la web:
+- chat traducido
+- juegos
+- gratis
+- quien te ve no sabe tu IP (modo solo relé, verificado el 20/12)
+- de 22 a 23 h, puntos x2
+- +18
+Hasta el 31/12 se puede añadir a A la línea «✨ Premium gratis hasta fin de año». Hay que quitarla el 1/01.
+
+4) ENLACE
+Cambiar a https://laruletacaliente.com (con «s»). Así no sale el aviso de «no seguro» en algunos móviles.
+
+5) PUBLICACIONES FIJADAS (máximo 3)
+Se fijan cuando ya estén publicados. Juntos responden a las 3 dudas de quien llega por primera vez: ¿cómo funciona?, ¿es seguro?, ¿con quién hablo?
+1. R01 «registro» (sale el 23/12): la promesa principal, sin registro.
+2. R03 «IP» (sale el 25/12): la confianza.
+3. R02 «idiomas» (sale el 24/12): gente de todo el mundo.
+Revisión: el 30/12, con métricas, se cambia la fijada 3 por el reel que más retenga.
+
+6) HISTORIAS DESTACADAS (portadas adjuntas, destacada_*.jpg, 1080x1920, icono centrado para el círculo)
+- 🎲 «Cómo va»: 3 historias. Pulsas Empezar, hablas, das a Siguiente. Pantalla real de la web, sin personas.
+- 🔒 «Seguridad»: quien te ve no sabe tu IP · marca de agua · denunciar con un toque · solo +18.
+- 🎮 «Juegos»: verdad o reto, ¿qué prefieres?, piedra papel tijera.
+- 🔥 «22–23 h»: la Hora caliente, puntos x2.
+- 🌶️ «Guindillas»: qué son y cómo se ganan (gratis).
+Orden: de izquierda a derecha, como arriba. «Cómo va» primero porque es la duda número 1.
+Todas aptas para la plataforma: sin personas reales, sin insinuaciones, +18 visible.
+
+7) LO QUE NO SE HACE
+- Nada de seguidores ni comentarios falsos.
+- Nada de testimonios inventados.
+- Nada de promesas no comprobadas (por ejemplo, «miles conectados»).
