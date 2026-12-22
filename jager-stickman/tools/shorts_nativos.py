@@ -99,8 +99,29 @@ def caption_groups(spans, maxw=3):
 
 
 # -----------------------------------------------------------------------------
+CAP_MODE = os.environ.get("CAP", "grupo")        # "palabra": una palabra cada vez, grande y centrada
+RITMO = os.environ.get("RITMO") == "1"            # 1: cambio de plano en cada frase (y cada ~2,2 s como mucho)
+
+
+def palabra_groups(spans):
+    out = []
+    for i, (a, b, w) in enumerate(spans):
+        nxt = spans[i + 1][0] if i + 1 < len(spans) else b
+        out.append([(a, max(b, min(nxt, a + 0.9)), w)])
+    return out
+
+
+def beats(spans, maxlen=2.2):
+    """Inicios de frase (tras , . : ; … ? !) y cortes extra si una frase dura más de maxlen."""
+    bs = [spans[0][0]] if spans else []
+    for i, (a, b, w) in enumerate(spans[1:], 1):
+        if spans[i - 1][2][-1] in ",.:;…?!" or a - bs[-1] > maxlen:
+            bs.append(a)
+    return bs
+
+
 def draw_caption(ctx, g, t):
-    size = 96
+    size = 150 if CAP_MODE == "palabra" else 96
     ctx.select_font_face("Inter Display", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     texts = [w[2].upper().strip("¿¡") for w in g]
     texts = [re.sub(r"[,.:;…]+$", "", s) for s in texts]
@@ -221,7 +242,9 @@ def montar(mod, sid, frames=None, out=None):
     total = tm.end + 0.02
     scenes[-1].t1 = max(scenes[-1].t1, total)
     track = mouth_track(voice, FPS)
-    gs = caption_groups(tm.word_spans())
+    spans = tm.word_spans()
+    gs = palabra_groups(spans) if CAP_MODE == "palabra" else caption_groups(spans)
+    bts = beats(spans) if RITMO else []
     overlays = mod.overlays(tm)              # [(t0, t1, fn(ctx, u))]
     events = [(0.0, A.boom(0.8), 0.7)]
     for sc in scenes[1:]:
@@ -251,8 +274,16 @@ def montar(mod, sid, frames=None, out=None):
         m = float(track[f]) if f < len(track) else 0.0
         jp = anim.step(target.copy(mouth_open=m), 1 / FPS, exact)
         punch = 1.0 + 0.12 * (1 - ease_out(min(1.0, lt / PUNCH))) if i > 0 or f > 0 else 1.0
+        lb = None
+        if bts:
+            k = max((j for j, x in enumerate(bts) if x <= t), default=0)
+            if bts[k] > sc.t0 + 0.25:                       # cambio de plano dentro de la escena
+                lb = t - bts[k]
+                punch = (1.0 + 0.10 * (1 - ease_out(min(1.0, lb / PUNCH)))) * (1.16 if k % 2 else 1.0)
         render_v(sc, lt, jp, surf, punch)
         ctx = cairo.Context(surf)
+        if lb is not None and lb < 0.07:
+            ctx.set_source_rgba(1, 1, 1, 0.3 * (1 - lb / 0.07)); ctx.paint()
         if i > 0 and lt < 0.09:                                   # destello del corte
             ctx.set_source_rgba(1, 1, 1, 0.5 * (1 - lt / 0.09)); ctx.paint()
         for (a, b, fn) in overlays:
@@ -302,4 +333,4 @@ if __name__ == "__main__":
         ts = [float(x) for x in sys.argv[sys.argv.index("--stills") + 1:]] or [i * tm.end / 18 for i in range(18)]
         stills(mod, sid, ts, f"salida/shorts/_stills_{sid}.png")
     else:
-        montar(mod, sid)
+        montar(mod, sid, out=os.environ.get("OUT"))
