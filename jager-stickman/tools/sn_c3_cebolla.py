@@ -11,7 +11,7 @@ from jager.fx import lerp, rounded, text_center  # noqa: E402,F401
 from sn_cuerpo import contar  # noqa: E402,F401
 
 FORMATO = "palabra"
-MUSIC_GAIN = 0.45                    # puerta viral: la música nunca tapa la voz
+MUSIC_GAIN = 0.18                    # puerta viral (Muse 22-12): música al 18 %, nunca tapa la voz
 
 
 def cocina(c, lt):

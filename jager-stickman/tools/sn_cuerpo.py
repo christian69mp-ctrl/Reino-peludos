@@ -46,7 +46,7 @@ def R(tm):
 
 
 # --- «Puerta viral» (Muse, 22-12 15:00): UN SOLO MUNDO por Short, sin cortes de escena ----------------------------
-MUSIC_GAIN = 0.45                           # la música nunca tapa la voz
+MUSIC_GAIN = 0.18                    # puerta viral (Muse 22-12): música al 18 %, nunca tapa la voz
 
 
 def kk(t, a, b):

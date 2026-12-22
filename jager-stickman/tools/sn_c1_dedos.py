@@ -11,7 +11,7 @@ from jager.fx import ease, lerp, text_center
 from sn_cuerpo import R, CAM, DARK, MUSIC, RED, WHITE, YEL, S, V, cierre, esc, pop, st, win  # noqa: F401
 
 FORMATO = "palabra"
-MUSIC_GAIN = 0.45                    # la música nunca tapa la voz
+MUSIC_GAIN = 0.18                    # puerta viral (Muse 22-12): música al 18 %, nunca tapa la voz
 
 HX, HY = 1135, 440                   # la mano gigante, sobre la bañera
 CAMP = (1120, 470, 1.75)             # cámara metida en la mano
@@ -151,7 +151,7 @@ def overlays(tm):
         (T("cierra"), T("En dos"), st("LA YEMA ENCOGE", 540, 290, 96, WHITE, -3, DARK)),
         (T("Como"), T("Otro"), st("RUEDAS DE LLUVIA", 540, 290, 96, YEL, 3, DARK)),
         (T("Otro"), T("¿Diseño"), st("OTRO ESTUDIO: NO SE REPITIÓ", 540, 290, 58, WHITE, -3, DARK)),
-    ] + cierre(T, end, ["¿DISEÑO", "O CASUALIDAD?"], "¿Diseño", "Y mándaselo", ("por qué se te arrugan", 1), hoy=True) + [
+    ] + cierre(T, end, ["¿DISEÑO", "O CASUALIDAD?"], "¿Diseño", "Y mándaselo", ("por qué se te arrugan", 1), hoy=False) + [
         (T(("por qué se te arrugan", 1)), end, st("DEDOS DE PASA", 540, 280, 110, WHITE, -3, RED)),
     ]
 
