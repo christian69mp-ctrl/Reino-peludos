@@ -224,8 +224,8 @@ def render_v(sc, lt, jp, surf, punch=1.0):
     sc.ui(ctx, lt, jp)
 
 
-def build_audio(voice, events, total, out_wav, music_style):
-    mus = A.music(music_style, total + 1.0)
+def build_audio(voice, events, total, out_wav, music_style, gain=1.0):
+    mus = A.music(music_style, total + 1.0) * gain
     # bucle: la música del final se funde con la del principio
     n = int(total * A.SR); xf = int(0.6 * A.SR)
     mus = np.asarray(mus, dtype=np.float64)[: n + xf].copy()
@@ -260,7 +260,7 @@ def montar(mod, sid, frames=None, out=None):
     os.makedirs("salida/shorts", exist_ok=True)
     wav = out[:-4] + "_mezcla.wav"
     if frames is None:
-        build_audio(voice, events, total, wav, mod.MUSIC)
+        build_audio(voice, events, total, wav, mod.MUSIC, getattr(mod, "MUSIC_GAIN", 1.0))
     vw = VideoWriter(out[:-4] + "_v.mp4", W, H, FPS, audio=None) if frames is None else None
     anim = Animador()
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)

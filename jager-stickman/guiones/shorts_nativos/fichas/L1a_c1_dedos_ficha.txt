@@ -1,6 +1,6 @@
 FICHA · SHORT L1-A · Dedos arrugados · Jager Stickman
 ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: guion de los 8 Shorts y formato DESPUÉS aprobados).
-Archivo: c1_dedos.mp4 · 1080x1920 · 0:27 · subtítulos palabra a palabra, un plano por frase, música ya incluida · final en bucle (no recortar)
+Archivo: c1_dedos.mp4 · 1080x1920 · 0:27 · UN SOLO MUNDO (el baño de Jager, 0 cortes), subtítulos palabra a palabra, música baja ya incluida · final en bucle (no recortar)
 Portada (YouTube e Instagram): c1_dedos_portada_IG.jpg («NO ES EL AGUA» + «¿DISEÑO O CASUALIDAD?»). Si la app no deja subir portada, usar el primer fotograma (c1_dedos_portada.jpg).
 Animación 100 % con el personaje (Jager). Sin imágenes externas.
 
@@ -38,10 +38,26 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «NO ES EL AGUA»
 - Primera frase exacta: «¿Por qué se te arrugan los dedos en el agua?»
 - En pantalla en 0 s: dedos de pasa / mano arrugándose en la bañera
-- Formato DESPUÉS: una palabra grande cada vez + un plano nuevo por frase (golpe de zoom en cada frase).
+- Formato: una palabra grande cada vez + golpe de zoom por frase, todo DENTRO del mismo baño (versión «puerta viral» del 22-12, 15:00).
 - Razón para compartir, dicha por la voz: «Mándaselo a quien vive en la ducha» + sticker en pantalla.
 - Frase de bucle: «y pregúntale por qué se te arrugan los dedos en el agua.» → vuelve a empezar «¿Por qué se te arrugan los dedos en el agua?»
 - «Sígueme» solo en texto, nunca en la voz.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo L1 recibe visitas desde este Short.
+
+PUERTA VIRAL (objetivos: CTR >8 %, retención >69 %; son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda probada: «¿por qué se arrugan los dedos en el agua?» tiene vídeos de 36,9 M, 13,9 M y 9,97 M de vistas (datos de Muse del 22-12). Es una pregunta que casi todo el mundo se ha hecho.
+- Portada de frase exacta: «NO ES EL AGUA» (3 palabras), que contradice la respuesta que todos creen saber. Debajo, «¿DISEÑO O CASUALIDAD?».
+- El título es la pregunta tal cual se busca, con una palabra en mayúsculas (DEDOS) y emoji de agua.
+Retención >69 %, por qué lo defiendo:
+- Hook de 9 palabras («¿Por qué se te arrugan los dedos en el agua?»), con voz desde 0,0 s y la mano arrugada saliendo del agua con salpicadura en el fotograma 0.
+- UN SOLO MUNDO: el baño de Jager, 0 cortes. Solo se mueve la cámara: zoom por frase y un empujón dentro de la mano en «cierra los vasos».
+- Todo lo que se dice se ve en menos de 0,3 s: gotas que resbalan en «no es que se empapen»; X roja y la piel se alisa en «nervio cortado»; un rayo del cerebro a la mano en «es tu cerebro»; canicas que saltan de la bañera al cuenco; lluvia en el baño en «ruedas de lluvia».
+- Cifras contadas en pantalla: 1990→2013 y 0→+12 %. Luego el +12 % se tacha con «otro estudio no lo repitió».
+- Segundo gancho al 40-60 %: «En 2013…» con el año contado (11 s de 27, un 41 %). El giro «otro estudio no lo repitió» está al 65 %.
+- Final: la mano vuelve a hundirse en la bañera mientras la voz dice «…por qué se te arrugan los dedos en el agua», y el fotograma 0 la hace salir otra vez. Bucle perfecto.
+- Un solo CTA en pantalla: la tarjeta COMENTA. El «mándaselo» lo dice la voz y lleva a la frase del bucle, sin pegatina aparte. Más la píldora del largo, que es el objetivo del Short.
+- Música al 45 %, y además baja sola cuando habla la voz.
+Riesgo honesto: el +12 % no se repitió en otro estudio. Lo decimos en voz, y eso da credibilidad, pero quita algo de «wow».
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.
