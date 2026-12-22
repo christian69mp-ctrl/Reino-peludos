@@ -45,6 +45,21 @@ ETIQUETAS: cosas raras del cuerpo, curiosidades del cuerpo humano, por qué se a
 
 AJUSTES: No es contenido para niños · Categoría: Educación · Contenido alterado o sintético: Sí (voz con IA, animación por ordenador) · Idioma: español.
 
+PUERTA VIRAL (Muse, 22-12 15:00; objetivos: CTR >8 %, retención >69 %. Son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda probada: los dedos arrugados tienen 36,9 M, 13,9 M y 9,97 M de vistas; las curiosidades del cuerpo, 56 M y 33,5 M. Es un tema de masas, no de nicho.
+- El título A promete cantidad + misterio («8 cosas RARAS… y nadie te explica por qué»). El B es la pregunta más buscada, tal cual.
+- Miniaturas de 3 palabras como mucho, que no repiten el título. A «DEDOS DE PASA»: objeto gigante y cara de Jager flipando. B «¿ESA VOZ?»: emoción de vergüenza, que todo el mundo reconoce. Lo comprobamos con la prueba A/B.
+Retención, por qué lo defiendo (en un largo de 7:45, el 69 % es una meta muy alta; la apuesta es esta):
+- Hook de 10 palabras («Mete la mano en agua cinco minutos y mírate los dedos») con voz desde 0,0 s. En el fotograma 0: Jager en el baño con una mano gigante sobre la bañera, que se arruga en directo, y el rótulo «5 MINUTOS EN EL AGUA».
+- Un solo protagonista (Jager) y un hilo que no se rompe: «tu cuerpo hace cosas sin pedirte permiso». Cada bloque tiene su mundo (baño, cuarto, cocina, terraza, concierto, salón) y dentro de él cambian los planos, no el sitio.
+- Bucle abierto desde el minuto 0: «la número 8 es tan rara que los científicos aún discuten». Se recuerda a las 2:12 con el CTA de suscripción y se paga a las 6:07.
+- Un cartel con el número cada ~45 s (1 al 8): es un segundo gancho constante y la barra de progreso «se entiende».
+- Todo lo que se dice se ve: cifras en pantalla (+12 %, x100, 2013, 2022) y objetos que se transforman (mano que se arruga, cajones de la cebolla que se mezclan, barras de graves).
+- El final vuelve al objeto inicial: Jager en la bañera con los dedos arrugados y los mosquitos («un día normal»). Un solo CTA de suscripción al final, además del de las 2:12.
+- La música se aparta sola cuando habla la voz.
+Riesgo honesto: es un recopilatorio de 8 temas. Si un bloque no interesa, la gente salta al siguiente número. Lo mitiga que cada bloque dura menos de 50 s.
+
 PARA SUSCRIPTORES (D-ESTUDIO-038, punto 4):
 - CTA de una línea en el pico de interés: 2:12, al final del bloque 2, atado al bucle abierto de la Nº 8: «Si no quieres perdértela, ni las que vienen después, suscríbete. Una línea, prometido.» En pantalla, un botón SUSCRIBIRSE que se pulsa.
 - Pantalla final: 7:33–7:45, 12 s sin voz y con 2 huecos para vídeos a izquierda y derecha. Poner el elemento «Suscribirse» en el centro arriba (encima de Jager) + «Vídeo más reciente» + «El mejor para el espectador».

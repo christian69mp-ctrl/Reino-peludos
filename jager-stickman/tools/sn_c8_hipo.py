@@ -5,7 +5,12 @@ from jager import Pose, pose
 from sn_cuerpo import CAM, CAMC, DARK, MUSIC, RED, WHITE, YEL, R, S, V, cierre, esc, j, lab, pop, share, st, win  # noqa: F401
 from jager.fx import text_center
 
+from jager import Pose, pose, v3, v13 as V13, v15 as V15  # noqa: E402,F401
+from jager.fx import lerp, rounded, text_center  # noqa: E402,F401
+from sn_cuerpo import contar  # noqa: E402,F401
+
 FORMATO = "palabra"
+MUSIC_GAIN = 0.45                    # puerta viral: la música nunca tapa la voz
 
 
 def salon(c, lt):
@@ -25,36 +30,56 @@ def hic(c, lt, x=1150, y=330):
 
 
 def escenas(tm):
-    hook = dict(cam=CAM, bg=salon, jag=hipo_j(), mid=lambda c, lt, jp: hic(c, lt))
+    """UN SOLO MUNDO: el salón de Jager (con su pecera y la ecografía en la pared). 0 cortes."""
+    import math
+    from jager import world_joints
+    from sn_cuerpo import camara, guion_poses, kk, un_mundo
+    T = R(tm)
+    t_tu, t_yu, t_es, t_yh, t_se = T("Tu diafragma"), T("y una"), T("Ese es"), T("Y hay"), T("sería")
+    t_no, t_pl, t_tr, t_loop, end = T("No está"), T("pero los"), T("¿Tu truco"), T("por qué le"), tm.end
+    cam = camara(T, CAM, [("Tu diafragma", "Ese es", (850, 640, 1.9)), ("sería", "No está", (1150, 660, 1.9)),
+                          ("pero los", "¿Tu truco", (1150, 330, 1.9))])
 
-    def tiron(c, lt, jp):
-        V.torso_diafragma(c, 1010, 500, 0.68, max(0.0, math.sin(lt * 4)) ** 4, 0.0, lt)
+    def jag(t):
+        names = [(0, "sorpresa", "sorprendido"), (t_yh, "pensando", "pensativo"), (t_no, "encogerse", "pensativo"),
+                 (t_tr, "shh", "nervioso"), (t_loop, "sorpresa", "sorprendido")]
+        cur = names[0]
+        for n in names:
+            if t >= n[0]:
+                cur = n
+        hop = 40 * max(0.0, math.sin(t * 5.2)) ** 8 if (t < t_yh or t >= t_loop) else 0.0
+        return pose(cur[1], Pose(x=840, ground=900 - hop, scale=1.45), expr=cur[2])
 
-    def tapita(c, lt, jp):
-        V.torso_diafragma(c, 1010, 500, 0.68, 1.0, win(lt, 0.3, 0.6), lt)
+    def bg(c, t):
+        V.dormitorio(c, t)
+        # pecera
+        c.rectangle(1040, 720, 220, 30); c.set_source_rgb(0.45, 0.3, 0.2); c.fill()
+        rounded(c, 1050, 560, 200, 160, 16); c.set_source_rgba(0.3, 0.65, 0.85, 0.6); c.fill_preserve()
+        c.set_source_rgb(0.1, 0.1, 0.12); c.set_line_width(5); c.stroke()
+        # cuadro con la ecografía
+        rounded(c, 1060, 240, 180, 180, 10); c.set_source_rgb(0.95, 0.92, 0.85); c.fill_preserve()
+        c.set_source_rgb(0.35, 0.25, 0.15); c.set_line_width(10); c.stroke()
 
-    def ruido(c, lt, jp):
-        V.torso_diafragma(c, 1010, 540, 0.6, 1.0, 1.0, lt)
-        text_center(c, "¡HIC!", 1010, 250, 150 * pop(lt) + 1, YEL, "Inter Display", outline=14)
+    def mid(c, t, jp):
+        c.save(); rounded(c, 1050, 560, 200, 160, 16); c.clip()
+        V.renacuajo(c, 1170, 640, 0.32, t, kk(t, t_se + 1.5, t_se + 2.0) if t_se <= t < t_no else 0.0)
+        c.restore()
+        c.save(); rounded(c, 1065, 245, 170, 170, 8); c.clip()
+        V.tripa_bebe(c, 1150, 330, 0.3, t, 1.0 if t_pl <= t < t_tr else 0.0)
+        c.restore()
 
-    def renacuajo(c, lt, jp):
-        V.renacuajo(c, 1030, 430, 1.4, lt, win(lt, 0.5, 1.0))
+    def front(c, t, jp):
+        hx, hy = world_joints(jp)["head"]
+        if t_tu <= t < t_es + 0.3:                                    # rayos X del pecho: diafragma y tapita
+            jerk = max(0.0, math.sin((t - t_tu) * 4)) ** 4 if t < t_yu else 1.0
+            V.torso_diafragma(c, 840, 655, 0.24 * kk(t, t_tu, t_tu + 0.3) + 0.01, jerk, kk(t, t_yu + 0.8, t_yu + 1.4) if t >= t_yu else 0.0, t)
+        a = max(0.0, math.sin(t * 5.2)) ** 6 if (t < t_yh or t >= t_loop) else 0.0
+        if t_es <= t < t_yh:
+            a = 1.0
+        if t < t_tu or t_es <= t < t_yh or t >= t_loop:
+            text_center(c, "¡HIC!", hx + 170, hy - 110 - 20 * a, 70 + 30 * a, YEL, "Inter Display", outline=10, alpha=0.25 + 0.75 * a)
 
-    def bebe(c, lt, jp):
-        V.tripa_bebe(c, 1010, 440, 0.85, lt, 1.0)
-
-    return [
-        esc(tm, 0.0, "Tu diafragma", **hook, sfx=[(0.0, S.stamp_hit(), 0.6)]),
-        esc(tm, "Tu diafragma", "y una", CAMC, lab, None, mid=tiron),
-        esc(tm, "y una", "Ese es", CAMC, lab, None, mid=tapita),
-        esc(tm, "Ese es", "Y hay", CAMC, lab, None, mid=ruido, sfx=[(0.0, S.pop(220, 120, 0.3), 0.8)]),
-        esc(tm, "Y hay", "sería", CAM, lab, j("pensando", 900, 900, 1.45, "pensativo")),
-        esc(tm, "sería", "No está", CAMC, lambda c, lt: V.agua(c, lt), None, mid=renacuajo),
-        esc(tm, "No está", "pero los", CAM, lab, j("encogerse", 900, 900, 1.45, "pensativo"), sfx=[(0.2, S.stamp_hit(), 0.5)]),
-        esc(tm, "pero los", "¿Tu truco", CAMC, lab, None, mid=bebe),
-        esc(tm, "¿Tu truco", "por qué le", CAM, salon, j("shh", 880, 900, 1.45, "nervioso")),
-        esc(tm, "por qué le", tm.end + 1, **hook),
-    ]
+    return un_mundo(tm, cam, bg, jag, mid, front, sfx=[(0.0, S.stamp_hit(), 0.6)])
 
 
 def overlays(tm):
@@ -69,7 +94,6 @@ def overlays(tm):
         (T("No está"), T("pero los"), st("NO DEMOSTRADO", 540, 290, 100, WHITE, 3, RED)),
         (T("pero los"), T("¿Tu truco"), st("HIPO ANTES DE NACER", 540, 290, 84, YEL, -3, DARK)),
     ] + cierre(T, end, ["¿TU TRUCO", "PARA QUITARLO?"], "¿Tu truco", "Y mándaselo", "por qué le") + [
-        share(T, "Y mándaselo", "por qué le", "MÁNDASELO A QUIEN TIENE HIPO AHORA MISMO"),
         (T("por qué le"), end, st("¿POR QUÉ EL HIPO?", 540, 280, 104, WHITE, -3, RED)),
     ]
 

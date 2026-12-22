@@ -1,6 +1,6 @@
 FICHA · SHORT L1-C · Cebolla · Jager Stickman
 ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: guion de los 8 Shorts y formato DESPUÉS aprobados).
-Archivo: c3_cebolla.mp4 · 1080x1920 · 0:31 · subtítulos palabra a palabra, un plano por frase, música ya incluida · final en bucle (no recortar)
+Archivo: c3_cebolla.mp4 · 1080x1920 · 0:31 · UN SOLO MUNDO (la cocina de Jager con su cebolla, 0 cortes), subtítulos palabra a palabra, música baja ya incluida · final en bucle (no recortar)
 Portada (YouTube e Instagram): c3_cebolla_portada_IG.jpg («LA CEBOLLA TE ATACA» + «¿LLORAS SIEMPRE?»). Si la app no deja subir portada, usar el primer fotograma (c3_cebolla_portada.jpg).
 Animación 100 % con el personaje (Jager). Sin imágenes externas.
 
@@ -38,10 +38,25 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «LA CEBOLLA TE ATACA»
 - Primera frase exacta: «¿Por qué lloras al cortar cebolla?»
 - En pantalla en 0 s: Jager llorando ante una cebolla que suelta gas
-- Formato DESPUÉS: una palabra grande cada vez + un plano nuevo por frase (golpe de zoom en cada frase).
+- Formato: una palabra grande cada vez + golpe de zoom por frase, todo DENTRO del mismo mundo (versión «puerta viral» del 22-12, 15:00).
 - Razón para compartir, dicha por la voz: «Mándaselo a quien siempre llora en la cocina» + sticker en pantalla.
 - Frase de bucle: «para que sepa por qué lloras al cortar cebolla.» → vuelve a empezar «¿Por qué lloras al cortar cebolla?»
 - «Sígueme» solo en texto, nunca en la voz.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo L1 recibe visitas desde este Short.
+
+PUERTA VIRAL (objetivos: CTR >8 %, retención >69 %; son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda: Pregunta de cocina muy buscada, de siempre; el dato de que «la cebolla te ataca» contradice lo que la gente cree.
+- Portada de frase exacta: «LA CEBOLLA TE ATACA», que es una pregunta o una amenaza directa, con como mucho 3-4 palabras.
+- El título es la pregunta tal cual se busca, con una palabra en MAYÚSCULAS.
+Retención >69 %, por qué lo defiendo:
+- Hook de 6 palabras, con voz desde 0,0 s. En el fotograma 0: el cuchillo cae sobre la cebolla, sale el gas y Jager ya llora.
+- UN SOLO MUNDO: la cocina de Jager con su cebolla. 0 cortes de escena; solo se mueve la cámara (zoom por frase y un empujón hacia el detalle).
+- Todo lo que se dice se ve en menos de 0,3 s: la cámara entra en la cebolla: los dos cajones A y B se mezclan al cortar; el gas viaja de la cebolla a los ojos de Jager; los bichos van a morderla y huyen; el cuchillo brilla en el truco; Jager se pone las gafas de bucear.
+- Segundo gancho: «Es su defensa contra los bichos» (15,9 s de 30,7: 52 %).
+- Final: el cuchillo vuelve a caer y Jager vuelve a llorar con «…por qué lloras al cortar cebolla», y el fotograma 0 lo repite. Bucle perfecto.
+- Un solo CTA en pantalla: la tarjeta COMENTA. El «mándaselo» lo dice la voz, sin pegatina aparte. Más la píldora del largo.
+- Música al 45 %, y además baja sola cuando habla la voz.
+Riesgo honesto: Es el Short que más explica. Lo sostiene que cada frase tiene su objeto en la misma cocina.
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.

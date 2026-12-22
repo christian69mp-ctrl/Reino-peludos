@@ -1,6 +1,6 @@
 FICHA · SHORT L1-B · Voz grabada · Jager Stickman
 ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: guion de los 8 Shorts y formato DESPUÉS aprobados).
-Archivo: c2_voz.mp4 · 1080x1920 · 0:29 · subtítulos palabra a palabra, un plano por frase, música ya incluida · final en bucle (no recortar)
+Archivo: c2_voz.mp4 · 1080x1920 · 0:29 · UN SOLO MUNDO (el cuarto de Jager con su móvil, 0 cortes), subtítulos palabra a palabra, música baja ya incluida · final en bucle (no recortar)
 Portada (YouTube e Instagram): c2_voz_portada_IG.jpg («¿ESA ES MI VOZ?» + «¿TE PASA A TI?»). Si la app no deja subir portada, usar el primer fotograma (c2_voz_portada.jpg).
 Animación 100 % con el personaje (Jager). Sin imágenes externas.
 
@@ -38,10 +38,25 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «¿ESA ES MI VOZ?»
 - Primera frase exacta: «¿Por qué odias tu voz cuando la oyes grabada?»
 - En pantalla en 0 s: Jager asustado ante el móvil con su audio
-- Formato DESPUÉS: una palabra grande cada vez + un plano nuevo por frase (golpe de zoom en cada frase).
+- Formato: una palabra grande cada vez + golpe de zoom por frase, todo DENTRO del mismo mundo (versión «puerta viral» del 22-12, 15:00).
 - Razón para compartir, dicha por la voz: «Mándaselo al que canta en los audios» + sticker en pantalla.
 - Frase de bucle: «y que sepa por qué odias tu voz cuando la oyes grabada.» → vuelve a empezar «¿Por qué odias tu voz cuando la oyes grabada?»
 - «Sígueme» solo en texto, nunca en la voz.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo L1 recibe visitas desde este Short.
+
+PUERTA VIRAL (objetivos: CTR >8 %, retención >69 %; son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda: Voz grabada: 721 K de vistas en el vídeo de referencia (datos de Muse). Es un susto universal: todo el mundo se ha oído en un audio.
+- Portada de frase exacta: «¿ESA ES MI VOZ?», que es una pregunta o una amenaza directa, con como mucho 3-4 palabras.
+- El título es la pregunta tal cual se busca, con una palabra en MAYÚSCULAS.
+Retención >69 %, por qué lo defiendo:
+- Hook de 9 palabras, con voz desde 0,0 s. En el fotograma 0: el móvil revienta con el audio (ondas verdes) y Jager salta asustado.
+- UN SOLO MUNDO: el cuarto de Jager con su móvil. 0 cortes de escena; solo se mueve la cámara (zoom por frase y un empujón hacia el detalle).
+- Todo lo que se dice se ve en menos de 0,3 s: la cámara entra en la cabeza de Jager: ondas azules «por el aire», anillos naranjas «por el hueso», barras de GRAVES que crecen; rayos dorados en «versión épica»; el móvil pasa a «TU VOZ REAL».
+- Segundo gancho: «La grabación es lo que oye todo el mundo» (16,6 s de 28,7: 58 %).
+- Final: el móvil vuelve a reventar con el audio mientras la voz dice «…por qué odias tu voz cuando la oyes grabada», y el fotograma 0 lo repite. Bucle perfecto.
+- Un solo CTA en pantalla: la tarjeta COMENTA. El «mándaselo» lo dice la voz, sin pegatina aparte. Más la píldora del largo.
+- Música al 45 %, y además baja sola cuando habla la voz.
+Riesgo honesto: La demanda es menor que la de los dedos. La compensa el susto, que es universal.
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.

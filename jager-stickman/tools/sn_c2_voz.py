@@ -2,55 +2,64 @@
 from jager.fx import text_center
 from sn_cuerpo import CAM, CAMC, DARK, MUSIC, RED, WHITE, YEL, R, S, V, cierre, esc, j, lab, pop, share, st, win  # noqa: F401
 
+from jager import Pose, pose, v3, v13 as V13, v15 as V15  # noqa: E402,F401
+from jager.fx import lerp, rounded, text_center  # noqa: E402,F401
+from sn_cuerpo import contar  # noqa: E402,F401
+
 FORMATO = "palabra"
+MUSIC_GAIN = 0.45                    # puerta viral: la música nunca tapa la voz
 
 
 def escenas(tm):
-    def hook_bg(c, lt):
-        V.dormitorio(c, lt)
+    """UN SOLO MUNDO: el cuarto de Jager con su móvil. 0 cortes; la cámara entra en su cabeza y vuelve."""
+    import math
+    from jager import world_joints
+    from sn_cuerpo import camara, guion_poses, kk, un_mundo
+    T = R(tm)
+    t_po, t_cu, t_ta, t_el, t_pe = T("Porque"), T("Cuando hablas"), T("y también"), T("Y el"), T("Por eso")
+    t_gr, t_es, t_loop, end = T("La grabación"), T("esa es"), T(("por qué odias", 1)), tm.end
+    cam = camara(T, CAM, [("Cuando hablas", "Por eso", (900, 470, 1.65))])
+    jag = guion_poses(T, [(0, "miedo", "asustado"), ("Porque", "encogerse", "sorprendido"), ("Cuando hablas", "explicar", "hablando"),
+                          ("Por eso", "biceps", "estrella"), ("La grabación", "senalar", "sorprendido"), ("esa es", "facepalm", "triste"),
+                          ("¿Te has", "pensando", "pensativo"), ("Mándaselo", "senalar", "picaro"), (("por qué odias", 1), "miedo", "asustado")])
 
-    def movil_d(c, lt, jp):
-        V.movil(c, 1160, 470, 0.75 * pop(lt, 0, 0.3), lt)
+    def bg(c, t):
+        V.dormitorio(c, t, 0.3)
+        if t_pe <= t < t_gr:                                   # versión épica: rayos dorados en el cuarto
+            for i in range(10):
+                a = i * 0.628 + t * 0.6
+                c.move_to(840, 560); c.line_to(840 + 1400 * math.cos(a), 560 + 1400 * math.sin(a))
+                c.set_source_rgba(1, 0.85, 0.3, 0.18 * kk(t, t_pe, t_pe + 0.3)); c.set_line_width(80); c.stroke()
 
-    hook = dict(cam=CAM, bg=hook_bg, jag=j("miedo", 850, 900, 1.45, "asustado"), front=movil_d)
+    def blast(t):                                              # el móvil «revienta» con el audio (fotograma 0 y bucle)
+        return max(1 - t / 2.0, kk(t, t_loop, end), 1.0 if t_gr <= t < t_es else 0.0)
 
-    def aire(c, lt, jp):
-        V.cabeza_perfil(c, 960, 430, 0.85, lt, 0.0, 1.0)
+    def mid(c, t, jp):
+        b = blast(t)
+        s = 0.5 * (1 + 0.06 * b * math.sin(t * 40))
+        V.movil(c, 1140, 660, s, t, 0.3 + b, "TU VOZ REAL" if t >= t_gr and t < t_loop else "AUDIO 0:07")
+        for i in range(4):                                     # ondas que salen del móvil
+            u = (t * 1.5 + i / 4) % 1
+            c.arc(1140, 630, 60 + 200 * u, math.pi * 0.9, math.pi * 1.5)
+            c.set_source_rgba(0.2, 0.85, 0.45, b * (1 - u)); c.set_line_width(10); c.stroke()
 
-    def hueso(c, lt, jp):
-        V.cabeza_perfil(c, 960, 430, 0.85, lt, 1.0, 0.25)
+    def front(c, t, jp):
+        hx, hy = world_joints(jp)["head"]
+        if t_cu <= t < t_pe:                                    # 1 · por el aire: ondas azules de la boca a la oreja
+            for i in range(3):
+                u = (t * 1.2 + i / 3) % 1
+                c.arc(hx + 10, hy + 10, 50 + 70 * u, -0.9, 0.9); c.set_source_rgba(0.3, 0.6, 1, 1 - u); c.set_line_width(7); c.stroke()
+        if t_ta <= t < t_pe:                                    # 2 · por el hueso: la cabeza vibra por dentro
+            for i in range(3):
+                u = (t * 2 + i / 3) % 1
+                c.arc(hx, hy, 12 + 30 * u, 0, 6.3); c.set_source_rgba(1, 0.45, 0.1, 0.9 * (1 - u)); c.set_line_width(6); c.stroke()
+        if t_el <= t < t_pe:                                    # el hueso sube los graves: barras al lado de la cabeza
+            for i in range(6):
+                h = (130 - i * 18) * kk(t, t_el, t_el + 0.6)
+                c.rectangle(925 + i * 24, 560 - h, 18, h); c.set_source_rgb(*((0.95, 0.3, 0.2) if i < 2 else (0.6, 0.65, 0.75))); c.fill()
+            text_center(c, "GRAVES", 950, 585, 22, WHITE, "Inter Display", outline=4)
 
-    def graves(c, lt, jp):
-        for k in range(7):
-            h = (240 - k * 28) * min(1, lt * 2)
-            c.rectangle(800 + k * 62, 560 - h, 44, h); c.set_source_rgb(*((0.95, 0.3, 0.2) if k < 3 else (0.6, 0.65, 0.75))); c.fill()
-        text_center(c, "GRAVES", 880, 600, 40, WHITE, "Inter Display", outline=6)
-        text_center(c, "AGUDOS", 1150, 600, 40, WHITE, "Inter Display", outline=6)
-
-    def epico(c, lt, jp):
-        for k in range(8):
-            a = k * 0.785 + lt
-            c.move_to(900, 560); c.line_to(900 + 700 * __import__("math").cos(a), 560 + 700 * __import__("math").sin(a))
-            c.set_source_rgba(1, 0.85, 0.3, 0.18); c.set_line_width(60); c.stroke()
-
-    def grab(c, lt, jp):
-        V.movil(c, 1010, 430, 1.0, lt, 1.0, "TU VOZ REAL")
-
-    def chulo_movil(c, lt, jp):
-        V.movil(c, 1180, 520, 0.45, lt)
-
-    return [
-        esc(tm, 0.0, "Porque", **hook, sfx=[(0.0, S.stamp_hit(), 0.6)]),
-        esc(tm, "Porque", "Cuando hablas", CAM, hook_bg, j("pensando", 900, 900, 1.45, "pensativo")),
-        esc(tm, "Cuando hablas", "y también", CAMC, hook_bg, None, mid=aire),
-        esc(tm, "y también", "Y el", CAMC, hook_bg, None, mid=hueso, sfx=[(0.2, S.boom(0.5), 0.4)]),
-        esc(tm, "Y el", "Por eso", CAMC, lab, None, mid=graves),
-        esc(tm, "Por eso", "La grabación", CAM, lab, j("biceps", 1010, 900, 1.5, "estrella"), mid=epico),
-        esc(tm, "La grabación", "esa es", CAMC, hook_bg, None, mid=grab),
-        esc(tm, "esa es", "¿Te has", CAM, hook_bg, j("facepalm", 960, 900, 1.5, "triste"), sfx=[(0.2, S.stamp_hit(), 0.5)]),
-        esc(tm, "¿Te has", ("por qué odias", 1), CAM, hook_bg, j("encogerse", 850, 900, 1.45, "nervioso"), mid=chulo_movil),
-        esc(tm, ("por qué odias", 1), tm.end + 1, **hook),
-    ]
+    return un_mundo(tm, cam, bg, jag, mid, front, sfx=[(0.0, S.stamp_hit(), 0.6)])
 
 
 def overlays(tm):
@@ -66,7 +75,6 @@ def overlays(tm):
         (T("La grabación"), T("esa es"), st("LO QUE OYE TODO EL MUNDO", 540, 290, 64, WHITE, -3, DARK)),
         (T("esa es"), T("¿Te has"), st("ESA ES TU VOZ REAL", 540, 290, 92, WHITE, 3, RED)),
     ] + cierre(T, end, ["¿TE HAS LLEVADO", "ESE SUSTO?"], "¿Te has", "Mándaselo", ("por qué odias", 1)) + [
-        share(T, "Mándaselo", ("por qué odias", 1), "MÁNDASELO AL QUE CANTA EN LOS AUDIOS"),
         (T(("por qué odias", 1)), end, st("¿ESA ES MI VOZ?", 540, 280, 104, WHITE, -3, RED)),
     ]
 

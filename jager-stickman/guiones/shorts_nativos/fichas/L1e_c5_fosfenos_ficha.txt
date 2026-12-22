@@ -1,6 +1,6 @@
 FICHA · SHORT L1-E · Fosfenos · Jager Stickman
 ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: guion de los 8 Shorts y formato DESPUÉS aprobados).
-Archivo: c5_fosfenos.mp4 · 1080x1920 · 0:30 · subtítulos palabra a palabra, un plano por frase, música ya incluida · final en bucle (no recortar)
+Archivo: c5_fosfenos.mp4 · 1080x1920 · 0:30 · UN SOLO MUNDO (el cuarto a oscuras de Jager, 0 cortes), subtítulos palabra a palabra, música baja ya incluida · final en bucle (no recortar)
 Portada (YouTube e Instagram): c5_fosfenos_portada_IG.jpg («¿QUÉ SON ESTAS LUCES?» + «¿QUÉ FORMAS VES?»). Si la app no deja subir portada, usar el primer fotograma (c5_fosfenos_portada.jpg).
 Animación 100 % con el personaje (Jager). Sin imágenes externas.
 
@@ -38,10 +38,25 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «¿QUÉ SON ESTAS LUCES?»
 - Primera frase exacta: «¿Por qué ves lucecitas al frotarte los ojos?»
 - En pantalla en 0 s: Jager con los ojos cerrados rodeado de espirales de colores
-- Formato DESPUÉS: una palabra grande cada vez + un plano nuevo por frase (golpe de zoom en cada frase).
+- Formato: una palabra grande cada vez + golpe de zoom por frase, todo DENTRO del mismo mundo (versión «puerta viral» del 22-12, 15:00).
 - Razón para compartir, dicha por la voz: «Mándaselo al que se frota los ojos como un loco» + sticker en pantalla.
 - Frase de bucle: «y que sepa por qué ve lucecitas al frotarse los ojos.» → vuelve a empezar «¿Por qué ves lucecitas al frotarte los ojos?»
 - «Sígueme» solo en texto, nunca en la voz.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo L1 recibe visitas desde este Short.
+
+PUERTA VIRAL (objetivos: CTR >8 %, retención >69 %; son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda: Todo el mundo lo ha visto y casi nadie sabe el nombre («fosfenos»): curiosidad + palabra nueva.
+- Portada de frase exacta: «¿QUÉ SON ESTAS LUCES?», que es una pregunta o una amenaza directa, con como mucho 3-4 palabras.
+- El título es la pregunta tal cual se busca, con una palabra en MAYÚSCULAS.
+Retención >69 %, por qué lo defiendo:
+- Hook de 8 palabras, con voz desde 0,0 s. En el fotograma 0: una explosión de espirales de colores alrededor de Jager frotándose los ojos.
+- UN SOLO MUNDO: el cuarto a oscuras de Jager. 0 cortes de escena; solo se mueve la cámara (zoom por frase y un empujón hacia el detalle).
+- Todo lo que se dice se ve en menos de 0,3 s: la cámara entra en el ojo de Jager: el dedo empuja la retina y salta la chispa; cerebro que «se lo cree»; ojo en rojo en el aviso de la córnea; destello en «al oculista».
+- Segundo gancho: «Se llaman fosfenos» (14,2 s de 29,7: 48 %).
+- Final: Jager vuelve a frotarse y las luces explotan con «…por qué ve lucecitas al frotarse los ojos», y el fotograma 0 lo repite. Bucle perfecto.
+- Un solo CTA en pantalla: la tarjeta COMENTA. El «mándaselo» lo dice la voz, sin pegatina aparte. Más la píldora del largo.
+- Música al 45 %, y además baja sola cuando habla la voz.
+Riesgo honesto: Incluye un aviso de salud (córnea, oculista). Le da credibilidad y no le quita ritmo.
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.

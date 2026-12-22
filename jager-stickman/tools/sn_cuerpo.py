@@ -43,3 +43,50 @@ def share(T, a, b, text):
 def R(tm):
     """Resolvedor de tiempos que acepta "frase" o ("frase", n)."""
     return lambda v, n=0: tm.at(*v) if isinstance(v, tuple) else tm.at(v, n)
+
+
+# --- «Puerta viral» (Muse, 22-12 15:00): UN SOLO MUNDO por Short, sin cortes de escena ----------------------------
+MUSIC_GAIN = 0.45                           # la música nunca tapa la voz
+
+
+def kk(t, a, b):
+    """Rampa suavizada 0→1 entre a y b."""
+    from jager.fx import ease
+    return ease(win(t, a, b))
+
+
+def guion_poses(T, items, x=840, g=900, s=1.45):
+    """items: [(ancla, pose, expresión)] en orden; devuelve jag(t). La primera ancla puede ser 0."""
+    ts = [(T(a) if not isinstance(a, (int, float)) else float(a), p, e) for a, p, e in items]
+
+    def f(t):
+        cur = ts[0]
+        for it in ts:
+            if t >= it[0]:
+                cur = it
+        return pose(cur[1], Pose(x=x, ground=g, scale=s), expr=cur[2])
+    return f
+
+
+def camara(T, base, tramos):
+    """tramos: [(ancla_a, ancla_b, (cx, cy, z))]: entre a y b la cámara se acerca a ese encuadre (0,35 s de transición)."""
+    from jager.fx import lerp
+    tr = [(T(a) if not isinstance(a, (int, float)) else a, T(b) if not isinstance(b, (int, float)) else b, c) for a, b, c in tramos]
+
+    def f(t):
+        cx, cy, z = base
+        for a, b, c in tr:
+            u = kk(t, a - 0.15, a + 0.3) * (1 - kk(t, b - 0.2, b + 0.25))
+            cx, cy, z = lerp(cx, c[0], u), lerp(cy, c[1], u), lerp(z, c[2], u)
+        return cx, cy, z
+    return f
+
+
+def un_mundo(tm, cam, bg, jag, mid=None, front=None, sfx=None):
+    return [esc(tm, 0.0, tm.end + 1, cam, bg, jag, mid=mid, front=front, sfx=sfx)]
+
+
+def contar(c, txt_fn, t, a, dur, x, y, size, col):
+    """Cifra que se cuenta en pantalla: txt_fn(u) con u 0→1 en `dur` segundos desde a."""
+    from jager.fx import text_center
+    text_center(c, txt_fn(kk(t, a, a + dur)), x, y, size, col, "Inter Display", outline=12)

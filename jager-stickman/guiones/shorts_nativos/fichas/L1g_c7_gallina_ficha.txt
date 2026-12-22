@@ -1,6 +1,6 @@
 FICHA · SHORT L1-G · Piel de gallina · Jager Stickman
 ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: guion de los 8 Shorts y formato DESPUÉS aprobados).
-Archivo: c7_gallina.mp4 · 1080x1920 · 0:26 · subtítulos palabra a palabra, un plano por frase, música ya incluida · final en bucle (no recortar)
+Archivo: c7_gallina.mp4 · 1080x1920 · 0:26 · UN SOLO MUNDO (un concierto, con Jager y una lupa sobre su brazo, 0 cortes), subtítulos palabra a palabra, música baja ya incluida · final en bucle (no recortar)
 Portada (YouTube e Instagram): c7_gallina_portada_IG.jpg («PIEL DE GALLINA» + «¿QUÉ CANCIÓN TE LA PONE?»). Si la app no deja subir portada, usar el primer fotograma (c7_gallina_portada.jpg).
 Animación 100 % con el personaje (Jager). Sin imágenes externas.
 
@@ -38,10 +38,25 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «PIEL DE GALLINA»
 - Primera frase exacta: «¿Por qué se te pone la piel de gallina?»
 - En pantalla en 0 s: Jager en un concierto con el brazo erizándose
-- Formato DESPUÉS: una palabra grande cada vez + un plano nuevo por frase (golpe de zoom en cada frase).
+- Formato: una palabra grande cada vez + golpe de zoom por frase, todo DENTRO del mismo mundo (versión «puerta viral» del 22-12, 15:00).
 - Razón para compartir, dicha por la voz: «Mándaselo a quien se emociona con todo» + sticker en pantalla.
 - Frase de bucle: «y que sepa por qué se le pone la piel de gallina.» → vuelve a empezar «¿Por qué se te pone la piel de gallina?»
 - «Sígueme» solo en texto, nunca en la voz.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo L1 recibe visitas desde este Short.
+
+PUERTA VIRAL (objetivos: CTR >8 %, retención >69 %; son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda: Emoción + música: la pregunta «¿qué canción te la pone?» es de las que más comentarios da.
+- Portada de frase exacta: «PIEL DE GALLINA», que es una pregunta o una amenaza directa, con como mucho 3-4 palabras.
+- El título es la pregunta tal cual se busca, con una palabra en MAYÚSCULAS.
+Retención >69 %, por qué lo defiendo:
+- Hook de 7 palabras, con voz desde 0,0 s. En el fotograma 0: Jager en pleno concierto, con la lupa mostrando su brazo erizado.
+- UN SOLO MUNDO: un concierto, con Jager y una lupa sobre su brazo. 0 cortes de escena; solo se mueve la cámara (zoom por frase y un empujón hacia el detalle).
+- Todo lo que se dice se ve en menos de 0,3 s: la lupa muestra la piel peluda, luego el musculito tirando del pelo y luego el brazo erizándose; nieve en el concierto en «con frío»; el gato del escenario se infla en «con miedo»; notas musicales en la pregunta.
+- Segundo gancho: «Con miedo… como un gato enfadado» (11,4 s de 25,9: 44 %).
+- Final: la lupa vuelve a erizarse con «…por qué se le pone la piel de gallina», y el fotograma 0 lo repite. Bucle perfecto.
+- Un solo CTA en pantalla: la tarjeta COMENTA. El «mándaselo» lo dice la voz, sin pegatina aparte. Más la píldora del largo.
+- Música al 45 %, y además baja sola cuando habla la voz.
+Riesgo honesto: Es el más corto (26 s). Ayuda al «se quedó a verlo», pero tiene menos datos contados.
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.

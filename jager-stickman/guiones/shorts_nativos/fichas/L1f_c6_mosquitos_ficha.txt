@@ -1,6 +1,6 @@
 FICHA · SHORT L1-F · Mosquitos · Jager Stickman
 ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: guion de los 8 Shorts y formato DESPUÉS aprobados).
-Archivo: c6_mosquitos.mp4 · 1080x1920 · 0:30 · subtítulos palabra a palabra, un plano por frase, música ya incluida · final en bucle (no recortar)
+Archivo: c6_mosquitos.mp4 · 1080x1920 · 0:30 · UN SOLO MUNDO (la terraza de noche: Jager acribillado y su amigo intacto, 0 cortes), subtítulos palabra a palabra, música baja ya incluida · final en bucle (no recortar)
 Portada (YouTube e Instagram): c6_mosquitos_portada_IG.jpg («¿POR QUÉ A MÍ?» + «¿ERES IMÁN DE MOSQUITOS?»). Si la app no deja subir portada, usar el primer fotograma (c6_mosquitos_portada.jpg).
 Animación 100 % con el personaje (Jager). Sin imágenes externas.
 
@@ -38,10 +38,25 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «¿POR QUÉ A MÍ?»
 - Primera frase exacta: «¿Por qué los mosquitos te pican a ti y no a tu amigo?»
 - En pantalla en 0 s: Jager rascándose rodeado de mosquitos
-- Formato DESPUÉS: una palabra grande cada vez + un plano nuevo por frase (golpe de zoom en cada frase).
+- Formato: una palabra grande cada vez + golpe de zoom por frase, todo DENTRO del mismo mundo (versión «puerta viral» del 22-12, 15:00).
 - Razón para compartir, dicha por la voz: «Mándaselo al de las mil picaduras» + sticker en pantalla.
 - Frase de bucle: «para que sepa por qué los mosquitos le pican a él.» → vuelve a empezar «¿Por qué los mosquitos te pican a ti y no a tu amigo?»
 - «Sígueme» solo en texto, nunca en la voz.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo L1 recibe visitas desde este Short.
+
+PUERTA VIRAL (objetivos: CTR >8 %, retención >69 %; son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda: Pregunta de verano con eterna polémica («sangre dulce»), con un estudio fuerte (Cell 2022).
+- Portada de frase exacta: «¿POR QUÉ A MÍ?», que es una pregunta o una amenaza directa, con como mucho 3-4 palabras.
+- El título es la pregunta tal cual se busca, con una palabra en MAYÚSCULAS.
+Retención >69 %, por qué lo defiendo:
+- Hook de 12 palabras, con voz desde 0,0 s. En el fotograma 0: Jager rascándose, lleno de picaduras, rodeado de mosquitos, y su amigo sin ninguna.
+- UN SOLO MUNDO: la terraza de noche: Jager acribillado y su amigo intacto. 0 cortes de escena; solo se mueve la cámara (zoom por frase y un empujón hacia el detalle).
+- Todo lo que se dice se ve en menos de 0,3 s: gota de sangre tachada; 2000→2022 contado; medias de nailon en el tendedero; los mosquitos dejan a Jager y van a la media 1; x1→x100 contado; ácidos que salen; imán sobre la cabeza de Jager.
+- Segundo gancho: «Una atraía cien veces más» (11,6 s de 29,8: 39 %) y «años después seguía siendo un imán» (57 %).
+- Final: los mosquitos vuelven a Jager con «…por qué los mosquitos le pican a él», y el fotograma 0 lo repite. Bucle perfecto.
+- Un solo CTA en pantalla: la tarjeta COMENTA. El «mándaselo» lo dice la voz, sin pegatina aparte. Más la píldora del largo.
+- Música al 45 %, y además baja sola cuando habla la voz.
+Riesgo honesto: Decimos los límites del estudio («un solo tipo de mosquito y pocos voluntarios»). Es honesto y puede restar algo de impacto.
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.

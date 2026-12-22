@@ -1,6 +1,6 @@
 FICHA · SHORT L1-D · Bostezo · Jager Stickman
 ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: guion de los 8 Shorts y formato DESPUÉS aprobados).
-Archivo: c4_bostezo.mp4 · 1080x1920 · 0:30 · subtítulos palabra a palabra, un plano por frase, música ya incluida · final en bucle (no recortar)
+Archivo: c4_bostezo.mp4 · 1080x1920 · 0:30 · UN SOLO MUNDO (el salón de Jager con su familia en el sofá, 0 cortes), subtítulos palabra a palabra, música baja ya incluida · final en bucle (no recortar)
 Portada (YouTube e Instagram): c4_bostezo_portada_IG.jpg («NO BOSTECES» + «¿CUÁNTAS VECES YA?»). Si la app no deja subir portada, usar el primer fotograma (c4_bostezo_portada.jpg).
 Animación 100 % con el personaje (Jager). Sin imágenes externas.
 
@@ -38,10 +38,25 @@ PUERTA ANTI-SCROLL (PROTOCOLO_ENGANCHE)
 - Texto del primer fotograma: «NO BOSTECES»
 - Primera frase exacta: «¿Por qué se contagia el bostezo?»
 - En pantalla en 0 s: Jager bostezando con caras que bostezan en cadena
-- Formato DESPUÉS: una palabra grande cada vez + un plano nuevo por frase (golpe de zoom en cada frase).
+- Formato: una palabra grande cada vez + golpe de zoom por frase, todo DENTRO del mismo mundo (versión «puerta viral» del 22-12, 15:00).
 - Razón para compartir, dicha por la voz: «Mándaselo a alguien a ver si le pillas» + sticker en pantalla.
 - Frase de bucle: «y que se pregunte por qué se contagia el bostezo.» → vuelve a empezar «¿Por qué se contagia el bostezo?»
 - «Sígueme» solo en texto, nunca en la voz.
 - Hipótesis medible (24 h): «Se quedó a verlo» ≥ 64 %, ≥ 3 comentarios y ≥ 1 compartido; el largo L1 recibe visitas desde este Short.
+
+PUERTA VIRAL (objetivos: CTR >8 %, retención >69 %; son objetivos, no promesas)
+CTR >8 %, por qué lo defiendo:
+- Demanda: El bostezo contagioso es un reto en sí mismo: el espectador bosteza mientras lo ve, y eso da comentarios.
+- Portada de frase exacta: «NO BOSTECES», que es una pregunta o una amenaza directa, con como mucho 3-4 palabras.
+- El título es la pregunta tal cual se busca, con una palabra en MAYÚSCULAS.
+Retención >69 %, por qué lo defiendo:
+- Hook de 5 palabras, con voz desde 0,0 s. En el fotograma 0: Jager bostezando a lo grande y la familia del sofá contagiándose en cadena.
+- UN SOLO MUNDO: el salón de Jager con su familia en el sofá. 0 cortes de escena; solo se mueve la cámara (zoom por frase y un empujón hacia el detalle).
+- Todo lo que se dice se ve en menos de 0,3 s: cerebro rojo que se enfría con la bolsa fría; BOSTEZOS 10→4 contado; la cadena del sofá en «Pero eso»; corazón en «empatía»; la familia bosteza y el extraño no.
+- Segundo gancho: «Pero eso no explica el contagio» (14,4 s de 29,8: 48 %).
+- Final: Jager y el sofá vuelven a bostezar con «…por qué se contagia el bostezo», y el fotograma 0 lo repite. Bucle perfecto.
+- Un solo CTA en pantalla: la tarjeta COMENTA. El «mándaselo» lo dice la voz, sin pegatina aparte. Más la píldora del largo.
+- Música al 45 %, y además baja sola cuando habla la voz.
+Riesgo honesto: Ninguna de las dos ideas está demostrada; lo decimos («nadie lo sabe del todo»).
 
 Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.

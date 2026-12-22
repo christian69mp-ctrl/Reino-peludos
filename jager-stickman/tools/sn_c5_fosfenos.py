@@ -2,7 +2,12 @@
 from jager.fx import text_center
 from sn_cuerpo import CAM, CAMC, DARK, MUSIC, RED, WHITE, YEL, R, S, V, cierre, esc, j, lab, pop, share, st, win  # noqa: F401
 
+from jager import Pose, pose, v3, v13 as V13, v15 as V15  # noqa: E402,F401
+from jager.fx import lerp, rounded, text_center  # noqa: E402,F401
+from sn_cuerpo import contar  # noqa: E402,F401
+
 FORMATO = "palabra"
+MUSIC_GAIN = 0.45                    # puerta viral: la música nunca tapa la voz
 
 
 def negro(c, lt):
@@ -15,37 +20,42 @@ def luces(c, lt):
 
 
 def escenas(tm):
-    hook = dict(cam=CAM, bg=luces, jag=j("llorar", 1010, 900, 1.45, "dormido"))
+    """UN SOLO MUNDO: Jager a oscuras frotándose los ojos. 0 cortes; la cámara entra en su ojo y vuelve."""
+    import math
+    from jager import world_joints
+    from sn_cuerpo import camara, guion_poses, kk, un_mundo
+    T = R(tm)
+    t_no, t_ap, t_ys, t_tu, t_se = T("No hay"), T("Al apretar"), T("y sus"), T("Tu cerebro"), T("Se llaman")
+    t_po, t_si, t_qu, t_loop, end = T("Pero ojo"), T("y si ves"), T("¿Qué formas"), T("por qué ve"), tm.end
+    cam = camara(T, CAM, [("Al apretar", "Tu cerebro", (850, 500, 2.2))])
+    jag = guion_poses(T, [(0, "llorar", "dormido"), ("No hay", "encogerse", "sorprendido"), ("Al apretar", "llorar", "dormido"),
+                          ("Tu cerebro", "flipando", "flipando"), ("Pero ojo", "stop", "asustado"), ("y si ves", "senalar", "nervioso"),
+                          ("¿Qué formas", "pensando", "pensativo"), ("por qué ve", "llorar", "dormido")])
 
-    def apretar(c, lt, jp):
-        V.ojo_corte(c, 980, 450, 0.72, min(1.0, lt * 1.5), lt, 0.0)
+    def lights(t):                                              # las luces explotan en el fotograma 0 y en el bucle
+        return max(1 - kk(t, 1.8, 2.6), kk(t, t_tu, t_tu + 0.4) * (1 - kk(t, t_po - 0.3, t_po)), kk(t, t_qu, t_qu + 0.4), kk(t, t_loop - 0.2, t_loop + 0.2))
 
-    def chispa(c, lt, jp):
-        V.ojo_corte(c, 980, 450, 0.72, 1.0, lt, 1.0)
+    def bg(c, t):
+        c.set_source_rgb(0.04, 0.04, 0.08); c.paint()
+        c.rectangle(0, 900, 2200, 400); c.set_source_rgb(0.1, 0.09, 0.14); c.fill()
+        a = lights(t)
+        if a > 0.01:
+            burst = 1 + 0.6 * max(0.0, 1 - t / 0.5)
+            V.fosfenos(c, 1010, 420, 0.55 * burst, t, a)
 
-    def cerebro(c, lt, jp):
-        V.fosfenos(c, 1010, 450, 0.6, lt, 0.8)
-        V.cerebro(c, 1010, 400, 0.7 * pop(lt), 0.0, lt)
+    def front(c, t, jp):
+        hx, hy = world_joints(jp)["head"]
+        if t_ap <= t < t_tu:                                     # dentro del ojo: el dedo empuja la retina
+            V.ojo_corte(c, hx + 6, hy - 4, 0.16 * kk(t, t_ap, t_ap + 0.3) + 0.01, kk(t, t_ap + 0.3, t_ys), t, kk(t, t_ys, t_ys + 0.3))
+        if t_tu <= t < t_po:
+            V.cerebro(c, hx, hy - 110, 0.3 * kk(t, t_tu, t_tu + 0.3) + 0.01, 0.0, t)
+        if t_po <= t < t_si:                                     # aviso: córnea
+            c.arc(hx + 18, hy - 6, 22, 0, 6.3); c.set_source_rgba(*RED, 0.4 + 0.3 * abs(math.sin(t * 6))); c.fill()
+        if t_si <= t < t_qu:                                     # oculista: destello sin frotar
+            u = (t * 1.5) % 1
+            c.arc(hx + 18, hy - 6, 10 + 60 * u, 0, 6.3); c.set_source_rgba(1, 1, 0.7, 1 - u); c.set_line_width(5); c.stroke()
 
-    def nombre(c, lt, jp):
-        text_center(c, "FOSFENOS", 1010, 430, 110 * pop(lt) + 1, YEL, "Inter Display", outline=12)
-
-    def cornea(c, lt, jp):
-        V.ojo_corte(c, 980, 450, 0.72, 0.0, lt, 0.0)
-        c.arc(1147, 450, 100, 0, 6.3); c.set_source_rgba(*RED, 0.25 + 0.2 * abs(__import__("math").sin(lt * 5))); c.fill()
-
-    return [
-        esc(tm, 0.0, "No hay", **hook, sfx=[(0.0, S.stamp_hit(), 0.6)]),
-        esc(tm, "No hay", "Al apretar", CAM, negro, j("encogerse", 1010, 900, 1.45, "sorprendido")),
-        esc(tm, "Al apretar", "y sus", CAMC, lab, None, mid=apretar),
-        esc(tm, "y sus", "Tu cerebro", CAMC, lab, None, mid=chispa, sfx=[(0.1, S.pop(), 0.5)]),
-        esc(tm, "Tu cerebro", "Se llaman", CAMC, negro, None, mid=cerebro),
-        esc(tm, "Se llaman", "Pero ojo", CAMC, luces, None, mid=nombre),
-        esc(tm, "Pero ojo", "y si ves", CAMC, lab, None, mid=cornea),
-        esc(tm, "y si ves", "¿Qué formas", CAM, lab, j("stop", 900, 900, 1.45, "asustado"), sfx=[(0.2, S.stamp_hit(), 0.5)]),
-        esc(tm, "¿Qué formas", "por qué ve", CAM, luces, j("pensando", 840, 900, 1.45, "pensativo")),
-        esc(tm, "por qué ve", tm.end + 1, **hook),
-    ]
+    return un_mundo(tm, cam, bg, jag, None, front, sfx=[(0.0, S.stamp_hit(), 0.6), (0.02, S.boom(0.5), 0.4)])
 
 
 def overlays(tm):
@@ -60,7 +70,6 @@ def overlays(tm):
         (T("Pero ojo"), T("y si ves"), st("FROTAR FUERTE DAÑA LA CÓRNEA", 540, 290, 58, WHITE, 3, RED)),
         (T("y si ves"), T("¿Qué formas"), st("DESTELLOS SIN FROTAR: OCULISTA", 540, 290, 56, YEL, -3, RED)),
     ] + cierre(T, end, ["¿QUÉ FORMAS", "VES TÚ?"], "¿Qué formas", "Y mándaselo", "por qué ve") + [
-        share(T, "Y mándaselo", "por qué ve", "MÁNDASELO AL QUE SE FROTA LOS OJOS"),
         (T("por qué ve"), end, st("¿QUÉ SON ESTAS LUCES?", 540, 280, 86, WHITE, -3, RED)),
     ]
 

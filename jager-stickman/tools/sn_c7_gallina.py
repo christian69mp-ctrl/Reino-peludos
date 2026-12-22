@@ -4,7 +4,12 @@ import math
 from jager import v3
 from sn_cuerpo import CAM, CAMC, DARK, MUSIC, RED, WHITE, YEL, R, S, V, cierre, esc, j, lab, pop, share, st, win  # noqa: F401
 
+from jager import Pose, pose, v3, v13 as V13, v15 as V15  # noqa: E402,F401
+from jager.fx import lerp, rounded, text_center  # noqa: E402,F401
+from sn_cuerpo import contar  # noqa: E402,F401
+
 FORMATO = "palabra"
+MUSIC_GAIN = 0.45                    # puerta viral: la música nunca tapa la voz
 
 
 def concierto(c, lt):
@@ -12,45 +17,53 @@ def concierto(c, lt):
 
 
 def escenas(tm):
-    def brazo_g(c, lt, jp):
-        V.brazo(c, 1010, 300, 0.62, min(1.0, max(0.0, (lt - 0.3) * 1.5)), lt)
+    """UN SOLO MUNDO: Jager en un concierto, con una lupa sobre su brazo. 0 cortes."""
+    import math
+    from jager import world_joints
+    from sn_cuerpo import camara, guion_poses, kk, un_mundo
+    T = R(tm)
+    t_es, t_ca, t_fr, t_mi, t_pe = T("Es un"), T("Cada pelo"), T("Con frío"), T("Con miedo"), T("Perdimos")
+    t_qu, t_loop, end = T("¿Qué canción"), T("por qué se le"), tm.end
+    LX, LY, LR = 1110, 400, 150
+    cam = camara(T, CAM, [("Cada pelo", "Con frío", (1090, 430, 1.5))])
+    jag = guion_poses(T, [(0, "celebrar", "flipando"), ("Es un", "explicar", "hablando"), ("Con frío", "encogerse", "sorprendido"),
+                          ("Con miedo", "miedo", "asustado"), ("Perdimos", "encogerse", "triste"), ("¿Qué canción", "celebrar", "estrella"),
+                          ("por qué se le", "celebrar", "flipando")])
 
-    hook = dict(cam=CAM, bg=concierto, jag=j("celebrar", 1010, 900, 1.45, "flipando"), front=brazo_g)
+    def bg(c, t):
+        V.concierto(c, t)
+        if t_fr <= t < t_mi:
+            v3.flakes(c, t, 30, 720, 1300, 0, 900, seed=3, alpha=0.8, size=1.1)
 
-    def peludo(c, lt, jp):
-        for k in range(60):
-            a = k * 0.4
-            r = 60 + (k % 7) * 18
-            c.move_to(1010 + r * math.cos(a), 420 + r * math.sin(a))
-            c.line_to(1010 + (r + 40) * math.cos(a + 0.1 * math.sin(lt * 4 + k)), 420 + (r + 40) * math.sin(a))
-            c.set_source_rgb(0.45, 0.30, 0.18); c.set_line_width(8); c.stroke()
-        c.arc(1010, 420, 70 * pop(lt), 0, 6.3); c.set_source_rgb(*RED); c.fill()
-        c.arc(1010, 420, 70 * pop(lt), 0, 6.3); c.set_source_rgb(0.1, 0.1, 0.1); c.set_line_width(6); c.stroke()
+    def goose(t):
+        return max(1 - kk(t, 1.4, 2.0) if t < 2.0 else 0.0, kk(t, t_fr + 0.3, t_fr + 1.0) * (1 - kk(t, t_mi + 2.5, t_mi + 3.0)),
+                   kk(t, t_qu + 0.4, t_qu + 1.0) * (1 - kk(t, t_loop - 0.4, t_loop)), kk(t, end - 0.3, end + 0.2), 0.0)
 
-    def musculo(c, lt, jp):
-        V.pelo_musculo(c, 1010, 380, 0.85, 0.5 - 0.5 * math.cos(min(lt, 3.0) * 2.0))
+    def front(c, t, jp):
+        hr = world_joints(jp)["hand_r"]
+        # lupa: siempre la misma, unida al brazo de Jager
+        c.move_to(*hr); c.line_to(LX - LR * 0.7, LY + LR * 0.7); c.set_source_rgb(0.15, 0.15, 0.18); c.set_line_width(6); c.stroke()
+        c.save(); c.arc(LX, LY, LR, 0, 6.3); c.clip()
+        c.set_source_rgb(0.98, 0.9, 0.82); c.paint()
+        if t_es <= t < t_ca:                                        # cuando éramos peludos
+            for i in range(70):
+                a = i * 0.37; r = (i * 13) % LR
+                x, y = LX + r * math.cos(a), LY + r * math.sin(a)
+                c.move_to(x, y); c.line_to(x + 8, y - 30 - 6 * math.sin(t * 4 + i)); c.set_source_rgb(0.45, 0.3, 0.18); c.set_line_width(5); c.stroke()
+        elif t_ca <= t < t_fr:
+            V.pelo_musculo(c, LX, LY + 10, 0.45, 0.5 - 0.5 * math.cos(min(t - t_ca, 3.0) * 2.0))
+        else:
+            V.brazo(c, LX, LY, 0.5, goose(t), t)
+        c.restore()
+        c.arc(LX, LY, LR, 0, 6.3); c.set_source_rgb(0.15, 0.15, 0.18); c.set_line_width(12); c.stroke()
+        if t_mi <= t < t_pe:                                        # el gato del escenario se infla
+            V.gato_erizado(c, 1150, 900, 0.45, kk(t, t_mi + 1.0, t_mi + 1.6), t)
+        if t_qu <= t < t_loop:
+            for i in range(3):
+                u = (t * 0.7 + i / 3) % 1
+                text_center(c, "♪", 760 + 60 * i, 420 - 200 * u, 50, YEL, "Inter Display", outline=5, alpha=1 - u)
 
-    def frio(c, lt, jp):
-        V.brazo(c, 1010, 430, 0.65, 1.0, lt)
-        c.rectangle(740, 300, 540, 40); c.set_source_rgba(1, 0.6, 0.3, 0.35); c.fill()
-        v3.flakes(c, lt, 30, 720, 1300, 0, 700, seed=3, alpha=0.8, size=1.2)
-
-    def miedo(c, lt, jp):
-        V.gato_erizado(c, 1050, 640, 0.75, min(1.0, lt * 2), lt)
-
-    def boton(c, lt, jp):
-        V.brazo(c, 1010, 300, 0.5, 0.0, lt)
-
-    return [
-        esc(tm, 0.0, "Es un", **hook, sfx=[(0.0, S.stamp_hit(), 0.6)]),
-        esc(tm, "Es un", "Cada pelo", CAMC, lab, None, mid=peludo),
-        esc(tm, "Cada pelo", "Con frío", CAMC, lab, None, mid=musculo),
-        esc(tm, "Con frío", "Con miedo", CAMC, lab, None, mid=frio),
-        esc(tm, "Con miedo", "Perdimos", CAM, lambda c, lt: V.dormitorio(c, lt, 0.4), None, mid=miedo, sfx=[(0.2, S.cat_growl(0.8), 0.5)]),
-        esc(tm, "Perdimos", "¿Qué canción", CAM, lab, j("encogerse", 860, 900, 1.45, "triste"), mid=boton),
-        esc(tm, "¿Qué canción", "por qué se le", CAM, concierto, j("celebrar", 860, 900, 1.45, "estrella")),
-        esc(tm, "por qué se le", tm.end + 1, **hook),
-    ]
+    return un_mundo(tm, cam, bg, jag, None, front, sfx=[(0.0, S.stamp_hit(), 0.6)])
 
 
 def overlays(tm):
@@ -64,7 +77,6 @@ def overlays(tm):
         (T("Con miedo"), T("Perdimos"), st("MIEDO: PARECER GRANDE", 540, 290, 78, WHITE, -3, RED)),
         (T("Perdimos"), T("¿Qué canción"), st("SIN ABRIGO, CON BOTÓN", 540, 290, 80, YEL, 3, DARK)),
     ] + cierre(T, end, ["¿QUÉ CANCIÓN TE PONE", "LA PIEL DE GALLINA?"], "¿Qué canción", "Y mándaselo", "por qué se le") + [
-        share(T, "Y mándaselo", "por qué se le", "MÁNDASELO A QUIEN SE EMOCIONA CON TODO"),
         (T("por qué se le"), end, st("PIEL DE GALLINA", 540, 280, 110, WHITE, -3, RED)),
     ]
 

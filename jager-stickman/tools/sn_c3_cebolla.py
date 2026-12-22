@@ -6,7 +6,12 @@ from jager import v12 as V12, v15 as V15
 from jager.fx import text_center
 from sn_cuerpo import CAM, CAMC, DARK, MUSIC, RED, WHITE, YEL, R, S, V, cierre, esc, j, lab, pop, share, st, win  # noqa: F401
 
+from jager import Pose, pose, v3, v13 as V13, v15 as V15  # noqa: E402,F401
+from jager.fx import lerp, rounded, text_center  # noqa: E402,F401
+from sn_cuerpo import contar  # noqa: E402,F401
+
 FORMATO = "palabra"
+MUSIC_GAIN = 0.45                    # puerta viral: la música nunca tapa la voz
 
 
 def cocina(c, lt):
@@ -14,64 +19,60 @@ def cocina(c, lt):
 
 
 def escenas(tm):
-    def cebolla_d(c, lt, jp):
-        V.cebolla_cortada(c, 1150, 600, 0.7, 1.0, 1.0, lt)
+    """UN SOLO MUNDO: la cocina de Jager y SU cebolla. 0 cortes; la cámara entra en la cebolla y vuelve."""
+    import math
+    from jager import world_joints
+    from sn_cuerpo import camara, guion_poses, kk, un_mundo
+    T = R(tm)
+    t_po, t_de, t_cu, t_ga, t_eg = T("Porque"), T("Dentro"), T("Cuando"), T("un gas."), T("Ese gas")
+    t_su, t_tr, t_go, t_y, t_loop, end = T("Es su"), T("Truco:"), T("¿Gafas"), T("Y mándaselo"), T(("por qué lloras", 1)), tm.end
+    OX, OY = 1150, 690
+    cam = camara(T, CAM, [("Dentro", "Ese gas", (1150, 640, 1.9))])
+    jag = guion_poses(T, [(0, "llorar", "llorando"), ("Porque", "miedo", "asustado"), ("Dentro", "pensando", "pensativo"),
+                          ("Ese gas", "llorar", "llorando"), ("Es su", "senalar", "sorprendido"), ("Truco:", "senalar", "chulo"),
+                          ("¿Gafas", "jarras", "chulo"), ("Y mándaselo", "senalar", "picaro"), (("por qué lloras", 1), "llorar", "llorando")])
 
-    hook = dict(cam=CAM, bg=cocina, jag=j("llorar", 850, 900, 1.45, "llorando"), front=cebolla_d)
+    def bg(c, t):
+        V.cocina(c, t)
 
-    def ataca(c, lt, jp):
-        V.cebolla_cortada(c, 1010, 520, 1.3 * pop(lt, 0, 0.3), 1.0, 0.6, lt)
-        k = 1.3 * pop(lt, 0, 0.3)
-        for dx in (-1, 1):
-            ex, ey = 1010 + dx * 75 * k, 470
-            c.arc(ex, ey, 22 * k, 0, 6.3); c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(0.1, 0.1, 0.1); c.set_line_width(4); c.stroke()
-            c.arc(ex - dx * 6, ey + 4, 10 * k, 0, 6.3); c.fill()
-            c.move_to(ex - 30 * k, ey - 40 * k + dx * 12 * k); c.line_to(ex + 30 * k, ey - 40 * k - dx * 12 * k); c.set_line_width(9); c.stroke()
+    def gas_on(t):
+        return max(1 - kk(t, 1.6, 2.2), kk(t, t_ga - 0.3, t_ga + 0.3) * (1 - kk(t, t_tr - 0.3, t_tr)), kk(t, t_y, t_y + 0.5))
 
-    def cajones(c, lt, jp):
-        V.celula_cajones(c, 1010, 430, 0.95, 0.0, lt)
+    def mid(c, t, jp):
+        V.cebolla_cortada(c, OX, OY, 0.55, 1.0, 0.0, t)
+        if t_de <= t < t_eg:                                    # dentro de la cebolla: los dos cajones se mezclan
+            V.celula_cajones(c, OX, OY - 50, 0.42 * kk(t, t_de, t_de + 0.35) + 0.01, kk(t, t_cu + 0.3, t_ga), t)
+        # cuchillo: cae en el fotograma 0, vuelve a cortar en «Cuando», y en el truco brilla
+        drop = max(1 - kk(t, 0.0, 0.25), 1 - kk(t, t_cu + 0.2, t_cu + 0.6) if t >= t_cu and t < t_eg else 0, 1 - kk(t, end - 0.3, end) if t >= end - 0.3 else 0)
+        kx, ky = OX + 40, OY - 120 - 160 * drop
+        V.cuchillo(c, kx, ky, 0.55, -0.3)
+        if t_tr <= t < t_go:
+            u = (t * 2) % 1
+            c.move_to(kx - 80 + 160 * u, ky - 30); c.line_to(kx - 60 + 160 * u, ky - 60)
+            c.set_source_rgba(1, 1, 1, 1 - u); c.set_line_width(6); c.stroke()
 
-    def mezcla(c, lt, jp):
-        u = win(lt, 0.3, 1.6)
-        V.celula_cajones(c, 1010, 430, 0.95, u, lt)
-        V.cuchillo(c, 1200 - 300 * u, 230 + 120 * u, 0.8, 0.5)
-
-    def ojo(c, lt, jp):
-        V12.big_eye(c, 1010, 430, 1.2, 0.3)
-        for k in range(8):
-            u = (lt * 0.6 + k / 8) % 1
-            V._ell(c, 900 + k * 30, 700 - 300 * u, 30, 20); c.set_source_rgba(0.85, 0.95, 0.55, 0.6 * (1 - u)); c.fill()
-        for k in range(3):
-            u = (lt * 1.2 + k / 3) % 1
-            c.arc(860 + k * 140, 520 + 150 * u, 14, 0, 6.3); c.set_source_rgba(*V.WATER, 1 - u); c.fill()
-
-    def bichos(c, lt, jp):
-        V.cebolla_cortada(c, 1010, 560, 1.0, 0.0, 0.0, lt)
-        for k in range(3):
-            x = 840 + k * 170 + 40 * math.sin(lt * 2 + k)
-            V15.bedbug(c, x, 470 - 30 * math.sin(lt * 3 + k), 3.0, lt)
-        if lt > 0.8:
-            V.cebolla_cortada(c, 1010, 560, 1.0, 0.0, 1.0, lt)
-
-    def truco(c, lt, jp):
-        V.cuchillo(c, 1210, 330, 0.85 * pop(lt), -0.5, True)
-        V.glow(c, 860, 430, 80, (1, 1, 1), 0.7 * abs(math.sin(lt * 4))) if hasattr(V, "glow") else None
-
-    def gafas(c, lt, jp):
+    def front(c, t, jp):
         hx, hy = world_joints(jp)["head"]
-        V.gafas_buceo(c, hx, hy - 6, 0.55 * jp.scale / 1.45)
+        g = gas_on(t)
+        if g > 0.01:                                            # gas de la cebolla a los ojos de Jager
+            for i in range(9):
+                u = (t * 0.6 + i / 9) % 1
+                x = OX + (hx + 20 - OX) * u; y = OY - 60 + (hy - OY + 60) * u - 80 * math.sin(math.pi * u)
+                V._ell(c, x, y, 22, 14); c.set_source_rgba(0.85, 0.95, 0.5, 0.75 * g * (1 - 0.5 * u)); c.fill()
+        if t < t_po or t_eg <= t < t_su or t >= t_loop:         # lágrimas
+            for i in range(2):
+                u = (t * 1.4 + i / 2) % 1
+                c.arc(hx - 15 + 30 * i, hy + 20 + 120 * u, 7, 0, 6.3); c.set_source_rgba(*V.WATER, 1 - u); c.fill()
+        if t_su <= t < t_tr:                                     # los bichos van a morderla y huyen del gas
+            for i in range(3):
+                u = kk(t, t_su + 0.2 * i, t_su + 1.2 + 0.2 * i)
+                back_ = kk(t, t_su + 1.4, t_su + 2.0)
+                x = lerp(1290, OX + 40, u) + 200 * back_
+                V15.bedbug(c, x, OY + 40 - 40 * i, 2.4, t)
+        if t_go <= t < t_y:                                       # gafas de bucear
+            V.gafas_buceo(c, hx, hy - 6, 0.5)
 
-    return [
-        esc(tm, 0.0, "Porque", **hook, sfx=[(0.0, S.stamp_hit(), 0.6)]),
-        esc(tm, "Porque", "Dentro", CAMC, cocina, None, mid=ataca),
-        esc(tm, "Dentro", "Cuando", CAMC, lab, None, mid=cajones),
-        esc(tm, "Cuando", "Ese gas", CAMC, lab, None, mid=mezcla, sfx=[(1.4, S.pop(), 0.5)]),
-        esc(tm, "Ese gas", "Es su", CAMC, lab, None, mid=ojo),
-        esc(tm, "Es su", "Truco:", CAMC, cocina, None, mid=bichos),
-        esc(tm, "Truco:", "¿Gafas", CAM, cocina, j("senalar", 830, 900, 1.45, "chulo"), mid=truco),
-        esc(tm, "¿Gafas", ("por qué lloras", 1), CAM, cocina, j("jarras", 900, 900, 1.45, "chulo"), front=gafas),
-        esc(tm, ("por qué lloras", 1), tm.end + 1, **hook),
-    ]
+    return un_mundo(tm, cam, bg, jag, mid, front, sfx=[(0.0, S.stamp_hit(), 0.6)])
 
 
 def overlays(tm):
@@ -86,7 +87,6 @@ def overlays(tm):
         (T("Es su"), T("Truco:"), st("DEFENSA ANTIBICHOS", 540, 290, 90, YEL, 3, DARK)),
         (T("Truco:"), T("¿Gafas"), st("CUCHILLO BIEN AFILADO", 540, 290, 80, WHITE, -3, RED)),
     ] + cierre(T, end, ["¿GAFAS DE BUCEAR", "O CUCHILLO AFILADO?"], "¿Gafas", "Y mándaselo", ("por qué lloras", 1)) + [
-        share(T, "Y mándaselo", ("por qué lloras", 1), "MÁNDASELO A QUIEN SIEMPRE LLORA EN LA COCINA"),
         (T(("por qué lloras", 1)), end, st("NO ESTÁS TRISTE", 540, 280, 104, WHITE, -3, RED)),
     ]
 
