@@ -1,35 +1,75 @@
-FICHA VIGENTE · YOUTUBE (VÍDEO LARGO) · L1 «Tu cuerpo»
-ESTADO: PROPUESTA para Operaciones Muse (D-ESTUDIO-036). Sin producir y sin voz. Cuando se apruebe, Muse emite la orden.
+FICHA VIGENTE · YOUTUBE (VÍDEO LARGO) · L1 «Tu cuerpo» · vídeo 16
+ESTADO: APROBADO por Christian (22-12-2026, D-ESTUDIO-036/038, vía Operaciones Muse: «Apruébalo todo y créalos y dales prioridad de subida»). PRODUCIDO y montado el 22-12.
+Archivo: video16_cosas_raras_cuerpo.mp4 · 1920x1080 · 7:45 · voz, música y rótulos ya incluidos.
+Animación 100 % con el personaje (Jager) y dibujos propios. Sin imágenes externas.
 
-FECHA Y HORA PROPUESTAS: Martes 12-01-2027, 19:00 (Europe/Madrid). Programado, nunca público al momento.
-  Motivo: sigue el ritmo de los largos ya programados (sáb 02-01, mar 05-01, vie 08-01). No toca el 24, el 25 ni el 31-12. Deja tiempo para animar el largo y los 8 Shorts.
+FECHA Y HORA: Miércoles 23-12-2026, 19:00 (Europe/Madrid). Programado, nunca público al momento.
+  Motivo: es la primera fecha en que está montado (se montó el 22-12, y ese día ya tiene su largo y no da tiempo a subirlo bien). No toca el 24, el 25 ni el 31-12.
+  CHOQUE: el 23-12 a las 19:00 ya estaba el vídeo 02 «Tradiciones terroríficas». Según D-ESTUDIO-038, el L1 va primero y el otro se mueve.
+  Propuesta para el vídeo 02: domingo 27-12, 19:00, que está libre. Lo decide Muse.
 
 TÍTULO A: 8 cosas RARAS que hace tu cuerpo (y nadie te explica por qué)
 TÍTULO B: ¿Por qué se te arrugan los DEDOS en el agua? (y otras 7 cosas raras de tu cuerpo)
-MINIATURA A: «DEDOS DE PASA», manos gigantes de Jager arrugadas saliendo de la bañera. No repite el título A.
-MINIATURA B: «¿ESA VOZ?», Jager horrorizado ante un móvil que reproduce su voz grabada. No repite el título B.
-Comprobación (sin vidIQ, con las vistas de la YouTube Data API de Muse del 22-12, 13:05):
-  - «¿Por qué los dedos se arrugan en el agua?»: 36,9 M, 13,9 M y 9,97 M. Por eso abre el vídeo y va en el título B.
-  - «Curiosidades del cuerpo humano»: 56 M (Short) y 33,5 M (recopilatorio de 1 hora).
-  - Voz grabada: 721 K.
-  Puerta: nombre buscable, conflicto en el segundo 1, como mucho 3 palabras en la miniatura, la miniatura no repite el título y A y B con ideas distintas.
+MINIATURA A: v16_miniatura_A.png, «DEDOS DE PASA»: mano gigante arrugada y Jager flipando. No repite el título A.
+MINIATURA B: v16_miniatura_B.png, «¿ESA VOZ?»: Jager sudando ante el móvil con su voz. No repite el título B.
+Prueba A/B de YouTube con los dos títulos y las dos miniaturas, si está disponible.
 
-ESTRUCTURA: gancho de los dedos en el segundo 0, luego 8 bloques (dedos, voz, cebolla, bostezo, fosfenos, mosquitos, piel de gallina, hipo) y veredicto con pregunta fijada. Dura unos 9-10 minutos.
+DESCRIPCIÓN:
+¿Por qué se te arrugan los dedos en el agua? ¿Por qué odias tu voz grabada? ¿Por qué lloras con la cebolla? Tu cuerpo hace cosas rarísimas sin pedirte permiso, y aquí te explico 8. La última es tan rara que los científicos aún discuten de dónde viene.
+¿Cuál de las 8 te ha sorprendido más? Te leo en los comentarios 👇
+Suscríbete: aquí explicamos lo que tu cuerpo no te explica.
+
+0:00 Dedos de pasa: no es el agua
+0:35 1 · Los dedos arrugados
+1:23 2 · Tu voz grabada
+2:15 3 · La cebolla te ataca
+3:02 4 · El bostezo contagioso
+3:50 5 · Las lucecitas al frotarte los ojos
+4:34 6 · Por qué los mosquitos te eligen a ti
+5:24 7 · La piel de gallina
+6:07 8 · El hipo (y el pez que llevas dentro)
+6:52 Veredicto
+
+Fuentes:
+- Dedos: Kareklas et al. 2013, Biology Letters (canicas mojadas). Haseleu et al. 2014, PLOS ONE (no se repitió el efecto). Nervio cortado sin arrugas: observación clínica desde los años 30.
+- Voz: conducción ósea; la grabación solo recoge la vía aérea.
+- Cebolla: Imai et al. 2002, Nature (factor lacrimógeno, propanotial S-óxido).
+- Bostezo: Gallup y Gallup 2007 (bolsa fría en la frente); Norscia y Palagi 2011 (contagio y cercanía).
+- Fosfenos: Duke Health y Cleveland Clinic.
+- Mosquitos: De Obaldia et al. 2022, Cell (laboratorio de Vosshall, Aedes aegypti).
+- Piel de gallina: reflejo pilomotor, vestigial.
+- Hipo: Straus et al. 2003, BioEssays (teoría del renacuajo, no demostrada); hipo fetal.
+#cuerpohumano #curiosidades #ciencia #jagerstickman
+
+ETIQUETAS: cosas raras del cuerpo, curiosidades del cuerpo humano, por qué se arrugan los dedos en el agua, dedos arrugados agua, por qué odio mi voz grabada, por qué lloro con la cebolla, por qué se contagia el bostezo, fosfenos, por qué me pican los mosquitos, piel de gallina por qué, por qué da hipo, ciencia explicada, jager stickman
+
+AJUSTES: No es contenido para niños · Categoría: Educación · Contenido alterado o sintético: Sí (voz con IA, animación por ordenador) · Idioma: español.
+
+PARA SUSCRIPTORES (D-ESTUDIO-038, punto 4):
+- CTA de una línea en el pico de interés: 2:12, al final del bloque 2, atado al bucle abierto de la Nº 8: «Si no quieres perdértela, ni las que vienen después, suscríbete. Una línea, prometido.» En pantalla, un botón SUSCRIBIRSE que se pulsa.
+- Pantalla final: 7:33–7:45, 12 s sin voz y con 2 huecos para vídeos a izquierda y derecha. Poner el elemento «Suscribirse» en el centro arriba (encima de Jager) + «Vídeo más reciente» + «El mejor para el espectador».
+- Comentario fijado (publicar y fijar nada más salir): «¿Cuál de las 8 te ha sorprendido más? Responde con el NÚMERO 👇». En la primera hora, contestar con humor a los números.
+- En cada uno de los 8 Shorts, el vídeo relacionado es ESTE largo.
+
+ESTRUCTURA: gancho de los dedos en el segundo 0, luego 8 bloques (dedos, voz, cebolla, bostezo, fosfenos, mosquitos, piel de gallina, hipo) y veredicto con pregunta.
+Dura 7:45, menos de 8 minutos, así que no admite anuncios a mitad de vídeo. No lo he alargado con relleno para no romper el ritmo.
 GUION: guion_L1_cuerpo.md. Cada dato lleva su fuente. Lo que no está resuelto se cuenta como teoría: el bostezo y el hipo. Los mosquitos van con sus límites dichos en voz.
 
-SHORTS QUE LO ANUNCIAN (verticales, YouTube 16:00 / Instagram 20:00):
-  A Dedos arrugados: mar 12-01, el mismo día del estreno, con el cartel «VÍDEO COMPLETO: HOY 19:00».
-  B Voz grabada: jue 14-01
-  C Cebolla: sáb 16-01
-  D Bostezo: lun 18-01
-  E Fosfenos: mié 20-01
-  F Mosquitos: vie 22-01
-  G Piel de gallina: dom 24-01
-  H Hipo: mar 26-01
-  Del B al H, el cierre dice «VÍDEO COMPLETO EN EL CANAL».
+SHORTS QUE LO ANUNCIAN (verticales, YouTube 16:00 / Instagram 20:00; si a esa hora ya hay otro Short, el de L1 pasa a las 13:00 en YouTube y a las 21:00 en Instagram):
+  A c1 Dedos arrugados: mié 23-12, el mismo día del estreno. Su píldora final dice «VÍDEO COMPLETO: HOY 19:00»: SOLO vale el 23-12.
+  B c2 Voz grabada: sáb 26-12
+  C c3 Cebolla: lun 28-12
+  D c4 Bostezo: mié 30-12
+  E c5 Fosfenos: vie 01-01
+  F c6 Mosquitos: dom 03-01
+  G c7 Piel de gallina: mar 05-01
+  H c8 Hipo: jue 07-01
+  Cada dos días, saltando el 24, el 25 y el 31-12. Del B al H, el cierre dice «VÍDEO COMPLETO EN EL CANAL».
+  Formato: subtítulos palabra a palabra y un plano por frase (el DESPUÉS aprobado). Fichas: shorts_nativos/fichas/L1*.
 
-COSTE DE VOZ ESTIMADO (ElevenLabs, Manu Arias, eleven_v4, 1 toma; unos 0,47 créditos por carácter, según las secuelas S5 y S6):
-  8 Shorts: unos 3.800 caracteres, unos 1.800 créditos.
-  Largo: unos 8.000 caracteres, unos 3.800 créditos.
-  Total: unos 5.600 créditos.
-  No he podido consultar el saldo: el conector de ElevenLabs pide volver a conectarlo con más permisos.
+COSTE DE VOZ REAL (ElevenLabs, Manu Arias, eleven_v4, una sola toma por pieza, sin repeticiones):
+  8 Shorts: 1.824 créditos.
+  Largo (10 bloques): 3.431 créditos.
+  Total: 5.255 créditos, por debajo de los 5.600 aprobados.
+
+Hecho por el chat de Claude de Jager Stickman. Jager solo programa lo que está aquí, con el APROBADO de Christian.
