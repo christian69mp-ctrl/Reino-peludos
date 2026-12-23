@@ -2,7 +2,7 @@ VÍDEO 7 · PIRATAS · MOTOR 3D · FICHA VIGENTE Y HOJA PARA SUBIR
 Creada 23-12 (sustituye a las fichas del 20-12 y 21-12 de esta carpeta)
 Publicación: sáb 26-12 a las 19:00 (fecha de la carpeta, calendario congelado D-040; el mismo día va el Short Kraken). Si en Studio ya hay un borrador o un vídeo programado de Piratas, NO lo toques y avisa a Muse.
 
-ARCHIVO: video07_piratas_MOTOR3D.mp4 (8:30, 1920×1080, −14 LUFS, pico ≤ −1,5 dBFS)
+ARCHIVO: video07_piratas_MOTOR3D.mp4 (139 MB: Stickman te lo pasa por el chat porque Drive no admite archivos tan grandes por esta vía; 8:30, 1920×1080, −15,3 LUFS, pico −1,7 dBFS)
 Animación 100 % propia (Jager y la tripulación en stickman). Banco de imágenes: 0 %. Motor 3D: cámara con profundidad real, cortes cada ≤4 s y re-ganchos cada ~60 s.
 
 ESTRATEGIA
