@@ -1,4 +1,4 @@
-"""Vídeo 7 «Piratas» con el MOTOR 3D (Muse, 23-12: estándar para los largos nuevos; sale el 28-12).
+"""Vídeo 7 «Piratas» con el MOTOR 3D (Muse, 23-12: estándar para los largos nuevos; sale el sáb 26-12).
 Uso: python3 tools/v7_motor3d.py <bloque|todo|b01,b02|final> [--frames a b]
 """
 import os

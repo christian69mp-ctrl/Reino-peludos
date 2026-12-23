@@ -1,4 +1,4 @@
-"""Vídeo 8 «Prehistoria» con el MOTOR 3D (Muse, 23-12: estándar para los largos nuevos; sale el 30-12).
+"""Vídeo 8 «Prehistoria» con el MOTOR 3D (Muse, 23-12: estándar para los largos nuevos; sale el lun 28-12 (fecha de su carpeta)).
 Uso: python3 tools/v8_motor3d.py <bloque|todo|b01,b02|final> [--frames a b]
 """
 import os
