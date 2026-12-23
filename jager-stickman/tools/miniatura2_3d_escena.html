@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {FontLoader} from './addons/loaders/FontLoader.js';
+import {TextGeometry} from './addons/geometries/TextGeometry.js';
+const W=1920,H=1080;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const sc=new THREE.Scene(); sc.background=new THREE.Color(0x0b1030); sc.fog=new THREE.FogExp2(0x101838,0.035);
+const cam=new THREE.PerspectiveCamera(38,W/H,0.1,200); cam.position.set(1.0,2.4,12.5); cam.lookAt(2.7,3.9,0);
+// luna y cielo
+sc.add(new THREE.HemisphereLight(0x5070c0,0x101020,0.55));
+const moon=new THREE.DirectionalLight(0x9ab4ff,1.1); moon.position.set(-8,12,6); moon.castShadow=true;
+moon.shadow.mapSize.set(2048,2048); Object.assign(moon.shadow.camera,{left:-12,right:12,top:12,bottom:-12}); sc.add(moon);
+const m=new THREE.Mesh(new THREE.SphereGeometry(1.3,48,48),new THREE.MeshBasicMaterial({color:0xfff4d6})); m.position.set(-14,13,-30); sc.add(m);
+// nieve (suelo con ondulaciones)
+const g=new THREE.PlaneGeometry(80,60,160,120); const p=g.attributes.position;
+for(let i=0;i<p.count;i++){p.setZ(i,0.12*Math.sin(p.getX(i)*1.3)*Math.cos(p.getY(i)*0.9));}
+g.computeVertexNormals();
+const snow=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xe8eef8,roughness:0.95}));
+snow.rotation.x=-Math.PI/2; snow.receiveShadow=true; sc.add(snow);
+// casa de madera con puerta abierta
+const wood=new THREE.MeshStandardMaterial({color:0x5a3520,roughness:0.85});
+const wallL=new THREE.Mesh(new THREE.BoxGeometry(4.2,6,0.5),wood); wallL.position.set(-0.6,3,-1); 
+const wallR=new THREE.Mesh(new THREE.BoxGeometry(4.2,6,0.5),wood); wallR.position.set(6.0,3,-1);
+const top=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.0,0.5),wood); top.position.set(2.7,5.0,-1);
+for(const w of [wallL,wallR,top]){w.castShadow=true;w.receiveShadow=true;sc.add(w);}
+for(const [cx,wd] of [[-0.6,4.2],[6.0,4.2]]){for(let k=0;k<9;k++){const plank=new THREE.Mesh(new THREE.BoxGeometry(wd,0.05,0.06),new THREE.MeshStandardMaterial({color:0x2e1a0e}));plank.position.set(cx,0.4+k*0.65,-0.72);sc.add(plank);}}
+const roof=new THREE.Mesh(new THREE.BoxGeometry(11.5,0.4,3),new THREE.MeshStandardMaterial({color:0xf2f6ff,roughness:0.9})); roof.position.set(2.7,6.15,-0.4); roof.castShadow=true; sc.add(roof);
+// interior cálido
+const inner=new THREE.Mesh(new THREE.PlaneGeometry(2.4,4),new THREE.MeshBasicMaterial({color:0xffa040})); inner.position.set(2.7,2,-1.4); sc.add(inner);
+const warm=new THREE.PointLight(0xff8a2a,60,18,1.6); warm.position.set(2.7,2.2,0.2); warm.castShadow=true; sc.add(warm);
+const spill=new THREE.SpotLight(0xff9a3a,140,22,0.55,0.6,1.4); spill.position.set(2.7,3.8,-1.3); spill.target.position.set(1.0,0,6); spill.castShadow=true; sc.add(spill); sc.add(spill.target);
+// puerta entreabierta
+const door=new THREE.Mesh(new THREE.BoxGeometry(2.2,4,0.15),new THREE.MeshStandardMaterial({color:0x7a3e1e,roughness:0.7}));
+const hinge=new THREE.Group(); hinge.position.set(3.9,2,-0.8); door.position.set(-1.1,0,0); hinge.add(door); hinge.rotation.y=1.15; door.castShadow=true; sc.add(hinge);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(0.08),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:1,roughness:0.3})); knob.position.set(-1.9,0,0.12); hinge.add(knob);
+// farolillo
+const lamp=new THREE.PointLight(0xffd080,12,8,2); lamp.position.set(4.5,4.3,-0.55); sc.add(lamp);
+const lampM=new THREE.Mesh(new THREE.SphereGeometry(0.18),new THREE.MeshBasicMaterial({color:0xffe2a0})); lampM.position.copy(lamp.position); sc.add(lampM);
+// copos de nieve
+const N=1400, sp=new Float32Array(N*3); for(let i=0;i<N;i++){sp[i*3]=-14+Math.random()*30;sp[i*3+1]=Math.random()*14;sp[i*3+2]=-10+Math.random()*20;}
+const sg=new THREE.BufferGeometry(); sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:0.06,transparent:true,opacity:0.85})));
+// pinos
+for(const [x,z] of [[-7,-4],[-9,-7],[10,-5],[12,-9],[-5,-9]]){const t=new THREE.Mesh(new THREE.ConeGeometry(1.3,4,8),new THREE.MeshStandardMaterial({color:0x163a2a}));t.position.set(x,2,z);t.castShadow=true;sc.add(t);}
+// texto 3D
+new FontLoader().load('./helvetiker_bold.typeface.json',f=>{
+  const tg=new TextGeometry('NO ABRAS',{font:f,size:1.0,height:0.38,curveSegments:10,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.05,bevelSegments:6});
+  tg.computeBoundingBox(); tg.translate(-(tg.boundingBox.max.x)/2,0,0);
+  const mats=[new THREE.MeshStandardMaterial({color:0xffd21f,emissive:0x5a3c00,metalness:0.25,roughness:0.35}),new THREE.MeshStandardMaterial({color:0xb01818,roughness:0.5})];
+  const t=new THREE.Mesh(tg,mats); t.position.set(2.8,6.65,1.4); t.rotation.set(-0.06,-0.12,0.05); t.castShadow=true; sc.add(t);
+  const key=new THREE.DirectionalLight(0xffffff,1.4); key.position.set(-2,8,10); key.target=t; sc.add(key);
+  r.render(sc,cam);
+  const pr=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H];};
+  window.__door={top:pr(2.7,4,-1.2),bot:pr(2.7,0,-1.2),left:pr(1.5,2,-1.2),right:pr(3.9,2,-1.2)};
+  window.__ok=true;
+});
+</script></body></html>
