@@ -11,7 +11,7 @@ with open(lista, "w") as f:
         f.write(f"file '{os.path.abspath('salida/' + n + '.mp4')}'\n")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista,
                 "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.79:level=false",
                 "-movflags", "+faststart", OUT], check=True)
 os.remove(lista)
 print("ok", OUT)

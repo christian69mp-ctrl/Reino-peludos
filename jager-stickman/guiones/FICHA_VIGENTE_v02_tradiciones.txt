@@ -1,0 +1,30 @@
+FICHA VIGENTE · YOUTUBE (VÍDEO LARGO) · v02 «Tradiciones terroríficas» · versión _v2_MOTOR2
+ESTADO: LISTO (23-12). Decisión de Muse (23-12) sobre título, miniaturas y audio; motor según D-ESTUDIO-043. Sustituye a la ficha del 20-12 en título, miniaturas, archivo y fecha; el resto se mantiene.
+
+FECHA Y HORA: Domingo 27-12-2026, 19:00 (Europe/Madrid). Programado, nunca público al momento. Se movió del 23-12 por el L1.
+
+ARCHIVO: video02_tradiciones_terrorificas_v2_MOTOR2.mp4 · 1920x1080 · 9:23 · −15,4 LUFS, pico −1,6 dBFS. Christian lo recibió por el chat de Claude; pesa 176 MB, demasiado para el conector de Drive.
+  OJO: la v1 ya estaba subida como BORRADOR en YouTube Studio («video02»). YouTube no deja cambiar el archivo de un vídeo subido. Pasos:
+    1) subir el _v2_MOTOR2 como vídeo nuevo, con todo lo de esta ficha;
+    2) borrar (o dejar privado) el borrador «video02» de la v1, para que no se publique dos veces.
+  Si el _v2_MOTOR2 no está subido a tiempo, se programa el borrador v1 con este mismo título y estas miniaturas.
+
+TÍTULO (exacto):
+10 TRADICIONES de NAVIDAD más TERRORÍFICAS del mundo 💀🎄
+
+MINIATURAS (Probar y comparar), sin Jager (norma de Christian del 23-12):
+  A: v2_miniatura_A2_PERCHTA.png: la cara de Perchta a toda la pantalla, con ojos que brillan, y «TE ABRE / LA TRIPA».
+  B: v2_miniatura_B_3D.png: escena 3D con la Mari Lwyd con ojo rojo en la puerta de una cabaña nevada y «NO ABRAS».
+  Las dos completan el título sin repetirlo. La promesa se paga en el gancho (0:00-0:31 enseña Japón, Gales y los Alpes) y en sus números (Nº 4 Mari Lwyd, Nº 1 Perchta).
+
+DESCRIPCIÓN, ETIQUETAS, LISTA, AJUSTES, PANTALLA FINAL, TARJETA Y COMENTARIO FIJADO: los de la ficha del 20-12 («video02 tradiciones terroríficas · ficha.txt»). Los capítulos siguen valiendo, porque la duración es idéntica (9:23).
+
+QUÉ CAMBIA EN EL VÍDEO (motor 2):
+- Cada escena se parte en tomas de ≤4,2 s, cortadas en las pausas de la voz, y cada toma tiene un encuadre distinto del anterior (general / cerca / contraplano).
+- El cambio lleva desenfoque de movimiento y whoosh. Dentro de la toma, la cámara deriva.
+- Polvo con paralaje, viñeta y sacudida en los impactos. Música más baja bajo la voz. Marcador «TOP 10 · Nº X».
+- 6 re-ganchos cinéticos (rótulos en el tercio inferior), uno cada 60-90 s, todos ciertos según el guion.
+- Misma voz y 0 créditos.
+- Reproducir: python3 tools/v2_motor2.py todo && python3 tools/video2_motor2_final.py
+
+Hecho por el chat de Claude de Jager Stickman.
