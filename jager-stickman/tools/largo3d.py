@@ -55,7 +55,27 @@ def final(prefijo, orden, out):
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", af,
                     "-movflags", "+faststart", out], check=True)
     os.remove(tmp)
+    ajusta(out)
     print("ok", out)
+
+
+def mide(f):
+    import re
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    r = r[r.rindex("Summary"):]
+    return float(re.search(r"I:\s+(-?[\d.]+)", r).group(1)), float(re.search(r"Peak:\s+(-?[\d.]+)", r).group(1))
+
+
+def ajusta(f, obj=-14.0, techo=-1.6):
+    """Retoque fino de ganancia (solo audio) para clavar −14 LUFS sin pasar el pico de −1,5 dBTP."""
+    i, tp = mide(f)
+    g = min(obj - i, techo - tp)
+    if abs(g) < 0.15:
+        return
+    tmp = f[:-4] + "_aj.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-c:v", "copy", "-af", f"volume={g:.2f}dB",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, f)
 
 
 def run(bloques, prefijo, orden, rehooks, etiquetas, out, args):

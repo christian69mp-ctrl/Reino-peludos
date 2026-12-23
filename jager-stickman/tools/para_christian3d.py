@@ -66,7 +66,10 @@ def main():
     v = V[n]
     txt = open(log).read()
     archivo = re.findall(r"salida/(video\S+USAR_ESTE\.mp4)", txt)[-1]
-    li = re.search(r"I:\s+(-?[\d.]+) LUFS", txt); pk = re.search(r"Peak:\s+(-?[\d.]+) dBFS", txt)
+    sys.argv = sys.argv[:1]
+    sys.path.insert(0, os.path.dirname(__file__))
+    import largo3d
+    li, pk = largo3d.mide("salida/" + archivo)
     dur = re.findall(r"^(\d+\.\d+)$", txt, re.M)
     quietos = txt.strip().splitlines()[-1].strip()
     d = float(dur[-1]) if dur else 0
@@ -89,7 +92,7 @@ NORMA D-ESTUDIO-047, medido en el archivo final:
   - Novedad 3D: {v['nov']}
   - Sonido: efectos diseñados y música propia a −20 dB bajo la voz.
   - Acabado: LUT «jager_cine» + grano + desenfoque de movimiento en los cambios de toma.
-  - Sonoridad: {li.group(1) if li else '?'} LUFS integrados; pico {pk.group(1) if pk else '?'} dBFS (objetivo −14 LUFS, pico ≤ −1,5).
+  - Sonoridad: {li} LUFS integrados; pico real {pk} dBTP (objetivo −14 LUFS, pico ≤ −1,5).
   - Recreación animada, sin caras reales.
 """
     out = f"guiones/PARA_CHRISTIAN_v{n}_MOTOR3D_v2_USAR_ESTE.txt"
