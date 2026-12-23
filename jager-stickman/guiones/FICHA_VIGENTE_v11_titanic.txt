@@ -1,5 +1,5 @@
 VÍDEO 11 · TITANIC · MOTOR 3D · FICHA VIGENTE Y HOJA PARA SUBIR
-Creada 23-12 (sustituye a las fichas anteriores de esta carpeta)
+Creada 23-12, v2 con la fuente del «1 DE 6» (sustituye a las fichas anteriores de esta carpeta). Aprobada por Muse el 23-12.
 Publicación: mar 05-01 a las 19:00, según la fecha de la carpeta (calendario congelado, D-040). El mismo día va el Short Iceberg.
 Si en Studio ya hay un borrador o un vídeo programado de Titanic, NO lo toques y avisa a Muse.
 
@@ -27,6 +27,7 @@ TÍTULO: ¿Sobrevivirías al TITANIC? NO había bote para ti 🚢
 
 MINIATURAS (A/B con «Probar y comparar», sin Jager):
 - A = v11_miniatura_A2_HUNDIMIENTO_1DE6.png: el Titanic hundiéndose de noche con las luces encendidas, y «1 DE 6». Es el dato del vídeo: solo 1 de cada 6 hombres de tercera sobrevivió.
+  Fuente: cifras oficiales de supervivencia del British Wreck Commissioner's Inquiry (1912), recogidas también por la investigación del Senado de EE. UU. (1912). Hombres de tercera: unos 75 supervivientes de unos 460 (~16 %).
 - B = v11_miniatura_C_LO_VES.png: mar negro sin luna, un iceberg casi invisible rodeado con círculo rojo, las luces de un barco al fondo, «¿LO VES?» y marco amarillo.
 - Reserva: la antigua v11_miniatura_A («TERCERA CLASE»).
 
