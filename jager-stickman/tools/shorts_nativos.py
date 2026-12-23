@@ -202,7 +202,18 @@ class VScene(Scene):
         pass
 
 
-def render_v(sc, lt, jp, surf, punch=1.0):
+PAR_BASE = (1010, 560)                                       # centro del encuadre de reposo (CAM)
+
+
+def _capa(ctx, cx, cy, z, f, shake):
+    """Transformación de una capa con paralaje f (1 = mundo; <1 = lejos, se mueve menos; >1 = cerca, se mueve más)."""
+    bx, by = PAR_BASE
+    pcx, pcy, pz = bx + (cx - bx) * f, by + (cy - by) * f, max(0.2, 1 + (z - 1) * f)
+    ctx.translate(W / 2 + shake[0], H / 2 + shake[1]); ctx.rotate(shake[2])
+    ctx.scale(K * pz, K * pz); ctx.translate(-pcx, -pcy)
+
+
+def render_v(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
     ctx = cairo.Context(surf)
     ctx.set_antialias(cairo.ANTIALIAS_BEST)
     ctx.set_source_rgb(0.05, 0.05, 0.08); ctx.paint()
@@ -211,8 +222,12 @@ def render_v(sc, lt, jp, surf, punch=1.0):
     vw, vh = W / (K * z), H / (K * z)                      # ventana visible del mundo
     cx = min(max(cx, vw / 2), 1920 - vw / 2)
     cy = min(max(cy, vh / 2), 1080 - vh / 2)
+    lejos = getattr(sc, "lejos", None)                      # motor 2: capas con paralaje (opcionales)
+    if lejos:
+        for f, fn in lejos:
+            ctx.save(); _capa(ctx, cx, cy, z, f, shake); fn(ctx, lt); ctx.restore()
     ctx.save()
-    ctx.translate(W / 2, H / 2); ctx.scale(K * z, K * z); ctx.translate(-cx, -cy)
+    _capa(ctx, cx, cy, z, 1.0, shake)
     sc.bg(ctx, lt)
     sc.mid(ctx, lt, jp)
     if sc.show_jager:
@@ -221,6 +236,8 @@ def render_v(sc, lt, jp, surf, punch=1.0):
     sc.front(ctx, lt, jp)
     sc.fg(ctx, lt)
     ctx.restore()
+    for f, fn in getattr(sc, "cerca", None) or ():
+        ctx.save(); _capa(ctx, cx, cy, z, f, shake); fn(ctx, lt); ctx.restore()
     sc.ui(ctx, lt, jp)
 
 
@@ -283,7 +300,8 @@ def montar(mod, sid, frames=None, out=None):
             if bts[k] > sc.t0 + 0.25:                       # cambio de plano dentro de la escena
                 lb = t - bts[k]
                 punch = (1.0 + 0.10 * (1 - ease_out(min(1.0, lb / PUNCH)))) * (1.16 if k % 2 else 1.0)
-        render_v(sc, lt, jp, surf, punch)
+        sh = mod.SACUDIDA(t) if hasattr(mod, "SACUDIDA") else (0.0, 0.0, 0.0)
+        render_v(sc, lt, jp, surf, punch, sh)
         ctx = cairo.Context(surf)
         if lb is not None and lb < 0.07:
             ctx.set_source_rgba(1, 1, 1, 0.3 * (1 - lb / 0.07)); ctx.paint()
@@ -330,7 +348,7 @@ def stills(mod, sid, times, out_png):
 if __name__ == "__main__":
     sid = sys.argv[1]
     sys.path.insert(0, os.path.join(ROOT, "tools"))
-    mod = importlib.import_module("sn_" + sid)
+    mod = importlib.import_module(os.environ.get("MOD") or "sn_" + sid)
     if "--stills" in sys.argv:
         tm = Timing(sid)
         ts = [float(x) for x in sys.argv[sys.argv.index("--stills") + 1:]] or [i * tm.end / 18 for i in range(18)]
