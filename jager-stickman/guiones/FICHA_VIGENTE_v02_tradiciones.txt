@@ -1,4 +1,5 @@
 FICHA VIGENTE · YOUTUBE (VÍDEO LARGO) · v02 «Tradiciones terroríficas» · versión _v2_MOTOR2
+ACTUALIZADA 23-12 17:15: miniaturas A + C (sustituye a FICHA_VIGENTE_v02_tradiciones_MOTOR2.txt).
 ESTADO: LISTO (23-12). Decisión de Muse (23-12) sobre título, miniaturas y audio; motor según D-ESTUDIO-043. Sustituye a la ficha del 20-12 en título, miniaturas, archivo y fecha; el resto se mantiene.
 
 FECHA Y HORA: Domingo 27-12-2026, 19:00 (Europe/Madrid). Programado, nunca público al momento. Se movió del 23-12 por el L1.
@@ -12,10 +13,11 @@ ARCHIVO: video02_tradiciones_terrorificas_v2_MOTOR2.mp4 · 1920x1080 · 9:23 · 
 TÍTULO (exacto):
 10 TRADICIONES de NAVIDAD más TERRORÍFICAS del mundo 💀🎄
 
-MINIATURAS (Probar y comparar), sin Jager (norma de Christian del 23-12):
-  A: v2_miniatura_A2_PERCHTA.png: la cara de Perchta a toda la pantalla, con ojos que brillan, y «TE ABRE / LA TRIPA».
-  B: v2_miniatura_B_3D.png: escena 3D con la Mari Lwyd con ojo rojo en la puerta de una cabaña nevada y «NO ABRAS».
-  Las dos completan el título sin repetirlo. La promesa se paga en el gancho (0:00-0:31 enseña Japón, Gales y los Alpes) y en sus números (Nº 4 Mari Lwyd, Nº 1 Perchta).
+MINIATURAS (Probar y comparar), patrón ESTILO.md, sin Jager:
+  A: v2_miniatura_A2_PERCHTA.png: la cara de Perchta a toda pantalla con ojos que brillan, «TE ABRE / LA TRIPA».
+  B: v2_miniatura_C_QUE_ES_ESO.png: estilo «captado por cámara» (BÚHO SABIO). Cabaña de noche en la nieve, la Mari Lwyd pequeña en la puerta con el ojo rojo, círculo rojo, marco amarillo y «¿QUÉ ES ESO?».
+  Reserva: v2_miniatura_B_3D.png («NO ABRAS»). Es el mismo sujeto que la B, así que no va al A/B.
+  Las dos completan el título sin repetirlo y se pagan en el gancho (0:00-0:31, que enseña los Alpes y Gales) y en la Nº 4 y la Nº 1.
 
 DESCRIPCIÓN, ETIQUETAS, LISTA, AJUSTES, PANTALLA FINAL, TARJETA Y COMENTARIO FIJADO: los de la ficha del 20-12 («video02 tradiciones terroríficas · ficha.txt»). Los capítulos siguen valiendo, porque la duración es idéntica (9:23).
 
