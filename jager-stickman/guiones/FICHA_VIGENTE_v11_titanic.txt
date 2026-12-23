@@ -4,7 +4,7 @@ Publicación: mar 05-01 a las 19:00, según la fecha de la carpeta (calendario c
 Si en Studio ya hay un borrador o un vídeo programado de Titanic, NO lo toques y avisa a Muse.
 
 ARCHIVO: video11_titanic_MOTOR3D.mp4. Stickman te lo pasa por el chat, porque Drive no admite archivos tan grandes por esta vía.
-- Duración: 8:15. Formato 1920×1080, −14 LUFS.
+- Duración: 8:15. Formato 1920×1080, −14,1 LUFS, pico −1,6 dBFS.
 - Animación 100 % propia. Banco de imágenes: 0 %.
 - Motor 3D: cámara con profundidad real, cortes cada ≤4 s y re-ganchos cada ~60 s.
 

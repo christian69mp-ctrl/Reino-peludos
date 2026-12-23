@@ -46,7 +46,7 @@ def final(prefijo, orden, out):
     m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     af = (pre + f"loudnorm={obj}:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
           f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
-          ",alimiter=limit=0.75:attack=1:release=40:level=false")   # margen para el AAC
+          ",aresample=48000,alimiter=limit=0.75:attack=1:release=40:level=false")   # loudnorm sale a 192 kHz: remuestrear ANTES del limitador
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp,
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", af,
