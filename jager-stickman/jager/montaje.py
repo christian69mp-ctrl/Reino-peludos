@@ -26,6 +26,7 @@ MUSIC = "caja_musica"   # estilo de música del vídeo (ver audio.MUSICAS)
 # continua dentro de cada toma; capa de polvo en primer plano con paralaje; sacudida en los impactos; rótulo de
 # re-gancho cinético y marcador de progreso.
 MOTOR2 = os.environ.get("MOTOR2") == "1"
+MOTOR3D = os.environ.get("MOTOR3D") == "1"   # cámara 3D real sobre las capas (jager/motor3d.py); implica MOTOR2
 SHOT = 4.2              # duración objetivo de cada toma (s)
 MOVE = 0.24             # duración del cambio de encuadre (s)
 REHOOKS = []            # [(t_bloque, texto)]: rótulo de re-gancho cinético
@@ -67,6 +68,13 @@ def render(sc, lt, jp, surf, cam2=None):
     if cam2 is not None:
         cx, cy, z, sh = cam2(cx, cy, z, sh, jp)
         ctx.set_source_rgb(0.05, 0.05, 0.07); ctx.paint()
+        if getattr(cam2, "pose3d", None):
+            from .motor3d import render3d
+            render3d(sc, lt, jp, surf, cx, cy, z, sh, *cam2.pose3d, draw_jager, shadow, world_joints, camera)
+            ctx = cairo.Context(surf); ctx.set_antialias(cairo.ANTIALIAS_BEST)
+            _polvo(ctx, cx, cy, z, lt + sc.t0)
+            sc.ui(ctx, lt, jp)
+            return
     ctx.save()
     camera(ctx, W, H, cx, cy, z, 0, sh)
     sc.bg(ctx, lt)
@@ -177,7 +185,7 @@ def build_audio(voice, scenes, total, out_wav, extra_beds=()):
             ev.append((sc.t0 + t, s, g))
     for t in _CORTES2:
         ev.append((t - 0.08, sfx.whoosh(0.25), 0.22))
-    for t0, _ in (REHOOKS if MOTOR2 else ()):
+    for t0, _ in (REHOOKS if (MOTOR2 or MOTOR3D) else ()):
         ev.append((t0, sfx.whoosh(0.35), 0.5)); ev.append((t0 + 0.3, sfx.stamp_hit(), 0.4))
     return sfx.mix(voice, ev, out_wav, total, music=sfx.music(MUSIC, total), beds=list(extra_beds))
 
@@ -187,7 +195,7 @@ def montar(scenes, voice, out, total=None, frames=None, beds=()):
     track = mouth_track(voice, FPS)
     total = total or len(track) / FPS + 0.4
     scenes[-1].t1 = max(scenes[-1].t1, total)
-    m2 = MOTOR2
+    m2 = MOTOR2 or MOTOR3D
     tomas = _tomas(scenes, track) if m2 else None
     _CORTES2[:] = [c for ts in (tomas or []) for c, k in ts[1:]]
     golpes = []
@@ -225,13 +233,16 @@ def montar(scenes, voice, out, total=None, frames=None, beds=()):
             ax, ay, az = _encuadre(pkind, cx, cy, z, jp, j)
             bx, by, bz = _encuadre(kind, cx, cy, z, jp, j)
             x, y, zz = ax + (bx - ax) * e, ay + (by - ay) * e, az + (bz - az) * e
-            zz *= 1 + 0.07 * prog                        # deriva lenta: nunca quieto
-            x += 18 * math.sin(prog * 2.2 + i) / zz
+            if not MOTOR3D:                              # deriva lenta 2D (en 3D la hace la cámara)
+                zz *= 1 + 0.07 * prog
+                x += 18 * math.sin(prog * 2.2 + i) / zz
             x, y, zz = _clamp(x, y, zz)
             shx, shy = sh
             if amp:
                 shx += amp * math.sin(t * 83); shy += amp * math.cos(t * 71)
             return x, y, zz, (shx, shy)
+        if MOTOR3D:                                      # tipo de movimiento 3D de la toma y su progreso
+            f.pose3d = ((i * 3 + j) % 4, prog, 1 if (i + j) % 2 else -1)
         return f, (1 - mv) if j > 0 else 0.0
     for f in (frames or range(int(total * FPS))):
         t = f / FPS
