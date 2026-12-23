@@ -1,0 +1,20 @@
+v8 · Prehistoria · MOTOR 3D v2 · USAR ESTE ARCHIVO
+Fecha: lun 28-12 · 19:00 (fecha de su carpeta; calendario congelado)
+Archivo: video08_prehistoria_MOTOR3D_v2_USAR_ESTE.mp4 (8:36, 184 MB). Christian lo recibe por el chat.
+SUSTITUYE A: video08_prehistoria_MOTOR3D.mp4. Si ya estaba programado en Studio, decide Christian.
+
+TÍTULO (exacto): En la PREHISTORIA no aguantarías ni un invierno 🦣
+MINIATURAS («Probar y comparar», D-044, sin Jager):
+  A: v8_miniatura_A2_MAMUT_-20.png («-20 °C»)
+  B: v8_miniatura_C_QUIEN_FUE.png («¿QUIÉN FUE?»)
+Fuente del dato de las miniaturas: Inviernos glaciales del Paleolítico superior: reconstrucciones del Último Máximo Glacial (p. ej. Clark et al., Science 2009). Manos en negativo: cuevas de El Castillo y Chauvet (Pike et al., Science 2012).
+Resto de la ficha: FICHA_VIGENTE_v08_prehistoria_MOTOR3D.txt (descripción, etiquetas y ajustes: no cambian)
+
+NORMA D-ESTUDIO-047, medido en el archivo final:
+  - % 3D propio: 100 % (cámara 3D real sobre planos: perspectiva, paralaje, profundidad de campo, bruma). % banco: 0 %.
+  - Cámara viva, toma nueva cada ~5 s. Planos quietos de más de 4 s (auditoría a 5 fps): 0.
+  - Novedad 3D: DIORAMA (tilt-shift): franja nítida a la altura de Jager y desenfoque creciente arriba y abajo; la Prehistoria parece una maqueta.
+  - Sonido: efectos diseñados y música propia a −20 dB bajo la voz.
+  - Acabado: LUT «jager_cine» + grano + desenfoque de movimiento en los cambios de toma.
+  - Sonoridad: -14.0 LUFS integrados; pico real -2.0 dBTP (objetivo −14 LUFS, pico ≤ −1,5).
+  - Recreación animada, sin caras reales.
