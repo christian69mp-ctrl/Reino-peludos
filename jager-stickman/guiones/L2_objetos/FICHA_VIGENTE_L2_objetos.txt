@@ -1,11 +1,8 @@
-L2 · OBJETOS DE CADA DÍA · FICHA VIGENTE (23-12)
+L2 · OBJETOS DE CADA DÍA · FICHA VIGENTE (23-12, v2: fecha 12-01)
 Estado: guion, miniaturas y re-ganchos HECHOS. Falta la VOZ: ElevenLabs no está conectado, y Christian tiene que reconectarlo y recargar créditos. En cuanto haya voz, se anima con el MOTOR 3D y se renderiza.
 
-Fecha: vie 15-01 a las 19:00 [PENDIENTE de confirmar por Muse].
-Es la primera libre después del Titanic (05-01), según las carpetas de la Cola:
-- 08-01: Modas peligrosas.
-- 12-01: L1 Cuerpo.
-- 31-12: nunca se publica.
+Fecha: MAR 12-01 a las 19:00 (decisión de Muse, 23-12: objetivo de monetizar antes del 01-02). El 12-01 quedó libre porque L1 salió el 23-12.
+(El nombre de la carpeta de Drive dice «15-01»; vale esta ficha.)
 
 TÍTULO: El bolsillito de tu VAQUERO no es para monedas (y otros 7 SECRETOS de cosas que usas cada día) 👖
 - Decisión de Muse, con los datos de la API: «para qué sirve el bolsillo pequeño del pantalón» tiene top 1 de 3,5 M y largos de 893 K y 580 K.
