@@ -4,7 +4,7 @@ Uso desde una configuración (p. ej. tools/v7_motor3d.py):
     largo3d.run(modulo, prefijo, orden, rehooks, etiquetas, final, args)
 args: <bloque|todo|final> [--frames a b]
   - bloque/todo: renderiza salida/<prefijo>_<bloque>.mp4
-  - final: une los bloques en <final> (loudnorm -14 LUFS y limitador, pico ≤ -1,5 dBFS)
+  - final: une los bloques en <final> (loudnorm en dos pasadas: -14 LUFS, pico ≤ -1,5 dBTP)
 """
 import os
 import subprocess
@@ -29,16 +29,29 @@ def render(bloques, prefijo, nombre, rehooks, etiquetas, frames=None):
 
 
 def final(prefijo, orden, out):
+    """Une los bloques y normaliza en dos pasadas (loudnorm lineal): −14 LUFS integrados, pico real ≤ −1,5 dBTP."""
+    import json
     lista = f"salida/_lista_{prefijo}.txt"
+    tmp = f"salida/_{prefijo}_unido.mkv"
     with open(lista, "w") as f:
         for n in orden:
             f.write(f"file '{os.path.abspath(f'salida/{prefijo}_{n}.mp4')}'\n")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista,
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.79:level=false",
-                    "-movflags", "+faststart", out], check=True)
+                    "-c:v", "copy", "-c:a", "pcm_s16le", tmp], check=True)
     os.remove(lista)
+    obj = "I=-14:TP=-1.5:LRA=11"
+    pre = "alimiter=limit=0.35:attack=3:release=60:level=false,"     # recorta picos para que la ganancia lineal llegue a −14
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", tmp, "-af", pre + f"loudnorm={obj}:print_format=json",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    af = (pre + f"loudnorm={obj}:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+          f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
+          ",alimiter=limit=0.84:level=false")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp,
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", af,
+                    "-movflags", "+faststart", out], check=True)
+    os.remove(tmp)
     print("ok", out)
 
 
