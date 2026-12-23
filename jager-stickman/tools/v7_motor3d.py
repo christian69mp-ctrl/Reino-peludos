@@ -8,6 +8,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 ARGS = sys.argv[1:]
 sys.argv = sys.argv[:1]
 import largo3d  # noqa: E402
+from jager import motor3d as M3  # noqa: E402
+
+M3.NOVEDAD = "oleaje"   # Novedad 3D de esta pieza (D-ESTUDIO-047)
 import v7_escenas  # noqa: E402
 
 ORDEN = ["gancho", "b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b99"]
@@ -25,4 +28,4 @@ REHOOK = {
 ETIQ = {}   # el vídeo ya tiene su propio marcador (reloj y barra de vida)
 
 if __name__ == "__main__":
-    largo3d.run(v7_escenas.BLOQUES, "v7m3", ORDEN, REHOOK, ETIQ, "salida/video07_piratas_MOTOR3D.mp4", ARGS)
+    largo3d.run(v7_escenas.BLOQUES, "v7m3", ORDEN, REHOOK, ETIQ, "salida/video07_piratas_MOTOR3D_v2_USAR_ESTE.mp4", ARGS)

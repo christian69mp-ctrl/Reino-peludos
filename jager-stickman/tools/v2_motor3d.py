@@ -24,4 +24,4 @@ ORDEN = ["gancho", "b10", "b09", "b08", "b07", "b06", "b05", "b04", "b03", "b02"
 ETIQ = {k: f"TOP 10 · Nº {v}" for k, v in NUM.items()}
 
 if __name__ == "__main__":
-    largo3d.run(BLOQUES, "v2m3", ORDEN, REHOOK, ETIQ, "salida/video02_tradiciones_terrorificas_MOTOR3D.mp4", ARGS)
+    largo3d.run(BLOQUES, "v2m3", ORDEN, REHOOK, ETIQ, "salida/video02_tradiciones_terrorificas_MOTOR3D_v2_USAR_ESTE.mp4", ARGS)

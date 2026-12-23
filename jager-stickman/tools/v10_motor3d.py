@@ -29,4 +29,4 @@ REHOOK = {
 ETIQ = {}   # el vídeo ya tiene su propio marcador
 
 if __name__ == "__main__":
-    largo3d.run(v10_escenas.BLOQUES, "v10m3", ORDEN, REHOOK, ETIQ, "salida/video10_trabajos_asquerosos_MOTOR3D.mp4", ARGS)
+    largo3d.run(v10_escenas.BLOQUES, "v10m3", ORDEN, REHOOK, ETIQ, "salida/video10_trabajos_asquerosos_MOTOR3D_v2_USAR_ESTE.mp4", ARGS)

@@ -23,6 +23,9 @@ NIEBLA = (0.10, 0.09, 0.13)
 #   rack_focus = cambio de foco dentro del plano: empieza enfocado el fondo y el foco viaja hasta Jager.
 #   mano       = cámara en mano: temblor 3D suave (posición y giro sobre el eje óptico).
 #   luz        = luz volumétrica: haces de luz en su propio plano 3D, entre el fondo y Jager (con paralaje).
+#   oleaje     = cámara a bordo: balanceo lento de barco (cabeceo vertical + escora sobre el eje óptico).
+#   diorama    = efecto maqueta (tilt-shift): franja nítida a la altura de Jager, arriba y abajo desenfoque creciente.
+#   niebla     = niebla volumétrica: dos velos de niebla en planos 3D propios (detrás y delante de Jager) que derivan.
 NOVEDAD = None
 LUZ_COL = (1.0, 0.86, 0.55)
 _FX = [1600.0, 0.0]             # focal y giro (roll) de la toma actual
@@ -124,6 +127,20 @@ def _haces(lt, C, base):
     return wb[..., :3]
 
 
+def _velo(lt, C, base, k, al):
+    """Velo de niebla en su propio plano a k·D0: manchas suaves que derivan; se proyecta con la cámara."""
+    s = _surf("niebla%.2f" % k); ctx = cairo.Context(s)
+    for i in range(7):
+        x = (i * 430 + lt * (26 + 9 * i) * (1 if k > 1 else -1)) % (W + 900) - 450
+        y = H * (0.45 + 0.35 * ((i * 37) % 10) / 10)
+        g = cairo.RadialGradient(x, y, 0, x, y, 520)
+        g.add_color_stop_rgba(0, 0.80, 0.84, 0.90, al); g.add_color_stop_rgba(1, 0.80, 0.84, 0.90, 0)
+        ctx.save(); ctx.translate(x, y); ctx.scale(1.0, 0.42); ctx.translate(-x, -y)
+        ctx.set_source(g); ctx.arc(x, y, 520, 0, 2 * math.pi); ctx.fill(); ctx.restore()
+    M = cv2.getPerspectiveTransform(SRC, _quad(k, C, base))
+    return cv2.warpPerspective(_np(s), M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0)).astype(np.float32)
+
+
 def render3d(sc, lt, jp, surf, cx, cy, z, sh, tipo, prog, signo, draw_jager, shadow, world_joints, camera):
     """Dibuja la escena en surf con la cámara 3D. (cx, cy, z, sh) es el encuadre 2D de la toma."""
     def pinta(nombre):
@@ -153,6 +170,10 @@ def render3d(sc, lt, jp, surf, cx, cy, z, sh, tipo, prog, signo, draw_jager, sha
         t = lt
         C = C + np.array([10 * math.sin(1.3 * t) + 5 * math.sin(3.1 * t + 2), 7 * math.sin(1.7 * t + 1) + 4 * math.sin(2.9 * t), 0.0])
         _FX[1] = math.radians(0.9 * math.sin(0.9 * t) + 0.4 * math.sin(2.3 * t + 1))
+    elif NOVEDAD == "oleaje":
+        t = lt
+        C = C + np.array([0.0, 22 * math.sin(0.75 * t), 0.0])
+        _FX[1] = math.radians(2.4 * math.sin(0.5 * t))
     elif NOVEDAD == "rack_focus" and tipo in (0, 2):
         e = _suave(prog / 0.45)
         sig = {"bg": 2.2 * e, "mid": 3.5 * (1 - e), "sub": 6.0 * (1 - e), "fg": 5.0}
@@ -180,5 +201,13 @@ def render3d(sc, lt, jp, surf, cx, cy, z, sh, tipo, prog, signo, draw_jager, sha
         out = wb + out * (1 - wb[..., 3:4] / 255.0)
         if NOVEDAD == "luz" and nombre == "mid":
             out[..., :3] += _haces(lt, C, base)
+        if NOVEDAD == "niebla" and nombre in ("bg", "sub"):
+            v = _velo(lt, C, base, 1.25 if nombre == "bg" else 0.86, 0.22 if nombre == "bg" else 0.09)
+            out = v + out * (1 - v[..., 3:4] / 255.0)
+    if NOVEDAD == "diorama":
+        bl = cv2.GaussianBlur(out, (0, 0), 7)
+        y = np.abs(np.arange(H, dtype=np.float32) / H - 0.56)
+        m = np.clip((y - 0.16) / 0.26, 0, 1)[:, None, None]
+        out = out * (1 - m) + bl * m
     _np(surf)[:] = np.clip(out, 0, 255).astype(np.uint8)
     surf.mark_dirty()
