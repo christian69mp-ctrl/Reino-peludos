@@ -320,7 +320,7 @@ def montar(mod, sid, frames=None, out=None):
     if vw:
         vw.close()
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out[:-4] + "_v.mp4", "-i", wav, "-map", "0:v", "-map", "1:a",
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", "loudnorm=I=-14:TP=-1.0:LRA=11",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
                         "-t", f"{total:.3f}", "-movflags", "+faststart", out], check=True)
         os.remove(out[:-4] + "_v.mp4"); os.remove(wav)
         print("ok", out, round(total, 2), "s")
