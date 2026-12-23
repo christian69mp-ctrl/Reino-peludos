@@ -68,12 +68,20 @@ def mide(f):
 
 def ajusta(f, obj=-14.0, techo=-1.6):
     """Retoque fino de ganancia (solo audio) para clavar −14 LUFS sin pasar el pico de −1,5 dBTP."""
-    i, tp = mide(f)
-    g = min(obj - i, techo - tp)
-    if abs(g) < 0.15:
-        return
+    for _ in range(3):
+        i, tp = mide(f)
+        g = obj - i
+        if abs(g) < 0.15 and tp <= techo + 0.1:
+            return
+        af = f"volume={g:.2f}dB"
+        if tp + g > techo:                       # la ganancia pasaría el pico: limitador con margen para el pico real
+            af += ",aresample=192000,alimiter=limit=0.76:attack=1:release=50:level=false,aresample=48000"
+        _remux(f, af)
+
+
+def _remux(f, af):
     tmp = f[:-4] + "_aj.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-c:v", "copy", "-af", f"volume={g:.2f}dB",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-c:v", "copy", "-af", af,
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", tmp], check=True)
     os.replace(tmp, f)
 

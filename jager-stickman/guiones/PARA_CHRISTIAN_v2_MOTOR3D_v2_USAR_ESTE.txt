@@ -1,0 +1,20 @@
+v2 · Tradiciones terroríficas · MOTOR 3D v2 · USAR ESTE ARCHIVO
+Fecha: dom 27-12 · 19:00 (fecha de su carpeta; calendario congelado)
+Archivo: video02_tradiciones_terrorificas_MOTOR3D_v2_USAR_ESTE.mp4 (9:23, 208 MB). Christian lo recibe por el chat.
+SUSTITUYE A: el MP4 _v2_MOTOR2 de 176 MB (NO subir ese). Si ya estaba programado en Studio, decide Christian.
+
+TÍTULO (exacto): 10 TRADICIONES de NAVIDAD más TERRORÍFICAS del mundo 💀🎄
+MINIATURAS («Probar y comparar», D-044, sin Jager):
+  A: v2_miniatura_A2_PERCHTA.png («TE ABRE LA TRIPA»)
+  B: v2_miniatura_C_QUE_ES_ESO.png («¿QUÉ ES ESO?»)
+Fuente del dato de las miniaturas: Perchta (amenaza de abrir la tripa y rellenarla de paja): Jacob Grimm, «Deutsche Mythologie» (1835). Mari Lwyd: Trefor M. Owen, «Welsh Folk Customs» (1959).
+Resto de la ficha: FICHA_VIGENTE_v02_tradiciones_MOTOR2_v2_MINIATURAS_A_C.txt (título, miniaturas, descripción y etiquetas: no cambian)
+
+NORMA D-ESTUDIO-047, medido en el archivo final:
+  - % 3D propio: 100 % (cámara 3D real sobre planos: perspectiva, paralaje, profundidad de campo, bruma). % banco: 0 %.
+  - Cámara viva, toma nueva cada ~5 s. Planos quietos de más de 4 s (auditoría a 5 fps): 0.
+  - Novedad 3D: VÉRTIGO (dolly zoom): la cámara retrocede mientras la focal crece; Jager no cambia de tamaño y el fondo se le viene encima.
+  - Sonido: efectos diseñados y música propia a −20 dB bajo la voz.
+  - Acabado: LUT «jager_cine» + grano + desenfoque de movimiento en los cambios de toma.
+  - Sonoridad: -14.0 LUFS integrados; pico real -1.8 dBTP (objetivo −14 LUFS, pico ≤ −1,5).
+  - Recreación animada, sin caras reales.
