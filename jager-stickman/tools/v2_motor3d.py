@@ -9,6 +9,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 ARGS = sys.argv[1:]
 sys.argv = sys.argv[:1]
 import largo3d  # noqa: E402
+from jager import motor3d as M3  # noqa: E402
+
+M3.NOVEDAD = "vertigo"   # Novedad 3D de esta pieza (D-ESTUDIO-047)
 from jager import montaje as M  # noqa: E402
 import v2_parte1, v2_parte2, v2_parte3  # noqa: E402,E401
 from v2_motor2 import REHOOK, NUM  # noqa: E402

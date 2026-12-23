@@ -18,6 +18,14 @@ F = 1600.0                      # focal en píxeles (~62° de campo horizontal)
 D0 = 1600.0                     # distancia al plano de Jager
 CAPAS = (("bg", 1.40, 2.2), ("mid", 1.10, 0.0), ("sub", 1.00, 0.0), ("fg", 0.72, 5.0))   # nombre, Z/D0, desenfoque
 NIEBLA = (0.10, 0.09, 0.13)
+# Técnica 3D nueva por pieza (D-ESTUDIO-047): None | "vertigo" | "rack_focus" | "mano" | "luz"
+#   vertigo    = dolly zoom: la cámara retrocede mientras la focal crece; Jager igual, el fondo se viene encima.
+#   rack_focus = cambio de foco dentro del plano: empieza enfocado el fondo y el foco viaja hasta Jager.
+#   mano       = cámara en mano: temblor 3D suave (posición y giro sobre el eje óptico).
+#   luz        = luz volumétrica: haces de luz en su propio plano 3D, entre el fondo y Jager (con paralaje).
+NOVEDAD = None
+LUZ_COL = (1.0, 0.86, 0.55)
+_FX = [1600.0, 0.0]             # focal y giro (roll) de la toma actual
 _SURF = {}
 
 
@@ -61,6 +69,9 @@ def _base(C, T):
     zc = T - C; zc /= np.linalg.norm(zc)
     xc = np.cross([0.0, 1.0, 0.0], zc); xc /= np.linalg.norm(xc)
     yc = np.cross(zc, xc)
+    r = _FX[1]
+    if r:
+        xc, yc = math.cos(r) * xc + math.sin(r) * yc, -math.sin(r) * xc + math.cos(r) * yc
     return xc, yc, zc
 
 
@@ -68,7 +79,7 @@ def _proyecta(P, C, base):
     xc, yc, zc = base
     d = P - C
     z = d @ zc
-    return F * (d @ xc) / z + W / 2, F * (d @ yc) / z + H / 2
+    return _FX[0] * (d @ xc) / z + W / 2, _FX[0] * (d @ yc) / z + H / 2
 
 
 def _quad(k, C, base):
@@ -92,6 +103,27 @@ def _cubre(q):
 SRC = np.float32([[0, 0], [W, 0], [W, H], [0, H]])
 
 
+def _haces(lt, C, base):
+    """Haces de luz volumétrica dibujados en un plano a 1,05·D0 y proyectados con la cámara (suma de luz)."""
+    s = _surf("luz"); ctx = cairo.Context(s)
+    ox, oy = W * 0.28, -160
+    for i in range(5):
+        a = math.radians(58 + i * 11 + 4 * math.sin(lt * 0.5 + i * 1.7))
+        ancho = math.radians(3.0 + 1.6 * math.sin(i * 2.1) ** 2)
+        L = 2600
+        ctx.move_to(ox, oy)
+        ctx.line_to(ox + L * math.cos(a - ancho), oy + L * math.sin(a - ancho))
+        ctx.line_to(ox + L * math.cos(a + ancho), oy + L * math.sin(a + ancho)); ctx.close_path()
+        g = cairo.LinearGradient(ox, oy, ox + 1400 * math.cos(a), oy + 1400 * math.sin(a))
+        al = 0.16 + 0.06 * math.sin(lt * 1.3 + i)
+        g.add_color_stop_rgba(0, *LUZ_COL, al); g.add_color_stop_rgba(1, *LUZ_COL, 0)
+        ctx.set_source(g); ctx.fill()
+    a = cv2.GaussianBlur(_np(s), (0, 0), 9)
+    M = cv2.getPerspectiveTransform(SRC, _quad(1.05, C, base))
+    wb = cv2.warpPerspective(a, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0)).astype(np.float32)
+    return wb[..., :3]
+
+
 def render3d(sc, lt, jp, surf, cx, cy, z, sh, tipo, prog, signo, draw_jager, shadow, world_joints, camera):
     """Dibuja la escena en surf con la cámara 3D. (cx, cy, z, sh) es el encuadre 2D de la toma."""
     def pinta(nombre):
@@ -112,10 +144,23 @@ def render3d(sc, lt, jp, surf, cx, cy, z, sh, tipo, prog, signo, draw_jager, sha
         return _np(s)
 
     C, T = pose_camara(tipo, prog, signo)
+    _FX[0], _FX[1] = F, 0.0
+    sig = {n: sg for n, _, sg in CAPAS}
+    if NOVEDAD == "vertigo" and tipo == 0:
+        e = _suave(prog); cz = -520 * e
+        C = np.array([0.0, 0.0, cz]); _FX[0] = F * (D0 - cz) / D0
+    elif NOVEDAD == "mano":
+        t = lt
+        C = C + np.array([10 * math.sin(1.3 * t) + 5 * math.sin(3.1 * t + 2), 7 * math.sin(1.7 * t + 1) + 4 * math.sin(2.9 * t), 0.0])
+        _FX[1] = math.radians(0.9 * math.sin(0.9 * t) + 0.4 * math.sin(2.3 * t + 1))
+    elif NOVEDAD == "rack_focus" and tipo in (0, 2):
+        e = _suave(prog / 0.45)
+        sig = {"bg": 2.2 * e, "mid": 3.5 * (1 - e), "sub": 6.0 * (1 - e), "fg": 5.0}
     base = _base(C, T)
     out = np.zeros((H, W, 4), np.float32)
     out[..., 0], out[..., 1], out[..., 2], out[..., 3] = NIEBLA[2] * 255, NIEBLA[1] * 255, NIEBLA[0] * 255, 255
-    for nombre, k, sigma in CAPAS:
+    for nombre, k, _ in CAPAS:
+        sigma = sig[nombre]
         a = pinta(nombre)
         if not a[..., 3].any():
             continue
@@ -133,5 +178,7 @@ def render3d(sc, lt, jp, surf, cx, cy, z, sh, tipo, prog, signo, draw_jager, sha
             niebla = np.array([NIEBLA[2], NIEBLA[1], NIEBLA[0], 1.0], np.float32) * 255 * al
             wb = wb * 0.9 + niebla * 0.1
         out = wb + out * (1 - wb[..., 3:4] / 255.0)
+        if NOVEDAD == "luz" and nombre == "mid":
+            out[..., :3] += _haces(lt, C, base)
     _np(surf)[:] = np.clip(out, 0, 255).astype(np.uint8)
     surf.mark_dirty()

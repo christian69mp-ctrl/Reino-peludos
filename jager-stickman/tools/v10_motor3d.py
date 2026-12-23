@@ -8,6 +8,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 ARGS = sys.argv[1:]
 sys.argv = sys.argv[:1]
 import largo3d  # noqa: E402
+from jager import motor3d as M3  # noqa: E402
+
+M3.NOVEDAD = "mano"   # Novedad 3D de esta pieza (D-ESTUDIO-047)
 import v10_escenas  # noqa: E402
 
 ORDEN = ['gancho', 'n10', 'n09', 'n08', 'n07', 'n06', 'n05', 'n04', 'n03', 'n02', 'n01', 'b99']

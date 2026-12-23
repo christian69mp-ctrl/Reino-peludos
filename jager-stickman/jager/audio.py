@@ -173,6 +173,7 @@ SFX_LEVEL = 0.32      # bus de efectos respecto a la voz
 MUSIC_LEVEL = 0.55    # bus de música
 DUCK_SFX = 0.30       # mientras habla la voz, efectos al 30 %
 DUCK_MUSIC = 0.35     # y música al 35 %
+MUSIC_TARGET_DB = None  # si se fija (p. ej. -20): la música bajo la voz queda a ese nivel respecto a la voz (D-ESTUDIO-047)
 
 
 def mix(voice_path: str, events, out_wav: str, total: float, music=None, beds=()):
@@ -210,6 +211,9 @@ def mix(voice_path: str, events, out_wav: str, total: float, music=None, beds=()
     music_bus = np.zeros(n)
     if music is not None:
         music_bus[: min(n, len(music))] = music[:n]
+    if MUSIC_TARGET_DB is not None and music_bus.any():
+        mr = np.sqrt(np.mean(music_bus[music_bus != 0] ** 2))
+        music_bus *= 0.16 * 10 ** (MUSIC_TARGET_DB / 20) / max(mr * MUSIC_LEVEL * DUCK_MUSIC, 1e-6)
     out = vbuf + sfx_bus * SFX_LEVEL * duck_sfx + music_bus * MUSIC_LEVEL * duck_music
     # 4) limitador suave (no baja la voz entera por un pico de efecto)
     out = np.tanh(out * 1.1) / np.tanh(1.1)

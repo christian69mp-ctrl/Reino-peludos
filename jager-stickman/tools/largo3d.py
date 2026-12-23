@@ -4,7 +4,7 @@ Uso desde una configuración (p. ej. tools/v7_motor3d.py):
     largo3d.run(modulo, prefijo, orden, rehooks, etiquetas, final, args)
 args: <bloque|todo|final> [--frames a b]
   - bloque/todo: renderiza salida/<prefijo>_<bloque>.mp4
-  - final: une los bloques en <final> (loudnorm en dos pasadas: -14 LUFS, pico ≤ -1,5 dBTP)
+  - final: une los bloques en <final> (loudnorm en dos pasadas: -14 LUFS, pico ≤ -1,5 dBTP; LUT jager_cine + grano)
 """
 import os
 import subprocess
@@ -16,7 +16,10 @@ from jager import audio as A  # noqa: E402
 from jager import montaje as M  # noqa: E402
 
 M.MOTOR3D = True
-A.DUCK_MUSIC = 0.25          # música por debajo de la voz
+A.DUCK_MUSIC = 0.40          # al hablar, la música baja 8 dB
+A.MUSIC_TARGET_DB = -20      # D-ESTUDIO-047: música a −20 dB bajo la voz
+LUT = os.path.join(os.path.dirname(__file__), "..", "jager", "lut", "jager_cine.cube")
+ACABADO = f"lut3d=file='{os.path.abspath(LUT)}',noise=c0s=7:c0f=t+u:c1s=3:c1f=t+u:c2s=3:c2f=t+u"   # LUT + grano de película
 
 
 def render(bloques, prefijo, nombre, rehooks, etiquetas, frames=None):
@@ -46,9 +49,9 @@ def final(prefijo, orden, out):
     m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     af = (pre + f"loudnorm={obj}:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
           f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
-          ",aresample=48000,alimiter=limit=0.75:attack=1:release=40:level=false")   # loudnorm sale a 192 kHz: remuestrear ANTES del limitador
+          ",aresample=48000,alimiter=limit=0.70:attack=1:release=40:level=false")   # loudnorm sale a 192 kHz: remuestrear ANTES del limitador
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp,
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
+                    "-vf", ACABADO, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", af,
                     "-movflags", "+faststart", out], check=True)
     os.remove(tmp)
