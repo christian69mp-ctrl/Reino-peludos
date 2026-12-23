@@ -1,0 +1,50 @@
+MUESTRA MOTOR3D · «3 pasos» · La Ruleta Caliente · 23-12-2026
+SIN PUBLICAR. Es una muestra para que Christian vea la diferencia con el motor anterior. Solo para Instagram (TikTok sigue parado).
+Cumple: D-041 (guion y retención), D-042 (montaje), D-045 (curiosidad, siempre verdadera), D-047 (3D).
+
+ARCHIVOS
+- ruleta_m3d_3pasos.mp4 · 1080x1920 · 16 s · 30 fps · música y efectos sintetizados, sin voz.
+- portada_A / portada_B / portada_C .jpg: las 3 opciones de gancho comparadas (cada una es el primer fotograma de su versión).
+
+NOVEDAD 3D: la pantalla REAL de la web va como textura dentro de un móvil 3D con profundidad de campo.
+- La cámara ATRAVIESA el centro de la ruleta para llegar al móvil.
+- El foco sigue al objeto de cada plano (bokeh real del 3D, no un zoom 2D).
+
+GUION (objetivo · promesa · mapa de retención · CTA)
+Objetivo: que quien no conoce la web entienda en 16 s que se entra sin registro y que en 3 pasos estás hablando con alguien.
+Promesa (gancho A): «¿Videochat sin email ni contraseña? Así se entra» (8 palabras).
+
+| Segundos | Qué se ve | Qué se dice | Por qué retiene |
+|---|---|---|---|
+| 0,0–2,6 | Contrapicado de la ruleta 3D girando a toda velocidad, puntero vibrando | Gancho | Movimiento desde el fotograma 0 más una pregunta con hueco de curiosidad («¿cómo?») |
+| 2,6–5,2 | La cámara atraviesa la ruleta y aparece el móvil con la web real | «1 · Entra sin registro» | Cambio de escala y paralaje: recompensa visual a los 2,6 s |
+| 5,2–8,0 | Primer plano del botón Empezar gratis con un toque animado | «2 · Pulsa Empezar» | Lo que se dice se ve: el botón real |
+| 8,0–11,0 | La ruleta frena con ticks y se para con un «ding» | «3 · Te conectamos al instante» | Tensión de la ruleta («¿dónde para?») y resolución sonora |
+| 11,0–13,5 | Grúa en órbita alrededor del móvil | «Gratis · Juegos · Chat traducido» | Nuevo encuadre y 3 beneficios rápidos |
+| 13,5–16,0 | Logo 3D más dominio | «laruletacaliente.com · Solo +18» | CTA único |
+
+Cada frase se justifica:
+- «Entra sin registro»: así lo dice la página «Cómo funciona», paso 1 (sin email ni contraseña).
+- «Pulsa Empezar»: es el botón real.
+- «Te conectamos al instante»: texto literal de «Cómo funciona», paso 3.
+- Gratis, juegos y chat traducido: comprobados en el código de la web.
+- Nada sexual ni de doble sentido. Sin personas: el móvil muestra solo la parte de arriba de la portada, sin ilustraciones de personas.
+
+DEFENSA DE RETENCIÓN >69 %
+Duración corta (16 s), cambio de plano cada 2,5–3 s y una pregunta abierta en el segundo 0. Esa pregunta no se resuelve del todo hasta el paso 3 (s 8–11), y la ruleta parándose crea un segundo suspense. El cierre dura 2,5 s, sin relleno.
+Hipótesis medible: retención media ≥70 % y menos del 25 % de abandono en los 3 primeros segundos. Si A da menos de eso, se prueba la versión C (número concreto).
+
+3 GANCHOS COMPARADOS (portadas)
+A «¿Videochat sin email ni contraseña? Así se entra»: pregunta más promesa. Recomendada, porque explica el beneficio en una línea.
+B «Nadie te pide el email. Mira qué pasa»: más curiosidad, pero no dice que es un videochat hasta el segundo 2,6.
+C «3 pasos y ya hablas con alguien nuevo»: la más clara. Tiene menos curiosidad, pero sirve para la prueba A/B.
+
+ACABADO
+- 3D real (three.js) con niebla, sombras, reflejos y bloom.
+- Profundidad de campo por plano.
+- Desenfoque de movimiento: renderizado a 60 fps y mezclado a 30.
+- LUT fijo de marca (lrc_marca.cube).
+- Grano fino.
+
+AUDIO medido (ebur128 sobre el MP4 final): −14,7 LUFS, pico real −1,8 dBTP. Cumple.
+TEXTO SUGERIDO (Instagram): ¿Videochat sin email ni contraseña? 👀 Así se entra en 3 pasos: entras, pulsas Empezar y te conectamos al instante 🎲 Gratis · Juegos · Chat traducido. Solo +18 👉 enlace en el perfil

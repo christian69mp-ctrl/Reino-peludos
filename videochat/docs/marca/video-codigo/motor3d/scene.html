@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:J;src:url(font.woff2) format('woff2');font-weight:200 800}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07050a;font-family:J,system-ui,sans-serif}
+canvas{position:absolute;inset:0}
+#ov{position:absolute;inset:0;pointer-events:none;color:#fff}
+.line{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-1.5px;text-shadow:0 6px 30px #000c,0 2px 6px #000}
+.w{display:inline-block;margin:0 .14em;will-change:transform}
+.hl{background:linear-gradient(90deg,#ffb23d,#ff3d7f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 6px 24px #000c)}
+.badge{position:absolute;top:70px;right:60px;padding:10px 22px;border-radius:30px;border:3px solid #ff6a3d;font-weight:800;font-size:40px;background:#0009}
+.scrim{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(#0000,#000c 45%,#000e)}.scrimT{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(#000d,#000a 55%,#0000)}
+.step{display:inline-block;width:110px;height:110px;line-height:110px;border-radius:50%;background:linear-gradient(135deg,#ff6a3d,#ff3d7f);font-size:66px;margin-right:24px;vertical-align:middle}
+</style></head><body>
+<div id="ov"><div class="scrimT" id="st"></div><div class="scrim" id="sb"></div><div class="badge">+18</div><div id="txt"></div></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const HOOK = new URLSearchParams(location.search).get('hook') || 'A';
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);renderer.setPixelRatio(1);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;
+document.body.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x07050a);
+scene.fog=new THREE.FogExp2(0x0b0710,0.035);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(38,W/H,0.05,200);
+
+// ---------- luces
+scene.add(new THREE.AmbientLight(0x402030,0.6));
+const key=new THREE.SpotLight(0xff3d7f,260,60,0.6,0.6,1.2);key.position.set(-6,8,8);key.castShadow=true;scene.add(key);
+const rim=new THREE.SpotLight(0xff8a3d,220,60,0.7,0.5,1.2);rim.position.set(7,4,-6);scene.add(rim);
+const fill=new THREE.PointLight(0x6a4dff,30,30);fill.position.set(0,-3,6);scene.add(fill);
+
+// ---------- suelo reflectante
+const floor=new THREE.Mesh(new THREE.CircleGeometry(40,64),new THREE.MeshStandardMaterial({color:0x0c0810,roughness:.35,metalness:.6}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-4.2;floor.receiveShadow=true;scene.add(floor);
+
+// ---------- ruleta 3D (marca)
+const wheel=new THREE.Group();scene.add(wheel);wheel.position.set(0,0.6,-4);
+const segN=12;
+for(let i=0;i<segN;i++){
+  const a0=i/segN*Math.PI*2,a1=(i+1)/segN*Math.PI*2;
+  const sh=new THREE.Shape();sh.absarc(0,0,3.2,a0+0.012,a1-0.012,false);sh.lineTo(Math.cos(a1-0.012)*1.1,Math.sin(a1-0.012)*1.1);sh.absarc(0,0,1.1,a1-0.012,a0+0.012,true);
+  const g=new THREE.ExtrudeGeometry(sh,{depth:0.35,bevelEnabled:true,bevelThickness:.05,bevelSize:.04,bevelSegments:2,curveSegments:16});
+  const c=[0xff3d7f,0x1a0f1c,0xff6a3d,0x1a0f1c][i%4];
+  const m=new THREE.MeshStandardMaterial({color:c,roughness:.3,metalness:.4,emissive:c,emissiveIntensity:(i%2?0:.25)});
+  const mesh=new THREE.Mesh(g,m);mesh.castShadow=true;wheel.add(mesh);
+}
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3.35,.12,24,128),new THREE.MeshStandardMaterial({color:0xffb23d,metalness:1,roughness:.2,emissive:0xff6a3d,emissiveIntensity:.6}));ring.position.z=.18;wheel.add(ring);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.75,.75,.6,48),new THREE.MeshStandardMaterial({color:0x3a2440,metalness:.9,roughness:.25}));hub.rotation.x=Math.PI/2;hub.position.z=.3;wheel.add(hub);
+// puntero
+const ptr=new THREE.Mesh(new THREE.ConeGeometry(.32,.8,4),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.5}));
+ptr.rotation.z=Math.PI;ptr.position.set(0,0.6+3.75,-3.6);scene.add(ptr);
+
+// ---------- móvil 3D con la captura real de la web como pantalla
+const tl=new THREE.TextureLoader();
+const scrTex=tl.load('screen.jpg');scrTex.colorSpace=THREE.SRGBColorSpace;scrTex.anisotropy=8;
+const phone=new THREE.Group();scene.add(phone);
+const pw=1.62,ph=pw*1953/1080;
+function rrect(w,h,r){const s=new THREE.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);return s}
+const body=new THREE.Mesh(new THREE.ExtrudeGeometry(rrect(pw+.12,ph+.12,.22),{depth:.16,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3}),new THREE.MeshStandardMaterial({color:0x15101a,metalness:.85,roughness:.25}));
+body.position.z=-.17;body.castShadow=true;phone.add(body);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(pw,ph),new THREE.MeshBasicMaterial({map:scrTex,toneMapped:false}));scr.position.z=0.025;phone.add(scr);
+// brillo del botón «Empezar gratis» (posición medida en la captura: u≈0.28, v≈0.50)
+const gc=document.createElement('canvas');gc.width=512;gc.height=200;{const x=gc.getContext('2d');x.shadowColor='#ffb07a';x.shadowBlur=36;x.strokeStyle='#ffd0a0';x.lineWidth=12;x.beginPath();x.roundRect(50,45,412,110,40);x.stroke();x.stroke();}
+const glow=new THREE.Mesh(new THREE.PlaneGeometry(.78,.305),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));
+const tap=new THREE.Mesh(new THREE.RingGeometry(.06,.07,64),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));
+glow.position.set(-pw/2+0.28*pw,ph/2-(419/705)*ph,0.03);phone.add(glow);tap.position.copy(glow.position);tap.position.x+=0.12;tap.position.z=0.035;phone.add(tap);
+
+// ---------- partículas de bokeh (profundidad)
+const pg=new THREE.BufferGeometry();const P=900;const pos=new Float32Array(P*3);const rnd=mulberry(7);
+for(let i=0;i<P;i++){pos[i*3]=(rnd()-.5)*30;pos[i*3+1]=(rnd()-.5)*18;pos[i*3+2]=-rnd()*28+8}
+pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dot=document.createElement('canvas');dot.width=dot.height=64;const dc=dot.getContext('2d');const gr=dc.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'#fff');gr.addColorStop(.4,'#ff9a6a88');gr.addColorStop(1,'#0000');dc.fillStyle=gr;dc.fillRect(0,0,64,64);
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.18,map:new THREE.CanvasTexture(dot),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffb08a}));scene.add(pts);
+
+// ---------- logo para el cierre
+const logoTex=tl.load('logo-full.png');logoTex.colorSpace=THREE.SRGBColorSpace;
+const logo=new THREE.Mesh(new THREE.PlaneGeometry(4.2,4.2*592/1792),new THREE.MeshBasicMaterial({map:logoTex,transparent:true,toneMapped:false,opacity:0}));
+logo.position.set(0,3.2,-1);scene.add(logo);
+
+// ---------- postproceso: DOF (bokeh) + bloom
+const comp=new EffectComposer(renderer);comp.addPass(new RenderPass(scene,cam));
+const bokeh=new BokehPass(scene,cam,{focus:6,aperture:0.0035,maxblur:0.012});comp.addPass(bokeh);
+const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),0.32,0.5,0.9);comp.addPass(bloom);
+comp.addPass(new OutputPass());
+
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const eo=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function lv(a,b,k){return a.clone().lerp(b,k)}
+
+// ---------- plano de cámara: [t0,t1, pos0,pos1, target0,target1, focoObjeto]
+const SH=[
+ [0.0,2.6, V(3.2,-0.6,3.4),V(1.4,0.9,1.4), V(0,3.2,-4),V(0,3.6,-4),'wheel'],     // gancho: contrapicado pegado a la ruleta girando
+ [2.6,5.2, V(0,0.8,9),V(-2.6,0.4,4.2), V(0,0.6,-4),V(0,0.2,0),'phone'],             // atravesamos el centro de la ruleta, llega el móvil
+ [5.2,8.0, V(-1.6,0.3,3.0),V(-0.7,-0.1,2.3), V(-.1,0,0),V(-.33,-.25,0),'button'],  // acercamiento al botón Empezar
+ [8.0,11.0,V(3.2,1.4,5.5),V(1.2,0.9,7.0), V(0,0.4,-3),V(0,0.6,-4),'wheel'],          // la ruleta decide
+ [11.0,13.5,V(-5,4,7.5),V(2.5,3.5,8), V(-1.6,0,2.2),V(-1.2,0.2,2.2),'phone'],               // grúa cenital en órbita
+ [13.5,16.0,V(0,1.6,9.5),V(0,2.4,6.8), V(0,1.6,-1),V(0,2.6,-1),'logo']               // cierre
+];
+function shotAt(t){for(const s of SH) if(t>=s[0]&&t<s[1]) return s;return SH[SH.length-1]}
+
+// ---------- tipografía cinética (palabras con muelle)
+const HOOKS={A:[['¿Videochat','sin','email'],['ni',{h:'contraseña?'}],['Así','se',{h:'entra'},'👇']],
+             B:[['Nadie','te','pide'],['el',{h:'email.'}],['Mira','qué',{h:'pasa'},'👇']],
+             C:[[{h:'3'},'pasos','y','ya'],['hablas','con'],['alguien',{h:'nuevo'},'👇']]};
+const TXT=[
+ [0.0,2.6,HOOKS[HOOK],300,104],
+ [2.7,5.2,[[{s:'1'},'Entra'],['sin',{h:'registro'}]],1420,96],
+ [5.3,8.0,[[{s:'2'},'Pulsa'],[{h:'Empezar'}]],300,104],
+ [8.1,11.0,[[{s:'3'},'Te','conectamos'],[{h:'al','instante':1}]],1420,92],
+ [11.1,13.5,[['Gratis','·','Juegos'],['Chat',{h:'traducido'}]],1450,96],
+ [13.6,16.0,[['laruletacaliente.com'],[{h:'Solo +18'}]],1380,84]
+];
+// arreglo del caso «al instante»
+TXT[3][2]=[[{s:'3'},'Te','conectamos'],[{h:'al instante'}]];
+const txt=document.getElementById('txt');
+function spring(x){if(x<=0)return 0;return 1-Math.exp(-7*x)*Math.cos(11*x)}
+function drawText(t){
+  const seg=TXT.find(s=>t>=s[0]-0.0001&&t<s[1]);if(!seg){txt.innerHTML='';document.getElementById('st').style.opacity=0;document.getElementById('sb').style.opacity=0;return}
+  const [t0,t1,lines,top,size]=seg;let html='',k=0;
+  const out=ease((t-(t1-0.25))/0.25);
+  lines.forEach((ln,li)=>{html+=`<div class="line" style="top:${top+li*size*1.12}px;font-size:${size}px">`;
+    ln.forEach(w=>{const d=(t-t0)-k*0.07;const sp=t0===0?1:spring(d*1.4);const op=t0===0?1:Math.min(1,Math.max(0,d*8));
+      const y=(1-sp)*80+out*-60, sc=0.6+0.4*sp, rot=(1-sp)*-8;
+      let inner,cls='w';
+      if(typeof w==='string')inner=w;else if(w.h){inner=w.h;cls+=' hl'}else if(w.s){inner=`<span class="step">${w.s}</span>`}
+      html+=`<span class="${cls}" style="opacity:${op*(1-out)};transform:translateY(${y}px) scale(${sc}) rotate(${rot}deg)">${inner}</span>`;k++});
+    html+='</div>'});
+  txt.innerHTML=html;
+  document.getElementById('st').style.opacity=top<900?1:0;document.getElementById('sb').style.opacity=top>=900?1-out:0;
+}
+
+// ---------- animación en función del tiempo (determinista)
+window.renderAt=function(t){
+  // ruleta: gira rápido al principio, frena y se para en 10.4 s con un segmento rosa arriba
+  const stopT=10.4;let ang;
+  if(t<stopT){const u=t/stopT;ang=(1-Math.pow(1-u,3))*Math.PI*2*5.25}else ang=Math.PI*2*5.25;
+  wheel.rotation.z=-ang;
+  ptr.rotation.z=Math.PI+Math.sin(ang*6)*0.12*(t<stopT?1:Math.exp(-(t-stopT)*6));
+  // móvil: llega atravesando la ruleta (2.6–4.6 s)
+  const pk=eo((t-2.6)/2.0);
+  phone.position.copy(lv(V(0,0.6,-9),V(0,0,0),pk));
+  phone.rotation.set(lerp(0.6,0.08,pk)+Math.sin(t*0.9)*0.03, lerp(Math.PI*1.5,-0.25,pk)+Math.sin(t*0.7)*0.05+ (t>8?lerp(0,0.5,ease((t-8)/3)):0), lerp(0.3,0,pk));
+  phone.visible=t>2.5&&t<13.9;
+  if(t>8){phone.position.x=lerp(0,-1.6,ease((t-8)/2));phone.position.z=lerp(0,2.2,ease((t-8)/2))}
+  if(t>13.5){phone.position.y=lerp(0,-0.6,ease((t-13.5)/1.5))}
+  // brillo del botón al «pulsarlo»
+  const press=t>6.2&&t<8?0.55+0.45*Math.exp(-((t-6.6)**2)/0.05):0;
+  glow.material.opacity=Math.min(1,press);
+  glow.scale.setScalar(1+0.08*Math.exp(-((t-6.6)**2)/0.03));
+  {const d=t-6.55;tap.material.opacity=d>0&&d<0.8?(1-d/0.8):0;tap.scale.setScalar(1+Math.max(0,d)*6);}
+  // logo
+  logo.material.opacity=ease((t-13.7)/0.6);logo.position.z=lerp(-3,-1,eo((t-13.5)/1.2));
+  pts.rotation.y=t*0.03;
+  // luces respirando al ritmo (124 bpm)
+  const beat=(t*124/60)%1;key.intensity=220+80*Math.exp(-beat*6);
+  // cámara
+  const s=shotAt(t);const k=ease((t-s[0])/(s[1]-s[0]));
+  cam.position.copy(lv(s[2],s[3],k));
+  // pequeño balanceo de cámara en mano
+  cam.position.x+=Math.sin(t*1.7)*0.03;cam.position.y+=Math.sin(t*2.3)*0.02;
+  const tg=lv(s[4],s[5],k);cam.lookAt(tg);
+  cam.fov=s[6]==='button'?lerp(38,30,k):38;cam.updateProjectionMatrix();
+  // foco (DOF): distancia al objeto del plano
+  const fobj=s[6]==='wheel'?wheel.position:s[6]==='logo'?logo.position:s[6]==='button'?phone.localToWorld(glow.position.clone()):phone.position;
+  bokeh.uniforms.focus.value=cam.position.distanceTo(fobj);
+  bokeh.uniforms.aperture.value=s[6]==='button'?0.006:0.004;
+  comp.render();
+  drawText(t);
+};
+window.ready=new Promise(r=>{THREE.DefaultLoadingManager.onLoad=()=>r(true);setTimeout(()=>r(true),3000)});
+document.fonts.load('800 80px J');
+</script></body></html>
