@@ -1,0 +1,56 @@
+L2 · OBJETOS DE CADA DÍA · FICHA VIGENTE (23-12)
+Estado: guion, miniaturas y re-ganchos HECHOS. Falta la VOZ: ElevenLabs no está conectado, y Christian tiene que reconectarlo y recargar créditos. En cuanto haya voz, se anima con el MOTOR 3D y se renderiza.
+
+Fecha: vie 15-01 a las 19:00 [PENDIENTE de confirmar por Muse].
+Es la primera libre después del Titanic (05-01), según las carpetas de la Cola:
+- 08-01: Modas peligrosas.
+- 12-01: L1 Cuerpo.
+- 31-12: nunca se publica.
+
+TÍTULO: El bolsillito de tu VAQUERO no es para monedas (y otros 7 SECRETOS de cosas que usas cada día) 👖
+- Decisión de Muse, con los datos de la API: «para qué sirve el bolsillo pequeño del pantalón» tiene top 1 de 3,5 M y largos de 893 K y 580 K.
+- Gana porque lleva el término buscado delante, contradice una creencia («no es para monedas») y promete una lista de 8. El top largo dice «NO es lo que crees»; nosotros damos una respuesta concreta y además la lista.
+
+MINIATURAS (A/B con «Probar y comparar», sin Jager, ≤3 palabras y sin repetir el título):
+- A = L2_miniatura_A_BOLSILLITO.png: vaquero en primer plano (trabilla, botón, remaches y costuras naranjas) con el bolsillito en círculo rojo y «¿PARA QUÉ?».
+- B = L2_miniatura_B_CAPUCHON.png: capuchón de boli gigante con el agujero en círculo rojo y «NO ES DISEÑO».
+
+GUION Y ESTRATEGIA (PROTOCOLO_ENGANCHE §5): guion_L2_objetos.md, en esta carpeta y en el repo, en guiones/L2_objetos/. Resumen:
+- Objetivo: clic desde la búsqueda; después, retención y suscripción.
+- Promesa: el bolsillito tiene una razón concreta (el reloj de bolsillo, según Levi's), y hay 7 secretos más. Se paga antes del 0:40.
+- Espectador: no sabe nada.
+- Mapa de retención:
+  - 0:00 gancho de menos de 10 palabras («Ese bolsillito de tu vaquero… no es para monedas»)
+  - 0:08 bucle abierto: «uno existe porque se partían aviones en el aire»
+  - 0:12 pago parcial: el bolsillito
+  - después, en orden: capuchón del boli · F y J · 10:10 · ventanillas del Comet (segundo gancho, a mitad del vídeo, con silencio) · lápiz amarillo · QWERTY · semáforo que explotó (pago final)
+  - re-ganchos de texto cada 60-90 s
+- CTA única: «¿Cuál de las 8 no sabías? Escribe su número; la que más salga decide la próxima lista.»
+- Veracidad: cada bloque con fuentes, listadas al final del guion. Lo discutido se presenta como discutido: QWERTY con sus dos teorías, el lápiz amarillo como «historia más aceptada» y el 10:10 con el estudio de 2017.
+- Duración: unos 8 min. Animación 100 % propia con MOTOR 3D. Banco de imágenes: 0 %.
+
+DESCRIPCIÓN (borrador; los tiempos se ajustan tras la voz):
+Ese bolsillito de tu vaquero tiene una razón, y no son las monedas. Hoy, 8 objetos que usas cada día y que esconden un secreto:
+- el bolsillo del reloj;
+- el agujero del capuchón del boli (que salva vidas);
+- las rayitas de la F y la J;
+- por qué los relojes de los anuncios marcan las 10:10;
+- las ventanillas redondas de los aviones (por culpa del Comet);
+- los lápices amarillos;
+- el teclado QWERTY;
+- el primer semáforo… que explotó.
+¿Cuál no sabías? 👇
+#curiosidades #objetoscotidianos #sabiasque #vaqueros #jagerstickman
+
+ETIQUETAS:
+para qué sirve el bolsillo pequeño del pantalón, bolsillo pequeño vaquero, curiosidades de objetos cotidianos, agujero tapa boli, por qué los relojes marcan las 10:10, ventanillas de avión redondas, teclado qwerty, primer semáforo, curiosidades, jager stickman
+
+AJUSTES:
+- No es contenido para niños.
+- Categoría: Educación. Idioma: español.
+- Contenido alterado o sintético: NO.
+- Lista: «Porqués».
+
+PANTALLA FINAL: suscribirse + vídeo L1 «8 cosas RARAS que hace tu cuerpo» (el puente del cierre apunta ahí).
+
+COMENTARIO FIJADO: «¿Cuál de las 8 no sabías? Pon su número 👇 La más votada decide la próxima lista (y sígueme para no perdértela)»
