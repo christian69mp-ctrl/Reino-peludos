@@ -22,7 +22,7 @@ V = {
               fuentes="Perchta (amenaza de abrir la tripa y rellenarla de paja): Jacob Grimm, «Deutsche Mythologie» (1835). "
                       "Mari Lwyd: Trefor M. Owen, «Welsh Folk Customs» (1959)."),
     "8": dict(nom="Prehistoria", fecha="lun 28-12 · 19:00", titulo="En la PREHISTORIA no aguantarías ni un invierno 🦣",
-              A="v8_miniatura_A2_MAMUT_-20.png («-20 °C»)", B="v8_miniatura_C_QUIEN_FUE.png («¿QUIÉN FUE?»)",
+              A="v8_miniatura_A2_MAMUT_FRIO_BRUTAL.png («FRÍO BRUTAL»; sustituye a la de «-20 °C», que NO se usa)", B="v8_miniatura_C_QUIEN_FUE.png («¿QUIÉN FUE?»)",
               ficha="FICHA_VIGENTE_v08_prehistoria_MOTOR3D.txt (descripción, etiquetas y ajustes: no cambian)",
               sust="video08_prehistoria_MOTOR3D.mp4",
               nov="DIORAMA (tilt-shift): franja nítida a la altura de Jager y desenfoque creciente arriba y abajo; la Prehistoria parece una maqueta.",

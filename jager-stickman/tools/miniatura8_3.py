@@ -1,5 +1,5 @@
 """Miniaturas del vídeo 8 «Prehistoria» según ESTILO.md (D-044), sin Jager.
-A · CARA: mamut furioso enorme, cargando de frente en la ventisca, con «-20 °C» (el título ya dice «no aguantarías»).
+A · CARA: mamut furioso enorme, cargando de frente en la ventisca, con «FRÍO BRUTAL» (literal del vídeo; Muse 24-12: fuera «-20 °C», el vídeo no da cifra).
 C · CÁMARA: interior de cueva a oscuras con la luz de una lámpara de piedra, bisontes y una mano pintada
     rodeada con círculo rojo, grano, marco amarillo y «¿QUIÉN FUE?».
 Uso: python3 tools/miniatura8_3.py -> salida/v8_miniatura_A2.png, salida/v8_miniatura_C.png
@@ -33,7 +33,7 @@ V.tundra(ctx, 0.0, snow=1.0)
 ctx.set_source_rgba(0.75, 0.85, 1.0, 0.25); ctx.paint()
 V.mammoth(ctx, 1080, 1180, 1.75, 0.3, 1, 0.0, 1.0)
 V._snowfall(ctx, 1.3, n=220, alpha=0.95)
-big_text(ctx, "-20 °C", 520, 260, 260, (1, 1, 1), -5)
+big_text(ctx, "FRÍO BRUTAL", 660, 220, 165, (1, 1, 1), -5)
 vignette(ctx, W, H, 0.5)
 save(s, "v8_miniatura_A2.png")
 

@@ -5,7 +5,7 @@ SUSTITUYE A: video08_prehistoria_MOTOR3D.mp4. Si ya estaba programado en Studio,
 
 TÍTULO (exacto): En la PREHISTORIA no aguantarías ni un invierno 🦣
 MINIATURAS («Probar y comparar», D-044, sin Jager):
-  A: v8_miniatura_A2_MAMUT_-20.png («-20 °C»)
+  A: v8_miniatura_A2_MAMUT_FRIO_BRUTAL.png («FRÍO BRUTAL»; sustituye a la de «-20 °C», que NO se usa)
   B: v8_miniatura_C_QUIEN_FUE.png («¿QUIÉN FUE?»)
 Fuente del dato de las miniaturas: Inviernos glaciales del Paleolítico superior: reconstrucciones del Último Máximo Glacial (p. ej. Clark et al., Science 2009). Manos en negativo: cuevas de El Castillo y Chauvet (Pike et al., Science 2012).
 Resto de la ficha: FICHA_VIGENTE_v08_prehistoria_MOTOR3D.txt (descripción, etiquetas y ajustes: no cambian)
