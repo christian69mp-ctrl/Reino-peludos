@@ -1,0 +1,23 @@
+SHORTS CON CIERRE «VÍDEO LARGO» (Muse, 24-12) · versiones _CIERRE
+Los últimos 2 s (añadidos al final) llevan el fondo desenfocado y el texto «LA HISTORIA COMPLETA ESTÁ EN EL VÍDEO LARGO», con una flecha roja al botón de vídeo relacionado y «AQUÍ ABAJO».
+Solo texto, sin voz (ElevenLabs no está conectado). La música se funde al final.
+Audio: −14 LUFS, pico ≤ −1,6 dBTP.
+
+Christian decide si sustituye: lo programado en Studio no se cambia sin volver a subirlo.
+
+| Archivo _CIERRE                | Sustituye a           | Tema / largo al que enlaza                  |
+|--------------------------------|-----------------------|---------------------------------------------|
+| n12_tesoro_CIERRE.mp4          | n12_tesoro.mp4        | Piratas (sáb 26-12)                         |
+| n11_espumillon_CIERRE.mp4      | n11_espumillon.mp4    | Tradiciones terroríficas (dom 27-12)        |
+| n18_cabra_v2_CIERRE.mp4        | n18_cabra_v2.mp4      | Tradiciones terroríficas (dom 27-12)        |
+| n19_kalli_CIERRE.mp4           | n19_kalli.mp4         | Tradiciones terroríficas (dom 27-12)        |
+| n22_pisadiella_v2_CIERRE.mp4   | n22_pisadiella_v2.mp4 | Tradiciones terroríficas (dom 27-12)        |
+| n13_cuevas_CIERRE.mp4          | n13_cuevas.mp4        | Prehistoria (lun 28-12)                     |
+| n21_oso_CIERRE.mp4             | n21_oso.mp4           | Prehistoria (lun 28-12)                     |
+
+En Studio, para cada uno:
+- «Vídeo relacionado» = su largo.
+- Comentario fijado: «La historia completa 👉 [enlace del largo] · [pregunta]».
+- Publicar el mismo día que el largo, 30 min después.
+
+Los Shorts nuevos llevan este cierre de serie: tools/cierre_short.py.
