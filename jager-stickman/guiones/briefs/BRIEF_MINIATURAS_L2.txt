@@ -1,0 +1,40 @@
+BRIEF_MINIATURAS · L2 · Objetos de cada día · mar 12-01 · 19:00 (pendiente de la voz)
+Para Muse (D-ESTUDIO-048): 2 miniaturas potentes; clickbait fuerte sin mentir. Las actuales del estudio siguen como opción.
+
+1) TÍTULO VIGENTE (exacto): El bolsillito de tu VAQUERO no es para monedas (y otros 7 SECRETOS de cosas que usas cada día) 👖
+   La miniatura completa el título, no lo repite.
+
+2) PROMESA: El bolsillito del vaquero tiene una razón concreta (el reloj de bolsillo) y hay 7 secretos más en objetos que usas cada día.
+
+3) TRES DATOS VERIFICADOS (todos salen en el vídeo):
+   - El bolsillito de los vaqueros se añadió para el reloj de bolsillo (1873-1890). Fuente: Levi Strauss & Co., «Unzipped» (blog oficial de la marca).
+   - El agujero del capuchón del boli deja pasar aire si alguien se lo traga (norma ISO 11540). Fuente: ISO 11540 y fabricantes de bolígrafos.
+   - Las ventanillas de avión son redondas desde los accidentes del de Havilland Comet (1954): la grieta empezaba en una esquina. Fuente: informe RAE / Cohen Inquiry (1955).
+
+4) TEXTOS (≤3 palabras)
+   PERMITIDOS:
+   - ¿PARA QUÉ? (bolsillito del vaquero en círculo)
+   - NO ES DISEÑO (agujero del capuchón)
+   - EN UNA ESQUINA (ventanilla cuadrada agrietada)
+   PROHIBIDOS:
+   - VAQUERO
+   - MONEDAS
+   - SECRETOS (están en el título)
+   - logos de Levi's o BIC visibles
+
+5) ESTILO DEL CANAL
+- Mundo de dibujo vectorial limpio: contornos negros gruesos, colores planos con sombreado suave y luz cinematográfica (LUT cálida en las altas y fría en las sombras). Nada de fotorrealismo.
+- UN sujeto enorme y reconocible al instante (objeto, criatura o escena), con fondo simple y oscurecido en los bordes.
+- Texto: 1-3 palabras en mayúsculas, fuente gruesa tipo Inter Display Black, amarillo #FFDB26 con contorno negro grueso, un poco inclinado (−4°), arriba a la izquierda, sin tapar al sujeto.
+- Recursos que funcionan aquí: círculo rojo a mano alrededor del detalle clave (estilo «captado por cámara»), flecha roja, brillo en ojos u objetos, viñeta.
+- Jager (stickman de pelo castaño con mechas rubias, camiseta negra «NATOS Y WAOR» 69): NO por defecto. Christian: «solo si ayuda; la gente aún no lo conoce». Si aparece, solo como cara pequeña de reacción en una esquina, nunca de protagonista.
+- 1280×720, legible a 160 px de ancho (pruébalo en pequeño).
+
+6) PROHIBICIONES
+- Nada que el vídeo no cuente o que sea falso (D-045: agresivo pero cierto).
+- Ni caras reales ni famosos reconocibles; tampoco imitar fotos históricas reales.
+- Que no se note la IA: nada de manos raras, texto deformado, piel de plástico ni brillo de «render» genérico.
+- Sin gore explícito, sangre realista ni cadáveres (política de YouTube y público general).
+- El texto no puede repetir palabras del título.
+- Ni logos de marcas reales (BIC, Levi's, White Star, KFC…) ni marcas de agua de banco de imágenes.
+- Nada de más de 3 palabras ni de emojis dentro de la imagen.

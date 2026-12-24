@@ -1,0 +1,39 @@
+BRIEF_MINIATURAS · v12 · Modas peligrosas · vie 08-01 · 19:00
+Para Muse (D-ESTUDIO-048): 2 miniaturas potentes; clickbait fuerte sin mentir. Las actuales del estudio siguen como opción.
+
+1) TÍTULO VIGENTE (exacto): Estas 10 modas te habrían MATADO (la Nº 1 brillaba en la oscuridad)
+   La miniatura completa el título, no lo repite.
+
+2) PROMESA: Diez modas reales que dañaban o mataban a quien las seguía; la Nº 1 brillaba en la oscuridad (radio).
+
+3) TRES DATOS VERIFICADOS (todos salen en el vídeo):
+   - Hubo cremas de belleza con radio y torio (p. ej. Tho-Radia, Francia, 1933). Fuente: colección del ORAU Health Physics Historical Instrumentation Museum.
+   - El verde de Scheele y el verde de París llevaban arsénico y se usaban en vestidos, flores, papel pintado y dulces. Fuente: A. Meharg, «Venomous Earth» (2005); L. Hawksley, «Bitten by Witch Fever» (2016).
+   - Las zapaterías usaban rayos X (fluoroscopios) para probar zapatos, entre los años 20 y los 50. Fuente: J. Duffin y C. Hayter, Isis 91 (2000).
+
+4) TEXTOS (≤3 palabras)
+   PERMITIDOS:
+   - EN LA CARA (bote de crema de radio que brilla)
+   - ES VENENO (papel pintado verde, estilo cámara)
+   - RAYOS X (pie en la zapatería)
+   PROHIBIDOS:
+   - MATADO
+   - BRILLABA (están en el título)
+   - caras de famosas reales (Isabel I, etc.)
+
+5) ESTILO DEL CANAL
+- Mundo de dibujo vectorial limpio: contornos negros gruesos, colores planos con sombreado suave y luz cinematográfica (LUT cálida en las altas y fría en las sombras). Nada de fotorrealismo.
+- UN sujeto enorme y reconocible al instante (objeto, criatura o escena), con fondo simple y oscurecido en los bordes.
+- Texto: 1-3 palabras en mayúsculas, fuente gruesa tipo Inter Display Black, amarillo #FFDB26 con contorno negro grueso, un poco inclinado (−4°), arriba a la izquierda, sin tapar al sujeto.
+- Recursos que funcionan aquí: círculo rojo a mano alrededor del detalle clave (estilo «captado por cámara»), flecha roja, brillo en ojos u objetos, viñeta.
+- Jager (stickman de pelo castaño con mechas rubias, camiseta negra «NATOS Y WAOR» 69): NO por defecto. Christian: «solo si ayuda; la gente aún no lo conoce». Si aparece, solo como cara pequeña de reacción en una esquina, nunca de protagonista.
+- 1280×720, legible a 160 px de ancho (pruébalo en pequeño).
+
+6) PROHIBICIONES
+- Nada que el vídeo no cuente o que sea falso (D-045: agresivo pero cierto).
+- Ni caras reales ni famosos reconocibles; tampoco imitar fotos históricas reales.
+- Que no se note la IA: nada de manos raras, texto deformado, piel de plástico ni brillo de «render» genérico.
+- Sin gore explícito, sangre realista ni cadáveres (política de YouTube y público general).
+- El texto no puede repetir palabras del título.
+- Ni logos de marcas reales (BIC, Levi's, White Star, KFC…) ni marcas de agua de banco de imágenes.
+- Nada de más de 3 palabras ni de emojis dentro de la imagen.

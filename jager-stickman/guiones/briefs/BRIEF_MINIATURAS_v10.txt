@@ -1,0 +1,39 @@
+BRIEF_MINIATURAS · v10 · Trabajos asquerosos · sáb 02-01 · 19:00
+Para Muse (D-ESTUDIO-048): 2 miniaturas potentes; clickbait fuerte sin mentir. Las actuales del estudio siguen como opción.
+
+1) TÍTULO VIGENTE (exacto): Los 10 trabajos más ASQUEROSOS de la historia (no aguantarías ni 1 hora)
+   La miniatura completa el título, no lo repite.
+
+2) PROMESA: Diez trabajos reales de la historia, del recolector de sanguijuelas al limpiador de pozos negros; el Nº 1 te quita las ganas de comer.
+
+3) TRES DATOS VERIFICADOS (todos salen en el vídeo):
+   - Los médicos examinaban la orina (uroscopia) y a veces la probaban: la de los diabéticos era dulce («mellitus» = dulce como la miel). Fuente: Thomas Willis, «Pharmaceutice rationalis» (1674); Karamanou et al., World J. Diabetes 7 (2016).
+   - Los «toshers» del Londres victoriano buscaban monedas y metal en las cloacas. Fuente: Henry Mayhew, «London Labour and the London Poor», vol. 2 (1851).
+   - Los «gong farmers» de la Inglaterra Tudor vaciaban pozos negros de noche. Fuente: Rose George, «The Big Necessity» (2008).
+
+4) TEXTOS (≤3 palabras)
+   PERMITIDOS:
+   - LA PROBABA (matula con orina)
+   - ¿UNA MONEDA? (moneda brillando en la cloaca, estilo cámara)
+   - HASTA LA CINTURA (pozo negro)
+   PROHIBIDOS:
+   - ASQUEROSOS
+   - 1 HORA (están en el título)
+   - caca o pis realistas en primer plano: sugerir, no mostrar
+
+5) ESTILO DEL CANAL
+- Mundo de dibujo vectorial limpio: contornos negros gruesos, colores planos con sombreado suave y luz cinematográfica (LUT cálida en las altas y fría en las sombras). Nada de fotorrealismo.
+- UN sujeto enorme y reconocible al instante (objeto, criatura o escena), con fondo simple y oscurecido en los bordes.
+- Texto: 1-3 palabras en mayúsculas, fuente gruesa tipo Inter Display Black, amarillo #FFDB26 con contorno negro grueso, un poco inclinado (−4°), arriba a la izquierda, sin tapar al sujeto.
+- Recursos que funcionan aquí: círculo rojo a mano alrededor del detalle clave (estilo «captado por cámara»), flecha roja, brillo en ojos u objetos, viñeta.
+- Jager (stickman de pelo castaño con mechas rubias, camiseta negra «NATOS Y WAOR» 69): NO por defecto. Christian: «solo si ayuda; la gente aún no lo conoce». Si aparece, solo como cara pequeña de reacción en una esquina, nunca de protagonista.
+- 1280×720, legible a 160 px de ancho (pruébalo en pequeño).
+
+6) PROHIBICIONES
+- Nada que el vídeo no cuente o que sea falso (D-045: agresivo pero cierto).
+- Ni caras reales ni famosos reconocibles; tampoco imitar fotos históricas reales.
+- Que no se note la IA: nada de manos raras, texto deformado, piel de plástico ni brillo de «render» genérico.
+- Sin gore explícito, sangre realista ni cadáveres (política de YouTube y público general).
+- El texto no puede repetir palabras del título.
+- Ni logos de marcas reales (BIC, Levi's, White Star, KFC…) ni marcas de agua de banco de imágenes.
+- Nada de más de 3 palabras ni de emojis dentro de la imagen.
