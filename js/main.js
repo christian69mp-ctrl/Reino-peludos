@@ -12,8 +12,14 @@ const smooth = (t) => t * t * (3 - 2 * t);
 const isMobile = matchMedia("(pointer: coarse)").matches || innerWidth < 700;
 const params = new URLSearchParams(location.search);
 
+// Guardado del progreso. La clave es nueva para que cualquier prueba anterior
+// (en cualquier móvil o tablet) se ignore y todo empiece de cero.
+try {
+  ["regalo-progreso"].forEach((k) => localStorage.removeItem(k));
+  if (params.has("reset")) localStorage.removeItem("ainara-regalo-v2");
+} catch {}
 const store = {
-  key: "regalo-progreso",
+  key: "ainara-regalo-v2",
   get() { try { return JSON.parse(localStorage.getItem(this.key)) || {}; } catch { return {}; } },
   set(k, v) { try { const d = this.get(); d[k] = v; localStorage.setItem(this.key, JSON.stringify(d)); } catch {} },
 };
@@ -780,7 +786,7 @@ requestAnimationFrame(frame);
 const musicBtn = $("#music-btn");
 const MUSIC_VOL = 0.55;
 const tracks = {};
-let curTrack = null, musicOn = true, ducked = false;
+let curTrack = null, musicOn = true, ducked = false, silenced = false;
 for (const [name, src] of Object.entries(CONFIG.music || {})) {
   if (!src) continue;
   const a = new Audio();
@@ -797,16 +803,16 @@ function fadeTo(a, to, ms = 1400, then) {
     if (k >= 1) { clearInterval(a._fade); then && then(); }
   }, 30);
 }
-const targetVol = () => (musicOn ? (ducked ? 0.1 : MUSIC_VOL) : 0);
+const targetVol = () => (musicOn && !silenced ? (ducked ? 0.1 : MUSIC_VOL) : 0);
 function playTrack(name) {
   if (!hasMusic || !tracks[name] || name === curTrack) return;
   const prev = tracks[curTrack];
   if (prev) fadeTo(prev, 0, 1400, () => prev.pause());
   curTrack = name;
   const a = tracks[name];
-  if (musicOn) { a.play().catch(() => {}); fadeTo(a, targetVol(), 1800); }
+  if (musicOn && !silenced) { a.play().catch(() => {}); fadeTo(a, targetVol(), 1800); }
 }
-function duckMusic(on) { ducked = on; const a = tracks[curTrack]; if (a && musicOn) fadeTo(a, targetVol(), 700); }
+function duckMusic(on) { ducked = on; const a = tracks[curTrack]; if (a && musicOn && !silenced) fadeTo(a, targetVol(), 700); }
 if (hasMusic) {
   musicBtn.hidden = false;
   musicBtn.onclick = () => {
@@ -1201,12 +1207,13 @@ refreshChecklist();
       box.dataset.introShown = "1";
       clueEl.textContent = H.intro;
       // la primera pista se escribe cuando ella llega a esta parte
-      const io2 = new IntersectionObserver((es) => {
-        if (!es[0].isIntersecting) return;
-        io2.disconnect();
-        setTimeout(() => type(clueEl, c.clue), 3000);
-      }, { threshold: 0.6 });
+      let typed = false;
+      const go = (delay) => { if (typed) return; typed = true; io2.disconnect(); setTimeout(() => type(clueEl, c.clue), delay); };
+      const io2 = new IntersectionObserver((es) => { if (es[0].isIntersecting) go(2500); }, { threshold: 0.25 });
       io2.observe(box);
+      // por si acaso: si toca el recuadro o escribe, la pista sale ya
+      box.addEventListener("pointerdown", () => go(0), { once: true });
+      box.addEventListener("focusin", () => go(0), { once: true });
     } else type(clueEl, c.clue);
   }
   box.addEventListener("click", (e) => {
@@ -1239,6 +1246,8 @@ refreshChecklist();
 $("#open-gift").addEventListener("click", () => {
   if (giftOpening) return;
   giftOpening = true;
+  const voice = $("#voice");
+  if (voice && !voice.paused) voice.pause();
   $("#open-gift").disabled = true;
   $("#open-gift").classList.remove("ready");
   $(".final-box").classList.add("hide");
@@ -1534,6 +1543,9 @@ window.__music = () => ({ track: curTrack, vols: Object.fromEntries(Object.entri
 (() => {
   const box = $("#movie"), v = $("#movie-video");
   const musicPause = (on) => {
+    silenced = on;
+    const voice = $("#voice");
+    if (on && voice && !voice.paused) voice.pause();
     const a = tracks[curTrack];
     if (!a || !musicOn) return;
     if (on) fadeTo(a, 0, 400, () => a.pause());
