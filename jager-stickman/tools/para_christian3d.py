@@ -21,7 +21,20 @@ V = {
               nov="VÉRTIGO (dolly zoom): la cámara retrocede mientras la focal crece; Jager no cambia de tamaño y el fondo se le viene encima.",
               fuentes="Perchta (amenaza de abrir la tripa y rellenarla de paja): Jacob Grimm, «Deutsche Mythologie» (1835). "
                       "Mari Lwyd: Trefor M. Owen, «Welsh Folk Customs» (1959)."),
-    "8": dict(bandos="¿Tú qué harías: salir a cazar 🦣 o quedarte pintando en la cueva 🎨?", pregunta="¿Aguantarías un solo invierno?", nom="Prehistoria", fecha="lun 28-12 · 19:00", titulo="En la PREHISTORIA NO vivías dentro de una cueva (y no aguantarías ni un invierno) 🦣", motivo="Muse 25-12: negación directa que se paga antes de 0:30 («no vives dentro de una cueva», 0:12; «Primer mito: el hombre de las cavernas», ~0:25. Literal del vídeo: se vivía en la entrada, no dentro). Antes: «En la PREHISTORIA no aguantarías ni un invierno 🦣».",
+    "8": dict(extra="""
+
+GANCHO v3 (Muse 25-12): se han quitado los primeros 15,65 s de ambiente («Abres los ojos… Y eres un humano de la prehistoria. Y no,»). Corte limpio en una pausa de la voz. El vídeo empieza en el segundo 0 con «no vives dentro de una cueva» (la frase del título), y la promesa «Hoy vas a comer tuétano…» llega a los 0:06.
+CAPÍTULOS NUEVOS (sustituyen a los de la descripción de la ficha; todos −16 s):
+0:00 No vivías dentro de una cueva
+0:21 Mitos: cuevas, dinosaurios y gruñidos
+1:17 Cerebro, dientes y esperanza de vida
+2:05 Desayuno: tuétano (y harina de avena)
+2:58 La caza y el propulsor
+3:50 Los neandertales
+4:40 Ropa, comercio y el primer perro
+5:32 Altamira
+6:27 La noche junto al fuego
+7:18 El veredicto""", bandos="¿Tú qué harías: salir a cazar 🦣 o quedarte pintando en la cueva 🎨?", pregunta="¿Aguantarías un solo invierno?", nom="Prehistoria", fecha="lun 28-12 · 19:00", titulo="En la PREHISTORIA NO vivías dentro de una cueva (y no aguantarías ni un invierno) 🦣", motivo="Muse 25-12: negación directa que se paga antes de 0:30 («no vives dentro de una cueva», 0:00 en el gancho v3; «Primer mito: el hombre de las cavernas», 0:21. Literal del vídeo: se vivía en la entrada, no dentro). Antes: «En la PREHISTORIA no aguantarías ni un invierno 🦣».",
               A="v8_miniatura_A2_MAMUT_FRIO_BRUTAL.png («FRÍO BRUTAL»; sustituye a la de «-20 °C», que NO se usa)", B="v8_miniatura_C_QUIEN_FUE.png («¿QUIÉN FUE?»)",
               ficha="FICHA_VIGENTE_v08_prehistoria_MOTOR3D.txt (descripción, etiquetas y ajustes: no cambian)",
               sust="video08_prehistoria_MOTOR3D.mp4",
@@ -74,10 +87,22 @@ def main():
     quietos = txt.strip().splitlines()[-1].strip()
     d = float(dur[-1]) if dur else 0
     mb = os.path.getsize("salida/" + archivo) / 1e6
-    s = f"""v{n} · {v['nom']} · MOTOR 3D v2 · USAR ESTE ARCHIVO
+    boton = re.findall(r"botón en ([0-9.]+)", txt)
+    if boton:
+        b = float(boton[-1])
+        SUSC = f"botón animado «SUSCRÍBETE» → clic → «SUSCRITO ✓» en el minuto {b // 60:.0f}:{b % 60:02.0f}, durante 4 s. Sin voz (norma: «sígueme» nunca en la voz)."
+    else:
+        SUSC = "no lleva botón (Muse 25-12: no se manda un tercer MP4 a 24 h de publicar). Desde v09 va de serie."
+    EXTRA = v.get("extra", "")
+    SUST = v["sust"]
+    if "_v3_" in archivo:
+        SUST = re.sub(r"_v3_[A-Z]+_", "_v2_", archivo) + " (el que se te mandó antes por el chat) y " + v["sust"]
+    CIERRE = ("HECHO: versiones _CIERRE de los Shorts de este tema enviadas por el chat el 24-12 (ver salida/shorts/LEEME_CIERRE.txt); sustituyen a los programados si Christian quiere."
+              if n in ("7", "2", "8") else "Los Shorts nuevos de este tema llevan el cierre de serie (tools/cierre_short.py).")
+    s = f"""v{n} · {v['nom']} · MOTOR 3D · USAR ESTE ARCHIVO
 Fecha: {v['fecha']} (fecha de su carpeta; calendario congelado)
 Archivo: {archivo} ({d // 60:.0f}:{d % 60:02.0f}, {mb:.0f} MB). Christian lo recibe por el chat.
-SUSTITUYE A: {v['sust']}. Si ya estaba programado en Studio, decide Christian.
+SUSTITUYE A: {SUST}. Si ya estaba programado en Studio, decide Christian.
 
 TÍTULO (exacto): {v['titulo']}
   {('Motivo: ' + v['motivo']) if v.get('motivo') else ''}
@@ -97,15 +122,15 @@ NORMA D-ESTUDIO-047, medido en el archivo final:
   - Recreación animada, sin caras reales.
 
 COMENTARIO FIJADO DEL LARGO (pregunta de dos bandos): {v['bandos']}
-SUSCRIPCIÓN A MITAD DEL VÍDEO: ver la nota de Muse; la voz no se toca (norma: «sígueme» nunca en la voz). Se propone un botón animado en pantalla.
+SUSCRIPCIÓN A MITAD DEL VÍDEO: {SUSC}{EXTRA}
 
 SHORT → LARGO (Muse, 24-12: los Shorts hacen ~1,3-1,4 K, pero casi nadie pasa al largo):
   1) En cada Short de este tema, en Studio: «Vídeo relacionado» = ESTE largo.
   2) Comentario fijado en el Short: «La historia completa 👉 [enlace del largo] · {v['pregunta']}»
-  3) Últimos 2 s del Short: «la historia completa está en el vídeo largo» + flecha al botón de vídeo relacionado. Solo en los Shorts aún NO publicados (lo publicado no se toca); el estudio los reedita en cuanto Muse diga cuáles quedan.
+  3) Últimos 2 s del Short: «la historia completa está en el vídeo largo» + flecha al botón de vídeo relacionado. {CIERRE}
   4) El Short sale el MISMO día que este largo, 30 min después.
 """
-    out = f"guiones/PARA_CHRISTIAN_v{n}_MOTOR3D_v2_USAR_ESTE.txt"
+    out = "guiones/PARA_CHRISTIAN_v" + n + "_" + archivo.split("_MOTOR3D_")[1].replace("_USAR_ESTE.mp4", "").join(["MOTOR3D_", "_USAR_ESTE.txt"])
     open(out, "w").write(s)
     print(out); print(s)
 
