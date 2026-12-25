@@ -9,6 +9,7 @@ const LUGARES = { cuarto: [0, 0], carretera: [80, 0], times: [-80, 0], feria: [0
 
 function horaNum(h) { if (!h) return null; const [a, b] = h.split(':').map(Number); return a + b / 60; }
 
+export function usaS(T) { THREE = T; }
 export function crea(S, R, T) {
   THREE = T; usa(T);
   const W = { S, apertura: 1, relleno: 3 };
@@ -179,7 +180,7 @@ export function crea(S, R, T) {
   return W;
 }
 
-function persona(a) {   // otra persona (estilizada, sin cara real): pelo y camiseta de otro color
+export function persona(a) {   // otra persona (estilizada, sin cara real): pelo y camiseta de otro color
   const j = new Jager(); j.root.scale.setScalar(0.74 * (a.alto || 1));
   j.cabeza.children.forEach(c => { if (c.type === 'Group') c.children.forEach(h => { if (h.material && h.material.color) { h.material = h.material.clone(); h.material.color.setHex(a.pelo || 0x2a1a10); } }); });
   if (a.camiseta) { const cm = new THREE.Mesh(new THREE.CylinderGeometry(0.235, 0.235, 0.5, 20, 1, true), new THREE.MeshStandardMaterial({ color: a.camiseta, roughness: 0.8, side: THREE.DoubleSide })); cm.scale.set(1.0, 1, 0.68); cm.position.y = 0.36; j.tronco.add(cm); }
