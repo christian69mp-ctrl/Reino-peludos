@@ -28,8 +28,15 @@ for b in orden:
                 w = re.search(r"win\(lt, ([\d.]+)|lt > ([\d.]+)|lt >= ([\d.]+)|lt - ([\d.]+)", line)
                 t = next((float(g) for g in w.groups() if g), None) if w else None
                 textos.append([t, m.group(2), m.group(1)])
-        hm = re.search(r'hud\(ctx, [^,]+, "([^"]+)", ([\d.]+)', src)
-        bl["escenas"].append({"hud": [hm.group(1), float(hm.group(2))] if hm else None, "clase": type(e).__name__, "t0": e.t0, "t1": e.t1, "trans": getattr(e, "trans", ""),
+        hm = re.search(r'hud\(ctx, [^,]+, (.*?)\)\s*$', src, re.M)
+        hud = None
+        if hm:
+            import ast
+            hud = []
+            for arg in ast.parse(f"f({hm.group(1)})").body[0].value.args:
+                try: hud.append(ast.literal_eval(arg))
+                except Exception: hud.append(None)
+        bl["escenas"].append({"hud": hud, "clase": type(e).__name__, "t0": e.t0, "t1": e.t1, "trans": getattr(e, "trans", ""),
                               "doc": (type(e).__doc__ or "").strip()[:200], "textos": textos})
     out["bloques"].append(bl)
 print(json.dumps(out, ensure_ascii=False, indent=1))

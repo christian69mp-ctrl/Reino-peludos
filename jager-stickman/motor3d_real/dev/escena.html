@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Inter Display",Inter,sans-serif}
+canvas{position:absolute;inset:0}
+#hud{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#chip{position:absolute;left:40px;top:40px;background:#0c0f1ce6;color:#fff;font-weight:800;font-size:34px;padding:12px 30px 12px 70px;border-radius:40px;box-shadow:0 6px 20px #0008}
+#chip:before{content:"";position:absolute;left:26px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#ffd23d;box-shadow:0 0 14px #ffd23d}
+#barra{position:absolute;left:60px;bottom:52px;width:380px;height:30px;border-radius:16px;background:#111c;border:4px solid #fff;overflow:hidden}
+#vida{height:100%;width:100%;background:#3ad45a}
+#vlab{position:absolute;left:60px;bottom:88px;color:#fff;font-weight:800;font-size:24px;text-shadow:0 2px 6px #000}
+#rehook{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#ffd23d;color:#111;font-weight:900;font-size:56px;padding:14px 40px;border-radius:18px;border:6px solid #111;opacity:0;white-space:nowrap;box-shadow:0 10px 30px #0009}
+#extra{position:absolute;left:44px;top:112px;background:#e0242c;color:#fff;font-weight:800;font-size:24px;padding:6px 18px;border-radius:20px;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="hud"><div id="chip"><span id="hudtxt"></span></div><div id="extra"></div><div id="vlab">VIDA</div><div id="barra"><div id="vida"></div></div></div>
+<div id="rehook"></div><div id="flash"></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module">import './motor.js';</script>
+</body></html>
