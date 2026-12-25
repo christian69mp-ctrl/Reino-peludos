@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}</style></head><body>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {Jager, POSES, mezclaPose} from './jager.js';
+const W=1920,H=1080;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x1a1420);S.fog=new THREE.Fog(0x1a1420,14,40);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;S.environmentIntensity=0.35;
+S.add(new THREE.HemisphereLight(0xbfd4ff,0x3a2a20,0.5));
+const sol=new THREE.DirectionalLight(0xffe2b0,2.6);sol.position.set(4,7,5);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.camera.left=-5;sol.shadow.camera.right=5;sol.shadow.camera.top=5;sol.shadow.camera.bottom=-5;S.add(sol);
+const suelo=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x6b4a32,roughness:.7}));suelo.rotation.x=-Math.PI/2;suelo.receiveShadow=true;S.add(suelo);
+const pared=new THREE.Mesh(new THREE.PlaneGeometry(40,12),new THREE.MeshStandardMaterial({color:0xd9c9a8,roughness:.9}));pared.position.set(0,6,-4);pared.receiveShadow=true;S.add(pared);
+const cama=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.5,1.2),new THREE.MeshStandardMaterial({color:0x3b6fb5,roughness:.8}));cama.position.set(2.2,0.25,-2.8);cama.castShadow=true;cama.receiveShadow=true;S.add(cama);
+const J=new Jager();S.add(J.root);
+const cam=new THREE.PerspectiveCamera(35,W/H,0.1,100);
+const C=new EffectComposer(R);C.addPass(new RenderPass(S,cam));const bk=new BokehPass(S,cam,{focus:5,aperture:0.002,maxblur:0.008});C.addPass(bk);C.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),0.18,0.4,0.95));C.addPass(new OutputPass());
+const PS=['explica','manosCabeza','senala','asco','cansado','brazosArriba'];
+window.renderAt=t=>{const i=Math.floor(t)%PS.length;J.aplica(POSES[PS[i]],t,0.5+0.5*Math.sin(t*10));J.root.rotation.y=Math.sin(t*0.5)*0.4;
+cam.position.set(Math.sin(t*0.3)*2.5,1.6,4.6);cam.lookAt(0,1.15,0);bk.uniforms.focus.value=cam.position.distanceTo(new THREE.Vector3(0,1.2,0));C.render();};
+window.ready=true;
+</script></body></html>

@@ -1,0 +1,1558 @@
+{
+ "video": "8",
+ "bloques": [
+  {
+   "id": "gancho",
+   "voz": "salida/voz8/b00_gancho.mp3",
+   "dur": 37.8,
+   "dur_voz": 37.407347,
+   "escenas": [
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "G_Despierta",
+     "t0": 0.0,
+     "t1": 7.9,
+     "trans": "open",
+     "doc": "Abres los ojos. Frío, mucho frío. Humo, pieles sin lavar y algo asado anoche.",
+     "textos": [
+      [
+       1.5,
+       "FRÍO",
+       "pop_text"
+      ],
+      [
+       2.4,
+       "MUCHO FRÍO",
+       "pop_text"
+      ],
+      [
+       3.8,
+       "HUMO",
+       "lista"
+      ],
+      [
+       4.9,
+       "PIELES SIN LAVAR",
+       "lista"
+      ],
+      [
+       6.2,
+       "¿LA CENA?",
+       "lista"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "G_Lugar",
+     "t0": 7.9,
+     "t1": 15.2,
+     "trans": "whip",
+     "doc": "Norte de España, hace 18.000 años, en plena Edad de Hielo. Eres un humano de la prehistoria.",
+     "textos": [
+      [
+       0.1,
+       "NORTE DE ESPAÑA",
+       "pop_text"
+      ],
+      [
+       1.6,
+       "HACE 18.000 AÑOS",
+       "pop_text"
+      ],
+      [
+       3.4,
+       "EDAD DE HIELO",
+       "pop_text"
+      ],
+      [
+       5.3,
+       "PREHISTORIA",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "G_Mitos",
+     "t0": 15.2,
+     "t1": 21.4,
+     "trans": "glitch",
+     "doc": "No vives dentro de una cueva, no verás dinosaurios y nadie arrastra a nadie del pelo.",
+     "textos": []
+    },
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "G_Lista",
+     "t0": 21.4,
+     "t1": 32.2,
+     "trans": "zoom",
+     "doc": "Tuétano para desayunar, el invento más moderno, pintar en Altamira y un cerebro más grande.",
+     "textos": [
+      [
+       0.3,
+       "TUÉTANO",
+       "lista"
+      ],
+      [
+       2.4,
+       "EL ÚLTIMO INVENTO",
+       "lista"
+      ],
+      [
+       5.0,
+       "ALTAMIRA",
+       "lista"
+      ],
+      [
+       7.1,
+       "CEREBRO XL",
+       "lista"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "G_Titulo",
+     "t0": 32.2,
+     "t1": 37.45,
+     "trans": "flash",
+     "doc": "¿Sobrevivirías un día en la prehistoria? Vamos a comprobarlo.",
+     "textos": [
+      [
+       1.5,
+       "¿SOBREVIVIRÍAS",
+       "pop_text"
+      ],
+      [
+       1.9,
+       "UN DÍA EN LA",
+       "pop_text"
+      ],
+      [
+       2.3,
+       "PREHISTORIA?",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b01",
+   "voz": "salida/voz8/b01.mp3",
+   "dur": 56.2,
+   "dur_voz": 55.797551,
+   "escenas": [
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "H_Cueva",
+     "t0": 0.0,
+     "t1": 21.1,
+     "trans": "open",
+     "doc": "Mito: el hombre de las cavernas. Se vivía en la entrada, en abrigos o cabañas; en Ucrania, chozas de hueso de mamut.",
+     "textos": [
+      [
+       0.0,
+       "PRIMER MITO",
+       "pop_text"
+      ],
+      [
+       1.0,
+       "«EL HOMBRE DE LAS CAVERNAS»",
+       "pop_text"
+      ],
+      [
+       8.7,
+       "SE VIVÍA EN LA ENTRADA",
+       "pop_text"
+      ],
+      [
+       13.5,
+       "UCRANIA",
+       "pop_text"
+      ],
+      [
+       15.0,
+       "CASA DE HUESOS DE MAMUT",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "H_Sagrada",
+     "t0": 21.1,
+     "t1": 27.4,
+     "trans": "zoom",
+     "doc": "Las cuevas profundas eran otra cosa: lugares especiales, casi sagrados. Ya llegaremos.",
+     "textos": [
+      [
+       2.3,
+       "LUGARES ESPECIALES",
+       "pop_text"
+      ],
+      [
+       5.0,
+       "YA LLEGAREMOS…",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "H_Dinos",
+     "t0": 27.4,
+     "t1": 46.0,
+     "trans": "whip",
+     "doc": "Los dinosaurios se extinguieron hace 66 millones de años; el T. rex vivió más cerca de ti que del estegosaurio.",
+     "textos": [
+      [
+       null,
+       "82 M",
+       "text_center"
+      ],
+      [
+       null,
+       "66 M",
+       "text_center"
+      ],
+      [
+       0.0,
+       "SEGUNDO MITO: DINOSAURIOS",
+       "pop_text"
+      ],
+      [
+       2.7,
+       "-66 MILLONES",
+       "stamp"
+      ],
+      [
+       13.0,
+       "MAMUT · BISONTE · OSO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "AMANECER",
+      1.0
+     ],
+     "clase": "H_Sapiens",
+     "t0": 46.0,
+     "t1": 55.85,
+     "trans": "whip_left",
+     "doc": "Tú no gruñes: eres Homo sapiens. Mismo cuerpo, mismo idioma, mismo cerebro... bueno, no exactamente.",
+     "textos": [
+      [
+       null,
+       "?",
+       "text_center"
+      ],
+      [
+       0.0,
+       "TERCERO: NO GRUÑES",
+       "pop_text"
+      ],
+      [
+       3.7,
+       "HOMO SAPIENS",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b02",
+   "voz": "salida/voz8/b02.mp3",
+   "dur": 48.7,
+   "dur_voz": 48.274286,
+   "escenas": [
+    {
+     "hud": [
+      "MAÑANA",
+      1.0
+     ],
+     "clase": "C_Cerebro",
+     "t0": 0.0,
+     "t1": 16.0,
+     "trans": "open",
+     "doc": "Tu cerebro era algo más grande; ha encogido y no se sabe por qué. Más grande no es más listo... pero queda bonito.",
+     "textos": [
+      [
+       null,
+       "HACE 18.000 AÑOS",
+       "text_center"
+      ],
+      [
+       null,
+       "HOY",
+       "text_center"
+      ],
+      [
+       7.9,
+       "¿POR QUÉ?",
+       "pop_text"
+      ],
+      [
+       10.3,
+       "MÁS GRANDE ≠ MÁS LISTO",
+       "pop_text"
+      ],
+      [
+       15.0,
+       "PERO QUEDA BONITO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MAÑANA",
+      1.0
+     ],
+     "clase": "C_Dientes",
+     "t0": 16.0,
+     "t1": 29.1,
+     "trans": "whip",
+     "doc": "Dientes: los cazadores tenían muchas menos caries que los primeros agricultores. Eso sí: dentista, cero.",
+     "textos": [
+      [
+       2.3,
+       "SIN AZÚCAR NI PAN BLANDO",
+       "pop_text"
+      ],
+      [
+       10.6,
+       "DENTISTA: 0",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MAÑANA",
+      1.0
+     ],
+     "clase": "C_Edad",
+     "t0": 29.1,
+     "t1": 41.2,
+     "trans": "glitch",
+     "doc": "Mito: morían a los treinta. La media era baja por la mortalidad infantil; superada la infancia, 50 o 60 años.",
+     "textos": [
+      [
+       null,
+       "MEDIA ≈ 30",
+       "text_center"
+      ],
+      [
+       4.8,
+       "MUCHÍSIMOS NIÑOS",
+       "pop_text"
+      ],
+      [
+       6.6,
+       "SUPERADA LA INFANCIA: 50-60",
+       "pop_text"
+      ],
+      [
+       10.4,
+       "EL PROBLEMA ERA LLEGAR",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MAÑANA",
+      1.0
+     ],
+     "clase": "C_Peligros",
+     "t0": 41.2,
+     "t1": 48.35,
+     "trans": "zoom",
+     "doc": "Cualquier cosa podía matarte: una infección, una caída, un mal invierno... o tu propio desayuno.",
+     "textos": [
+      [
+       2.3,
+       "INFECCIÓN",
+       "lista"
+      ],
+      [
+       3.3,
+       "CAÍDA",
+       "lista"
+      ],
+      [
+       4.3,
+       "MAL INVIERNO",
+       "lista"
+      ],
+      [
+       5.6,
+       "…O TU DESAYUNO",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b03",
+   "voz": "salida/voz8/b03.mp3",
+   "dur": 53.633333,
+   "dur_voz": 53.237551,
+   "escenas": [
+    {
+     "hud": [
+      "MAÑANA",
+      0.9
+     ],
+     "clase": "D_Tuetano",
+     "t0": 0.0,
+     "t1": 12.1,
+     "trans": "open",
+     "doc": "Desayuno: tuétano. Partes el hueso con una piedra: grasa pura. Para ellos, un manjar; para ti, un reto.",
+     "textos": [
+      [
+       0.0,
+       "DESAYUNO: TUÉTANO",
+       "pop_text"
+      ],
+      [
+       5.2,
+       "GRASA PURA",
+       "pop_text"
+      ],
+      [
+       8.9,
+       "¡MANJAR!",
+       "pop_text"
+      ],
+      [
+       10.6,
+       "UN RETO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MAÑANA",
+      0.9
+     ],
+     "clase": "D_Menu",
+     "t0": 12.1,
+     "t1": 29.2,
+     "trans": "whip",
+     "doc": "No solo carne: pescado, marisco, frutos secos, raíces, setas... e insectos. Y harina de avena hace 32.000 años.",
+     "textos": [
+      [
+       0.0,
+       "CARNE",
+       "lista"
+      ],
+      [
+       1.6,
+       "PESCADO",
+       "lista"
+      ],
+      [
+       2.4,
+       "MARISCO",
+       "lista"
+      ],
+      [
+       3.3,
+       "FRUTOS SECOS",
+       "lista"
+      ],
+      [
+       4.4,
+       "RAÍCES",
+       "lista"
+      ],
+      [
+       5.2,
+       "SETAS",
+       "lista"
+      ],
+      [
+       6.4,
+       "INSECTOS",
+       "lista"
+      ],
+      [
+       7.8,
+       "ITALIA · HACE 32.000 AÑOS",
+       "pop_text"
+      ],
+      [
+       10.0,
+       "HARINA DE AVENA",
+       "pop_text"
+      ],
+      [
+       13.8,
+       "ANTES DE LA AGRICULTURA",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MAÑANA",
+      0.9
+     ],
+     "clase": "D_Paleo",
+     "t0": 29.2,
+     "t1": 36.0,
+     "trans": "glitch",
+     "doc": "La «dieta paleo» que venden hoy no se parece mucho: comían lo que había, cuando lo había.",
+     "textos": [
+      [
+       null,
+       "DIETA",
+       "text_center"
+      ],
+      [
+       null,
+       "PALEO™",
+       "text_center"
+      ],
+      [
+       null,
+       "49,99 €",
+       "text_center"
+      ],
+      [
+       5.6,
+       "LO QUE HABÍA, CUANDO LO HABÍA",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MAÑANA",
+      0.9
+     ],
+     "clase": "D_Horas",
+     "t0": 36.0,
+     "t1": 53.25,
+     "trans": "whip",
+     "doc": "Según estudios de cazadores actuales, dedican a la comida menos horas que un oficinista a su trabajo. Pero hoy toca cazar.",
+     "textos": [
+      [
+       13.2,
+       "HABLAR",
+       "lista"
+      ],
+      [
+       14.0,
+       "FABRICAR",
+       "lista"
+      ],
+      [
+       14.8,
+       "DESCANSAR",
+       "lista"
+      ],
+      [
+       1.8,
+       "HORAS PARA CONSEGUIR COMIDA",
+       "pop_text"
+      ],
+      [
+       null,
+       "según estudios de pueblos cazadores actuales",
+       "text_center"
+      ],
+      [
+       9.2,
+       "EL RESTO DEL TIEMPO…",
+       "pop_text"
+      ],
+      [
+       15.7,
+       "HOY TOCA CAZAR",
+       "stamp"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b04",
+   "voz": "salida/voz8/b04.mp3",
+   "dur": 52.366667,
+   "dur_voz": 51.957551,
+   "escenas": [
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.9
+     ],
+     "clase": "E_NoMamut",
+     "t0": 0.0,
+     "t1": 11.9,
+     "trans": "open",
+     "doc": "Nada de diez tipos contra un mamut: renos, ciervos, caballos y cabras. El mamut era peligroso.",
+     "textos": [
+      [
+       3.4,
+       "RENOS",
+       "lista"
+      ],
+      [
+       4.4,
+       "CIERVOS",
+       "lista"
+      ],
+      [
+       5.5,
+       "CABALLOS",
+       "lista"
+      ],
+      [
+       6.7,
+       "CABRAS",
+       "lista"
+      ],
+      [
+       1.6,
+       "ASÍ NO",
+       "stamp"
+      ],
+      [
+       8.7,
+       "PELIGROSO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.8
+     ],
+     "clase": "E_Propulsor",
+     "t0": 11.9,
+     "t1": 25.1,
+     "trans": "whip",
+     "doc": "El invento estrella: el propulsor. Multiplica la fuerza del brazo y ataca desde lejos. Tecnología punta.",
+     "textos": [
+      [
+       2.4,
+       "PROPULSOR",
+       "pop_text"
+      ],
+      [
+       4.2,
+       "FUERZA ×",
+       "pop_text"
+      ],
+      [
+       6.6,
+       "DESDE LEJOS",
+       "pop_text"
+      ],
+      [
+       9.9,
+       "TECNOLOGÍA PUNTA",
+       "stamp"
+      ],
+      [
+       10.6,
+       "(hace 18.000 años)",
+       "text_center"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.8
+     ],
+     "clase": "E_Grupo",
+     "t0": 25.1,
+     "t1": 36.3,
+     "trans": "zoom",
+     "doc": "En grupo, con trampas, emboscadas y barrancos. Todo el grupo participaba: rastrear, ojear, despiezar, transportar.",
+     "textos": [
+      [
+       1.0,
+       "TRAMPAS",
+       "lista"
+      ],
+      [
+       2.0,
+       "EMBOSCADAS",
+       "lista"
+      ],
+      [
+       3.2,
+       "BARRANCOS",
+       "lista"
+      ],
+      [
+       7.7,
+       "RASTREAR",
+       "lista"
+      ],
+      [
+       8.5,
+       "OJEAR",
+       "lista"
+      ],
+      [
+       9.3,
+       "DESPIEZAR",
+       "lista"
+      ],
+      [
+       10.1,
+       "TRANSPORTAR",
+       "lista"
+      ],
+      [
+       4.9,
+       "TODO EL GRUPO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.8
+     ],
+     "clase": "E_Porra",
+     "t0": 36.3,
+     "t1": 47.7,
+     "trans": "glitch",
+     "doc": "¿Arrastrar a las mujeres del pelo con una porra? Caricatura de cómic, sin pruebas. Sin el grupo no sobrevivías.",
+     "textos": [
+      [
+       null,
+       "¡UGH!",
+       "text_center"
+      ],
+      [
+       2.9,
+       "CARICATURA",
+       "stamp"
+      ],
+      [
+       4.6,
+       "0 PRUEBAS",
+       "stamp"
+      ],
+      [
+       6.6,
+       "COLABORAR",
+       "pop_text"
+      ],
+      [
+       9.1,
+       "SIN GRUPO, NO SOBREVIVÍAS",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.8
+     ],
+     "clase": "E_Vecinos",
+     "t0": 47.7,
+     "t1": 52.0,
+     "trans": "flash",
+     "doc": "Y hablando de grupos... hay unos vecinos de los que tienes que saber algo.",
+     "textos": [
+      [
+       1.5,
+       "¿VECINOS?",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b05",
+   "voz": "salida/voz8/b05.mp3",
+   "dur": 50.433333,
+   "dur_voz": 50.050612,
+   "escenas": [
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.8
+     ],
+     "clase": "F_Neander",
+     "t0": 0.0,
+     "t1": 12.1,
+     "trans": "open",
+     "doc": "Neandertales: ya extinguidos hace unos 40.000 años, pero compartieron Europa con nosotros. Y se mezclaron.",
+     "textos": [
+      [
+       0.0,
+       "NEANDERTALES",
+       "pop_text"
+      ],
+      [
+       4.0,
+       "EXTINGUIDOS HACE ~40.000 AÑOS",
+       "stamp"
+      ],
+      [
+       6.5,
+       "COMPARTIERON EUROPA",
+       "pop_text"
+      ],
+      [
+       10.8,
+       "SE MEZCLARON",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.8
+     ],
+     "clase": "F_ADN",
+     "t0": 12.1,
+     "t1": 21.6,
+     "trans": "zoom",
+     "doc": "Fuera de África, entre un 1 y un 2 % de tu ADN es neandertal. Llevas un neandertal dentro.",
+     "textos": [
+      [
+       2.6,
+       "1-2 %",
+       "pop_text"
+      ],
+      [
+       3.0,
+       "NEANDERTAL",
+       "pop_text"
+      ],
+      [
+       6.6,
+       "LLEVAS UNO DENTRO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "MEDIODÍA",
+      0.8
+     ],
+     "clase": "F_Listos",
+     "t0": 21.6,
+     "t1": 41.3,
+     "trans": "whip",
+     "doc": "No eran brutos: pegamento de brea de abedul, palillos para los dientes y cuidaban de sus heridos (Irak).",
+     "textos": [
+      [
+       0.0,
+       "NO ERAN BRUTOS",
+       "stamp"
+      ],
+      [
+       9.8,
+       "CUIDABAN DE SUS HERIDOS",
+       "pop_text"
+      ],
+      [
+       11.4,
+       "IRAK",
+       "pop_text"
+      ],
+      [
+       17.5,
+       "ALGUIEN LO PROTEGIÓ",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "TARDE",
+      0.8
+     ],
+     "clase": "F_Cumplido",
+     "t0": 41.3,
+     "t1": 50.05,
+     "trans": "glitch",
+     "doc": "Llamar «neandertal» a alguien igual es un cumplido. Volvamos a tu grupo: hoy toca trabajo manual.",
+     "textos": [
+      [
+       7.0,
+       "HOY: TRABAJO MANUAL",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b06",
+   "voz": "salida/voz8/b06.mp3",
+   "dur": 51.5,
+   "dur_voz": 51.069388,
+   "escenas": [
+    {
+     "hud": [
+      "TARDE",
+      0.8
+     ],
+     "clase": "G_Ropa",
+     "t0": 0.0,
+     "t1": 16.9,
+     "trans": "open",
+     "doc": "Frío brutal: agujas de hueso con ojo, tendones, pieles a medida. Nada de taparrabos: eso es de las películas.",
+     "textos": [
+      [
+       7.8,
+       "TENDONES",
+       "lista"
+      ],
+      [
+       9.7,
+       "PIELES A MEDIDA",
+       "lista"
+      ],
+      [
+       10.6,
+       "CAPUCHAS",
+       "lista"
+      ],
+      [
+       11.6,
+       "BOTAS FORRADAS",
+       "lista"
+      ],
+      [
+       1.0,
+       "FRÍO BRUTAL",
+       "pop_text"
+      ],
+      [
+       4.0,
+       "AGUJA DE HUESO",
+       "pop_text"
+      ],
+      [
+       12.9,
+       "¿TAPARRABOS?",
+       "pop_text"
+      ],
+      [
+       15.1,
+       "COSA DE PELÍCULAS",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "TARDE",
+      0.75
+     ],
+     "clase": "G_Adornos",
+     "t0": 16.9,
+     "t1": 32.3,
+     "trans": "whip",
+     "doc": "Collares de conchas, dientes y marfil. Conchas del Mediterráneo a cientos de km: intercambio, comercio sin dinero.",
+     "textos": [
+      [
+       1.4,
+       "CONCHAS",
+       "lista"
+      ],
+      [
+       2.6,
+       "DIENTES",
+       "lista"
+      ],
+      [
+       3.8,
+       "MARFIL",
+       "lista"
+      ],
+      [
+       null,
+       "MEDITERRÁNEO",
+       "text_center"
+      ],
+      [
+       null,
+       "INTERIOR",
+       "text_center"
+      ],
+      [
+       7.5,
+       "A CIENTOS DE KM",
+       "pop_text"
+      ],
+      [
+       13.0,
+       "COMERCIO SIN DINERO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "TARDE",
+      0.75
+     ],
+     "clase": "G_Lobo",
+     "t0": 32.3,
+     "t1": 47.0,
+     "trans": "zoom",
+     "doc": "Un lobo que no se va: sobras a cambio de compañía y vigilancia. Así empezó la historia del perro.",
+     "textos": [
+      [
+       3.6,
+       "UN LOBO QUE NO SE VA",
+       "pop_text"
+      ],
+      [
+       9.8,
+       "SOBRAS ⇄ COMPAÑÍA",
+       "pop_text"
+      ],
+      [
+       12.4,
+       "EL PRIMER PERRO",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "TARDE",
+      0.75
+     ],
+     "clase": "G_Lampara",
+     "t0": 47.0,
+     "t1": 51.15,
+     "trans": "whip",
+     "doc": "Y ahora, coge una lámpara. Vamos a entrar donde nadie vive.",
+     "textos": [
+      [
+       1.9,
+       "DONDE NADIE VIVE…",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b07",
+   "voz": "salida/voz8/b07.mp3",
+   "dur": 55.5,
+   "dur_voz": 55.066122,
+   "escenas": [
+    {
+     "hud": [
+      "TARDE",
+      0.75
+     ],
+     "clase": "K_Oscuridad",
+     "t0": 0.0,
+     "t1": 10.97,
+     "trans": "open",
+     "doc": "Oscuridad total. Lámpara de piedra con grasa y mecha. La luz tiembla... y aparecen los bisontes.",
+     "textos": [
+      [
+       4.0,
+       "GRASA + MECHA",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "TARDE",
+      0.75
+     ],
+     "clase": "K_Altamira",
+     "t0": 10.97,
+     "t1": 24.4,
+     "trans": "flash",
+     "doc": "Altamira: carbón y ocre, aprovechando los bultos de la roca. Con la luz moviéndose parecen vivos. La Capilla Sixtina.",
+     "textos": [
+      [
+       0.1,
+       "ALTAMIRA",
+       "pop_text"
+      ],
+      [
+       1.7,
+       "CARBÓN + OCRE",
+       "pop_text"
+      ],
+      [
+       9.0,
+       "«LA CAPILLA SIXTINA»",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "TARDE",
+      0.75
+     ],
+     "clase": "K_Manos",
+     "t0": 24.4,
+     "t1": 40.0,
+     "trans": "whip",
+     "doc": "Manos en negativo, soplando pintura. Un estudio sugiere que muchas serían de mujeres: las primeras artistas.",
+     "textos": [
+      [
+       0.2,
+       "MANOS EN NEGATIVO",
+       "pop_text"
+      ],
+      [
+       5.2,
+       "UN ESTUDIO SUGIERE…",
+       "pop_text"
+      ],
+      [
+       8.8,
+       "MUCHAS: DE MUJERES",
+       "stamp"
+      ],
+      [
+       11.0,
+       "¿LAS PRIMERAS ARTISTAS?",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "TARDE",
+      0.75
+     ],
+     "clase": "K_Porque",
+     "t0": 40.0,
+     "t1": 52.5,
+     "trans": "zoom",
+     "doc": "¿Para qué pintaban? Magia, rituales, historias... o arte. Alguien, hace 18.000 años, quiso dejar huella.",
+     "textos": [
+      [
+       3.2,
+       "MAGIA",
+       "lista"
+      ],
+      [
+       4.4,
+       "RITUALES",
+       "lista"
+      ],
+      [
+       5.6,
+       "HISTORIAS",
+       "lista"
+      ],
+      [
+       7.5,
+       "ARTE",
+       "lista"
+      ],
+      [
+       0.0,
+       "¿PARA QUÉ?",
+       "pop_text"
+      ],
+      [
+       2.6,
+       "NADIE LO SABE",
+       "pop_text"
+      ],
+      [
+       9.4,
+       "DEJAR HUELLA",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "ANOCHECER",
+      0.75
+     ],
+     "clase": "K_Sale",
+     "t0": 52.5,
+     "t1": 55.1,
+     "trans": "flash",
+     "doc": "Y cuando sales, ya está anocheciendo.",
+     "textos": []
+    }
+   ]
+  },
+  {
+   "id": "b08",
+   "voz": "salida/voz8/b08.mp3",
+   "dur": 51.233333,
+   "dur_voz": 50.834286,
+   "escenas": [
+    {
+     "hud": [
+      "NOCHE",
+      0.75
+     ],
+     "clase": "I_Fuego",
+     "t0": 0.0,
+     "t1": 12.6,
+     "trans": "open",
+     "doc": "El fuego: calor, luz, protección y cocina. Fuera, lobos, osos o hienas. Nadie se aleja.",
+     "textos": [
+      [
+       2.9,
+       "CALOR",
+       "lista"
+      ],
+      [
+       3.6,
+       "LUZ",
+       "lista"
+      ],
+      [
+       4.3,
+       "PROTECCIÓN",
+       "lista"
+      ],
+      [
+       5.6,
+       "COCINA",
+       "lista"
+      ],
+      [
+       7.3,
+       "LOBOS · OSOS · HIENAS",
+       "pop_text"
+      ],
+      [
+       10.8,
+       "NADIE SE ALEJA",
+       "stamp"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "NOCHE",
+      0.6
+     ],
+     "clase": "I_Musica",
+     "t0": 12.6,
+     "t1": 28.3,
+     "trans": "whip",
+     "doc": "Música: flautas de hueso de buitre y marfil de mamut de hace más de 35.000 años, con agujeros para los dedos.",
+     "textos": [
+      [
+       1.8,
+       "MÚSICA",
+       "pop_text"
+      ],
+      [
+       3.2,
+       "HUESO DE BUITRE",
+       "pop_text"
+      ],
+      [
+       6.5,
+       "+35.000 AÑOS",
+       "pop_text"
+      ],
+      [
+       12.9,
+       "CONCIERTO PREHISTÓRICO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "NOCHE",
+      0.6
+     ],
+     "clase": "I_Historias",
+     "t0": 28.3,
+     "t1": 43.6,
+     "trans": "zoom",
+     "doc": "Historias junto al fuego. El mar estaba unos 100 m más bajo: se podía ir andando de Francia a Gran Bretaña.",
+     "textos": [
+      [
+       1.8,
+       "CAZA",
+       "lista"
+      ],
+      [
+       2.8,
+       "ANTEPASADOS",
+       "lista"
+      ],
+      [
+       3.6,
+       "ANIMALES",
+       "lista"
+      ],
+      [
+       8.4,
+       "MAR -100 M",
+       "pop_text"
+      ],
+      [
+       12.0,
+       "¡A PIE!",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "NOCHE",
+      0.6
+     ],
+     "clase": "I_Dormir",
+     "t0": 43.6,
+     "t1": 50.85,
+     "trans": "flash",
+     "doc": "A dormir todos juntos, entre pieles, con el fuego encendido. Mañana, otra vez a buscar comida.",
+     "textos": [
+      [
+       4.9,
+       "MAÑANA, OTRA VEZ",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b99",
+   "voz": "salida/voz8/b99_veredicto.mp3",
+   "dur": 58.933333,
+   "dur_voz": 58.514286,
+   "escenas": [
+    {
+     "hud": [
+      "AMANECER",
+      0.6
+     ],
+     "clase": "V_Cuentas",
+     "t0": 0.0,
+     "t1": 12.8,
+     "trans": "open",
+     "doc": "Cueva, tuétano, propulsor, Altamira y flauta de hueso de buitre junto al fuego.",
+     "textos": []
+    },
+    {
+     "hud": [
+      "AMANECER",
+      0.6
+     ],
+     "clase": "V_Mito",
+     "t0": 12.8,
+     "t1": 31.9,
+     "trans": "whip",
+     "doc": "Último mito: primitivos y torpes. Eran como tú: leían el paisaje, cosían, curaban, comerciaban y creaban arte.",
+     "textos": [
+      [
+       null,
+       "=",
+       "text_center"
+      ],
+      [
+       0.0,
+       "ÚLTIMO MITO",
+       "pop_text"
+      ],
+      [
+       1.3,
+       "«PRIMITIVOS Y TORPES»",
+       "pop_text"
+      ],
+      [
+       5.0,
+       "COMO TÚ",
+       "pop_text"
+      ],
+      [
+       6.8,
+       "SIN INTERNET NI SÚPER",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": [
+      "AMANECER",
+      0.6
+     ],
+     "clase": "V_Sobrevives",
+     "t0": 31.9,
+     "t1": 42.7,
+     "trans": "flash",
+     "doc": "¿Sobrevivirías? Si aguantas el frío, el tuétano y que no haya ni una farmacia... puede que sí. Pero tendrías que aprender.",
+     "textos": [
+      [
+       0.1,
+       "¿SOBREVIVIRÍAS?",
+       "pop_text"
+      ],
+      [
+       1.6,
+       "FRÍO",
+       "lista"
+      ],
+      [
+       2.6,
+       "TUÉTANO",
+       "lista"
+      ],
+      [
+       4.0,
+       "0 FARMACIAS",
+       "lista"
+      ],
+      [
+       null,
+       "✗ ",
+       "pop_text"
+      ],
+      [
+       7.3,
+       "PUEDE QUE SÍ",
+       "pop_text"
+      ],
+      [
+       8.3,
+       "…SI APRENDES MUCHO",
+       "pop_text"
+      ]
+     ]
+    },
+    {
+     "hud": null,
+     "clase": "V_CTA",
+     "t0": 42.7,
+     "t1": 58.55,
+     "trans": "whip",
+     "doc": "Like (no cuesta ni un mamut), suscríbete (no se arrastra a nadie del pelo), ¿Titanic, Egipto o Lejano Oeste? Apago el fuego.",
+     "textos": [
+      [
+       1.2,
+       "NO CUESTA NI UN MAMUT",
+       "pop_text"
+      ],
+      [
+       4.4,
+       "AQUÍ NO SE ARRASTRA A NADIE",
+       "pop_text"
+      ],
+      [
+       6.6,
+       "¿CAPÍTULO 6?",
+       "pop_text"
+      ],
+      [
+       12.4,
+       "JAGER",
+       "pop_text"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rehook": {
+  "b01": [
+   [
+    30.0,
+    "TU CEREBRO ERA MÁS GRANDE QUE HOY"
+   ]
+  ],
+  "b02": [
+   [
+    28.0,
+    "PARA DESAYUNAR… HUESOS"
+   ]
+  ],
+  "b03": [
+   [
+    30.0,
+    "HOY TOCA CAZAR… ¿UN MAMUT?"
+   ]
+  ],
+  "b04": [
+   [
+    30.0,
+    "LLEVAS UN NEANDERTAL DENTRO"
+   ]
+  ],
+  "b05": [
+   [
+    28.0,
+    "UN LOBO QUE NO SE VA"
+   ]
+  ],
+  "b06": [
+   [
+    30.0,
+    "ENTRAMOS DONDE NADIE VIVE"
+   ]
+  ],
+  "b07": [
+   [
+    30.0,
+    "UNA FLAUTA DE HUESO DE BUITRE"
+   ]
+  ],
+  "b08": [
+   [
+    30.0,
+    "¿SOBREVIVIRÍAS? AHORA LO VEMOS"
+   ]
+  ]
+ }
+}

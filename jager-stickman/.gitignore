@@ -41,3 +41,7 @@ salida/*_MOTOR3D.mp4
 salida/v2m3_*
 salida/_v2m3_*
 salida/*_USAR_ESTE.mp4
+motor3d_real/node_modules/
+motor3d_real/package-lock.json
+salida/r3d/
+salida/*_REAL_*.mp4

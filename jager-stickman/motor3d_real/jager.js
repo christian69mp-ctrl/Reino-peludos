@@ -1,0 +1,201 @@
+// Jager en 3D real (three.js): stickman con articulaciones, contorno de cómic, cara dibujada que cambia de expresión
+// y boca que se mueve con la voz. Pelo castaño con mechas rubias, camiseta negra «NATOS Y WAOR» #69, pantalón corto negro y zapatillas tipo Jordan.
+import * as THREE from 'three';
+
+const NEGRO = 0x111114;
+const LINEA = 0x050506;
+
+function hull(mesh, grosor = 0.035) {           // contorno de cómic (casco invertido)
+  const m = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ color: LINEA, side: THREE.BackSide }));
+  m.scale.setScalar(1 + grosor / Math.max(0.05, mesh.geometry.boundingSphere?.radius || 0.3));
+  mesh.add(m); return m;
+}
+
+function capsula(r, largo, color, rough = 0.55) {
+  const g = new THREE.CapsuleGeometry(r, largo, 6, 14); g.translate(0, -largo / 2 - r * 0.2, 0); g.computeBoundingSphere();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0.05 }));
+  m.castShadow = true; return m;
+}
+
+function texCamiseta(frente) {
+  // la cápsula envuelve la textura: u=0 es el frente (+z) y u=0.5 la espalda. Se dibuja el frente en el centro y se desplaza 0.5.
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#141418'; x.fillRect(0, 0, 1024, 512);
+  x.textAlign = 'center'; x.fillStyle = '#f2f2f2';
+  x.font = '800 64px "Inter Display", Inter, sans-serif'; x.fillText('NATOS', 512, 240); x.fillText('Y WAOR', 512, 318);
+  x.font = '800 150px "Inter Display", Inter, sans-serif'; x.fillText('69', 0, 300); x.fillText('69', 1024, 300);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// Cara: lienzo que se redibuja (ojos, cejas, boca) y se proyecta sobre la mitad delantera de la cabeza.
+class Cara {
+  constructor() {
+    this.c = document.createElement('canvas'); this.c.width = 512; this.c.height = 512; this.x = this.c.getContext('2d');
+    this.tex = new THREE.CanvasTexture(this.c); this.tex.colorSpace = THREE.SRGBColorSpace;
+    this.k = '';
+  }
+  dibuja(expr, boca, parpadeo, mirarX = 0) {
+    const key = expr + '|' + boca.toFixed(2) + '|' + parpadeo.toFixed(2) + '|' + mirarX.toFixed(2);
+    if (key === this.k) return; this.k = key;
+    const x = this.x; x.clearRect(0, 0, 512, 512);
+    x.strokeStyle = '#0a0a0c'; x.fillStyle = '#0a0a0c'; x.lineCap = 'round'; x.lineWidth = 14;
+    const ex = 256 + mirarX * 18, ey = 236;
+    // ojos
+    for (const s of [-1, 1]) {
+      const ox = ex + s * 62;
+      if (parpadeo > 0.5) { x.beginPath(); x.moveTo(ox - 22, ey); x.lineTo(ox + 22, ey); x.stroke(); }
+      else if (expr === 'feliz') { x.beginPath(); x.arc(ox, ey + 12, 22, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); }
+      else if (expr === 'sorpresa' || expr === 'miedo') { x.beginPath(); x.arc(ox, ey, 26, 0, 7); x.lineWidth = 9; x.stroke(); x.beginPath(); x.arc(ox, ey, 10, 0, 7); x.fill(); x.lineWidth = 14; }
+      else { x.beginPath(); x.ellipse(ox, ey, 15, 21, 0, 0, 7); x.fill(); }
+    }
+    // cejas
+    x.lineWidth = 12;
+    const cejas = { enfado: [16, -1], miedo: [-12, 1], sorpresa: [-26, 0], asco: [6, -1], triste: [-6, 1], duda: [0, 2] }[expr] || [-4, 0];
+    for (const s of [-1, 1]) {
+      const ox = ex + s * 62, y0 = ey - 52 + cejas[0];
+      const incl = cejas[1] === 2 ? (s > 0 ? -14 : 6) : cejas[1] * s * 12;
+      x.beginPath(); x.moveTo(ox - 28, y0 - incl); x.lineTo(ox + 28, y0 + incl); x.stroke();
+    }
+    // boca (boca = apertura 0..1 por la voz)
+    x.lineWidth = 13; const my = 340;
+    if (boca > 0.08) {
+      const w = 34 + boca * 16, h = 10 + boca * 46;
+      x.beginPath(); x.ellipse(256, my + h * 0.3, w, h, 0, 0, 7); x.fillStyle = '#2a0c10'; x.fill(); x.stroke();
+      x.save(); x.clip(); x.fillStyle = '#d8485a'; x.beginPath(); x.ellipse(256, my + h * 1.05, w * 0.7, h * 0.55, 0, 0, 7); x.fill(); x.restore();
+    } else if (expr === 'feliz') { x.beginPath(); x.arc(256, my - 20, 52, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke(); }
+    else if (expr === 'enfado' || expr === 'triste' || expr === 'asco') { x.beginPath(); x.arc(256, my + 40, 42, 1.2 * Math.PI, 1.8 * Math.PI); x.stroke(); }
+    else if (expr === 'sorpresa' || expr === 'miedo') { x.beginPath(); x.ellipse(256, my, 18, 26, 0, 0, 7); x.stroke(); }
+    else { x.beginPath(); x.moveTo(214, my); x.quadraticCurveTo(256, my + 18, 298, my); x.stroke(); }
+    if (expr === 'asco') { x.fillStyle = '#5ab54a'; x.beginPath(); x.ellipse(256, my + 52, 16, 22, 0, 0, 7); x.fill(); }
+    this.tex.needsUpdate = true;
+  }
+}
+
+export class Jager {
+  constructor() {
+    const R = this.root = new THREE.Group();
+    this.cadera = new THREE.Group(); this.cadera.position.y = 1.0; R.add(this.cadera);
+    // torso (camiseta) — prisma redondeado con textura delante (NATOS Y WAOR) y detrás (69)
+    this.tronco = new THREE.Group(); this.cadera.add(this.tronco);
+    // torso: cilindro (UV limpias para el texto de la camiseta) + tapas redondeadas
+    const tg = new THREE.CylinderGeometry(0.2, 0.2, 0.46, 28, 1, true); tg.translate(0, 0.36, 0); tg.computeBoundingSphere();
+    const tF = texCamiseta(true);
+    const camiseta = new THREE.Mesh(tg, new THREE.MeshStandardMaterial({ color: 0xffffff, map: tF, roughness: 0.8, side: THREE.DoubleSide }));
+    camiseta.scale.set(1.15, 1, 0.75); camiseta.castShadow = true; this.tronco.add(camiseta); hull(camiseta, 0.02);
+    const negroCam = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.8 });
+    for (const [y, a0] of [[0.59, 0], [0.13, Math.PI / 2]]) { const tapa = new THREE.Mesh(new THREE.SphereGeometry(0.2, 28, 10, 0, Math.PI * 2, a0, Math.PI / 2), negroCam); tapa.position.y = y; tapa.scale.set(1.15, 0.55, 0.75); tapa.castShadow = true; this.tronco.add(tapa); }
+    tF.wrapS = THREE.RepeatWrapping; tF.offset.set(0.5, 0);
+    // pantalón corto
+    const sg = new THREE.CylinderGeometry(0.2, 0.25, 0.22, 20); sg.computeBoundingSphere();
+    const shorts = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0x18181c, roughness: 0.85 }));
+    shorts.scale.set(1.12, 1, 0.78); shorts.position.y = -0.02; shorts.castShadow = true; this.cadera.add(shorts); hull(shorts, 0.02);
+    // cuello y cabeza
+    this.cuello = new THREE.Group(); this.cuello.position.y = 0.78; this.tronco.add(this.cuello);
+    const cu = capsula(0.045, 0.06, NEGRO); cu.position.y = 0.1; cu.rotation.x = Math.PI; this.cuello.add(cu);
+    this.cabeza = new THREE.Group(); this.cabeza.position.y = 0.36; this.cuello.add(this.cabeza);
+    const hg = new THREE.SphereGeometry(0.3, 40, 30); hg.computeBoundingSphere();
+    const cab = new THREE.Mesh(hg, new THREE.MeshStandardMaterial({ color: 0xf6f3ee, roughness: 0.5 }));
+    cab.scale.set(1, 1.05, 0.95); cab.castShadow = true; this.cabeza.add(cab); hull(cab, 0.03);
+    this.cara = new Cara();
+    const fg = new THREE.SphereGeometry(0.302, 40, 30, Math.PI * 0.5 - 1.0, 2.0, 0.55, 1.6);
+    const face = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ map: this.cara.tex, transparent: true, depthWrite: false }));
+    face.scale.copy(cab.scale); this.cabeza.add(face);   // phi centrado en PI/2 ya mira a +z
+    // pelo: mechones (conos) castaños con mechas rubias
+    const pelo = new THREE.Group(); this.cabeza.add(pelo);
+    const marron = new THREE.MeshStandardMaterial({ color: 0x5a3519, roughness: 0.7 });
+    const rubio = new THREE.MeshStandardMaterial({ color: 0xe0b55a, roughness: 0.6 });
+    const casquete = new THREE.Mesh(new THREE.SphereGeometry(0.315, 32, 16, 0, Math.PI * 2, 0, 1.05), marron);
+    casquete.scale.set(1.02, 1.06, 0.98); casquete.rotation.x = -0.32; casquete.castShadow = true; pelo.add(casquete);
+    let s = 3;
+    const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (let i = 0; i < 26; i++) {
+      const a = rnd() * Math.PI * 2, b = 0.15 + rnd() * 0.75;
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.06 + rnd() * 0.03, 0.2 + rnd() * 0.12, 8), i % 3 === 0 ? rubio : marron);
+      const dir = new THREE.Vector3(Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a) - 0.25).normalize();
+      if (dir.z > 0.55 && dir.y < 0.75) continue;                      // la frente queda despejada
+      cone.position.copy(dir.clone().multiplyScalar(0.29)); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.add(new THREE.Vector3(0, 0.6, -0.4)).normalize());
+      cone.castShadow = true; pelo.add(cone);
+    }
+    // brazos y piernas
+    const brazo = (lado) => {
+      const hombro = new THREE.Group(); hombro.position.set(lado * 0.25, 0.62, 0); this.tronco.add(hombro);
+      const manga = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.8 })); hombro.add(manga);
+      const sup = capsula(0.042, 0.3, NEGRO); hombro.add(sup);
+      const codo = new THREE.Group(); codo.position.y = -0.36; hombro.add(codo);
+      const inf = capsula(0.04, 0.28, NEGRO); codo.add(inf);
+      const mano = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshStandardMaterial({ color: NEGRO, roughness: 0.5 }));
+      mano.position.y = -0.36; codo.add(mano);
+      return { hombro, codo, mano };
+    };
+    const pierna = (lado) => {
+      const cad = new THREE.Group(); cad.position.set(lado * 0.11, -0.1, 0); this.cadera.add(cad);
+      const sup = capsula(0.046, 0.36, NEGRO); cad.add(sup);
+      const rod = new THREE.Group(); rod.position.y = -0.43; cad.add(rod);
+      const inf = capsula(0.044, 0.34, NEGRO); rod.add(inf);
+      const pie = new THREE.Group(); pie.position.y = -0.42; rod.add(pie);
+      // zapatilla: suela blanca, puntera negra, detalle rojo
+      const suela = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.05, 0.3), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.5 }));
+      suela.position.set(0, -0.06, 0.06); suela.castShadow = true; pie.add(suela);
+      const empeine = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.45 }));
+      empeine.scale.set(0.85, 0.7, 1.5); empeine.position.set(0, -0.005, 0.05); empeine.castShadow = true; pie.add(empeine);
+      const puntera = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 }));
+      puntera.scale.set(0.95, 0.65, 1); puntera.position.set(0, -0.02, 0.15); pie.add(puntera);
+      const tobillo = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.07, 16), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.5 }));
+      tobillo.position.y = 0.02; pie.add(tobillo);
+      return { cad, rod, pie };
+    };
+    this.bI = brazo(1); this.bD = brazo(-1); this.pI = pierna(1); this.pD = pierna(-1);
+    this.extra = new THREE.Group(); this.root.add(this.extra);
+  }
+
+  // pose: objeto con ángulos en radianes; t = tiempo; voz = apertura de boca 0..1
+  aplica(p, t, voz = 0) {
+    const r = (o, x = 0, y = 0, z = 0) => o.rotation.set(x, y, z);
+    const resp = Math.sin(t * 2.1) * 0.015;
+    this.cadera.position.y = 1.0 + (p.alturaCadera || 0) + resp * 0.5;
+    r(this.tronco, (p.inclina || 0) + resp, p.giraTronco || 0, p.ladeo || 0);
+    r(this.cabeza, (p.cabezaX || 0) + voz * 0.05 * Math.sin(t * 9), (p.cabezaY || 0), (p.cabezaZ || 0));
+    const [aI, cI] = p.brazoI || [0.15, 0.2], [aD, cD] = p.brazoD || [0.15, 0.2];
+    const [fI, fD] = [p.frenteI || 0, p.frenteD || 0];
+    r(this.bI.hombro, -fI, 0, aI); r(this.bI.codo, -cI, 0, 0);
+    r(this.bD.hombro, -fD, 0, -aD); r(this.bD.codo, -cD, 0, 0);
+    const [plI, rdI] = p.piernaI || [0, 0], [plD, rdD] = p.piernaD || [0, 0];
+    r(this.pI.cad, -plI, 0, p.abreI || 0.04); r(this.pI.rod, rdI, 0, 0);
+    r(this.pD.cad, -plD, 0, -(p.abreD || 0.04)); r(this.pD.rod, rdD, 0, 0);
+    r(this.pI.pie, -rdI * 0.3 + plI * 0.2, 0, 0); r(this.pD.pie, -rdD * 0.3 + plD * 0.2, 0, 0);
+    const parp = ((t * 0.9 + 0.37) % 3.4) < 0.12 ? 1 : 0;
+    this.cara.dibuja(p.expr || 'normal', voz, parp, p.mirar || 0);
+  }
+}
+
+// Biblioteca de poses (se mezclan con mezclaPose)
+export const POSES = {
+  normal: { brazoI: [0.18, 0.25], brazoD: [0.18, 0.25] },
+  explica: { brazoI: [0.2, 0.3], brazoD: [0.5, 1.3], frenteD: 0.9, expr: 'normal' },
+  senala: { brazoD: [1.45, 0.05], frenteD: 0.15, brazoI: [0.15, 0.3], giraTronco: -0.2, cabezaY: -0.35 },
+  brazosArriba: { brazoI: [2.6, 0.3], brazoD: [2.6, 0.3], expr: 'feliz' },
+  manosCabeza: { brazoI: [2.3, 2.3], brazoD: [2.3, 2.3], frenteI: 0.4, frenteD: 0.4, expr: 'sorpresa' },
+  miedo: { brazoI: [0.6, 2.0], brazoD: [0.6, 2.0], frenteI: 1.0, frenteD: 1.0, inclina: 0.12, expr: 'miedo', alturaCadera: -0.06, piernaI: [0.15, 0.3], piernaD: [0.15, 0.3] },
+  asco: { brazoI: [0.4, 1.9], frenteI: 1.3, brazoD: [0.2, 0.2], cabezaY: 0.4, cabezaX: 0.15, inclina: -0.1, expr: 'asco' },
+  piensa: { brazoD: [0.3, 2.4], frenteD: 1.2, brazoI: [0.3, 1.6], frenteI: 0.8, cabezaZ: 0.15, expr: 'duda', mirar: 0.6 },
+  cansado: { inclina: 0.35, cabezaX: 0.35, brazoI: [0.05, 0.1], brazoD: [0.05, 0.1], expr: 'triste', alturaCadera: -0.03 },
+  enfado: { brazoI: [0.7, 2.0], brazoD: [0.7, 2.0], frenteI: -0.2, frenteD: -0.2, expr: 'enfado' },
+  saluda: { brazoD: [2.4, 0.6], brazoI: [0.18, 0.25], expr: 'feliz' },
+  feliz: { brazoI: [0.35, 0.5], brazoD: [0.35, 0.5], expr: 'feliz', cabezaZ: 0.08 },
+};
+export function mezclaPose(a, b, k) {
+  const o = {}; const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  for (const key of keys) {
+    const va = a[key], vb = b[key];
+    if (typeof (va ?? vb) === 'string') { o[key] = k < 0.5 ? (va ?? vb) : (vb ?? va); continue; }
+    if (Array.isArray(va ?? vb)) { const A = va || [0.15, 0.2], B = vb || [0.15, 0.2]; o[key] = A.map((x, i) => x + (B[i] - x) * k); continue; }
+    o[key] = (va || 0) + ((vb || 0) - (va || 0)) * k;
+  }
+  return o;
+}
+// ciclo de andar
+export function andar(t, vel = 1) {
+  const f = t * 5.2 * vel, s = Math.sin(f);
+  return { piernaI: [s * 0.55, Math.max(0, -Math.cos(f)) * 0.8], piernaD: [-s * 0.55, Math.max(0, Math.cos(f)) * 0.8],
+    brazoI: [0.12, 0.35], brazoD: [0.12, 0.35], frenteI: -s * 0.5, frenteD: s * 0.5, alturaCadera: Math.abs(Math.cos(f)) * 0.03 - 0.02, inclina: 0.06 };
+}
