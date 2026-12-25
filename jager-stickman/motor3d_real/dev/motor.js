@@ -264,6 +264,11 @@ window.renderAt = function (tb) {
       const [n, a0, a1, t0 = 0, t1 = 0.8] = e.hud;
       v = a1 === undefined || a1 === null ? a0 : lerp(a0, a1, ease((lt - t0) / Math.max(0.01, t1 - t0)));
       hudTxt.textContent = n ? `Nº ${n}` : 'TOP 10'; extra.style.opacity = 0; vlab.textContent = `ASQUERÓMETRO ${Math.round(v * 100)} %`;
+    } else if (dirige.hud === 'reloj') {   // (día, hora, vida, vida_destino, t0, t1): reloj de a bordo + barra de vida
+      const [dia, hora, v0, v1, t0 = 0, t1 = 0.6] = e.hud;
+      ultimaHora = hora || e.horaHeredada;
+      v = v1 === undefined || v1 === null ? v0 : lerp(v0, v1, ease((lt - t0) / Math.max(0.01, t1 - t0)));
+      hudTxt.textContent = `${dia} · ${ultimaHora}`; extra.style.opacity = 0; vlab.textContent = 'VIDA';
     } else { hudTxt.textContent = e.hud[0]; extra.style.opacity = 0; }
     vida.style.width = (v * 100) + '%';
     vida.style.background = dirige.hud === 'ranking' ? (v < 0.35 ? '#8bc34a' : v < 0.7 ? '#c8a020' : '#8a5a2a') : v > 0.7 ? '#3ad45a' : v > 0.45 ? '#f0c030' : '#e04040';

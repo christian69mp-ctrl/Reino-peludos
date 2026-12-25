@@ -1,0 +1,1833 @@
+{
+"mundo": "titanic",
+"hud": "reloj",
+"miraJager": true,
+"escenas": {
+"A_Camarote": {
+"lugar": "camarote",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 0.5,
+"lugar": "camarote",
+"tam": 0.7,
+"y": 1.4,
+"flota": 1,
+"e": "🎫"
+},
+{
+"x": 2.2,
+"z": 0.4,
+"t": 3,
+"lugar": "camarote",
+"tam": 0.7,
+"y": 0.8,
+"e": "🧳"
+},
+{
+"x": -1.6,
+"z": -1.2,
+"t": 7,
+"lugar": "camarote",
+"tam": 0.9,
+"y": 1.6,
+"flota": 1,
+"e": "🗽"
+}
+],
+"pose0": "feliz"
+},
+"A_Titanic": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": 1.9,
+"z": -1.4,
+"t": 0,
+"lugar": "plato",
+"s": 0.32,
+"y": 0.45,
+"ry": 0.5,
+"gira": 0.12,
+"m": "barco"
+},
+{
+"x": -1.8,
+"z": -0.6,
+"t": 3,
+"lugar": "plato",
+"tam": 0.7,
+"y": 1.5,
+"flota": 1,
+"e": "🐟"
+},
+{
+"x": -2.2,
+"z": -1.6,
+"t": 5.5,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.8,
+"flota": 1,
+"e": "🏊"
+},
+{
+"x": 0.4,
+"z": -2.6,
+"t": 8,
+"lugar": "plato",
+"tam": 0.9,
+"y": 1.9,
+"flota": 1,
+"e": "🧊"
+}
+],
+"pose0": "explica"
+},
+"A_Botes": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": 1.8,
+"z": -0.6,
+"t": 0.3,
+"lugar": "cubierta",
+"txt": "2.200",
+"s": 0.9,
+"m": "texto"
+},
+{
+"x": -1.8,
+"z": -0.4,
+"t": 2.4,
+"lugar": "cubierta",
+"tam": 0.9,
+"y": 1.5,
+"flota": 1,
+"e": "🚣"
+}
+],
+"pose0": "senala"
+},
+"A_Titulo": {
+"lugar": "mar",
+"jager": [
+-100.6,
+100.6,
+0
+],
+"atrezo": [
+{
+"x": 6,
+"z": -18,
+"t": 0,
+"lugar": "mar",
+"tam": 5,
+"y": -0.5,
+"fondo": 1,
+"m": "iceberg"
+},
+{
+"x": 4,
+"z": -38,
+"t": 0,
+"lugar": "mar",
+"s": 1.6,
+"y": 0.2,
+"fondo": 1,
+"apaga": 0,
+"m": "barco"
+}
+],
+"pose0": "miedo"
+},
+"B_Tercera": {
+"lugar": "camarote",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": -2.6,
+"z": -1.6,
+"t": 0.5,
+"lugar": "camarote",
+"tam": 0.8,
+"y": 1.9,
+"flota": 1,
+"e": "🛏️"
+},
+{
+"x": 0.6,
+"z": -3.4,
+"t": 3.5,
+"lugar": "camarote",
+"tam": 0.6,
+"y": 2.3,
+"flota": 1,
+"e": "🚰"
+},
+{
+"x": 0.0,
+"z": -1.0,
+"t": 6.5,
+"lugar": "camarote",
+"tam": 0.5,
+"y": 2.5,
+"flota": 1,
+"e": "💡"
+},
+{
+"x": 1.6,
+"z": -0.4,
+"t": 9.5,
+"lugar": "camarote",
+"tam": 0.7,
+"y": 1.4,
+"flota": 1,
+"e": "🍽️"
+}
+],
+"pose0": "feliz"
+},
+"B_Banyeras": {
+"lugar": "camarote",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.3,
+"z": -0.8,
+"t": 0,
+"lugar": "camarote",
+"pelo": 3809296,
+"camiseta": 6969930,
+"expr": "enfado",
+"m": "persona"
+},
+{
+"x": 2.1,
+"z": -1.4,
+"t": 0,
+"lugar": "camarote",
+"pelo": 9071162,
+"camiseta": 2767466,
+"expr": "triste",
+"m": "persona"
+},
+{
+"x": 2.9,
+"z": -2.0,
+"t": 0,
+"lugar": "camarote",
+"pelo": 1710618,
+"camiseta": 5909034,
+"m": "persona"
+},
+{
+"x": -1.8,
+"z": -1.2,
+"t": 3,
+"lugar": "camarote",
+"tam": 1.0,
+"y": 1.4,
+"flota": 1,
+"e": "🛁"
+},
+{
+"x": -1.4,
+"z": -0.2,
+"t": 8.5,
+"lugar": "camarote",
+"tam": 0.7,
+"y": 1.8,
+"flota": 1,
+"e": "📅"
+}
+],
+"pose0": "asco"
+},
+"B_Desayuno": {
+"lugar": "comedor",
+"jager": [
+-100,
+-100.4,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.2,
+"t": 1,
+"lugar": "comedor",
+"tam": 0.6,
+"y": 1.3,
+"flota": 1,
+"e": "🐟"
+},
+{
+"x": -1.4,
+"z": -1.2,
+"t": 3,
+"lugar": "comedor",
+"tam": 0.6,
+"y": 1.3,
+"flota": 1,
+"e": "🥔"
+},
+{
+"x": 1.0,
+"z": -2.2,
+"t": 5,
+"lugar": "comedor",
+"tam": 0.6,
+"y": 1.6,
+"flota": 1,
+"e": "🍳"
+},
+{
+"x": -1.0,
+"z": -2.2,
+"t": 7,
+"lugar": "comedor",
+"tam": 0.6,
+"y": 1.6,
+"flota": 1,
+"e": "🍞"
+},
+{
+"x": 1.4,
+"z": -0.4,
+"t": 14,
+"lugar": "comedor",
+"tam": 0.6,
+"y": 1.9,
+"flota": 1,
+"e": "☝️"
+}
+],
+"pose0": "feliz"
+},
+"C_Primera": {
+"lugar": "lujo",
+"jager": [
+-100,
+0.6,
+0
+],
+"atrezo": [
+{
+"x": 1.8,
+"z": -0.6,
+"t": 2.5,
+"lugar": "lujo",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "🏋️"
+},
+{
+"x": -1.8,
+"z": -0.6,
+"t": 5,
+"lugar": "lujo",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "🧖"
+},
+{
+"x": 1.2,
+"z": -1.8,
+"t": 7.5,
+"lugar": "lujo",
+"tam": 0.6,
+"y": 1.9,
+"flota": 1,
+"e": "🎾"
+},
+{
+"x": -1.2,
+"z": -1.8,
+"t": 10,
+"lugar": "lujo",
+"tam": 0.8,
+"y": 1.9,
+"flota": 1,
+"e": "🏊"
+}
+],
+"pose0": "brazosArriba"
+},
+"C_Suite": {
+"lugar": "lujo",
+"jager": [
+-100,
+0.6,
+0
+],
+"atrezo": [
+{
+"x": 1.5,
+"z": -0.6,
+"t": 0,
+"lugar": "lujo",
+"pelo": 10132122,
+"camiseta": 1315860,
+"alto": 1.1,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": 1.5,
+"z": -0.6,
+"t": 0,
+"lugar": "lujo",
+"tam": 0.5,
+"y": 1.6,
+"e": "🎩"
+},
+{
+"x": -1.6,
+"z": -0.6,
+"t": 1,
+"lugar": "lujo",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "💰"
+},
+{
+"x": -1.2,
+"z": -1.6,
+"t": 6,
+"lugar": "lujo",
+"tam": 0.6,
+"y": 1.9,
+"gira": 1.0,
+"e": "💎"
+}
+],
+"pose0": "explica"
+},
+"C_Separados": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": -3.4,
+"z": -2.8,
+"t": 0,
+"lugar": "cubierta",
+"pelo": 10132122,
+"camiseta": 1315860,
+"alto": 1.1,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": -3.4,
+"z": -2.8,
+"t": 0,
+"lugar": "cubierta",
+"tam": 0.5,
+"y": 1.6,
+"e": "🎩"
+},
+{
+"x": -1.7,
+"z": -2.4,
+"t": 4,
+"lugar": "cubierta",
+"tam": 0.9,
+"y": 0.5,
+"e": "🚧"
+},
+{
+"x": 1.4,
+"z": -1.6,
+"t": 9,
+"lugar": "cubierta",
+"tam": 0.6,
+"y": 1.5,
+"flota": 1,
+"e": "🍞"
+},
+{
+"x": 1.8,
+"z": -2.2,
+"t": 9.6,
+"lugar": "cubierta",
+"tam": 0.5,
+"y": 1.8,
+"flota": 1,
+"e": "🧈"
+},
+{
+"x": 1.4,
+"z": -2.0,
+"t": 16.5,
+"lugar": "cubierta",
+"tam": 0.7,
+"y": 1.6,
+"flota": 1,
+"e": "📻"
+}
+],
+"pose0": "triste"
+},
+"D_Misa": {
+"lugar": "lujo",
+"jager": [
+-100,
+0.6,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0,
+"lugar": "lujo",
+"pelo": 15658734,
+"camiseta": 16053492,
+"alto": 1.1,
+"expr": "normal",
+"m": "persona"
+},
+{
+"x": -1.6,
+"z": -0.6,
+"t": 1,
+"lugar": "lujo",
+"tam": 0.7,
+"y": 1.6,
+"flota": 1,
+"e": "🙏"
+},
+{
+"x": -1.2,
+"z": -1.6,
+"t": 5,
+"lugar": "lujo",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "🚣"
+},
+{
+"x": -1.2,
+"z": -1.55,
+"t": 8.5,
+"lugar": "lujo",
+"tam": 0.9,
+"y": 1.6,
+"e": "🚫"
+}
+],
+"pose0": "explica"
+},
+"D_Radio": {
+"lugar": "radio",
+"jager": [
+1.0,
+98.0,
+0
+],
+"atrezo": [
+{
+"x": -0.3,
+"z": -2.7,
+"t": 0,
+"lugar": "radio",
+"pelo": 2759184,
+"camiseta": 1714762,
+"habla": 1,
+"expr": "normal",
+"m": "persona"
+},
+{
+"x": -1.8,
+"z": -1.2,
+"t": 1.5,
+"lugar": "radio",
+"tam": 0.6,
+"y": 2.0,
+"flota": 1,
+"e": "✉️"
+},
+{
+"x": -2.6,
+"z": -1.8,
+"t": 5,
+"lugar": "radio",
+"tam": 0.6,
+"y": 2.2,
+"flota": 1,
+"e": "💼"
+},
+{
+"x": -2.2,
+"z": -0.6,
+"t": 8.5,
+"lugar": "radio",
+"tam": 0.6,
+"y": 2.1,
+"flota": 1,
+"e": "🏨"
+},
+{
+"x": 2.4,
+"z": -1.2,
+"t": 12,
+"lugar": "radio",
+"tam": 0.8,
+"y": 2.0,
+"flota": 1,
+"e": "🧊"
+},
+{
+"x": 2.6,
+"z": -2.0,
+"t": 15,
+"lugar": "radio",
+"tam": 0.8,
+"y": 2.4,
+"flota": 1,
+"e": "⚠️"
+},
+{
+"x": -1.0,
+"z": -0.4,
+"t": 22,
+"lugar": "radio",
+"tam": 0.7,
+"y": 2.3,
+"flota": 1,
+"e": "💸"
+}
+],
+"pose0": "explica"
+},
+"D_Velocidad": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": 1.8,
+"z": -1.0,
+"t": 0.5,
+"lugar": "cubierta",
+"tam": 0.9,
+"y": 1.4,
+"flota": 1,
+"e": "💨"
+},
+{
+"x": -2.6,
+"z": -4.0,
+"t": 5,
+"lugar": "cubierta",
+"tam": 0.9,
+"y": 3.0,
+"flota": 1,
+"e": "🌙"
+}
+],
+"pose0": "senala"
+},
+"E_Noche": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": 1.5,
+"z": -1.0,
+"t": 0.8,
+"lugar": "cubierta",
+"tam": 0.7,
+"y": 1.7,
+"flota": 1,
+"e": "🥶"
+},
+{
+"x": -26,
+"z": -60,
+"t": 0,
+"lugar": "cubierta",
+"tam": 9,
+"y": -12,
+"fondo": 1,
+"m": "iceberg"
+},
+{
+"x": -1.8,
+"z": -1.2,
+"t": 5,
+"lugar": "cubierta",
+"tam": 0.7,
+"y": 1.5,
+"flota": 1,
+"e": "🪞"
+},
+{
+"x": 2.6,
+"z": -4.6,
+"t": 8,
+"lugar": "cubierta",
+"tam": 0.9,
+"y": 3.4,
+"flota": 1,
+"e": "🌑"
+}
+],
+"pose0": "cansado"
+},
+"E_Cofa": {
+"lugar": "cofa",
+"jager": [
+100,
+100.2,
+0
+],
+"atrezo": [
+{
+"x": 0.8,
+"z": -0.4,
+"t": 0,
+"lugar": "cofa",
+"pelo": 3809296,
+"camiseta": 1710634,
+"expr": "miedo",
+"m": "persona"
+},
+{
+"x": -1.6,
+"z": 0.4,
+"t": 4,
+"lugar": "cofa",
+"tam": 0.7,
+"y": 1.8,
+"flota": 1,
+"e": "🔭"
+},
+{
+"x": -1.6,
+"z": 0.45,
+"t": 5,
+"lugar": "cofa",
+"tam": 0.8,
+"y": 1.8,
+"e": "🚫"
+},
+{
+"x": 1.8,
+"z": 0.8,
+"t": 7,
+"lugar": "cofa",
+"tam": 0.6,
+"y": 2.0,
+"flota": 1,
+"e": "🔑"
+}
+],
+"pose0": "miedo"
+},
+"E_Californian": {
+"lugar": "radio",
+"jager": [
+1.0,
+98.0,
+0
+],
+"atrezo": [
+{
+"x": -0.3,
+"z": -2.7,
+"t": 0,
+"lugar": "radio",
+"pelo": 2759184,
+"camiseta": 1714762,
+"habla": 1,
+"expr": "enfado",
+"m": "persona"
+},
+{
+"x": -1.8,
+"z": -1.0,
+"t": 3,
+"lugar": "radio",
+"tam": 0.8,
+"y": 2.1,
+"flota": 1,
+"e": "🤬"
+},
+{
+"x": 2.2,
+"z": -1.0,
+"t": 9,
+"lugar": "radio",
+"tam": 0.7,
+"y": 2.0,
+"flota": 1,
+"e": "🧊"
+},
+{
+"x": 2.8,
+"z": -1.8,
+"t": 9.4,
+"lugar": "radio",
+"tam": 0.6,
+"y": 2.5,
+"flota": 1,
+"e": "🧊"
+},
+{
+"x": -1.6,
+"z": -1.6,
+"t": 16,
+"lugar": "radio",
+"tam": 0.8,
+"y": 2.2,
+"flota": 1,
+"e": "📴"
+}
+],
+"pose0": "enfado"
+},
+"F_Iceberg": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": -18,
+"z": -30,
+"t": 0,
+"lugar": "cubierta",
+"tam": 13,
+"y": -12,
+"avanza": [
+1.3,
+0
+],
+"fondo": 1,
+"m": "iceberg"
+},
+{
+"x": 1.8,
+"z": -1.2,
+"t": 1,
+"lugar": "cubierta",
+"tam": 0.8,
+"y": 1.8,
+"flota": 1,
+"e": "🔔"
+},
+{
+"x": 2.0,
+"z": -2.6,
+"t": 7,
+"lugar": "cubierta",
+"txt": "37 s",
+"s": 0.9,
+"col": "#6ac8ff",
+"m": "texto"
+}
+],
+"pose0": "miedo",
+"noche": true
+},
+"F_Hielo": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -1.6,
+"t": 0,
+"lugar": "cubierta",
+"pelo": 9071162,
+"camiseta": 2767466,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": 0.8,
+"z": -1.0,
+"t": 0.5,
+"lugar": "cubierta",
+"tam": 0.4,
+"y": 0.15,
+"e": "🧊"
+},
+{
+"x": -1.2,
+"z": -0.8,
+"t": 0.5,
+"lugar": "cubierta",
+"tam": 0.35,
+"y": 0.15,
+"e": "🧊"
+},
+{
+"x": 2.4,
+"z": -0.6,
+"t": 0.5,
+"lugar": "cubierta",
+"tam": 0.4,
+"y": 0.15,
+"e": "🧊"
+},
+{
+"x": -1.6,
+"z": -1.6,
+"t": 5,
+"lugar": "cubierta",
+"tam": 0.6,
+"y": 1.4,
+"flota": 1,
+"e": "⚽"
+}
+],
+"pose0": "piensa",
+"noche": true
+},
+"F_Compartimentos": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -1.6,
+"t": 0,
+"lugar": "plato",
+"s": 0.4,
+"y": 0.9,
+"ry": 0.4,
+"hunde": [
+5,
+9
+],
+"m": "barco"
+},
+{
+"x": -1.6,
+"z": -0.8,
+"t": 1,
+"lugar": "plato",
+"tam": 0.7,
+"y": 1.5,
+"flota": 1,
+"e": "💧"
+},
+{
+"x": -1.0,
+"z": -2.0,
+"t": 5.5,
+"lugar": "plato",
+"tam": 0.9,
+"y": 1.3,
+"flota": 1,
+"e": "🌊"
+}
+],
+"pose0": "explica"
+},
+"F_Insumergible": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -0.8,
+"t": 0,
+"lugar": "plato",
+"pelo": 2759184,
+"camiseta": 3815994,
+"alto": 1.05,
+"expr": "miedo",
+"m": "persona"
+},
+{
+"x": -1.6,
+"z": -0.6,
+"t": 1.5,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "📰"
+},
+{
+"x": 1.0,
+"z": -1.8,
+"t": 9,
+"lugar": "plato",
+"tam": 0.7,
+"y": 2.0,
+"flota": 1,
+"e": "🧮"
+},
+{
+"x": -1.2,
+"z": -1.8,
+"t": 13.5,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.9,
+"flota": 1,
+"e": "📉"
+}
+],
+"pose0": "piensa"
+},
+"G_Botes": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": 1.8,
+"z": -1.2,
+"t": 1,
+"lugar": "cubierta",
+"txt": "20",
+"s": 0.9,
+"col": "#6ac8ff",
+"m": "texto"
+},
+{
+"x": -1.8,
+"z": -0.8,
+"t": 10,
+"lugar": "cubierta",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "📜"
+}
+],
+"pose0": "explica"
+},
+"G_Vacios": {
+"lugar": "mar",
+"jager": [
+-100.6,
+100.6,
+0
+],
+"atrezo": [
+{
+"x": 2.2,
+"z": -2.4,
+"t": 1,
+"lugar": "mar",
+"txt": "12 / 40",
+"s": 0.8,
+"col": "#6ac8ff",
+"m": "texto"
+},
+{
+"x": -2.4,
+"z": -1.6,
+"t": 7,
+"lugar": "mar",
+"tam": 0.9,
+"y": 1.8,
+"flota": 1,
+"e": "🛋️"
+},
+{
+"x": 4,
+"z": -38,
+"t": 0,
+"lugar": "mar",
+"s": 1.6,
+"y": 0.2,
+"fondo": 1,
+"m": "barco"
+}
+],
+"pose0": "piensa"
+},
+"G_Mujeres": {
+"lugar": "camarote",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -0.6,
+"t": 0.5,
+"lugar": "camarote",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "👩‍👧"
+},
+{
+"x": -1.6,
+"z": -0.8,
+"t": 5.5,
+"lugar": "camarote",
+"tam": 0.7,
+"y": 1.6,
+"flota": 1,
+"e": "🧭"
+},
+{
+"x": -1.0,
+"z": -2.2,
+"t": 7.5,
+"lugar": "camarote",
+"tam": 0.9,
+"y": 2.2,
+"gira": 1.5,
+"e": "🌀"
+},
+{
+"x": 1.2,
+"z": -2.0,
+"t": 10.5,
+"lugar": "camarote",
+"tam": 0.8,
+"y": 2.2,
+"flota": 1,
+"e": "📉"
+}
+],
+"pose0": "miedo",
+"noche": true
+},
+"H_Cifras": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": -2.0,
+"z": -1.0,
+"t": 1,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "🎩"
+},
+{
+"x": 0.0,
+"z": -2.2,
+"t": 4.5,
+"lugar": "plato",
+"tam": 0.8,
+"y": 2.0,
+"flota": 1,
+"e": "🧢"
+},
+{
+"x": 2.0,
+"z": -1.0,
+"t": 8,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "⚓"
+}
+],
+"pose0": "explica"
+},
+"H_Orquesta": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": -2.2,
+"z": -3.2,
+"t": 0,
+"lugar": "cubierta",
+"pelo": 1710618,
+"camiseta": 1315860,
+"m": "persona"
+},
+{
+"x": -1.2,
+"z": -3.6,
+"t": 0,
+"lugar": "cubierta",
+"pelo": 6965802,
+"camiseta": 1315860,
+"m": "persona"
+},
+{
+"x": 2.2,
+"z": -3.2,
+"t": 0,
+"lugar": "cubierta",
+"pelo": 10132122,
+"camiseta": 1315860,
+"m": "persona"
+},
+{
+"x": -2.2,
+"z": -3.0,
+"t": 0.3,
+"lugar": "cubierta",
+"tam": 0.5,
+"y": 1.2,
+"flota": 1,
+"e": "🎻"
+},
+{
+"x": 0.6,
+"z": -3.4,
+"t": 1.5,
+"lugar": "cubierta",
+"tam": 0.7,
+"y": 2.2,
+"flota": 1,
+"e": "🎵"
+},
+{
+"x": 1.6,
+"z": -1.2,
+"t": 5,
+"lugar": "cubierta",
+"tam": 0.6,
+"y": 1.6,
+"flota": 1,
+"e": "🕯️"
+}
+],
+"pose0": "triste"
+},
+"H_Joughin": {
+"lugar": "cubierta",
+"jager": [
+100,
+-2.2,
+0
+],
+"atrezo": [
+{
+"x": 1.5,
+"z": -1.4,
+"t": 0,
+"lugar": "cubierta",
+"pelo": 5913114,
+"camiseta": 16053492,
+"alto": 1.05,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": 1.9,
+"z": -1.2,
+"t": 2,
+"lugar": "cubierta",
+"tam": 0.5,
+"y": 1.5,
+"flota": 1,
+"e": "🥃"
+},
+{
+"x": -1.6,
+"z": -1.2,
+"t": 5,
+"lugar": "cubierta",
+"tam": 0.7,
+"y": 1.4,
+"flota": 1,
+"e": "🪑"
+},
+{
+"x": -1.0,
+"z": -2.2,
+"t": 8,
+"lugar": "cubierta",
+"tam": 0.7,
+"y": 2.0,
+"flota": 1,
+"e": "🥶"
+},
+{
+"x": 1.0,
+"z": -2.2,
+"t": 11,
+"lugar": "cubierta",
+"tam": 0.7,
+"y": 2.0,
+"flota": 1,
+"e": "💪"
+}
+],
+"pose0": "explica"
+},
+"H_Perros": {
+"lugar": "lujo",
+"jager": [
+-100,
+0.6,
+0
+],
+"atrezo": [
+{
+"x": 1.5,
+"z": -0.8,
+"t": 0,
+"lugar": "lujo",
+"pelo": 11561514,
+"camiseta": 6957658,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": 1.2,
+"z": -0.4,
+"t": 1,
+"lugar": "lujo",
+"tam": 0.5,
+"y": 1.0,
+"e": "🐩"
+},
+{
+"x": -1.6,
+"z": -0.4,
+"t": 2,
+"lugar": "lujo",
+"tam": 0.6,
+"y": 0.3,
+"e": "🐕"
+},
+{
+"x": -0.6,
+"z": -1.4,
+"t": 3,
+"lugar": "lujo",
+"tam": 0.5,
+"y": 0.3,
+"e": "🐶"
+}
+],
+"pose0": "feliz"
+},
+"H_Proa": {
+"lugar": "mar",
+"jager": [
+-100.6,
+100.6,
+0
+],
+"atrezo": [
+{
+"x": 4,
+"z": -38,
+"t": 0,
+"lugar": "mar",
+"s": 1.6,
+"y": 0.2,
+"fondo": 1,
+"hunde": [
+-4,
+8
+],
+"m": "barco"
+}
+],
+"pose0": "miedo"
+},
+"I_Hunde": {
+"lugar": "mar",
+"jager": [
+-100.6,
+100.6,
+0
+],
+"atrezo": [
+{
+"x": 4,
+"z": -38,
+"t": 0,
+"lugar": "mar",
+"s": 1.6,
+"y": 0.2,
+"fondo": 1,
+"hunde": [
+-4,
+3
+],
+"parte": 5.2,
+"apaga": 4.0,
+"m": "barco"
+}
+],
+"pose0": "miedo"
+},
+"I_Agua": {
+"lugar": "mar",
+"jager": [
+-100.6,
+100.6,
+0
+],
+"atrezo": [
+{
+"x": 2.2,
+"z": -2.2,
+"t": 1.5,
+"lugar": "mar",
+"txt": "−2 °C",
+"s": 0.9,
+"col": "#6ac8ff",
+"m": "texto"
+},
+{
+"x": -2.2,
+"z": -1.2,
+"t": 3,
+"lugar": "mar",
+"tam": 0.8,
+"y": 1.8,
+"flota": 1,
+"e": "🥶"
+},
+{
+"x": -1.4,
+"z": -2.4,
+"t": 5.5,
+"lugar": "mar",
+"tam": 0.8,
+"y": 2.2,
+"flota": 1,
+"e": "⏱️"
+}
+],
+"pose0": "triste"
+},
+"I_Carpathia": {
+"lugar": "mar",
+"jager": [
+-100.6,
+100.6,
+0
+],
+"atrezo": [
+{
+"x": 40,
+"z": -70,
+"t": 0,
+"lugar": "mar",
+"s": 1.3,
+"y": 0.2,
+"ry": 0.6,
+"avanza": [
+-1.6,
+1.4
+],
+"fondo": 1,
+"m": "barco"
+},
+{
+"x": 1.8,
+"z": -1.2,
+"t": 5,
+"lugar": "mar",
+"tam": 0.8,
+"y": 1.8,
+"flota": 1,
+"e": "🛟"
+},
+{
+"x": -3.0,
+"z": -6,
+"t": 2,
+"lugar": "mar",
+"tam": 1.2,
+"y": 2.0,
+"e": "🌅"
+}
+],
+"pose0": "feliz"
+},
+"I_Californian": {
+"lugar": "mar",
+"jager": [
+-100.6,
+100.6,
+0
+],
+"atrezo": [
+{
+"x": -30,
+"z": -60,
+"t": 0,
+"lugar": "mar",
+"s": 1.0,
+"y": 0.2,
+"ry": -0.3,
+"apaga": 0,
+"fondo": 1,
+"m": "barco"
+},
+{
+"x": 1.8,
+"z": -1.2,
+"t": 1,
+"lugar": "mar",
+"tam": 0.8,
+"y": 1.9,
+"flota": 1,
+"e": "📴"
+}
+],
+"pose0": "enfado"
+},
+"I_Violet": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": 1.5,
+"z": -0.8,
+"t": 0,
+"lugar": "plato",
+"pelo": 4860436,
+"camiseta": 1710618,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": -2.2,
+"z": -1.2,
+"t": 0.5,
+"lugar": "plato",
+"tam": 0.6,
+"y": 1.9,
+"flota": 1,
+"e": "🚢"
+},
+{
+"x": -1.2,
+"z": -2.0,
+"t": 3.5,
+"lugar": "plato",
+"tam": 0.6,
+"y": 2.2,
+"flota": 1,
+"e": "💥"
+},
+{
+"x": -0.2,
+"z": -2.4,
+"t": 6.5,
+"lugar": "plato",
+"tam": 0.6,
+"y": 2.3,
+"flota": 1,
+"e": "🚢"
+},
+{
+"x": 2.0,
+"z": -1.6,
+"t": 11,
+"lugar": "plato",
+"tam": 0.8,
+"y": 2.1,
+"gira": 1.0,
+"e": "🍀"
+}
+],
+"pose0": "feliz"
+},
+"V_Cuentas": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": -2.4,
+"z": -1.0,
+"t": 1,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.6,
+"flota": 1,
+"e": "🐟"
+},
+{
+"x": -1.4,
+"z": -1.8,
+"t": 3,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.9,
+"flota": 1,
+"e": "🛁"
+},
+{
+"x": -0.2,
+"z": -2.2,
+"t": 5,
+"lugar": "plato",
+"tam": 0.5,
+"y": 2.0,
+"flota": 1,
+"e": "🏊"
+},
+{
+"x": 1.0,
+"z": -2.0,
+"t": 7,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.9,
+"flota": 1,
+"e": "🧊"
+},
+{
+"x": 2.0,
+"z": -1.4,
+"t": 9,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.7,
+"flota": 1,
+"e": "🚣"
+}
+],
+"pose0": "explica"
+},
+"V_Sobrevives": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": -1.8,
+"z": -0.6,
+"t": 1,
+"lugar": "plato",
+"tam": 0.7,
+"y": 1.6,
+"flota": 1,
+"e": "🎫"
+},
+{
+"x": -1.0,
+"z": -1.8,
+"t": 3,
+"lugar": "plato",
+"tam": 0.6,
+"y": 2.0,
+"flota": 1,
+"e": "⏰"
+},
+{
+"x": 1.0,
+"z": -1.8,
+"t": 5,
+"lugar": "plato",
+"tam": 0.6,
+"y": 2.0,
+"gira": 1.0,
+"e": "🍀"
+},
+{
+"x": 1.8,
+"z": -0.6,
+"t": 9.5,
+"lugar": "plato",
+"tam": 0.9,
+"y": 1.6,
+"flota": 1,
+"e": "❌"
+}
+],
+"pose0": "piensa"
+},
+"V_Pecio": {
+"lugar": "pecio",
+"jager": [
+-0.6,
+-99.4,
+0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -0.6,
+"t": 2,
+"lugar": "pecio",
+"tam": 0.7,
+"y": 1.6,
+"flota": 1,
+"e": "🔦"
+},
+{
+"x": -3.4,
+"z": -2.8,
+"t": 5.5,
+"lugar": "pecio",
+"txt": "1985",
+"s": 0.9,
+"col": "#6ac8ff",
+"m": "texto"
+},
+{
+"x": 1.2,
+"z": -1.6,
+"t": 10,
+"lugar": "pecio",
+"tam": 0.8,
+"y": 2.0,
+"flota": 1,
+"e": "🛟"
+}
+],
+"pose0": "explica"
+},
+"V_CTA": {
+"lugar": "plato",
+"jager": [
+100,
+-99.6,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.2,
+"t": 0.5,
+"lugar": "plato",
+"tam": 0.9,
+"y": 1.4,
+"flota": 1,
+"e": "👍"
+},
+{
+"x": -1.8,
+"z": -0.2,
+"t": 3,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "🔔"
+},
+{
+"x": -1.6,
+"z": -2.0,
+"t": 7,
+"lugar": "plato",
+"tam": 0.7,
+"y": 2.0,
+"flota": 1,
+"e": "🐪"
+},
+{
+"x": 0.0,
+"z": -2.4,
+"t": 7.6,
+"lugar": "plato",
+"tam": 0.7,
+"y": 2.2,
+"flota": 1,
+"e": "🤠"
+},
+{
+"x": 1.6,
+"z": -2.0,
+"t": 8.2,
+"lugar": "plato",
+"tam": 0.7,
+"y": 2.0,
+"flota": 1,
+"e": "🏯"
+},
+{
+"x": 0.6,
+"z": -1.2,
+"t": 12,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.8,
+"flota": 1,
+"e": "🛟"
+}
+],
+"pose0": "saluda"
+}
+}
+}
