@@ -53,5 +53,5 @@ D = {
  "V_Remedio": dict(lugar=C, jager=J_C, pose0="feliz", atrezo=[a("🛌", x=2.6, z=-1.6, t=0.5, tam=1.1, y=0.9), a(m="texto", txt="7-9 H", x=0.6, z=-1.6, t=0.8, s=0.9, col="#7dff8a")]),
  "V_CTA": dict(lugar=C, jager=J_C, pose0="saluda", atrezo=[a("👍", x=1.4, z=1.6, t=0.5, tam=1.0, y=1.4, flota=1), a("🔔", x=-2.0, z=1.6, t=3, tam=0.9, y=1.5, flota=1)]),
 }
-json.dump({"mundo": "sindormir", "hud": "bateria", "escenas": D}, open("guiones/v9_dirige.json", "w"), ensure_ascii=False, indent=0)
+json.dump({"mundo": "sindormir", "hud": "bateria", "miraJager": True, "escenas": D}, open("guiones/v9_dirige.json", "w"), ensure_ascii=False, indent=0)
 print(len(D))

@@ -1,6 +1,7 @@
 {
 "mundo": "sindormir",
 "hud": "bateria",
+"miraJager": true,
 "escenas": {
 "A_Despertador": {
 "lugar": "cuarto",

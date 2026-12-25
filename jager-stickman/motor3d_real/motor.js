@@ -153,8 +153,9 @@ function toma0(e, k, foco, objetivo, giro) {
   if (tipo === 'atrezo' && !objetivo) tipo = 'orbita';
   const prev = k > 0 ? e._tipos?.[k - 1] : null;
   if (tipo === prev) tipo = TIPOS[(TIPOS.indexOf(tipo) + 3) % TIPOS.length];
+  if (tipo === 'atrezo' && !objetivo) tipo = tipo === prev ? 'medio' : 'orbita';
   (e._tipos = e._tipos || [])[k] = tipo;
-  const a = (hash(e.i, k * 13) - 0.5) * 1.4 + (e.d.mira ?? (e.d.jager?.[2] || 0)) + giro;
+  const a = (hash(e.i, k * 13) - 0.5) * 1.4 + (e.d.mira ?? (dirige.miraJager ? (e.d.jager?.[2] || 0) : 0)) + giro;
   const F = foco.clone();
   const P = (r, h, ang) => V3(F.x + Math.sin(ang) * r, h, F.z + Math.cos(ang) * r);
   const T = (y) => V3(F.x, y, F.z);
