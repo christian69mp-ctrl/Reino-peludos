@@ -1,0 +1,30 @@
+v9 · 7 días sin dormir · MOTOR 3D · USAR ESTE ARCHIVO
+Fecha: mié 30-12 · 19:00 (fecha de su carpeta; calendario congelado)
+Archivo: video09_sin_dormir_MOTOR3D_v3_SUSCRIBE_USAR_ESTE.mp4 (8:12, 242 MB). Christian lo recibe por el chat.
+SUSTITUYE A: video09_sin_dormir_MOTOR3D_v2_USAR_ESTE.mp4 (el que se te mandó antes por el chat) y la versión anterior del vídeo 9 (MOTOR2). Si ya estaba programado en Studio, decide Christian.
+
+TÍTULO (exacto): NO aguantarías ni 3 días sin dormir (esto le pasa a tu cuerpo)
+  
+MINIATURAS («Probar y comparar», D-044, sin Jager):
+  A: v9_miniatura_A3_ALUCINAS.png («ALUCINAS»)
+  B: v9_miniatura_C_NO_ESTA_AHI.png («NO ESTÁ AHÍ»)
+Fuente del dato de las miniaturas: Alucinaciones al tercer día: Peter Tripp, maratón de 201 h despierto en Times Square (enero de 1959), descrito en G. G. Luce y J. Segal, «Sleep» (1966). Randy Gardner, 11 días (1964): J. J. Ross, «Neurological findings after prolonged sleep deprivation», Archives of Neurology 12 (1965).
+Resto de la ficha: guiones/video09_youtube.md (descripción con capítulos y etiquetas: no cambian; las miniaturas sí, son estas)
+
+NORMA D-ESTUDIO-047, medido en el archivo final:
+  - % 3D propio: 100 % (cámara 3D real sobre planos: perspectiva, paralaje, profundidad de campo, bruma). % banco: 0 %.
+  - Cámara viva, toma nueva cada ~5 s. Planos quietos de más de 4 s (auditoría a 5 fps): 0.
+  - Novedad 3D: CAMBIO DE FOCO (rack focus): en los acercamientos y órbitas el plano empieza con el fondo enfocado y el foco viaja hasta Jager.
+  - Sonido: efectos diseñados y música propia a −20 dB bajo la voz.
+  - Acabado: LUT «jager_cine» + grano + desenfoque de movimiento en los cambios de toma.
+  - Sonoridad: -14.0 LUFS integrados; pico real -1.7 dBTP (objetivo −14 LUFS, pico ≤ −1,5).
+  - Recreación animada, sin caras reales.
+
+COMENTARIO FIJADO DEL LARGO (pregunta de dos bandos): ¿Tú aguantarías más: sin dormir 😵 o sin comer 🍕?
+SUSCRIPCIÓN A MITAD DEL VÍDEO: botón animado «SUSCRÍBETE» → clic → «SUSCRITO ✓» en el minuto 4:06, durante 4 s. Sin voz (norma: «sígueme» nunca en la voz).
+
+SHORT → LARGO (Muse, 24-12: los Shorts hacen ~1,3-1,4 K, pero casi nadie pasa al largo):
+  1) En cada Short de este tema, en Studio: «Vídeo relacionado» = ESTE largo.
+  2) Comentario fijado en el Short: «La historia completa 👉 [enlace del largo] · ¿Cuántas horas has aguantado tú sin dormir?»
+  3) Últimos 2 s del Short: «la historia completa está en el vídeo largo» + flecha al botón de vídeo relacionado. Los Shorts nuevos de este tema llevan el cierre de serie (tools/cierre_short.py).
+  4) El Short sale el MISMO día que este largo, 30 min después.
