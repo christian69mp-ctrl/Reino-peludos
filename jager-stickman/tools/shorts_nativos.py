@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import importlib
 import json
+
 import math
 import os
 import re
@@ -32,6 +33,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 from jager import audio as A  # noqa: E402
+from jager.fx import check_texto  # noqa: E402
 from jager.anim import VideoWriter  # noqa: E402
 from jager.fisica import Animador  # noqa: E402
 from jager.fx import back, ease_out, rounded, text_center, win  # noqa: E402
@@ -55,7 +57,7 @@ class Timing:
 
     def __init__(self, sid):
         d = json.load(open("guiones/shorts_nativos/_tiempos.json"))[sid]
-        self.words = open(f"guiones/shorts_nativos/{sid}.txt").read().split()
+        self.words = [check_texto(w) for w in open(f"guiones/shorts_nativos/{sid}.txt").read().split()]
         self.starts = d["starts"]
         self.end = d["end"]
         assert len(self.words) == len(self.starts), sid

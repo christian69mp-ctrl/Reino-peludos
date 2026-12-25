@@ -7,6 +7,16 @@ import math
 import random
 
 import cairo
+import re as _re
+
+# Control (Muse 25-12): para el render si un texto en pantalla trae alfabeto fonético (p. ej. «/ˈKWɒNTəS/»).
+_IPA = _re.compile(r"[ˈˌɒəʃʒɪʊæɔɑθðŋɛʌɜɐɹɾʔ]|/[^/\s]+/")
+
+
+def check_texto(s):
+    if isinstance(s, str) and _IPA.search(s):
+        raise ValueError(f"Texto en pantalla con alfabeto fonético: {s!r}")
+    return s
 
 FONT = "Inter"
 FONT_D = "Inter Display"
@@ -159,6 +169,7 @@ def rounded(ctx, x, y, w, h, r):
 
 def text_center(ctx, s, x, y, size, color=WHITE, font=FONT, bold=True, alpha=1.0,
                 outline=0.0, outline_color=INK):
+    check_texto(s)
     ctx.select_font_face(font, cairo.FONT_SLANT_NORMAL,
                          cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(size)
@@ -176,6 +187,7 @@ def text_center(ctx, s, x, y, size, color=WHITE, font=FONT, bold=True, alpha=1.0
 
 
 def stamp(ctx, s, x, y, u, size=90, color=RED, rot=-7, sub=None):
+    check_texto(s)
     """Sello que cae sobre la pantalla (u: 0..1 de su entrada)."""
     if u <= 0:
         return
@@ -222,6 +234,7 @@ def chip(ctx, title, sub, x, y, u, w=620):
 
 
 def pop_text(ctx, s, x, y, u, size=80, color=WHITE, outline=10.0, rot=0.0):
+    check_texto(s)
     """Texto que aparece con rebote."""
     if u <= 0:
         return

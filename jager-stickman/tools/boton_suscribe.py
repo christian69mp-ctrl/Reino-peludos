@@ -43,9 +43,9 @@ def cursor(c, x, y, s):
 
 def frame(t):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
-    k = ease_back(t / 0.45) * (1 - max(0.0, (t - 3.55) / 0.45) ** 2 if t > 3.55 else ease_back(t / 0.45))
-    if t > 3.55:
-        k = max(0.0, 1 - ((t - 3.55) / 0.45) ** 2)
+    k = max(0.0, 1 - ((t - 3.55) / 0.45) ** 2) if t > 3.55 else ease_back(t / 0.45)
+    if k < 0.01:
+        return s
     clic = t >= 1.75
     pulse = 1 - 0.07 * math.exp(-((t - 1.75) / 0.08) ** 2)
     c.save(); c.translate(CX, CY); c.scale(k * pulse, k * pulse)
