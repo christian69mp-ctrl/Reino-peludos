@@ -1,0 +1,1730 @@
+{
+"mundo": "asco",
+"hud": "ranking",
+"miraJager": true,
+"escenas": {
+"G_Trabajo": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -0.4,
+"t": 0.5,
+"lugar": "plato",
+"tam": 0.9,
+"y": 1.0,
+"flota": 1,
+"e": "💼"
+},
+{
+"x": -1.8,
+"z": -0.2,
+"t": 2.5,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.3,
+"flota": 1,
+"e": "⏰"
+}
+],
+"pose0": "enfado"
+},
+"G_Top": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.4,
+"t": 0.2,
+"lugar": "plato",
+"txt": "TOP 10",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+},
+{
+"x": -1.8,
+"z": -0.6,
+"t": 3,
+"lugar": "plato",
+"tam": 1.0,
+"y": 1.2,
+"flota": 1,
+"e": "🤢"
+}
+],
+"pose0": "explica"
+},
+"G_Avance": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -0.4,
+"t": 0.3,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.0,
+"flota": 1,
+"e": "🐛"
+},
+{
+"x": -1.8,
+"z": -0.4,
+"t": 4.5,
+"lugar": "plato",
+"tam": 1.0,
+"y": 0.2,
+"e": "🚽"
+},
+{
+"x": -1.8,
+"z": -0.4,
+"t": 5,
+"lugar": "plato",
+"tam": 0.6,
+"y": 1.5,
+"flota": 1,
+"e": "👑"
+},
+{
+"x": 0.6,
+"z": -2.0,
+"t": 8,
+"lugar": "plato",
+"tam": 1.2,
+"y": 0.3,
+"gira": 0.8,
+"e": "💩"
+}
+],
+"pose0": "asco"
+},
+"G_Medidor": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.2,
+"t": 0.4,
+"lugar": "plato",
+"txt": "0 %",
+"s": 1.0,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"pose0": "senala"
+},
+"G_Guantes": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.2,
+"z": 0.2,
+"t": 0.2,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.3,
+"flota": 1,
+"e": "🧤"
+}
+],
+"pose0": "brazosArriba"
+},
+"I10": {
+"lugar": "charca",
+"jager": [
+99.0,
+0.8,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "charca",
+"txt": "Nº 10",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S10a": {
+"lugar": "charca",
+"jager": [
+99.4,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 0.5,
+"lugar": "charca",
+"tam": 0.8,
+"y": 1.4,
+"flota": 1,
+"e": "🤕"
+},
+{
+"x": -2.2,
+"z": -0.2,
+"t": 2.5,
+"lugar": "charca",
+"tam": 0.8,
+"y": 1.3,
+"flota": 1,
+"e": "🌡️"
+},
+{
+"x": 1.0,
+"z": -1.5,
+"t": 6,
+"lugar": "charca",
+"tam": 0.8,
+"y": 1.2,
+"flota": 1,
+"e": "🩸"
+}
+],
+"pose0": "explica"
+},
+"S10b": {
+"lugar": "charca",
+"jager": [
+100.8,
+-1.4,
+0.2
+],
+"atrezo": [
+{
+"x": 1.8,
+"z": -1.2,
+"t": 3,
+"lugar": "charca",
+"tam": 0.6,
+"y": 0.3,
+"e": "🐛"
+},
+{
+"x": 0.2,
+"z": -1.0,
+"t": 5,
+"lugar": "charca",
+"tam": 0.5,
+"y": 0.6,
+"e": "🐛"
+},
+{
+"x": 1.2,
+"z": -0.8,
+"t": 7,
+"lugar": "charca",
+"tam": 0.5,
+"y": 0.9,
+"e": "🐛"
+}
+],
+"pose0": "miedo"
+},
+"S10c": {
+"lugar": "charca",
+"jager": [
+99.4,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -1.0,
+"t": 0,
+"lugar": "charca",
+"pelo": 3809296,
+"camiseta": 6969930,
+"expr": "triste",
+"m": "persona"
+},
+{
+"x": -1.6,
+"z": -1.6,
+"t": 9,
+"lugar": "charca",
+"txt": "−100",
+"s": 0.8,
+"col": "#ff5a4a",
+"m": "texto"
+}
+],
+"pose0": "triste"
+},
+"I09": {
+"lugar": "victoriana",
+"jager": [
+-101.0,
+0.8,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "victoriana",
+"txt": "Nº 9",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S09a": {
+"lugar": "victoriana",
+"jager": [
+-100.6,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 5,
+"lugar": "victoriana",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "✨"
+},
+{
+"x": 1.2,
+"z": -0.6,
+"t": 8.5,
+"lugar": "victoriana",
+"tam": 0.8,
+"y": 0.2,
+"gira": 0.7,
+"e": "💩"
+}
+],
+"pose0": "explica"
+},
+"S09b": {
+"lugar": "victoriana",
+"jager": [
+-100.6,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 0.5,
+"lugar": "victoriana",
+"tam": 0.7,
+"y": 0.3,
+"e": "🪣"
+},
+{
+"x": 1.6,
+"z": -0.2,
+"t": 1.5,
+"lugar": "victoriana",
+"tam": 0.6,
+"y": 1.3,
+"flota": 1,
+"e": "🧤"
+},
+{
+"x": -2.0,
+"z": -0.6,
+"t": 12,
+"lugar": "victoriana",
+"tam": 0.8,
+"y": 1.2,
+"flota": 1,
+"e": "📚"
+}
+],
+"pose0": "asco"
+},
+"S09c": {
+"lugar": "victoriana",
+"jager": [
+-100.6,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 0.5,
+"lugar": "victoriana",
+"tam": 0.8,
+"y": 1.3,
+"flota": 1,
+"e": "💰"
+},
+{
+"x": -1.8,
+"z": -0.4,
+"t": 5,
+"lugar": "victoriana",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "🧐"
+}
+],
+"pose0": "piensa"
+},
+"I08": {
+"lugar": "victoriana",
+"jager": [
+-101.0,
+0.8,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "victoriana",
+"txt": "Nº 8",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+],
+"noche": true
+},
+"S08a": {
+"lugar": "victoriana",
+"jager": [
+-100.6,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.6,
+"t": 0.5,
+"lugar": "victoriana",
+"tam": 0.6,
+"y": 0.1,
+"e": "🐀"
+},
+{
+"x": -1.6,
+"z": -1.0,
+"t": 1.5,
+"lugar": "victoriana",
+"tam": 0.5,
+"y": 0.1,
+"e": "🐀"
+},
+{
+"x": 0.4,
+"z": -2.2,
+"t": 2.5,
+"lugar": "victoriana",
+"tam": 0.6,
+"y": 0.1,
+"e": "🐀"
+},
+{
+"x": -2.4,
+"z": 0.2,
+"t": 7,
+"lugar": "victoriana",
+"tam": 0.9,
+"y": 0.1,
+"e": "🐕"
+}
+],
+"noche": true,
+"pose0": "miedo"
+},
+"S08b": {
+"lugar": "victoriana",
+"jager": [
+-100.6,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.8,
+"t": 0,
+"lugar": "victoriana",
+"pelo": 1710618,
+"camiseta": 2767466,
+"alto": 1.05,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": 1.0,
+"z": -0.4,
+"t": 6,
+"lugar": "victoriana",
+"tam": 0.5,
+"y": 1.0,
+"flota": 1,
+"e": "🐀"
+},
+{
+"x": -1.6,
+"z": -0.6,
+"t": 4,
+"lugar": "victoriana",
+"tam": 0.6,
+"y": 1.6,
+"flota": 1,
+"e": "👑"
+}
+],
+"noche": true,
+"pose0": "explica"
+},
+"S08c": {
+"lugar": "victoriana",
+"jager": [
+-100.6,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.6,
+"t": 1,
+"lugar": "victoriana",
+"tam": 0.9,
+"y": 0.1,
+"e": "🐕"
+},
+{
+"x": 0.8,
+"z": -1.2,
+"t": 1,
+"lugar": "victoriana",
+"tam": 0.5,
+"y": 0.1,
+"e": "🐀"
+},
+{
+"x": -1.8,
+"z": -0.6,
+"t": 5,
+"lugar": "victoriana",
+"tam": 0.7,
+"y": 1.4,
+"flota": 1,
+"e": "💰"
+}
+],
+"noche": true,
+"pose0": "asco"
+},
+"I07": {
+"lugar": "fullonica",
+"jager": [
+-1.0,
+100.8,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "fullonica",
+"txt": "Nº 7",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S07a": {
+"lugar": "fullonica",
+"jager": [
+-0.6,
+100.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.2,
+"z": -1.4,
+"t": 0.5,
+"lugar": "fullonica",
+"txt": "NH₃",
+"s": 0.8,
+"col": "#f0d040",
+"m": "texto"
+},
+{
+"x": -2.0,
+"z": -0.4,
+"t": 3,
+"lugar": "fullonica",
+"tam": 0.7,
+"y": 1.2,
+"e": "🧼"
+},
+{
+"x": -2.0,
+"z": -0.35,
+"t": 3.6,
+"lugar": "fullonica",
+"tam": 0.8,
+"y": 1.15,
+"e": "🚫"
+}
+],
+"pose0": "explica"
+},
+"S07b": {
+"lugar": "fullonica",
+"jager": [
+1.8,
+98.4,
+0
+],
+"atrezo": [
+{
+"x": -1.6,
+"z": -0.6,
+"t": 6,
+"lugar": "fullonica",
+"tam": 0.7,
+"y": 1.3,
+"flota": 1,
+"e": "🍇"
+}
+],
+"pose0": "asco"
+},
+"S07c": {
+"lugar": "fullonica",
+"jager": [
+-0.6,
+100.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.5,
+"z": -0.4,
+"t": 0.5,
+"lugar": "fullonica",
+"tam": 0.9,
+"y": 0.1,
+"e": "🏺"
+},
+{
+"x": -1.8,
+"z": -1.2,
+"t": 4,
+"lugar": "fullonica",
+"pelo": 6974058,
+"camiseta": 9050666,
+"alto": 1.05,
+"expr": "feliz",
+"m": "persona"
+},
+{
+"x": 0.6,
+"z": -1.6,
+"t": 8,
+"lugar": "fullonica",
+"tam": 0.7,
+"y": 1.4,
+"gira": 1.2,
+"e": "🪙"
+}
+],
+"pose0": "piensa"
+},
+"I06": {
+"lugar": "tudor",
+"jager": [
+-1.0,
+-99.2,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "tudor",
+"txt": "Nº 6",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S06a": {
+"lugar": "tudor",
+"jager": [
+-0.6,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": 1.2,
+"z": -1.2,
+"t": 0,
+"lugar": "tudor",
+"pelo": 11557408,
+"camiseta": 10492458,
+"alto": 1.1,
+"expr": "enfado",
+"m": "persona"
+}
+],
+"pose0": "explica"
+},
+"S06b": {
+"lugar": "tudor",
+"jager": [
+-0.6,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": -1.8,
+"z": -0.6,
+"t": 1,
+"lugar": "tudor",
+"tam": 0.7,
+"y": 1.2,
+"flota": 1,
+"e": "🧻"
+},
+{
+"x": -1.2,
+"z": -1.6,
+"t": 3,
+"lugar": "tudor",
+"tam": 0.6,
+"y": 0.2,
+"e": "🪣"
+}
+],
+"pose0": "asco"
+},
+"S06c": {
+"lugar": "tudor",
+"jager": [
+-0.6,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 0.2,
+"lugar": "tudor",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "🤫"
+},
+{
+"x": -1.8,
+"z": -0.6,
+"t": 8,
+"lugar": "tudor",
+"tam": 0.8,
+"y": 1.3,
+"flota": 1,
+"e": "💰"
+},
+{
+"x": -0.6,
+"z": -2.0,
+"t": 14,
+"lugar": "tudor",
+"tam": 0.8,
+"y": 1.8,
+"gira": 0.8,
+"e": "👑"
+}
+],
+"pose0": "feliz"
+},
+"I05": {
+"lugar": "cloaca",
+"jager": [
+99.0,
+100.8,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "cloaca",
+"txt": "Nº 5",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S05a": {
+"lugar": "cloaca",
+"jager": [
+99.2,
+101.0,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 3,
+"lugar": "cloaca",
+"tam": 0.5,
+"y": 0.3,
+"gira": 1.0,
+"e": "🪙"
+},
+{
+"x": 1.2,
+"z": -2.4,
+"t": 5,
+"lugar": "cloaca",
+"tam": 0.5,
+"y": 0.3,
+"gira": 1.0,
+"e": "💍"
+}
+],
+"pose0": "explica"
+},
+"S05b": {
+"lugar": "cloaca",
+"jager": [
+99.2,
+101.0,
+0.0
+],
+"atrezo": [
+{
+"x": -1.6,
+"z": 0.2,
+"t": 0.5,
+"lugar": "cloaca",
+"tam": 0.6,
+"y": 1.4,
+"flota": 1,
+"e": "🏮"
+},
+{
+"x": 1.2,
+"z": -1.6,
+"t": 8,
+"lugar": "cloaca",
+"tam": 0.9,
+"y": 0.1,
+"e": "🐀"
+}
+],
+"pose0": "miedo"
+},
+"S05c": {
+"lugar": "cloaca",
+"jager": [
+99.2,
+101.0,
+0.0
+],
+"atrezo": [
+{
+"x": 1.2,
+"z": -0.4,
+"t": 3,
+"lugar": "cloaca",
+"tam": 0.7,
+"y": 1.5,
+"flota": 1,
+"e": "💪"
+},
+{
+"x": -1.4,
+"z": -0.4,
+"t": 11,
+"lugar": "cloaca",
+"tam": 0.8,
+"y": 1.6,
+"flota": 1,
+"e": "🤢"
+}
+],
+"pose0": "feliz"
+},
+"I04": {
+"lugar": "consulta",
+"jager": [
+-101.0,
+100.8,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "consulta",
+"txt": "Nº 4",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S04a": {
+"lugar": "consulta",
+"jager": [
+-99.8,
+98.8,
+0
+],
+"atrezo": [
+{
+"x": -1.6,
+"z": -0.6,
+"t": 3,
+"lugar": "consulta",
+"tam": 0.6,
+"y": 1.5,
+"flota": 1,
+"e": "👃"
+},
+{
+"x": -0.6,
+"z": -1.6,
+"t": 5,
+"lugar": "consulta",
+"tam": 0.6,
+"y": 1.6,
+"flota": 1,
+"e": "🫧"
+}
+],
+"pose0": "piensa"
+},
+"S04b": {
+"lugar": "consulta",
+"jager": [
+-99.8,
+98.8,
+0
+],
+"atrezo": [
+{
+"x": -1.6,
+"z": -0.6,
+"t": 1,
+"lugar": "consulta",
+"tam": 0.7,
+"y": 1.5,
+"flota": 1,
+"e": "👅"
+},
+{
+"x": -1.0,
+"z": -1.8,
+"t": 5,
+"lugar": "consulta",
+"tam": 0.7,
+"y": 1.3,
+"flota": 1,
+"e": "🍯"
+},
+{
+"x": 2.6,
+"z": -3.4,
+"t": 8,
+"lugar": "consulta",
+"txt": "MELLITUS",
+"s": 0.7,
+"col": "#f0d040",
+"m": "texto"
+}
+],
+"pose0": "asco"
+},
+"S04c": {
+"lugar": "consulta",
+"jager": [
+-100.6,
+100.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 0.5,
+"lugar": "consulta",
+"tam": 0.6,
+"y": 1.4,
+"flota": 1,
+"e": "🩸"
+},
+{
+"x": -1.6,
+"z": -0.4,
+"t": 4,
+"lugar": "consulta",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "🙏"
+}
+],
+"pose0": "feliz"
+},
+"I03": {
+"lugar": "cementerio",
+"jager": [
+99.0,
+-99.2,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "cementerio",
+"txt": "Nº 3",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S03a": {
+"lugar": "cementerio",
+"jager": [
+99.4,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": -2.0,
+"z": -1.0,
+"t": 4,
+"lugar": "cementerio",
+"tam": 1.0,
+"y": 1.0,
+"flota": 1,
+"e": "🏫"
+},
+{
+"x": -1.8,
+"z": -1.6,
+"t": 9,
+"lugar": "cementerio",
+"tam": 1.0,
+"y": 0.2,
+"e": "⚰️"
+}
+],
+"pose0": "explica"
+},
+"S03b": {
+"lugar": "cementerio",
+"jager": [
+99.4,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": -1.6,
+"z": -1.2,
+"t": 0,
+"lugar": "cementerio",
+"pelo": 1710618,
+"camiseta": 2763306,
+"expr": "miedo",
+"m": "persona"
+},
+{
+"x": -1.0,
+"z": -1.0,
+"t": 1,
+"lugar": "cementerio",
+"tam": 0.6,
+"y": 0.9,
+"e": "⛏️"
+},
+{
+"x": 2.2,
+"z": -1.6,
+"t": 8,
+"lugar": "cementerio",
+"tam": 0.6,
+"y": 1.6,
+"flota": 1,
+"e": "🔒"
+}
+],
+"pose0": "miedo"
+},
+"S03c": {
+"lugar": "cementerio",
+"jager": [
+99.4,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -2.2,
+"t": 0.5,
+"lugar": "cementerio",
+"txt": "1828",
+"s": 0.8,
+"m": "texto"
+},
+{
+"x": -1.8,
+"z": -2.0,
+"t": 5,
+"lugar": "cementerio",
+"txt": "16",
+"s": 0.9,
+"col": "#ff5a4a",
+"m": "texto"
+},
+{
+"x": 1.2,
+"z": -0.4,
+"t": 9,
+"lugar": "cementerio",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "⚖️"
+}
+],
+"pose0": "miedo"
+},
+"I02": {
+"lugar": "egipto",
+"jager": [
+-101.0,
+-99.2,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "egipto",
+"txt": "Nº 2",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S02a": {
+"lugar": "egipto",
+"jager": [
+-100.6,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": -1.6,
+"z": -0.6,
+"t": 1,
+"lugar": "egipto",
+"tam": 0.7,
+"y": 1.3,
+"flota": 1,
+"e": "📜"
+},
+{
+"x": 0.6,
+"z": -1.0,
+"t": 4,
+"lugar": "egipto",
+"tam": 0.6,
+"y": 1.6,
+"flota": 1,
+"e": "👃"
+},
+{
+"x": 1.0,
+"z": -1.2,
+"t": 5,
+"lugar": "egipto",
+"tam": 0.6,
+"y": 1.9,
+"flota": 1,
+"e": "🧠"
+}
+],
+"pose0": "asco"
+},
+"S02b": {
+"lugar": "egipto",
+"jager": [
+-100.6,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": -1.6,
+"z": -0.6,
+"t": 3,
+"lugar": "egipto",
+"tam": 0.7,
+"y": 1.2,
+"flota": 1,
+"e": "🧂"
+},
+{
+"x": -1.6,
+"z": -2.2,
+"t": 8,
+"lugar": "egipto",
+"txt": "70 DÍAS",
+"s": 0.8,
+"m": "texto"
+}
+],
+"pose0": "explica"
+},
+"S02c": {
+"lugar": "egipto",
+"jager": [
+-100.6,
+-99.4,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": 0.4,
+"t": 3,
+"lugar": "egipto",
+"tam": 0.5,
+"y": 1.4,
+"flota": 1,
+"e": "🪨"
+},
+{
+"x": 1.8,
+"z": 0.0,
+"t": 3.4,
+"lugar": "egipto",
+"tam": 0.4,
+"y": 1.8,
+"flota": 1,
+"e": "🪨"
+},
+{
+"x": -1.4,
+"z": -0.4,
+"t": 8,
+"lugar": "egipto",
+"tam": 0.7,
+"y": 1.6,
+"flota": 1,
+"e": "👋"
+}
+],
+"pose0": "miedo"
+},
+"I01": {
+"lugar": "pozos",
+"jager": [
+199.0,
+0.8,
+0.3
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -1.0,
+"t": 0.0,
+"lugar": "pozos",
+"txt": "Nº 1",
+"s": 1.1,
+"col": "#9adb4a",
+"m": "texto"
+}
+],
+"poses": [
+[
+0,
+"miedo"
+],
+[
+1.2,
+"asco"
+]
+],
+"tomas": [
+"medio"
+]
+},
+"S01a": {
+"lugar": "pozos",
+"jager": [
+199.4,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": -2.0,
+"z": -1.0,
+"t": 6,
+"lugar": "pozos",
+"tam": 0.8,
+"y": 2.4,
+"flota": 1,
+"e": "🌙"
+},
+{
+"x": 2.0,
+"z": -2.4,
+"t": 1,
+"lugar": "pozos",
+"tam": 1.2,
+"y": 0.1,
+"e": "💩"
+}
+],
+"pose0": "explica"
+},
+"S01b": {
+"lugar": "pozos",
+"jager": [
+202.0,
+-1.6,
+0.4
+],
+"atrezo": [
+{
+"x": 0.6,
+"z": -1.4,
+"t": 4,
+"lugar": "pozos",
+"tam": 0.6,
+"y": 0.3,
+"e": "🪣"
+},
+{
+"x": -2.6,
+"z": -2.2,
+"t": 8,
+"lugar": "pozos",
+"tam": 0.9,
+"y": 1.6,
+"flota": 1,
+"e": "🛒"
+}
+],
+"pose0": "asco"
+},
+"S01c": {
+"lugar": "pozos",
+"jager": [
+199.4,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.6,
+"z": -1.6,
+"t": 0.5,
+"lugar": "pozos",
+"tam": 1.0,
+"y": 1.2,
+"flota": 1,
+"e": "☠️"
+},
+{
+"x": 2.0,
+"z": -2.4,
+"t": 1.5,
+"lugar": "pozos",
+"tam": 0.9,
+"y": 0.8,
+"flota": 1,
+"e": "💨"
+}
+],
+"pose0": "miedo"
+},
+"S01d": {
+"lugar": "pozos",
+"jager": [
+199.4,
+0.6,
+0.0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.4,
+"t": 0.5,
+"lugar": "pozos",
+"tam": 0.7,
+"y": 1.4,
+"flota": 1,
+"e": "💰"
+},
+{
+"x": -1.6,
+"z": -0.4,
+"t": 5,
+"lugar": "pozos",
+"tam": 0.9,
+"y": 1.6,
+"flota": 1,
+"e": "🤮"
+},
+{
+"x": 1.2,
+"z": -2.0,
+"t": 9,
+"lugar": "pozos",
+"txt": "100 %",
+"s": 0.9,
+"col": "#c88a3a",
+"m": "texto"
+}
+],
+"pose0": "asco"
+},
+"V_Recuento": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": -2.4,
+"z": -1.0,
+"t": 1,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.6,
+"flota": 1,
+"e": "🐛"
+},
+{
+"x": -1.4,
+"z": -1.8,
+"t": 3,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.9,
+"flota": 1,
+"e": "💩"
+},
+{
+"x": -0.2,
+"z": -2.2,
+"t": 5,
+"lugar": "plato",
+"tam": 0.5,
+"y": 2.0,
+"flota": 1,
+"e": "🐀"
+},
+{
+"x": 1.0,
+"z": -2.0,
+"t": 7,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.9,
+"flota": 1,
+"e": "🏺"
+},
+{
+"x": 2.0,
+"z": -1.4,
+"t": 9,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.7,
+"flota": 1,
+"e": "🚽"
+},
+{
+"x": 2.6,
+"z": -0.6,
+"t": 12,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.5,
+"flota": 1,
+"e": "⚰️"
+}
+],
+"pose0": "explica"
+},
+"V_Elige": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.6,
+"t": 3,
+"lugar": "plato",
+"tam": 0.9,
+"y": 0.2,
+"e": "🚽"
+},
+{
+"x": 1.4,
+"z": -0.6,
+"t": 3.4,
+"lugar": "plato",
+"tam": 0.5,
+"y": 1.4,
+"flota": 1,
+"e": "👑"
+},
+{
+"x": -1.6,
+"z": -0.4,
+"t": 6,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.4,
+"flota": 1,
+"e": "💰"
+}
+],
+"pose0": "feliz"
+},
+"V_CTA": {
+"lugar": "plato",
+"jager": [
+0,
+0.4,
+0
+],
+"atrezo": [
+{
+"x": 1.4,
+"z": -0.2,
+"t": 0.5,
+"lugar": "plato",
+"tam": 0.9,
+"y": 1.4,
+"flota": 1,
+"e": "👍"
+},
+{
+"x": -1.8,
+"z": -0.2,
+"t": 3,
+"lugar": "plato",
+"tam": 0.8,
+"y": 1.5,
+"flota": 1,
+"e": "🔔"
+},
+{
+"x": 0.4,
+"z": -2.0,
+"t": 12,
+"lugar": "plato",
+"tam": 1.0,
+"y": 1.6,
+"flota": 1,
+"e": "🚿"
+}
+],
+"pose0": "saluda"
+}
+}
+}
