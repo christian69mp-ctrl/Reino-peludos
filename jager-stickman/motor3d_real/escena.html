@@ -9,9 +9,10 @@ canvas{position:absolute;inset:0}
 #vida{height:100%;width:100%;background:#3ad45a}
 #vlab{position:absolute;left:60px;bottom:88px;color:#fff;font-weight:800;font-size:24px;text-shadow:0 2px 6px #000}
 #rehook{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#ffd23d;color:#111;font-weight:900;font-size:56px;padding:14px 40px;border-radius:18px;border:6px solid #111;opacity:0;white-space:nowrap;box-shadow:0 10px 30px #0009}
+#extra{position:absolute;left:44px;top:112px;background:#e0242c;color:#fff;font-weight:800;font-size:24px;padding:6px 18px;border-radius:20px;opacity:0}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
 </style></head><body>
-<div id="hud"><div id="chip"><span id="hudtxt"></span></div><div id="vlab">VIDA</div><div id="barra"><div id="vida"></div></div></div>
+<div id="hud"><div id="chip"><span id="hudtxt"></span></div><div id="extra"></div><div id="vlab">VIDA</div><div id="barra"><div id="vida"></div></div></div>
 <div id="rehook"></div><div id="flash"></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">import './motor.js';</script>

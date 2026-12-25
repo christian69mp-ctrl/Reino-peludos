@@ -24,6 +24,8 @@ await Promise.all([document.fonts.load('210px "Noto Color Emoji"', '🦣'), docu
 // ---------- carga de datos
 const [linea, env, dirige] = await Promise.all([`guiones/v${VID}_linea.json`, `guiones/v${VID}_env.json`, `guiones/v${VID}_dirige.json`].map(u => fetch(u).then(r => r.json())));
 const bl = linea.bloques.find(b => b.id === BLOQUE);
+// HUD de batería: hora y horas despierto heredadas de escenas anteriores (también de bloques anteriores)
+{ let h = '07:00', n = 0; for (const b of linea.bloques) for (const e of b.escenas) if (e.hud) { if (e.hud[1]) h = e.hud[1]; if (typeof e.hud[2] === 'number') n = e.hud[2]; e.horaHeredada = h; e.horasHeredadas = n; } }
 const ENV = env[BLOQUE];
 const mundoMod = await import(`./mundos/${dirige.mundo}.js`);
 
@@ -33,7 +35,7 @@ R.setSize(W, H); R.setPixelRatio(1); R.toneMapping = THREE.ACESFilmicToneMapping
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputColorSpace = THREE.SRGBColorSpace;
 document.body.prepend(R.domElement);
 const S = new THREE.Scene();
-const cam = new THREE.PerspectiveCamera(36, W / H, 0.05, 400);
+const cam = new THREE.PerspectiveCamera(36, W / H, 0.05, 400); window._cam = cam;
 const mundo = mundoMod.crea(S, R, THREE);
 const relleno = new THREE.PointLight(0xfff4e8, 3.5, 10, 1.4); S.add(relleno);
 const J = new Jager(); J.root.scale.setScalar(0.74); S.add(J.root);
@@ -119,7 +121,8 @@ const atrezo = escenas.map(e => e.d.atrezo.map(a => { const o = mundo.atrezo(a);
 
 // ---------- HUD y re-ganchos (HTML encima)
 const hud = document.getElementById('hud'), hudTxt = document.getElementById('hudtxt'), vida = document.getElementById('vida'), rh = document.getElementById('rehook');
-const flash = document.getElementById('flash');
+const flash = document.getElementById('flash'); const extra = document.getElementById('extra'), vlab = document.getElementById('vlab');
+let ultimaHora = '07:00', ultimasHoras = 0;
 const rehooks = (linea.rehook[BLOQUE] || []);
 
 // ---------- tomas de cámara
@@ -136,6 +139,9 @@ function toma(e, k, foco, objetivo) {
   let mejor = null;
   for (let intento = 0; intento < 10; intento++) {
     const sh = toma0(e, k, foco, objetivo, intento * 0.65 * (intento % 2 ? 1 : -1));
+    const dy = e.d.tumbado ? -0.75 : e.d.coche ? -0.2 : 0;   // Jager tumbado en la cama o sentado al volante: la cámara baja
+    if (dy && !sh.foco) for (const v of [sh.p0, sh.p1, sh.t0, sh.t1]) v.y = Math.max(0.3, v.y + dy);
+    if (mundo.limita) { mundo.limita(sh.p0, e.d.lugar); mundo.limita(sh.p1, e.d.lugar); }   // la cámara no sale de la habitación
     const ob = sh.foco || sh.t0;
     if (libre(ob, sh.p0) && libre(ob, sh.p1)) { mejor = sh; break; }
     if (!mejor) mejor = sh;
@@ -148,7 +154,7 @@ function toma0(e, k, foco, objetivo, giro) {
   const prev = k > 0 ? e._tipos?.[k - 1] : null;
   if (tipo === prev) tipo = TIPOS[(TIPOS.indexOf(tipo) + 3) % TIPOS.length];
   (e._tipos = e._tipos || [])[k] = tipo;
-  const a = (hash(e.i, k * 13) - 0.5) * 1.4 + (e.d.mira || 0) + giro;
+  const a = (hash(e.i, k * 13) - 0.5) * 1.4 + (e.d.mira ?? (e.d.jager?.[2] || 0)) + giro;
   const F = foco.clone();
   const P = (r, h, ang) => V3(F.x + Math.sin(ang) * r, h, F.z + Math.cos(ang) * r);
   const T = (y) => V3(F.x, y, F.z);
@@ -171,7 +177,7 @@ window.renderAt = function (tb) {
   const e = escenas.find(s => tb >= s.t0 && tb < s.t1) || escenas[escenas.length - 1];
   const lt = Math.min(tb - e.t0, e.t1 - e.t0 - 1e-3);
   const d = e.d;
-  mundo.lugar(d.lugar, e.hud ? e.hud[0] : 'MEDIODÍA', tb, d);
+  mundo.lugar(d.lugar, e.hud, tb, d);
   // Jager: posición (puede andar de A a B) y pose
   let jp = V3(d.jager[0], 0, d.jager[1]), ry = d.jager[2] || 0, pose;
   const voz = Math.min(1, (ENV[Math.min(ENV.length - 1, Math.floor(tb * FPS))] || 0) * 1.25);
@@ -184,7 +190,10 @@ window.renderAt = function (tb) {
     const k = ease(u); jp = V3(lerp(x0, x1, k), 0, lerp(z0, z1, k)); if (u > 0 && u < 1) ry = Math.atan2(x1 - x0, z1 - z0);
   }
   J.root.position.copy(jp); J.root.rotation.y = ry; J.root.visible = d.jager !== null && !d.sinJager;
-  J.aplica(pose, tb, voz);
+  if (d.posefija) pose = { ...pose, ...POSES[d.posefija] };
+  if (d.tumbado) { J.root.rotation.set(-Math.PI / 2, 0, 0); J.root.rotation.z = ry; J.root.position.y = d.tumbado; pose = mezclaPose(pose, POSES.dormido, 0.9); }
+  else J.root.rotation.x = 0;
+  J.aplica(pose, tb, d.tumbado ? 0 : voz);
   if (mundo.jagerExtra) mundo.jagerExtra(J, d, lt);
   // atrezo de la escena (aparece con rebote)
   atrezo.forEach((lista, i) => lista.forEach((o, j) => {
@@ -205,7 +214,7 @@ window.renderAt = function (tb) {
     const bx = new THREE.Box3().setFromObject(objetivo); objetivo.scale.setScalar(sc);
     if (!bx.isEmpty()) { const c = bx.getCenter(new THREE.Vector3()), sz = bx.getSize(new THREE.Vector3()); obj = { c, r: Math.max(sz.x, sz.y, sz.z) / 2 }; } }
   const foco = d.foco ? V3(d.foco[0], 0, d.foco[1]) : jp;
-  const sh = toma(e, kt, foco, obj);
+  const sh = toma(e, kt, foco, obj); window._sh = sh;
   const u = (lt - a0) / (a1 - a0), k = ease(u);
   cam.position.copy(sh.p0.clone().lerp(sh.p1, k));
   cam.position.x += Math.sin(tb * 1.3) * 0.025; cam.position.y += Math.sin(tb * 1.9) * 0.018;   // cámara en mano suave
@@ -240,9 +249,19 @@ window.renderAt = function (tb) {
   mundo.anima(tb, cam);
   comp.render();
   R.autoClear = false; R.clearDepth(); R.render(OV, ovCam); R.autoClear = true;
-  // HUD
-  if (e.hud) { hud.style.opacity = 1; hudTxt.textContent = e.hud[0]; vida.style.width = (e.hud[1] * 100) + '%'; vida.style.background = e.hud[1] > 0.7 ? '#3ad45a' : e.hud[1] > 0.5 ? '#f0c030' : '#e04040'; }
-  else hud.style.opacity = 0;
+  // HUD: «vida» (etiqueta, vida) o «batería» (día, hora, horas despierto, batería, destino, t0, t1)
+  if (e.hud) {
+    hud.style.opacity = 1;
+    let v = e.hud[1];
+    if (dirige.hud === 'bateria') {
+      const [dia, hora, hrs, b0, b1, t0 = 0, t1 = 0.6] = e.hud;
+      ultimaHora = hora || e.horaHeredada; ultimasHoras = (hrs ?? e.horasHeredadas);
+      v = b1 === undefined || b1 === null ? b0 : lerp(b0, b1, ease((lt - t0) / Math.max(0.01, t1 - t0)));
+      hudTxt.textContent = `${dia} ${ultimaHora}`; extra.style.opacity = 1; extra.textContent = `${ultimasHoras} H DESPIERTO`;
+      vlab.textContent = `BATERÍA ${Math.round(v * 100)} %`;
+    } else { hudTxt.textContent = e.hud[0]; extra.style.opacity = 0; }
+    vida.style.width = (v * 100) + '%'; vida.style.background = v > 0.7 ? '#3ad45a' : v > 0.45 ? '#f0c030' : '#e04040';
+  } else hud.style.opacity = 0;
   const r = rehooks.find(([t]) => tb >= t && tb < t + 3.2);
   if (r) { const v = spring((tb - r[0]) * 1.6); rh.style.opacity = Math.min(1, (r[0] + 3.2 - tb) / 0.3); rh.style.transform = `translateX(-50%) scale(${0.6 + 0.4 * v})`; rh.textContent = r[1]; } else rh.style.opacity = 0;
 };

@@ -163,7 +163,7 @@ export class Jager {
     r(this.pI.cad, -plI, 0, p.abreI || 0.04); r(this.pI.rod, rdI, 0, 0);
     r(this.pD.cad, -plD, 0, -(p.abreD || 0.04)); r(this.pD.rod, rdD, 0, 0);
     r(this.pI.pie, -rdI * 0.3 + plI * 0.2, 0, 0); r(this.pD.pie, -rdD * 0.3 + plD * 0.2, 0, 0);
-    const parp = ((t * 0.9 + 0.37) % 3.4) < 0.12 ? 1 : 0;
+    const parp = (p.expr === 'dormido' || p.expr === 'agotado' && ((t * 0.5) % 2.2) < 0.9) ? 1 : (((t * 0.9 + 0.37) % 3.4) < 0.12 ? 1 : 0);
     this.cara.dibuja(p.expr || 'normal', voz, parp, p.mirar || 0);
   }
 }
@@ -181,6 +181,10 @@ export const POSES = {
   cansado: { inclina: 0.35, cabezaX: 0.35, brazoI: [0.05, 0.1], brazoD: [0.05, 0.1], expr: 'triste', alturaCadera: -0.03 },
   enfado: { brazoI: [0.7, 2.0], brazoD: [0.7, 2.0], frenteI: -0.2, frenteD: -0.2, expr: 'enfado' },
   saluda: { brazoD: [2.4, 0.6], brazoI: [0.18, 0.25], expr: 'feliz' },
+  dormido: { brazoI: [0.1, 0.1], brazoD: [0.1, 0.1], expr: 'dormido' },
+  sentado: { piernaI: [1.45, 1.45], piernaD: [1.45, 1.45], alturaCadera: -0.42, brazoI: [0.2, 0.9], brazoD: [0.2, 0.9], frenteI: 0.6, frenteD: 0.6 },
+  conduce: { piernaI: [1.45, 1.45], piernaD: [1.45, 1.45], alturaCadera: -0.42, brazoI: [0.12, 0.5], brazoD: [0.12, 0.5], frenteI: 1.25, frenteD: 1.25, expr: 'normal' },
+  agotado: { inclina: 0.3, cabezaX: 0.3, cabezaZ: 0.2, brazoI: [0.05, 0.1], brazoD: [0.05, 0.1], expr: 'agotado', alturaCadera: -0.04 },
   feliz: { brazoI: [0.35, 0.5], brazoD: [0.35, 0.5], expr: 'feliz', cabezaZ: 0.08 },
 };
 export function mezclaPose(a, b, k) {

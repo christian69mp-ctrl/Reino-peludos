@@ -14,12 +14,13 @@ const LUZ = {   // sol (dir, color, intensidad), hemisferio (cielo, suelo, int),
   'NOCHE': { sol: [-4, 9, -3], sc: 0x8fa8ff, si: 0.55, h: [0x2a3460, 0x101018, 0.35], cielo: [0x050818, 0x1a2448], nie: 0x141a30 },
 };
 
-function canvasTex(w, h, fn) {
+export function canvasTex(w, h, fn) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-function rnd(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+export function rnd(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
 
+export function usa(T) { THREE = T; }
 export function crea(S, R, T) {
   THREE = T;
   const W = { S, apertura: 1 };
@@ -142,7 +143,8 @@ export function crea(S, R, T) {
   for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2; const col = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 7, 8), new THREE.MeshBasicMaterial({ color: k % 2 ? 0xff6a3d : 0x6a8aff })); col.position.set(Math.cos(a) * 9, 3.5, Math.sin(a) * 9); plato.add(col); }
   // ---------- funciones del mundo
   let lugarAct = null;
-  W.lugar = (nombre, hora, tb, d) => {
+  W.lugar = (nombre, hud, tb, d) => {
+    const hora = Array.isArray(hud) ? hud[0] : (hud || 'MEDIODÍA');
     const [cx, cz] = LUGARES[nombre] || LUGARES.base;
     const L = LUZ[hora] || LUZ['MEDIODÍA'];
     const interior = nombre === 'cueva' || nombre === 'plato';
@@ -202,12 +204,12 @@ export function crea(S, R, T) {
 }
 
 // ---------- atrezo
-function emoji(ch, tam) {
+export function emoji(ch, tam) {
   const t = canvasTex(256, 256, (x) => { x.font = '210px "Noto Color Emoji"'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 128, 140); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(tam, tam), new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.4, roughness: 0.8, side: THREE.DoubleSide }));
   m.castShadow = true; m.position.y = tam / 2; const g = new THREE.Group(); g.add(m); g.userData.billboard = true; return g;
 }
-function fuego(x, s) {
+export function fuego(x, s) {
   const g = new THREE.Group(); g.position.set(x, 0, 0.6); g.scale.setScalar(s);
   const lena = new THREE.MeshStandardMaterial({ color: 0x3a2516, roughness: 0.9 });
   for (let k = 0; k < 5; k++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.9, 6), lena); l.rotation.set(Math.PI / 2 - 0.35, k * 1.25, 0); l.position.y = 0.12; l.castShadow = true; g.add(l); }
@@ -238,7 +240,7 @@ function tribu(n, sep) {
     j.aplica({ brazoI: [0.3 + Math.sin(tb * 2 + i) * 0.2, 0.6], brazoD: [0.3 + Math.cos(tb * 1.7 + i) * 0.3, 0.9], expr: i % 2 ? 'feliz' : 'normal' }, tb + i * 1.3, 0); });
   return g;
 }
-function lampara() {
+export function lampara() {
   const g = new THREE.Group();
   const p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.08, 14), new THREE.MeshStandardMaterial({ color: 0x8a8070, roughness: 0.9 })); p.position.y = 0.04; g.add(p);
   const f = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffc060 })); f.position.y = 0.13; f.scale.y = 1.8; g.add(f);
@@ -280,7 +282,7 @@ function aguja() {
   const hilo = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.006, 6, 20), new THREE.MeshStandardMaterial({ color: 0x8a5a30 })); hilo.position.set(-0.45, 1.18, 0); g.add(hilo);
   return g;
 }
-function textoGrande(txt, col = '#ffd23d') {    // número o palabra enorme de pie en la escena (con relieve aparente y sombra)
+export function textoGrande(txt, col = '#ffd23d') {    // número o palabra enorme de pie en la escena (con relieve aparente y sombra)
   const t = canvasTex(1024, 360, (x, w, h) => { x.font = '900 260px "Inter Display", Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
     x.strokeStyle = '#0b0b0d'; x.lineWidth = 34; x.strokeText(txt, w / 2, h / 2); x.fillStyle = col; x.fillText(txt, w / 2, h / 2); });
   const g = new THREE.Group();
