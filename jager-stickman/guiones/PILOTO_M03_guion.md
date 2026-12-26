@@ -7,7 +7,7 @@ Narrador: tono «Jager stickman», que tutea, va rápido y es irónico. Si va si
 [Jager boca abajo en una camilla, a orillas del Támesis, de noche. Un señor con peluca le apunta con un fuelle humeante.]
 Si en 1780 te caías al Támesis, esto era lo que te salvaba la vida. ⟂ Sí. Por ahí.
 [Jager mira a cámara, aterrado. CONGELADO: «1780 · LONDRES · REAL».]
-Hoy vas a ser el paciente de los diez tratamientos médicos más asquerosos de la historia. Todos reales, todos con fuente… y el número uno no es de la Edad Media. Es de 1924.
+Hoy vas a ser el paciente de los diez tratamientos médicos más asquerosos de la historia. Todos reales, todos con fuente. ⟂ Y el número uno… te lo comías. [Destello: una cuchara entra en un tarro «MUMIA».] Y no en la Edad Media: en 1924.
 [LOGO JAGER STICKMAN, 1,4 s.]
 Agárrate, que empezamos suave. Bueno… suave.
 
@@ -32,6 +32,7 @@ La moda fue tan bestia que en 1833 Francia importó unos cuarenta y dos millones
 [Mapa: barcos con tarros desde España y Hungría hacia Francia.]
 Casi las dejaron sin existencias en media Europa.
 ⟂ ¿Lo mejor? Hoy se siguen usando, en cirugía, para salvar dedos reimplantados. Así que ojo, que esta sale en la lista… y también en el hospital.
+[REENGANCHE ~3:00] Y esto es el calentamiento: en el número tres vuelve el señor del fuelle. Y no viene a soplar velas.
 
 ## 3:05-4:15 · N.º 8 · ORINA PARA LOS DIENTES
 [Roma, siglo I a. C. Un hombre sonríe con unos dientes blanquísimos y destellos. Jager, celoso.]
