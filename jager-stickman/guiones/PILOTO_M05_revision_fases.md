@@ -20,3 +20,15 @@ Si algo es «no» o «a medias», se mejora antes de seguir.
 
 ## Fases pendientes
 Montaje · Sonido · Título y miniatura · Short — se revisan al acabar cada una, aquí mismo.
+
+## Fase 3 bis · Escena de prueba renderizada (prueba 2) — comparación con Chat History (1,7 M) / Simple History
+| Punto | Chat History / Simple History | Prueba 2 | Veredicto |
+|---|---|---|---|
+| Gancho 0–2 s | frase-choque + imagen absurda | boquilla del fuelle a cámara + «Si en 1780…» y a los 5 s «Sí. Por ahí.» con congelado | **igual o mejor** |
+| Prólogo que adelanta el n.º 1 | a veces | tarro MUMIA + calendario 1924 + «te lo comías» | **mejor** |
+| Datos con fuente en pantalla | casi nunca | placa de lugar y fecha + fuente en cada dato | **mejor** |
+| Ritmo visual (nada quieto > 4 s, punch-ins, efectos) | muy alto | plano nuevo cada 3–6 s, unos 60 efectos, silencios antes del remate | **igual** |
+| Animación de personajes | 2D muy expresiva, mucho gesto | 3D con buena luz, pero poses rígidas y poco gesto | **por debajo** |
+| Voz | narrador con mucha personalidad | sin voz (solo subtítulos) por falta de créditos | **por debajo** |
+
+Veredicto sincero: **sirve para validar la imagen, todavía no es el nivel final.** Para estar a la altura faltan dos cosas: la voz (decide Christian) y más gesto en los personajes (lo mejoro al hacer el resto de decorados: animación de manos, cabeza y squash & stretch en los remates).
