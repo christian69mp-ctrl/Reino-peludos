@@ -15,7 +15,7 @@ Agárrate, que empezamos suave. Bueno… suave.
 [Dormitorio de 1799. Jager en la cama con la garganta hinchada. Tres médicos con un cuenco.]
 Diciembre de 1799, Virginia. Te duele la garganta. ¿La solución? Sacarte sangre. Y, si no mejoras… sacarte más.
 [Cuenco 1, cuenco 2, cuenco 3. Jager cada vez más pálido, en escala de grises.]
-Esto se lo hicieron a George Washington, el primer presidente de Estados Unidos. Le sacaron unos dos litros y medio en doce horas: cerca del cuarenta por ciento de su sangre.
+Esto se lo hicieron a George Washington, el primer presidente de Estados Unidos. Le sacaron unos dos litros y medio en doce horas: según los cálculos de los historiadores, cerca del cuarenta por ciento de su sangre.
 [El medidor de VIDA de Jager baja por pasos.]
 ¿Por qué? Porque la medicina llevaba dos mil años creyendo que enfermabas por tener «demasiado» de algo dentro. Y lo más fácil de sacar… era la sangre.
 ⟂ Washington murió esa misma noche.
@@ -114,7 +114,7 @@ Número uno. Durante siglos, en boticas de toda Europa, podías comprar «mumia�
 Empezó, en parte, por un error de traducción: «mumia» era un betún mineral que se usaba como medicina, y acabó confundiéndose con los cuerpos embalsamados con betún.
 Resultado: se tomaba para golpes, hemorragias, dolores… Y había tanta demanda que se falsificaban momias con cadáveres recientes.
 [Jager con una cuchara delante de un tarro, el medidor «¿TE LO HARÍAS?» al máximo, en rojo.]
-¿Y cuándo se dejó de vender? Aquí está el giro. La farmacéutica alemana Merck aún la tenía en su lista de precios en 1924: doce marcos oro el kilo.
+¿Y cuándo se dejó de vender? Aquí está el giro. La farmacéutica alemana Merck aún la tenía en su lista de precios de 1924, con su nombre en latín, «Mumia vera Aegyptiaca»: doce marcos oro el kilo. Lo cuenta el propio archivo histórico de Merck.
 [CONGELADO: «1924». Coches, radio y jazz alrededor de la botica.]
 ⟂ Tus bisabuelos ya habían nacido, y había gente comprando momia por kilos.
 [La momia le quita la cuchara a Jager y se va, indignada.]
