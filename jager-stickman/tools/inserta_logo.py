@@ -2,22 +2,27 @@
 justo en una pausa de la voz después del gancho (D-ESTUDIO-049). Todo lo que va detrás se retrasa 1,4 s.
 Uso (desde la raíz del repo): python3 tools/inserta_logo.py <entrada.mp4> <salida.mp4> <segundo>
 """
-import subprocess, sys
+import os, subprocess, sys
 sys.path.insert(0, "tools")
 ent, out, T = sys.argv[1], sys.argv[2], float(sys.argv[3])
 sys.argv = sys.argv[:1]
 import largo3d  # noqa: E402
 
 V, A = "salida/r3d/logo_sting.mp4", "salida/r3d/logo_sting.wav"
-fc = (f"[0:v]trim=0:{T},setpts=PTS-STARTPTS[va];[0:v]trim=start={T},setpts=PTS-STARTPTS[vb];"
-      f"[1:v]{largo3d.ACABADO},format=yuv420p,setsar=1,fps=30[vs];"
-      f"[0:a]atrim=0:{T},asetpts=PTS-STARTPTS,afade=t=out:st={T - 0.05}:d=0.05[aa];"
-      f"[0:a]atrim=start={T},asetpts=PTS-STARTPTS,afade=t=in:d=0.06[ab];"
-      f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=-1.5dB[as];"
-      f"[va][aa][vs][as][vb][ab]concat=n=3:v=1:a=1[v][a]")
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", ent, "-i", V, "-i", A, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
-                "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
+# Tres piezas codificadas por separado (sin cargar en memoria todo lo anterior al corte) y unidas sin recodificar el vídeo.
+VC = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2"]
+base = out[:-4]
+pa, ps, pb, lista = base + "_A.mkv", base + "_S.mkv", base + "_B.mkv", base + "_lista.txt"
+ff = ["ffmpeg", "-y", "-loglevel", "error"]
+subprocess.run(ff + ["-i", ent, "-t", str(T), "-af", f"afade=t=out:st={T - 0.05}:d=0.05"] + VC + [pa], check=True)
+subprocess.run(ff + ["-i", V, "-i", A, "-map", "0:v", "-map", "1:a", "-vf", f"{largo3d.ACABADO},format=yuv420p,setsar=1",
+                     "-af", "volume=-1.5dB", "-t", "1.4"] + VC + [ps], check=True)
+subprocess.run(ff + ["-ss", str(T), "-i", ent, "-af", "afade=t=in:d=0.06"] + VC + [pb], check=True)
+open(lista, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in (pa, ps, pb)))
+subprocess.run(ff + ["-f", "concat", "-safe", "0", "-i", lista, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                     "-movflags", "+faststart", out], check=True)
+for x in (pa, ps, pb, lista):
+    os.remove(x)
 largo3d.ajusta(out)
 print("MIDE", largo3d.mide(out))
 print(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out])))
