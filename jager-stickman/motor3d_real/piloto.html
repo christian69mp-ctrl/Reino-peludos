@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Inter Display",Inter,sans-serif}
+canvas{position:absolute;inset:0}
+#rot{position:absolute;left:50%;top:9%;transform:translateX(-50%);color:#fff;font-weight:900;font-size:86px;letter-spacing:1px;
+  -webkit-text-stroke:10px #0b0b0d;paint-order:stroke fill;white-space:nowrap;opacity:0;text-shadow:0 8px 24px #000a}
+#rot.am{color:#ffd23d}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+</style></head><body>
+<div id="vin"></div><div id="rot"></div><div id="flash"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">import './piloto.js';</script>
+</body></html>
