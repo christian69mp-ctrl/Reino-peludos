@@ -11,6 +11,11 @@ MINIATURAS («Probar y comparar», D-044, sin Jager):
 Fuente del dato de las miniaturas: Alucinaciones al tercer día: Peter Tripp, maratón de 201 h despierto en Times Square (enero de 1959), descrito en G. G. Luce y J. Segal, «Sleep» (1966). Randy Gardner, 11 días (1964): J. J. Ross, «Neurological findings after prolonged sleep deprivation», Archives of Neurology 12 (1965).
 Resto de la ficha: guiones/video09_youtube.md (descripción con capítulos y etiquetas: no cambian; las miniaturas sí, son estas)
 
+PROPUESTA TÍTULO/MINIATURA (D-ESTUDIO-053: decide Operaciones; la imagen la hace Christian con Gemini):
+  Título: el aprobado, sin cambios (Operaciones 26-12).
+  Concepto A: Jager original con ojeras enormes y ojos rojos, sentado en la cama a las 4:00, viendo cómo las paredes del cuarto se derriten; texto: «ALUCINAS».
+  Concepto B: Jager original señalando aterrado una sombra en la esquina del cuarto, que en realidad está vacía; texto: «NO ESTÁ AHÍ».
+
 NORMA D-ESTUDIO-047, medido en el archivo final:
   - % 3D propio: 100 % (escena 3D real en three.js: modelos, luces, sombras). % banco: 0 %.
   - Cámara viva, toma nueva cada ~5 s. Planos quietos de más de 4 s (auditoría a 5 fps): 0.

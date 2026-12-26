@@ -11,6 +11,11 @@ MINIATURAS («Probar y comparar», D-044, sin Jager):
 Fuente del dato de las miniaturas: Inviernos glaciales del Paleolítico superior: reconstrucciones del Último Máximo Glacial (p. ej. Clark et al., Science 2009). Manos en negativo: cuevas de El Castillo y Chauvet (Pike et al., Science 2012).
 Resto de la ficha: FICHA_VIGENTE_v08_prehistoria_MOTOR3D.txt (descripción, etiquetas y ajustes: no cambian)
 
+PROPUESTA TÍTULO/MINIATURA (D-ESTUDIO-053: decide Operaciones; la imagen la hace Christian con Gemini):
+  Título: el aprobado, sin cambios (Operaciones 26-12).
+  Concepto A: Jager original (camiseta negra de fútbol, 69) en la ENTRADA de una cueva en plena ventisca, tiritando, con una piel por encima y un mamut lanudo al fondo; texto: «FRÍO BRUTAL».
+  Concepto B: Jager original a la luz de una antorcha, mirando una pared llena de manos en negativo rojas, con una mano igual a la suya; texto: «¿QUIÉN FUE?».
+
 NORMA D-ESTUDIO-047, medido en el archivo final:
   - % 3D propio: 100 % (escena 3D real en three.js: modelos, luces, sombras). % banco: 0 %.
   - Cámara viva, toma nueva cada ~5 s. Planos quietos de más de 4 s (auditoría a 5 fps): 0.
