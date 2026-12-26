@@ -94,9 +94,9 @@ const NOCHE = new THREE.Color(0x0b1424);
   const hierro = new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: 0.5, metalness: 0.6 });
   const halo = new THREE.SpriteMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const gr = x.createRadialGradient(64, 64, 2, 64, 64, 64); gr.addColorStop(0, 'rgba(255,214,150,1)'); gr.addColorStop(0.25, 'rgba(255,180,90,0.45)'); gr.addColorStop(1, 'rgba(255,150,60,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
   G.luces = [];
-  for (const [i, x] of [-14, -6, 6, 14, 22].entries()) {
+  for (const [i, x] of [-14, -7, 10, 17, 24].entries()) {
     const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 2.9, 10), hierro); p.position.set(x, 1.45, 0.5); p.castShadow = true; g.add(p);
-    const f = pon(g, 'wooden_lantern_01', x, 2.9, 0.5, 1.5); const h = new THREE.Sprite(halo.clone()); h.scale.setScalar(1.25); h.material.opacity = 0.55; h.position.set(x, 3.12, 0.5); g.add(h);
+    const f = pon(g, 'wooden_lantern_01', x, 2.9, 0.5, 1.5); const h = new THREE.Sprite(halo.clone()); h.scale.setScalar(1.25); h.material.opacity = 0.35; h.position.set(x, 3.12, 0.5); g.add(h);
     const l = new THREE.PointLight(0xffb36a, 9, 13, 1.7); l.position.set(x, 3.15, 0.55); l.castShadow = i === 1 || i === 2; if (l.castShadow) l.shadow.mapSize.set(1024, 1024); g.add(l); G.luces.push(l);
   }
   // casetas de la sociedad con su maletín
@@ -245,7 +245,14 @@ function humo(origen, dir, t, n, vida, tam, opac = 0.5, semilla = 0) {   // emis
     m.visible = true; m.position.set(origen.x + dir.x * f * 1.4 + Math.sin(k * 3.1 + t * 1.7) * 0.06 * (1 + f * 4), origen.y + dir.y * f * 1.4 + f * f * 0.5, origen.z + dir.z * f * 1.4 + Math.cos(k * 2.3 + t) * 0.06 * (1 + f * 4));
     m.scale.setScalar(tam * (0.3 + f * 1.8)); m.material.opacity = opac * Math.sin(Math.PI * Math.min(1, f * 1.15)); m.material.rotation = k + t * 0.3; }
 }
-function humoReset() { HUMO.forEach(m => m.visible = false); humoI = 0; }
+// nube de humo «de tebeo»: bolas que crecen y se mueven (se lee mucho mejor que partículas sueltas)
+const NUBE = new THREE.Group(); NUBE.visible = false; S.add(NUBE);
+const nubeMat = new THREE.MeshStandardMaterial({ color: 0x9c9e98, roughness: 1, emissive: 0x18191a, flatShading: false });
+for (let i = 0; i < 14; i++) { const a = i * 2.39996, r = 0.25 + 0.55 * Math.sqrt(i / 14), m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42 + hash(i) * 0.25, 3), nubeMat);
+  m.userData.b = V3(Math.cos(a) * r, (hash(i + 3) - 0.3) * 0.7 + i * 0.03, Math.sin(a) * r * 0.6); m.castShadow = false; NUBE.add(m); }
+function nube(pos, k, t) { NUBE.visible = k > 0; if (!NUBE.visible) return; NUBE.position.copy(pos); NUBE.scale.setScalar(Math.max(0.01, k));
+  NUBE.children.forEach((m, i) => { const b = m.userData.b; m.position.set(b.x + Math.sin(t * 1.3 + i) * 0.05, b.y + Math.sin(t * 1.7 + i * 2) * 0.05 + k * 0.15, b.z); m.scale.setScalar(1 + 0.06 * Math.sin(t * 2.1 + i)); }); }
+function humoReset() { NUBE.visible = false; HUMO.forEach(m => m.visible = false); humoI = 0; }
 
 // ---------- gotas (Jager empapado)
 const gotaMat = new THREE.MeshBasicMaterial({ color: 0xbfd8ff, transparent: true, opacity: 0.8 });
@@ -326,8 +333,8 @@ function panfDib(sello, tacha) {
 // número «3» de humo para la tarjeta
 const TRES = lienzo(4, 2.4, 1400); G.tarj.add(TRES.m); TRES.m.position.z = 0.05; TRES.m.material.transparent = true;
 function tresDib(k) { const kk = k.toFixed(2); if (TRES.k === kk) return; TRES.k = kk; const x = TRES.x; x.clearRect(0, 0, 1400, 840);
-  x.save(); x.globalAlpha = Math.min(1, k * 1.6); x.filter = `blur(${Math.max(0, (1 - k) * 18)}px)`; x.fillStyle = '#4a4a52'; x.textAlign = 'center'; x.font = `900 520px ${FONT}`; x.fillText('3', 420, 600); x.restore();
-  x.globalAlpha = cl((k - 0.35) * 2); x.fillStyle = '#2a1a0c'; x.textAlign = 'left'; x.font = `900 120px ${FONT}`; x.fillText('N.º 3', 700, 360); x.font = `900 92px ${FONT}`; x.fillText('EL ENEMA', 700, 500); x.fillText('DE HUMO', 700, 610); x.globalAlpha = 1; TRES.t.needsUpdate = true; }
+  x.save(); x.globalAlpha = Math.min(1, 0.25 + k * 1.6); x.filter = `blur(${Math.max(0, (1 - k) * 14)}px)`; x.fillStyle = '#1a120a'; x.textAlign = 'center'; x.font = `900 520px ${FONT}`; x.fillText('3', 420, 600); x.restore();
+  x.globalAlpha = cl((k - 0.3) * 2.5); x.fillStyle = '#9a1a10'; x.textAlign = 'left'; x.font = `900 140px ${FONT}`; x.fillText('N.º 3', 690, 340); x.fillStyle = '#1a120a'; x.font = `900 120px ${FONT}`; x.fillText('EL ENEMA', 690, 500); x.fillText('DE HUMO', 690, 640); x.globalAlpha = 1; TRES.t.needsUpdate = true; }
 
 // ---------- HTML (rótulos, subtítulos, placa, fuente, flechas)
 const rot = document.getElementById('rot'), sub = document.getElementById('sub'), placa = document.getElementById('placa'), fuente = document.getElementById('fuente');
@@ -371,7 +378,7 @@ function base(set) {
   S.background = set === 'blanco' ? new THREE.Color(0xf2f0ec) : set === 'ofi' ? new THREE.Color(0xdfe6ee) : NOCHE;
   S.fog = noche ? new THREE.FogExp2(0x0c1626, 0.022) : null;
   R.toneMappingExposure = noche ? 1.15 : set === 'blanco' ? 0.95 : 1.0;
-  bloom.strength = noche ? 0.4 : 0.22; relleno.intensity = noche ? 2.2 : 0;
+  bloom.strength = noche ? 0.3 : 0.22; relleno.intensity = noche ? 2.2 : 0;
   if (J.root.parent !== S) S.add(J.root);
 }
 const JT = new THREE.Group(); JT.position.set(-0.6, 0, 1.6); JT.rotation.y = 1.25; G.tam.add(JT);
@@ -440,9 +447,9 @@ plano(28.0, 31.0, { set: 'blanco', pone: (t, u) => { J.root.visible = true; J.ro
   J.aplica({ ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.6, 0.2], brazoD: [0.6, 0.2], expr: 'duda', mirar: 0, cabezaZ: 0.12 }, t); G.cartas.forEach(c => c.visible = false); },
   cam: u => ({ p: V3(-60, 1.75, 2.3), t: V3(-60, 1.68, 0.1), fov: lerp(26, 23, eo(u * 2)) }), rot: ['…SUAVE', 28.4, 31.0] });
 // P10 31-35 · TARJETA n.º 3: corte seco, silencio, golpe; el «3» de humo se forma en el pergamino
-plano(31.0, 35.0, { set: 'tarj', pone: (t, u) => { tresDib(eo(cl((u - 0.15) / 0.55))); const o = V3(-1.2, -60 + 0.1, 0.4);
+plano(31.0, 35.0, { set: 'tarj', pone: (t, u) => { tresDib(eo(cl((u - 0.04) / 0.4))); const o = V3(-1.2, -60 + 0.1, 0.4);
   humo(o, V3(0.3, 0.6, 0.1), t, 26, 2.2, 0.9, 0.35 * (1 - u)); },
-  cam: u => ({ p: V3(0, -60 + 0.05, lerp(5.6, 5.0, eo(u))), t: V3(0, -60, 0), fov: 40 }) });
+  cam: u => ({ p: V3(0, -60 + 0.05, lerp(3.9, 3.5, eo(u))), t: V3(0, -60, 0), fov: 40 }), rot: null });
 // Q1 35-39 · callback: mismo encuadre que 0:02 desde el otro lado (espejo)
 plano(35.0, 39.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; tumbado(t); J.aplica({ brazoI: [0.2, 0.1], brazoD: [0.2, 0.1], cabezaY: 1.1, expr: 'miedo', mirar: -0.5 }, t);
   DOC.root.visible = true; DOC.root.position.copy(DOCPOS); DOC.root.rotation.y = DOCROT; DOC.aplica({ brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz' }, t);
@@ -450,7 +457,7 @@ plano(35.0, 39.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; tumbado
   cam: u => ({ p: V3(lerp(-3.6, -3.3, u), lerp(1.5, 2.2, ease(u)), lerp(4.4, 4.9, u)), t: V3(-0.2, 0.8, 1.3), fov: 42 }), rot: ['¿TE ACUERDAS?', 35.3, 39.0] });
 // Q2 39-45 · fachada georgiana con el letrero dorado
 plano(39.0, 45.0, { set: 'fach', pone: (t, u) => { G.corona.visible = false; G.letreroDib(false); },
-  cam: u => ({ p: V3(60 + lerp(-1.2, -0.8, u), lerp(2.0, 3.2, ease(u)), lerp(14.5, 12.4, ease(u))), t: V3(60, lerp(6.0, 8.2, ease(u)), 0), fov: 46 }) });
+  cam: u => ({ p: V3(60 + lerp(-1.2, -0.4, u), lerp(2.0, 8.4, ease(u)), lerp(15.0, 7.6, ease(u))), t: V3(60, lerp(5.5, 9.4, ease(u)), 0), fov: 46 }) });
 // Q3 45-50 · cae una corona sobre el letrero: «REAL»
 plano(45.0, 50.0, { set: 'fach', pone: (t, u) => { const k = cl((u - 0.08) / 0.22); G.corona.visible = true;
   const y = k < 1 ? lerp(14, 10.3, k * k) : 10.3 + Math.abs(Math.sin((u - 0.3) * 18)) * 0.25 * Math.max(0, 1 - (u - 0.3) * 4); G.corona.position.set(0, y, 0.4); G.corona.rotation.y = t * 0.6;
@@ -471,19 +478,19 @@ plano(62.0, 66.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.
   KIT.visible = true; KIT.position.set(-3.2, 0.93, 2.2); KIT.rotation.y = 0.2; KIT.userData.bis.rotation.x = -1.9; },
   cam: u => ({ p: V3(-3.4, 1.45, 4.9), t: V3(-2.25, 1.38, 3.4), fov: lerp(30, 24, eo(cl((u - 0.3) * 4))) }) });
 // Q7 66-72 · el médico enciende la pipa y bombea: «estimular»
-plano(66.0, 72.0, { set: 'tam', pone: (t, u) => { DOC.root.visible = true; DOC.root.position.set(-3.6, 0, 3.0); DOC.root.rotation.y = 0.8;
+plano(66.0, 72.0, { set: 'tam', pone: (t, u) => { DOC.root.visible = true; DOC.root.position.set(-3.6, 0, 3.0); DOC.root.rotation.y = -0.8;
   DOC.aplica(u < 0.45 ? { brazoD: [0.4, 1.9], frenteD: 1.3, brazoI: [0.4, 1.5], frenteI: 1.0, expr: 'feliz', mirar: -0.3 } : { brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz' }, t);
   pipa.visible = u < 0.5; pipa.position.copy(DOC.bD.mano.getWorldPosition(V3(0, 0, 0))).add(V3(0, 0.05, 0)); pipa.userData.brasa.material.color.setHSL(0.06, 1, 0.45 + 0.15 * Math.sin(t * 9));
   if (u < 0.5) humo(pipa.position.clone().add(V3(0, 0.05, 0)), V3(0.05, 0.6, 0), t, 12, 2.2, 0.12, 0.5);
-  F1.visible = u >= 0.45; if (F1.visible) { F1.position.copy(DOC.root.position).add(V3(0.45, 1.0, 0.45)); F1.rotation.set(0, 0.8, 0); bombea(F1, t, 8); F1.updateMatrixWorld(); humo(boquilla(F1), V3(0.4, 0.15, 0.4), t, 20, 1.4, 0.22, 0.55, 5); } },
-  cam: u => ({ p: V3(-1.6, 1.4, 5.0), t: V3(-3.2, 1.15, 3.1), fov: lerp(36, 33, u) }), rot: ['«ESTIMULAR»', 66.8, 72.0] });
+  F1.visible = u >= 0.45; if (F1.visible) { F1.position.copy(DOC.root.position).add(V3(-0.45, 1.0, 0.45)); F1.rotation.set(0, -0.8, 0); bombea(F1, t, 8); F1.updateMatrixWorld(); humo(boquilla(F1), V3(-0.4, 0.15, 0.4), t, 20, 1.4, 0.22, 0.55, 5); } },
+  cam: u => ({ p: V3(-5.5, 1.55, 5.0), t: V3(-3.6, 1.35, 3.0), fov: lerp(36, 31, u) }), rot: ['«ESTIMULAR»', 66.8, 72.0] });
 // Q8 72-77 · plano general lejano: nube de humo detrás de un barril; gaviotas que huyen
 plano(72.0, 77.0, { set: 'tam', pone: (t, u) => { const o = V3(-2.4, 0.9, 3.0);
-  humo(o, V3(0.2, 1.0, 0.1), t, 60, 2.2, 1.9, 0.75 * cl(u * 3), 11); GAV.forEach((g, i) => { const f = cl((u - 0.2 - i * 0.04) * 1.6); g.visible = f > 0; g.position.set(-2.4 + f * (4 + i) * (i % 2 ? 1 : -1), 1.5 + f * (4 + i * 0.6), 3 - f * 3); g.userData[-1].rotation.y = Math.sin(t * 20 + i) * 0.7; g.userData[1].rotation.y = -Math.sin(t * 20 + i) * 0.7; }); },
-  cam: u => ({ p: V3(4.5, 2.6, 13.5), t: V3(-2.2, 1.5, 2.6), fov: lerp(34, 31, u) }) });
+  nube(V3(-2.4, 1.0, 2.9), 1.7 * eo(cl(u * 2.2)) + (u > 0.08 && u < 0.2 ? Math.sin((u - 0.08) / 0.12 * Math.PI) * 0.25 : 0), t); humo(o, V3(0.2, 1.0, 0.1), t, 30, 2.4, 1.2, 0.5 * cl(u * 3), 11); GAV.forEach((g, i) => { const f = cl((u - 0.2 - i * 0.04) * 1.6); g.visible = f > 0; g.position.set(-2.4 + f * (4 + i) * (i % 2 ? 1 : -1), 1.5 + f * (4 + i * 0.6), 3 - f * 3); g.userData[-1].rotation.y = Math.sin(t * 20 + i) * 0.7; g.userData[1].rotation.y = -Math.sin(t * 20 + i) * 0.7; }); },
+  cam: u => ({ p: V3(2.2, 2.0, 10.0), t: V3(-2.2, 1.6, 2.6), fov: lerp(34, 30, u) }) });
 // Q9 77-81 · Jager asoma tras el barril con los ojos como platos
 plano(77.0, 81.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(-1.9, -0.2, 3.65); J.root.rotation.y = 0.6; J.aplica({ ...POSES.miedo, expr: 'sorpresa', mirar: -0.8, inclina: 0.2 }, t);
-  humo(V3(-3.0, 0.9, 2.9), V3(0.2, 1, 0), t, 24, 1.8, 0.8, 0.5, 11); },
+  nube(V3(-3.6, 1.0, 1.8), 1.1, t); humo(V3(-3.0, 0.9, 2.9), V3(0.2, 1, 0), t, 16, 1.8, 0.8, 0.4, 11); },
   cam: (u, t) => ({ p: V3(-0.9, 1.25, 5.3), t: V3(-1.9, 1.2, 3.7), fov: 27 + Math.sin(t * 40) * 0.25 }) });
 // Q10 81-88 · panfleto de 1795 con sello «EFICACÍSIMO»
 plano(81.0, 88.0, { set: 'mesa', pone: (t, u) => { G.libros.forEach(L => L.visible = false); G.tarro.visible = G.cuchara.visible = G.manoM.visible = false;
