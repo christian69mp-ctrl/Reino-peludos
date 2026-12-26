@@ -336,6 +336,11 @@ function tresDib(k) { const kk = k.toFixed(2); if (TRES.k === kk) return; TRES.k
   x.save(); x.globalAlpha = Math.min(1, 0.25 + k * 1.6); x.filter = `blur(${Math.max(0, (1 - k) * 14)}px)`; x.fillStyle = '#1a120a'; x.textAlign = 'center'; x.font = `900 520px ${FONT}`; x.fillText('3', 420, 600); x.restore();
   x.globalAlpha = cl((k - 0.3) * 2.5); x.fillStyle = '#9a1a10'; x.textAlign = 'left'; x.font = `900 140px ${FONT}`; x.fillText('N.º 3', 690, 340); x.fillStyle = '#1a120a'; x.font = `900 120px ${FONT}`; x.fillText('EL ENEMA', 690, 500); x.fillText('DE HUMO', 690, 640); x.globalAlpha = 1; TRES.t.needsUpdate = true; }
 
+// ---------- animación: capa de vida en los tres personajes + transiciones con anticipación y rebote
+[J, DOC, JEFE].forEach((P, i) => { P.vivo = true; P.semilla = i * 3.1 + 1; });
+const backOut = x => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2);
+const tr = (u, u0, d, A, B) => mezclaPose(A, B, backOut(cl((u - u0) / d)));
+
 // ---------- HTML (rótulos, subtítulos, placa, fuente, flechas)
 const rot = document.getElementById('rot'), sub = document.getElementById('sub'), placa = document.getElementById('placa'), fuente = document.getElementById('fuente');
 const flash = document.getElementById('flash'), negro = document.getElementById('negro'), svg = document.getElementById('svg');
@@ -398,21 +403,21 @@ plano(0, 2.0, { set: 'tam', pone: (t, u) => { DOC.root.visible = true; DOC.root.
   cam: u => ({ p: V3(1.75, 1.08, lerp(2.95, 2.85, u)), t: V3(0.5, 1.02, 2.55), fov: lerp(30, 27, u) }) });
 // P2 2-5 · gran angular: Jager empapado boca abajo en la camilla, médico con fuelle, Támesis de noche
 plano(2.0, 5.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; tumbado(t);
-  J.aplica({ brazoI: [0.2, 0.1], brazoD: [0.2, 0.1], cabezaY: 1.1, expr: 'miedo', mirar: -0.4 }, t);
+  J.aplica({ brazoI: [0.2, 0.1], brazoD: [0.2, 0.1], cabezaY: 1.1, expr: 'miedo', mirar: -0.4, calma: 0.6, golpes: [3.6] }, t);
   DOC.root.visible = true; DOC.root.position.copy(DOCPOS); DOC.root.rotation.y = DOCROT; DOC.aplica({ brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz' }, t);
   F1.visible = true; F1.position.copy(FUEPOS); F1.rotation.set(0.35, DOCROT, 0); bombea(F1, t, 6); F1.updateMatrixWorld(); humo(boquilla(F1), V3(-0.1, 0.3, 0.3), t, 18, 2.0, 0.3, 0.45);
   goteo(t, V3(-0.6, 0.95, 1.6)); },
   cam: u => ({ p: V3(lerp(2.6, 2.4, u), lerp(2.4, 1.9, ease(u)), lerp(5.6, 5.1, u)), t: V3(-0.3, 0.8, 1.2), fov: 44 }) });
 // P3 5-8 · punch-in a la cara de Jager: gira los ojos hacia atrás; congelado + flecha
 plano(5.0, 8.0, { set: 'tam', congela: [5.6, 6.2], pone: (t, u) => { J.root.visible = true; tumbado(t);
-  J.aplica({ brazoI: [0.2, 0.1], brazoD: [0.2, 0.1], cabezaY: 1.2, expr: u < 0.25 ? 'sorpresa' : 'miedo', mirar: u < 0.15 ? 0 : 1.0 }, t);
+  J.aplica({ brazoI: [0.2, 0.1], brazoD: [0.2, 0.1], cabezaY: 1.2, expr: u < 0.25 ? 'sorpresa' : 'miedo', mirar: u < 0.15 ? 0 : 1.0, calma: 0.7, golpes: [5.35] }, t);
   DOC.root.visible = true; DOC.root.position.copy(DOCPOS); DOC.root.rotation.y = DOCROT; DOC.aplica({ brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz' }, t);
   F1.visible = true; F1.position.copy(FUEPOS); F1.rotation.set(0.35, DOCROT, 0); bombea(F1, t, 6); F1.updateMatrixWorld(); humo(boquilla(F1), V3(-0.1, 0.3, 0.3), t, 14, 2.0, 0.3, 0.45); goteo(t, V3(-0.6, 0.95, 1.6), 8);
   const k = cl((u - 0.2) / 0.35); svg.innerHTML = flecha(1180, 300, 1500, 760, eo(k)); },
   cam: u => ({ p: V3(-0.05, 1.08, 2.75), t: V3(0.06, 0.84, 1.83), fov: lerp(32, 25, eo(u * 3)) }), rot: ['POR AHÍ', 5.6, 8.0, 'am'] });
 // P4 8-12 · plató blanco: Jager paciente con babero; cartas de la cuenta atrás en cascada
 plano(8.0, 12.0, { set: 'blanco', pone: (t, u) => { J.root.visible = true; J.root.position.set(-60, 0.2, 0.1); J.root.rotation.y = 0;
-  J.aplica({ ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.25, 0.6], brazoD: [0.25, 0.6], frenteI: 0.5, frenteD: 0.5, expr: u > 0.6 ? 'duda' : 'normal', mirar: Math.sin(t * 1.5) * 0.5 }, t);
+  J.aplica({ ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.25, 0.6], brazoD: [0.25, 0.6], frenteI: 0.5, frenteD: 0.5, expr: u > 0.6 ? 'duda' : 'normal', mirar: Math.sin(t * 1.5) * 0.5, golpes: [8.25, 10.7], sinRodillas: true }, t);
   G.cartas.forEach((c, i) => { const k = spring(cl((u - 0.08 - i * 0.055) * 4)); c.scale.setScalar(Math.max(0.001, k)); c.visible = true; }); },
   cam: u => ({ p: V3(-60 + lerp(-0.4, 0.3, u), 1.5, lerp(6.4, 5.6, u)), t: V3(-60, 1.45, -0.6), fov: 40 }), rot: ['PACIENTE: TÚ', 8.3, 12.0] });
 // P5 12-16 · libros que se abren uno a uno (10 · reales · con fuente)
@@ -434,9 +439,9 @@ plano(20.0, 24.0, { set: 'mesa', pone: (t, u) => { G.libros.forEach(L => L.visib
   cam: u => ({ p: V3(-120 + 1.4, 1.9, lerp(1.4, 1.0, u)), t: V3(-120 + 2.2, 2.05, -2.1), fov: lerp(42, 36, eo(u)) }), rot: ['1924', 20.3, 24.0, 'am'] });
 // P8 24-28 · «Agárrate, empezamos suave»: el médico saca una sierra… y se la guarda
 plano(24.0, 28.0, { set: 'blanco', pone: (t, u) => { J.root.visible = true; J.root.position.set(-60, 0.2, 0.1); J.root.rotation.y = 0;
-  J.aplica(u < 0.35 ? { ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.6, 0.3], brazoD: [0.6, 0.3], frenteI: 0.2, frenteD: 0.2, expr: 'normal' } : { ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.6, 0.2], brazoD: [0.6, 0.2], frenteI: 0.1, frenteD: 0.1, expr: 'miedo', mirar: 0.8 }, t);
+  J.aplica({ ...tr(u, 0.38, 0.14, { ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.6, 0.3], brazoD: [0.6, 0.3], frenteI: 0.2, frenteD: 0.2, expr: 'normal' }, { ...POSES.sentado, alturaCadera: -0.05, brazoI: [1.0, 2.1], brazoD: [1.0, 2.1], frenteI: 1.0, frenteD: 1.0, inclina: -0.15, cabezaX: -0.1, expr: 'miedo', mirar: 0.8 }), golpes: [25.55], sinRodillas: true }, t);
   DOC.root.visible = true; DOC.root.position.set(-60 + lerp(-3.4, -1.0, eo(cl(u / 0.4))), 0, 0.5); DOC.root.rotation.y = 1.3;
-  DOC.aplica(u < 0.4 ? mezclaPose(andar(t), { expr: 'feliz' }, 0.4) : u < 0.75 ? { brazoD: [1.6, 0.2], frenteD: 0.8, expr: 'feliz' } : { brazoD: [0.2, 0.3], expr: 'normal', mirar: -0.5 }, t);
+  DOC.aplica(u < 0.4 ? mezclaPose(andar(t), { expr: 'feliz' }, 0.4) : u < 0.75 ? { ...tr(u, 0.4, 0.12, { expr: 'feliz' }, { brazoD: [1.6, 0.2], frenteD: 0.8, inclina: -0.08, expr: 'feliz' }), golpes: [25.6] } : { ...tr(u, 0.75, 0.12, { brazoD: [1.6, 0.2], frenteD: 0.8, expr: 'feliz' }, { brazoD: [0.2, 0.3], brazoI: [0.3, 1.9], frenteI: 1.2, expr: 'normal', mirar: -0.5, cabezaZ: 0.15 }), golpes: [27.0] }, t);
   G.cartas.forEach(c => c.visible = false); SIERRA.visible = u > 0.38 && u < 0.78; },
   cam: u => ({ p: V3(-60 + 0.6, 1.4, lerp(4.4, 4.0, u)), t: V3(-60 - 0.4, 1.2, 0.2), fov: 40 }), rot: ['EMPEZAMOS SUAVE', 24.3, 28.0] });
 const SIERRA = new THREE.Group(); { const hoja = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.12, 0.005), new THREE.MeshStandardMaterial({ color: 0xc8ccd4, metalness: 1, roughness: 0.25 })); hoja.position.x = 0.3; SIERRA.add(hoja);
@@ -444,14 +449,14 @@ const SIERRA = new THREE.Group(); { const hoja = new THREE.Mesh(new THREE.BoxGeo
   const mango = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.13, 0.03), madera); SIERRA.add(mango); DOC.bD.mano.add(SIERRA); SIERRA.rotation.set(0, 0, -Math.PI / 2); SIERRA.visible = false; }
 // P9 28-31 · primer plano, mirada a cámara: «…suave»
 plano(28.0, 31.0, { set: 'blanco', pone: (t, u) => { J.root.visible = true; J.root.position.set(-60, 0.2, 0.1); J.root.rotation.y = 0;
-  J.aplica({ ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.6, 0.2], brazoD: [0.6, 0.2], expr: 'duda', mirar: 0, cabezaZ: 0.12 }, t); G.cartas.forEach(c => c.visible = false); },
+  J.aplica({ ...POSES.sentado, alturaCadera: -0.05, brazoI: [0.6, 0.2], brazoD: [0.6, 0.2], expr: 'duda', mirar: 0, cabezaZ: 0.12, calma: 0.6, golpes: [28.45], sinRodillas: true }, t); G.cartas.forEach(c => c.visible = false); },
   cam: u => ({ p: V3(-60, 1.75, 2.3), t: V3(-60, 1.68, 0.1), fov: lerp(26, 23, eo(u * 2)) }), rot: ['…SUAVE', 28.4, 31.0] });
 // P10 31-35 · TARJETA n.º 3: corte seco, silencio, golpe; el «3» de humo se forma en el pergamino
 plano(31.0, 35.0, { set: 'tarj', pone: (t, u) => { tresDib(eo(cl((u - 0.04) / 0.4))); const o = V3(-1.2, -60 + 0.1, 0.4);
   humo(o, V3(0.3, 0.6, 0.1), t, 26, 2.2, 0.9, 0.35 * (1 - u)); },
   cam: u => ({ p: V3(0, -60 + 0.05, lerp(3.9, 3.5, eo(u))), t: V3(0, -60, 0), fov: 40 }), rot: null });
 // Q1 35-39 · callback: mismo encuadre que 0:02 desde el otro lado (espejo)
-plano(35.0, 39.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; tumbado(t); J.aplica({ brazoI: [0.2, 0.1], brazoD: [0.2, 0.1], cabezaY: 1.1, expr: 'miedo', mirar: -0.5 }, t);
+plano(35.0, 39.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; tumbado(t); J.aplica({ brazoI: [0.2, 0.1], brazoD: [0.2, 0.1], cabezaY: 1.1, expr: 'miedo', mirar: -0.5, calma: 0.6 }, t);
   DOC.root.visible = true; DOC.root.position.copy(DOCPOS); DOC.root.rotation.y = DOCROT; DOC.aplica({ brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz' }, t);
   F1.visible = true; F1.position.copy(FUEPOS); F1.rotation.set(0.35, DOCROT, 0); bombea(F1, t, 3); goteo(t, V3(-0.6, 0.95, 1.6), 10); },
   cam: u => ({ p: V3(lerp(-3.6, -3.3, u), lerp(1.5, 2.2, ease(u)), lerp(4.4, 4.9, u)), t: V3(-0.2, 0.8, 1.3), fov: 42 }), rot: ['¿TE ACUERDAS?', 35.3, 39.0] });
@@ -474,12 +479,12 @@ plano(56.0, 62.0, { set: 'tam', pone: (t, u) => { KIT.visible = true; KIT.positi
   svg.innerHTML = etiquetas.map(([v, s], i) => { const k = cl((u - 0.38 - i * 0.14) * 4); if (k <= 0) return ''; const [x, y] = proyecta(v); return circulo(x, y, 70 * eo(k) + 1, eo(k), '#ffd21a') + `<text x="${x}" y="${y - 100}" text-anchor="middle" font-family="Inter Display, Inter" font-weight="900" font-size="54" fill="#fff" stroke="#0b0b0d" stroke-width="10" paint-order="stroke">${s}</text>`; }).join(''); },
   cam: u => ({ p: V3(-3.2 + lerp(0.35, 0.2, u), lerp(2.25, 2.05, u), lerp(3.4, 3.15, u)), t: V3(-3.15, 1.0, 2.2), fov: 38 }) });
 // Q6 62-66 · Jager, chorreando, mira el kit con pánico (punch-in)
-plano(62.0, 66.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(-2.2, 0, 3.4); J.root.rotation.y = -2.4; J.aplica({ ...POSES.miedo, mirar: -0.3 }, t); goteo(t, V3(-2.2, 1.6, 3.4), 22);
+plano(62.0, 66.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(-2.2, 0, 3.4); J.root.rotation.y = -2.4; J.aplica({ ...POSES.miedo, mirar: -0.3, golpes: [63.25] }, t); goteo(t, V3(-2.2, 1.6, 3.4), 22);
   KIT.visible = true; KIT.position.set(-3.2, 0.93, 2.2); KIT.rotation.y = 0.2; KIT.userData.bis.rotation.x = -1.9; },
   cam: u => ({ p: V3(-3.4, 1.45, 4.9), t: V3(-2.25, 1.38, 3.4), fov: lerp(30, 24, eo(cl((u - 0.3) * 4))) }) });
 // Q7 66-72 · el médico enciende la pipa y bombea: «estimular»
 plano(66.0, 72.0, { set: 'tam', pone: (t, u) => { DOC.root.visible = true; DOC.root.position.set(-3.6, 0, 3.0); DOC.root.rotation.y = -0.8;
-  DOC.aplica(u < 0.45 ? { brazoD: [0.4, 1.9], frenteD: 1.3, brazoI: [0.4, 1.5], frenteI: 1.0, expr: 'feliz', mirar: -0.3 } : { brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz' }, t);
+  DOC.aplica({ ...tr(u, 0.42, 0.12, { brazoD: [0.4, 1.9], frenteD: 1.3, brazoI: [0.4, 1.5], frenteI: 1.0, expr: 'feliz', mirar: -0.3, cabezaX: -0.1 }, { brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz', inclina: 0.1 }), golpes: [68.6], gesto: u < 0.4 ? 0.25 : 0 }, t);
   pipa.visible = u < 0.5; pipa.position.copy(DOC.bD.mano.getWorldPosition(V3(0, 0, 0))).add(V3(0, 0.05, 0)); pipa.userData.brasa.material.color.setHSL(0.06, 1, 0.45 + 0.15 * Math.sin(t * 9));
   if (u < 0.5) humo(pipa.position.clone().add(V3(0, 0.05, 0)), V3(0.05, 0.6, 0), t, 12, 2.2, 0.12, 0.5);
   F1.visible = u >= 0.45; if (F1.visible) { F1.position.copy(DOC.root.position).add(V3(-0.45, 1.0, 0.45)); F1.rotation.set(0, -0.8, 0); bombea(F1, t, 8); F1.updateMatrixWorld(); humo(boquilla(F1), V3(-0.4, 0.15, 0.4), t, 20, 1.4, 0.22, 0.55, 5); } },
@@ -489,7 +494,7 @@ plano(72.0, 77.0, { set: 'tam', pone: (t, u) => { const o = V3(-2.4, 0.9, 3.0);
   nube(V3(-2.4, 1.0, 2.9), 1.7 * eo(cl(u * 2.2)) + (u > 0.08 && u < 0.2 ? Math.sin((u - 0.08) / 0.12 * Math.PI) * 0.25 : 0), t); humo(o, V3(0.2, 1.0, 0.1), t, 30, 2.4, 1.2, 0.5 * cl(u * 3), 11); GAV.forEach((g, i) => { const f = cl((u - 0.2 - i * 0.04) * 1.6); g.visible = f > 0; g.position.set(-2.4 + f * (4 + i) * (i % 2 ? 1 : -1), 1.5 + f * (4 + i * 0.6), 3 - f * 3); g.userData[-1].rotation.y = Math.sin(t * 20 + i) * 0.7; g.userData[1].rotation.y = -Math.sin(t * 20 + i) * 0.7; }); },
   cam: u => ({ p: V3(2.2, 2.0, 10.0), t: V3(-2.2, 1.6, 2.6), fov: lerp(34, 30, u) }) });
 // Q9 77-81 · Jager asoma tras el barril con los ojos como platos
-plano(77.0, 81.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(-1.9, -0.2, 3.65); J.root.rotation.y = 0.6; J.aplica({ ...POSES.miedo, expr: 'sorpresa', mirar: -0.8, inclina: 0.2 }, t);
+plano(77.0, 81.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(-1.9, -0.2, 3.65); J.root.rotation.y = 0.6; J.aplica({ ...POSES.miedo, expr: 'sorpresa', mirar: -0.8, inclina: 0.2, golpes: [77.2] }, t);
   nube(V3(-3.6, 1.0, 1.8), 1.1, t); humo(V3(-3.0, 0.9, 2.9), V3(0.2, 1, 0), t, 16, 1.8, 0.8, 0.4, 11); },
   cam: (u, t) => ({ p: V3(-0.9, 1.25, 5.3), t: V3(-1.9, 1.2, 3.7), fov: 27 + Math.sin(t * 40) * 0.25 }) });
 // Q10 81-88 · panfleto de 1795 con sello «EFICACÍSIMO»
@@ -501,12 +506,12 @@ plano(88.0, 93.0, { set: 'mesa', pone: (t, u) => { G.libros.forEach(L => L.visib
   PANF.m.visible = true; PANF.m.position.set(-120, 0.975, 0.15); PANF.m.rotation.set(-Math.PI / 2, 0, 0.08); panfDib(1, eo(cl((u - 0.1) / 0.5))); G.vela.intensity = 6 + Math.sin(t * 19) * 0.8; },
   cam: u => ({ p: V3(-120 - 0.2, 1.95, 0.7), t: V3(-120, 0.97, 0.12), fov: lerp(42, 38, u) }), rot: ['0 PRUEBAS', 89.6, 93.0, 'am'] });
 // Q12 93-100 · oficina de hoy: Jager «sopla humo» al jefe con un fuelle; el jefe sonríe
-plano(93.0, 100.0, { set: 'ofi', pone: (t, u) => { JEFE.root.visible = true; JEFE.root.position.set(120 + 0.4, 0, -1.9); JEFE.root.rotation.y = 0; JEFE.aplica({ ...POSES.sentado, alturaCadera: -0.4, brazoI: [0.3, 1.6], brazoD: [0.3, 1.6], frenteI: 0.9, frenteD: 0.9, expr: 'feliz', mirar: 0.5 }, t);
-  J.root.visible = true; J.root.position.set(120 + 1.5, 0, -0.3); J.root.rotation.y = -2.53; J.aplica({ brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz', inclina: 0.15 }, t);
+plano(93.0, 100.0, { set: 'ofi', pone: (t, u) => { JEFE.root.visible = true; JEFE.root.position.set(120 + 0.4, 0, -1.9); JEFE.root.rotation.y = 0; JEFE.aplica({ ...POSES.sentado, alturaCadera: -0.4, brazoI: [0.3, 1.6], brazoD: [0.3, 1.6], frenteI: 0.9, frenteD: 0.9, expr: 'feliz', mirar: 0.5, golpes: [97.2], sinRodillas: true }, t);
+  J.root.visible = true; J.root.position.set(120 + 1.5, 0, -0.3); J.root.rotation.y = -2.53; J.aplica({ brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz', inclina: 0.15, golpes: [93.6, 98.5] }, t);
   F1.visible = true; F1.position.copy(J.root.position).add(V3(-0.3, 0.98, -0.45)); F1.rotation.set(0, -2.53, 0); bombea(F1, t, 5); F1.updateMatrixWorld(); humo(boquilla(F1), V3(-0.5, 0.2, -0.6), t, 16, 1.8, 0.2, 0.35, 3); },
   cam: u => ({ p: V3(120 + lerp(-1.6, -1.3, u), 1.55, lerp(2.4, 2.1, u)), t: V3(120 + 0.9, 1.0, -1.0), fov: 40 }), rot: ['«BLOWING SMOKE UP YOUR ASS»', 94.2, 100.0] });
 // Q13 100-104 · cierre de la prueba: pregunta a cámara
-plano(100.0, 104.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(0.6, 0, 3.4); J.root.rotation.y = 0.2; J.aplica({ ...POSES.piensa }, t); },
+plano(100.0, 104.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(0.6, 0, 3.4); J.root.rotation.y = 0.2; J.aplica({ ...tr(u, 0.42, 0.14, POSES.piensa, { ...POSES.explica, brazoD: [0.6, 0.9], frenteD: 1.3, expr: 'feliz', cabezaZ: -0.1 }), golpes: [101.65] }, t); },
   cam: u => ({ p: V3(1.1, 1.45, 6.2), t: V3(0.6, 1.3, 3.4), fov: lerp(32, 28, eo(u)) }), rot: ['¿CUÁL TE HARÍAS?', 100.3, 104.0, 'am'] });
 
 // ---------- tiempo

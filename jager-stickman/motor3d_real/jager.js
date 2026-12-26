@@ -179,6 +179,7 @@ export class Jager {
 
   // pose: objeto con ángulos en radianes; t = tiempo; voz = apertura de boca 0..1
   aplica(p, t, voz = 0) {
+    if (this.vivo) p = this.vida(p, t);
     const r = (o, x = 0, y = 0, z = 0) => o.rotation.set(x, y, z);
     const resp = Math.sin(t * 2.1) * 0.015;
     this.cadera.position.y = 1.0 + (p.alturaCadera || 0) + resp * 0.5;
@@ -194,6 +195,42 @@ export class Jager {
     r(this.pI.pie, -rdI * 0.3 + plI * 0.2, 0, 0); r(this.pD.pie, -rdD * 0.3 + plD * 0.2, 0, 0);
     const parp = (p.expr === 'dormido' || p.expr === 'agotado' && ((t * 0.5) % 2.2) < 0.9) ? 1 : (((t * 0.9 + 0.37) % 3.4) < 0.12 ? 1 : 0);
     this.cara.dibuja(p.expr || 'normal', voz, parp, p.mirar || 0);
+    if (this.vivo) this.estira(p, t);
+  }
+
+  // ---- capa de «vida» (opcional: this.vivo = true; this.semilla = n)
+  // movimiento secundario sin estado (cada fotograma depende solo de t): la cabeza, los hombros y el peso nunca se quedan quietos,
+  // y en p.golpes = [t1, t2…] hay anticipación (se agacha) → estirón → rebote amortiguado (squash & stretch).
+  vida(p, t) {
+    const s = this.semilla || 0, q = { ...p }, w = (f, a, ph = 0) => Math.sin(t * f + s * 1.7 + ph) * a, amp = p.calma ?? 1;
+    q.cabezaZ = (p.cabezaZ || 0) + amp * (w(1.1, 0.05) + w(2.3, 0.02, 1));
+    q.cabezaX = (p.cabezaX || 0) + amp * (w(0.83, 0.035, 2) + w(1.9, 0.015));
+    q.cabezaY = (p.cabezaY || 0) + amp * w(0.47, 0.07, 3);
+    q.inclina = (p.inclina || 0) + amp * w(0.9, 0.02, 4);
+    q.ladeo = (p.ladeo || 0) + amp * w(0.55, 0.035, 5);
+    q.giraTronco = (p.giraTronco || 0) + amp * w(0.4, 0.05, 6);
+    const bI = p.brazoI || [0.15, 0.2], bD = p.brazoD || [0.15, 0.2];
+    q.brazoI = [bI[0] + amp * w(1.3, 0.05, 7), bI[1] + amp * w(1.7, 0.09, 8)];
+    q.brazoD = [bD[0] + amp * w(1.2, 0.05, 9), bD[1] + amp * w(1.6, 0.09, 10)];
+    q.frenteI = (p.frenteI || 0) + amp * w(0.95, 0.06, 11); q.frenteD = (p.frenteD || 0) + amp * w(1.05, 0.06, 12);
+    // gesticular (manos que acompañan el remate aunque no haya voz)
+    if (p.gesto) { const g = p.gesto; q.frenteD += g * (0.35 + 0.35 * Math.sin(t * 7.5)); q.brazoD = [q.brazoD[0] + g * 0.25, q.brazoD[1] + g * (0.5 + 0.4 * Math.sin(t * 7.5 + 1))];
+      q.cabezaX += g * 0.05 * Math.sin(t * 7.5 + 0.5); }
+    const sq = this.squash(p.golpes, t); q._sq = sq;
+    if (sq > 0 && !p.sinRodillas) { const [plI, rdI] = q.piernaI || [0, 0], [plD, rdD] = q.piernaD || [0, 0];
+      q.piernaI = [plI + sq * 1.4, rdI + sq * 2.8]; q.piernaD = [plD + sq * 1.4, rdD + sq * 2.8]; q.alturaCadera = (q.alturaCadera || 0) - sq * 0.55; q.inclina += sq * 0.6; }
+    if (sq < 0) { q.cabezaX -= sq * 0.6; q.brazoI = [q.brazoI[0] - sq * 3, q.brazoI[1]]; q.brazoD = [q.brazoD[0] - sq * 3, q.brazoD[1]]; }
+    return q;
+  }
+  squash(golpes, t) {
+    let v = 0; for (const g of golpes || []) { const d = t - g;
+      if (d > -0.22 && d < 0) v += 0.11 * Math.sin((d + 0.22) / 0.22 * Math.PI / 2);          // anticipación: se encoge
+      else if (d >= 0 && d < 0.9) v += -0.14 * Math.exp(-d * 6) * Math.cos(d * 19); }        // estirón y rebote
+    return v;
+  }
+  estira(p, t) {
+    const sq = p._sq || 0; this.tronco.scale.set(1 + sq * 0.6, 1 - sq, 1 + sq * 0.6);
+    this.cabeza.scale.set(1 + sq * 0.4, 1 - sq * 0.7, 1 + sq * 0.4);
   }
 }
 
