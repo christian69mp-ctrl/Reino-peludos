@@ -1,0 +1,30 @@
+v11 · Titanic · MOTOR 3D REAL (v4) · USAR ESTE ARCHIVO
+Fecha: mar 05-01 · 19:00 (fecha de su carpeta; calendario congelado)
+Archivo: video11_titanic_REAL_v4_USAR_ESTE.mp4 (8:15, 282 MB). Christian lo recibe por el chat.
+SUSTITUYE A: video11_titanic_MOTOR3D_v3_SUSCRIBE_USAR_ESTE.mp4 (y a las v2 y anteriores). Misma voz, mismo guion y mismos tiempos; botón SUSCRÍBETE en el mismo sitio (4:08). Solo cambia la imagen. Si ya estaba programado en Studio, decide Christian.
+
+TÍTULO (exacto): ¿Sobrevivirías al TITANIC? NO había bote para ti 🚢
+  
+MINIATURAS («Probar y comparar», D-044, sin Jager):
+  A: v11_miniatura_A2_HUNDIMIENTO_1DE6.png («1 DE 6»)
+  B: v11_miniatura_C_LO_VES.png («¿LO VES?»)
+Fuente del dato de las miniaturas: 1 de 6 hombres de tercera sobrevivió: British Wreck Commissioner's Inquiry (1912) y US Senate Inquiry (1912). Noche sin luna y mar en calma (iceberg difícil de ver): las mismas investigaciones.
+Resto de la ficha: FICHA_VIGENTE_v11_titanic_MOTOR3D_v2_FUENTE.txt (descripción, etiquetas y ajustes: no cambian)
+
+NORMA D-ESTUDIO-047, medido en el archivo final:
+  - % 3D propio: 100 % (escena 3D real en three.js: modelos, luces, sombras). % banco: 0 %.
+  - Cámara viva, toma nueva cada ~5 s. Planos quietos de más de 4 s (auditoría a 5 fps): 0.
+  - Novedad 3D: motor 3D real (three.js): camarote de 3.ª, cubierta nocturna con botes, gran escalera, sala Marconi, cofa, mar con icebergs y pecio; el barco 3D se parte y se hunde; reloj del día y la hora en pantalla.
+  - Sonido: efectos diseñados y música propia a −20 dB bajo la voz.
+  - Acabado: LUT «jager_cine» + grano + desenfoque de movimiento en los cambios de toma.
+  - Sonoridad: -14.0 LUFS integrados; pico real -2.1 dBTP (objetivo −14 LUFS, pico ≤ −1,5).
+  - Recreación animada, sin caras reales.
+
+COMENTARIO FIJADO DEL LARGO (pregunta de dos bandos): ¿Tú qué harías: saltar al bote 🛟 o quedarte a bordo 🚢?
+SUSCRIPCIÓN A MITAD DEL VÍDEO: botón animado «SUSCRÍBETE» → clic → «SUSCRITO ✓» en el minuto 4:08, durante 4 s. Sin voz (norma: «sígueme» nunca en la voz).
+
+SHORT → LARGO (Muse, 24-12: los Shorts hacen ~1,3-1,4 K, pero casi nadie pasa al largo):
+  1) En cada Short de este tema, en Studio: «Vídeo relacionado» = ESTE largo.
+  2) Comentario fijado en el Short: «La historia completa 👉 [enlace del largo] · ¿En qué clase habrías viajado?»
+  3) Últimos 2 s del Short: «la historia completa está en el vídeo largo» + flecha al botón de vídeo relacionado. Los Shorts nuevos de este tema llevan el cierre de serie (tools/cierre_short.py).
+  4) El Short sale el MISMO día que este largo, 30 min después.
