@@ -62,7 +62,7 @@ export function crea(S, R, T) {
   const pant = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.42), new THREE.MeshBasicMaterial({ color: 0x8ab4ff, toneMapped: false })); pant.position.set(-3.9, 1.3, -3.5); pant.rotation.x = -0.2; cuarto.add(pant);
   const taza = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.16, 16), mat(0xffffff, 0.4)); taza.position.set(-3.1, 1.12, -3.1); taza.castShadow = true; cuarto.add(taza);
   // póster y alfombra
-  const poster = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.6), new THREE.MeshStandardMaterial({ map: canvasTex(300, 400, (x) => { x.fillStyle = '#1a1a2a'; x.fillRect(0, 0, 300, 400); x.fillStyle = '#ffd23d'; x.font = '900 70px "Inter Display"'; x.textAlign = 'center'; x.fillText('NATOS', 150, 170); x.fillText('Y WAOR', 150, 250); x.font = '900 60px "Inter Display"'; x.fillStyle = '#fff'; x.fillText('#69', 150, 330); }) }));
+  const poster = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.6), new THREE.MeshStandardMaterial({ map: canvasTex(300, 400, (x) => { x.fillStyle = '#1a1a2a'; x.fillRect(0, 0, 300, 400); x.fillStyle = '#ffd23d'; x.font = '900 70px "Inter Display"'; x.textAlign = 'center'; x.fillText('JAGER', 150, 210); x.font = '900 60px "Inter Display"'; x.fillStyle = '#fff'; x.fillText('#69', 150, 330); }) }));
   poster.position.set(-1.2, 2.4, -3.89); cuarto.add(poster);
   const alfombra = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40), mat(0xc0504a, 1)); alfombra.rotation.x = -Math.PI / 2; alfombra.position.set(-0.6, 0.01, 1.2); alfombra.receiveShadow = true; cuarto.add(alfombra);
   const lamparaTecho = new THREE.PointLight(0xffd8a0, 0, 14, 1.3); lamparaTecho.position.set(0, 3.7, 0); lamparaTecho.castShadow = true; lamparaTecho.shadow.mapSize.set(1024, 1024); cuarto.add(lamparaTecho);

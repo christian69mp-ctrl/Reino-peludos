@@ -1,5 +1,5 @@
 // Jager en 3D real (three.js): stickman con articulaciones, contorno de cómic, cara dibujada que cambia de expresión
-// y boca que se mueve con la voz. Pelo castaño con mechas rubias, camiseta negra «NATOS Y WAOR» #69, pantalón corto negro y zapatillas tipo Jordan.
+// y boca que se mueve con la voz. Pelo castaño con mechas rubias, como el personaje original (avatar del canal): camiseta de fútbol negra con cuello en V blanco, ribetes blancos, escudo y 69, pantalón corto negro con franjas blancas, calcetines blancos altos y zapatillas blancas y rojas.
 import * as THREE from 'three';
 
 const NEGRO = 0x111114;
@@ -19,11 +19,28 @@ function capsula(r, largo, color, rough = 0.55) {
 
 function texCamiseta(frente) {
   // la cápsula envuelve la textura: u=0 es el frente (+z) y u=0.5 la espalda. Se dibuja el frente en el centro y se desplaza 0.5.
+  // Camiseta del personaje original: negra, cuello en V blanco, ribetes laterales blancos, escudo blanco y «69» pequeño en el pecho; 69 grande detrás.
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
   x.fillStyle = '#141418'; x.fillRect(0, 0, 1024, 512);
+  x.strokeStyle = '#f2f2f2'; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.lineWidth = 16; x.beginPath(); x.moveTo(512 - 78, 0); x.lineTo(512, 92); x.lineTo(512 + 78, 0); x.stroke();     // cuello en V
+  x.lineWidth = 10; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(512 + s * 205, 150); x.lineTo(512 + s * 205, 512); x.stroke(); }   // ribetes
+  // escudo (pecho derecho del personaje = izquierda de la imagen)
+  x.fillStyle = '#f2f2f2'; x.beginPath(); const bx = 512 - 105, by = 150;
+  x.moveTo(bx - 24, by - 28); x.lineTo(bx + 24, by - 28); x.lineTo(bx + 24, by + 4); x.quadraticCurveTo(bx + 22, by + 26, bx, by + 36); x.quadraticCurveTo(bx - 22, by + 26, bx - 24, by + 4); x.closePath(); x.fill();
+  x.fillStyle = '#141418'; x.fillRect(bx - 4, by - 18, 8, 34);
   x.textAlign = 'center'; x.fillStyle = '#f2f2f2';
-  x.font = '800 64px "Inter Display", Inter, sans-serif'; x.fillText('NATOS', 512, 240); x.fillText('Y WAOR', 512, 318);
-  x.font = '800 150px "Inter Display", Inter, sans-serif'; x.fillText('69', 0, 300); x.fillText('69', 1024, 300);
+  x.font = '800 70px "Inter Display", Inter, sans-serif'; x.fillText('69', 512 + 105, 178);
+  x.font = '800 170px "Inter Display", Inter, sans-serif'; x.fillText('69', 0, 330); x.fillText('69', 1024, 330);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+function texPantalon() {
+  // pantalón corto negro con franja blanca en cada costado y ribete blanco abajo
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
+  x.fillStyle = '#18181c'; x.fillRect(0, 0, 512, 128);
+  x.fillStyle = '#f2f2f2'; for (const u of [128, 384]) x.fillRect(u - 7, 0, 14, 128);
+  x.fillRect(0, 112, 512, 8);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
@@ -48,6 +65,9 @@ class Cara {
       else if (expr === 'sorpresa' || expr === 'miedo') { x.beginPath(); x.arc(ox, ey, 26, 0, 7); x.lineWidth = 9; x.stroke(); x.beginPath(); x.arc(ox, ey, 10, 0, 7); x.fill(); x.lineWidth = 14; }
       else { x.beginPath(); x.ellipse(ox, ey, 15, 21, 0, 0, 7); x.fill(); }
     }
+    // coloretes (como el personaje original)
+    x.fillStyle = 'rgba(255,140,160,0.55)'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(ex + s * 98, ey + 58, 24, 16, 0, 0, 7); x.fill(); }
+    x.fillStyle = '#0a0a0c';
     // cejas
     x.lineWidth = 12;
     const cejas = { enfado: [16, -1], miedo: [-12, 1], sorpresa: [-26, 0], asco: [6, -1], triste: [-6, 1], duda: [0, 2] }[expr] || [-4, 0];
@@ -75,7 +95,7 @@ export class Jager {
   constructor() {
     const R = this.root = new THREE.Group();
     this.cadera = new THREE.Group(); this.cadera.position.y = 1.0; R.add(this.cadera);
-    // torso (camiseta) — prisma redondeado con textura delante (NATOS Y WAOR) y detrás (69)
+    // torso (camiseta) — prisma redondeado con textura del personaje original (cuello en V, escudo, 69)
     this.tronco = new THREE.Group(); this.cadera.add(this.tronco);
     // torso: cilindro (UV limpias para el texto de la camiseta) + tapas redondeadas
     const tg = new THREE.CylinderGeometry(0.2, 0.2, 0.46, 28, 1, true); tg.translate(0, 0.36, 0); tg.computeBoundingSphere();
@@ -87,7 +107,7 @@ export class Jager {
     tF.wrapS = THREE.RepeatWrapping; tF.offset.set(0.5, 0);
     // pantalón corto
     const sg = new THREE.CylinderGeometry(0.2, 0.25, 0.22, 20); sg.computeBoundingSphere();
-    const shorts = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0x18181c, roughness: 0.85 }));
+    const shorts = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0xffffff, map: texPantalon(), roughness: 0.85 }));
     shorts.scale.set(1.12, 1, 0.78); shorts.position.y = -0.02; shorts.castShadow = true; this.cadera.add(shorts); hull(shorts, 0.02);
     // cuello y cabeza
     this.cuello = new THREE.Group(); this.cuello.position.y = 0.78; this.tronco.add(this.cuello);
@@ -120,6 +140,8 @@ export class Jager {
     const brazo = (lado) => {
       const hombro = new THREE.Group(); hombro.position.set(lado * 0.25, 0.62, 0); this.tronco.add(hombro);
       const manga = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 12), new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.8 })); hombro.add(manga);
+      const puno = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.011, 8, 24), new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.6 }));
+      puno.rotation.x = Math.PI / 2; puno.position.y = -0.055; hombro.add(puno);
       const sup = capsula(0.042, 0.3, NEGRO); hombro.add(sup);
       const codo = new THREE.Group(); codo.position.y = -0.36; hombro.add(codo);
       const inf = capsula(0.04, 0.28, NEGRO); codo.add(inf);
@@ -136,12 +158,19 @@ export class Jager {
       // zapatilla: suela blanca, puntera negra, detalle rojo
       const suela = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.05, 0.3), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.5 }));
       suela.position.set(0, -0.06, 0.06); suela.castShadow = true; pie.add(suela);
-      const empeine = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.45 }));
+      const empeine = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.45 }));
       empeine.scale.set(0.85, 0.7, 1.5); empeine.position.set(0, -0.005, 0.05); empeine.castShadow = true; pie.add(empeine);
-      const puntera = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 }));
+      const puntera = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.4 }));
       puntera.scale.set(0.95, 0.65, 1); puntera.position.set(0, -0.02, 0.15); pie.add(puntera);
       const tobillo = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.08, 0.07, 16), new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.5 }));
       tobillo.position.y = 0.02; pie.add(tobillo);
+      const talon = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.45 }));
+      talon.scale.set(1.1, 0.8, 0.7); talon.position.set(0, -0.01, -0.07); pie.add(talon);
+      // calcetín blanco alto con franja gris arriba
+      const calcetin = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.056, 0.28, 16), new THREE.MeshStandardMaterial({ color: 0xf6f6f6, roughness: 0.75 }));
+      calcetin.position.y = 0.17; calcetin.castShadow = true; pie.add(calcetin); hull(calcetin, 0.012);
+      const franja = new THREE.Mesh(new THREE.CylinderGeometry(0.0545, 0.0545, 0.025, 16), new THREE.MeshStandardMaterial({ color: 0x9a9aa2, roughness: 0.75 }));
+      franja.position.y = 0.285; pie.add(franja);
       return { cad, rod, pie };
     };
     this.bI = brazo(1); this.bD = brazo(-1); this.pI = pierna(1); this.pD = pierna(-1);
