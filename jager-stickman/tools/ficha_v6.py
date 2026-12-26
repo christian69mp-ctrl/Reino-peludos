@@ -51,6 +51,9 @@ def boton(m):
 s = re.sub(r"en el minuto (\d:\d\d)", boton, s, count=1)
 s = s.replace("«la historia completa está en el vídeo largo» + flecha",
               f"«{d['promesa']}» (promesa concreta, Muse 26-12) en pantalla, en el subtítulo y en el comentario fijado, nunca en la voz + flecha")
+s = re.sub(r"MINIATURAS \(«Probar y comparar», D-044, sin Jager\):\n  A: [^\n]*\n  B: [^\n]*\n",
+           "MINIATURAS: las del bloque PROPUESTA (más abajo), con el Jager original; las .png de la v4 ya NO se usan.\n", s)
+s = s.replace("«La historia completa 👉 [enlace del largo]", f"«{d['promesa']} [enlace del largo]")
 k = s.index("NORMA D-ESTUDIO-047")
 bloque = ("PROPUESTA TÍTULO/MINIATURA (D-ESTUDIO-053: ELEGIDO por Operaciones 26-12; la imagen la hace Christian con Gemini):\n"
           f"  Título: {d['tit']} ({len(d['tit'])} car.)\n  Miniatura A: {d['A']}\n  Miniatura B: {d['B']}\n"
