@@ -5,9 +5,14 @@ UA = {'User-Agent': 'jager-render/1.0'}
 req = lambda u: urllib.request.Request(u, headers=UA)
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ph')
 MODELOS = ['rock_face_01', 'rock_face_02', 'namaqualand_cliff_01', 'boulder_01',
-           'stone_fire_pit', 'tree_stump_01', 'dead_tree_trunk', 'dry_branches_medium_01', 'wooden_bowl_01', 'rock_07', 'rock_09']
-TEXTURAS = ['snow_02', 'dark_rock', 'brown_leather', 'curly_teddy_natural', 'forest_ground_04', 'rock_face']
-HDRIS = ['horn-koppe_snow', 'misty_pines']
+           'stone_fire_pit', 'tree_stump_01', 'dead_tree_trunk', 'dry_branches_medium_01', 'wooden_bowl_01', 'rock_07', 'rock_09',
+           # piloto M (tratamientos médicos): s. XVIII-XX
+           'barrel_03', 'wine_barrel_01', 'wooden_crate_01', 'wooden_bucket_01', 'wooden_lantern_01', 'vintage_oil_lamp',
+           'vintage_suitcase', 'fancy_picture_frame_01', 'mantel_clock_01', 'wooden_bookshelf_worn', 'painted_wooden_table',
+           'wooden_candlestick', 'brass_pot_01', 'ceramic_pot', 'painted_wooden_chair_01', 'wooden_stool_01', 'metal_office_desk', 'modern_arm_chair_01']
+TEXTURAS = ['snow_02', 'dark_rock', 'brown_leather', 'curly_teddy_natural', 'forest_ground_04', 'rock_face',
+            'cobblestone_floor_04', 'red_brick_03', 'worn_planks', 'white_plaster_02', 'old_wood_floor', 'stone_wall_04', 'herringbone_parquet', 'grey_plaster']
+HDRIS = ['horn-koppe_snow', 'misty_pines', 'cobblestone_street_night', 'fireplace']
 def get(u, dest):
     if os.path.exists(dest): return
     os.makedirs(os.path.dirname(dest), exist_ok=True)
