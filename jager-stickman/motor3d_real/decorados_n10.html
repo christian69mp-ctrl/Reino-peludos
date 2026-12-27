@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Inter Display",Inter,sans-serif}
+canvas{position:absolute;inset:0}
+/* rótulo grande (dato que NO repite la voz) */
+#rot{position:absolute;left:50%;top:8%;transform:translateX(-50%);color:#fff;font-weight:900;font-size:92px;letter-spacing:1px;
+  -webkit-text-stroke:11px #0b0b0d;paint-order:stroke fill;white-space:nowrap;opacity:0;text-shadow:0 8px 24px #000a}
+#rot.am{color:#ffd21a}
+/* subtítulos dinámicos 2-4 palabras, palabra clave en amarillo del canal */
+#sub{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);color:#fff;font-weight:900;font-size:72px;white-space:nowrap;
+  -webkit-text-stroke:10px #0b0b0d;paint-order:stroke fill;text-transform:uppercase;text-shadow:0 6px 18px #000c}
+#sub b{color:#ffd21a}
+/* placa de lugar y fecha */
+#placa{position:absolute;left:70px;top:70px;color:#fff;font-weight:800;font-size:44px;letter-spacing:3px;opacity:0;padding:10px 26px 12px;
+  background:rgba(10,10,14,.72);border-left:8px solid #ffd21a}
+/* fuente */
+#fuente{position:absolute;left:70px;bottom:40px;color:#e8e8e8;font-weight:600;font-size:26px;opacity:0;background:rgba(0,0,0,.55);padding:6px 14px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#negro{position:absolute;inset:0;background:#000;opacity:0}
+#vin{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6) 100%)}
+#svg{position:absolute;inset:0}
+</style></head><body>
+<div id="vin"></div>
+<svg id="svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<div id="placa"></div><div id="rot"></div><div id="sub"></div><div id="fuente"></div><div id="flash"></div><div id="negro"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">import './decorados_n10.js';</script>
+</body></html>

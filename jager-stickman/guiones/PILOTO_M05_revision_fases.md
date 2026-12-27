@@ -38,3 +38,8 @@ Veredicto sincero: **sirve para validar la imagen, todavía no es el nivel final
 - Comprobado en movimiento (tiras a 5 fps): Jager levanta los brazos de miedo al ver la sierra; el médico la saca con el brazo extendido y luego se rasca la cabeza; Jager se estira del susto en el plano de pánico (que ahora enseña la cara); en el cierre señala a cámara.
 - Animación frente a Chat History: **casi igual**. Sigue siendo 3D de formas simples, pero ya no hay poses rígidas. En el vídeo entero añado paseos (ciclo de andar) y más acting.
 - Pendiente para el nivel final: **la voz**.
+
+## Fase 5 · Decorados (sin depender de los tiempos de voz) · n.º 10
+- Página `motor3d_real/decorados_n10.html` con 8 postales, una por encuadre del guion visual entre 0:45 y 1:27: casa colonial nevada al atardecer (genérica, no una réplica), dormitorio de 1799 con cama con dosel, chimenea, retrato al óleo con Jager y peluca (render a textura con pátina), cuencos de latón hechos a torno, los 4 humores en jarras, vela y un médico que entra andando (ciclo de paso).
+- Médicos: tres casacas de colores distintos y peluca empolvada gris perla (antes se leía como cabeza calva). Jager es el personaje original: camiseta negra con el 69, más la bufanda de enfermo.
+- ¿Es profesional? Sí en el exterior; en el interior, casi. ¿Lo harían así los grandes? La paleta sí; falta textura en la manta y en las cortinas. Pendiente: la cabeza de Jager no apoya del todo en la almohada y el brillo rojo de la garganta queda tapado por la bufanda. Se corrige al animar sobre la voz.
