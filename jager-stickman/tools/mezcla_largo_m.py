@@ -302,15 +302,50 @@ def escribe_wav(path, x):
 
 
 CRED = 4.5
+# Norma de marca (Christian, vía Operaciones): logo animado tras el gancho, stinger de logo (mismo diseño, SFX distinto) antes de
+# cada tarjeta «N.º X» y tarjeta final con el logo grande. Sin marca de agua (la pone él en YouTube Studio).
+LOGO_V, LOGO_A = "salida/r3d/logo_sting.mp4", "salida/r3d/logo_sting.wav"   # motor3d_real/logo.js, 1,4 s
+LOGO_D, STG_D = 1.4, 0.7
+CORTE = {"00": META["00"]["planos"][-1]["t0"]}    # el gancho termina donde empezaba su rótulo de texto: entra el logo 3D
+CON_STG = [f"{i:02d}" for i in range(1, 11)]     # bloques que abren con tarjeta «N.º X»
+
+
+def dur_bloque(nn):
+    dv = dur_video(f"{DIR}/b{nn}.mp4") if os.path.exists(f"{DIR}/b{nn}.mp4") else META[nn]["d"]
+    return min(dv, CORTE.get(nn, 1e9))
+
+
+def stinger_audio(i, tg):
+    """0,7 s: mismo logo, sonido distinto cada vez (whoosh propio + golpe de interfaz sin repetir + pop)."""
+    n = int(STG_D * SR); y = np.zeros(n, np.float32); reg = []
+    w = whoosh_v(300 + i); y[: min(n, len(w))] += 0.5 * w[:n]; reg.append((tg, 0, f"whoosh_stinger_{i}", AIRE))
+    kn = coge("rot_am", tg + 0.18)
+    if kn:
+        s = k(kn)[: n - int(0.18 * SR)]; y[int(0.18 * SR): int(0.18 * SR) + len(s)] += 0.55 * s; USADO[kn].append(tg + 0.18); reg.append((tg + 0.18, 0.18, kn, UI))
+    pp = pop_v(40 + i)[: n - int(0.35 * SR)]; y[int(0.35 * SR): int(0.35 * SR) + len(pp)] += 0.5 * pp; reg.append((tg + 0.35, 0.35, f"pop_stinger_{i}", COM))
+    return y * 0.32, reg
+
+
 def mezcla():
     tg = 0.0; total = []; REG = []; camas = []
+    def mete(x, cama):
+        total.append(x); camas.append(cama)
     for nn in sorted(META):
-        x, reg, cama = mezcla_bloque(nn, tg); dv = dur_video(f"{DIR}/b{nn}.mp4") if os.path.exists(f"{DIR}/b{nn}.mp4") else META[nn]["d"]
-        L = int(round(dv * SR)); x = np.pad(x, (0, max(0, L - len(x))))[:L]; total.append(x); camas.append(np.pad(cama, (0, max(0, L - len(cama))))[:L]); REG += reg; tg += dv
+        if nn in CON_STG:
+            y, reg = stinger_audio(int(nn), tg); mete(y, y); REG += reg; tg += STG_D
+        x, reg, cama = mezcla_bloque(nn, tg); dv = dur_bloque(nn)
+        L = int(round(dv * SR)); x = np.pad(x, (0, max(0, L - len(x))))[:L]; cama = np.pad(cama, (0, max(0, L - len(cama))))[:L]
+        if nn in CORTE:
+            f = int(0.12 * SR); x[-f:] *= np.linspace(1, 0, f); cama[-f:] *= np.linspace(1, 0, f)
+        mete(x, cama); REG += reg; tg += dv
         print(nn, f"{dv:.2f}s", len(reg), "efectos", flush=True)
-    # créditos: cola del tema del cierre con fundido
+        if nn == "00":
+            la = A.load(LOGO_A)[: int(LOGO_D * SR)]; la = np.pad(la, (0, int(LOGO_D * SR) - len(la))) * 0.5; mete(la, la)
+            REG.append((tg, 0, "logo_sting_canal", COM)); tg += LOGO_D
+    # tarjeta final: cola del tema del cierre con fundido
     c = A.music("polka_limpia", CRED + 0.5).astype(np.float32)[: int(CRED * SR)]; c /= (np.abs(c).max() + 1e-6); c *= 0.12 * np.linspace(1, 0, len(c)) ** 0.7
     total.append(c); full = np.concatenate(total); escribe_wav(f"{DIR}/banda_completa.wav", full)
+    print(f"duración total {len(full) / SR:.2f} s")
     auditoria(REG); print('cama (música + efectos, sin voz):'); ruido(np.concatenate(camas)); print('mezcla completa (con voz):'); ruido(full)
 
 
@@ -337,13 +372,15 @@ def ruido(x):
 def tarjeta_creditos(png):
     from PIL import Image, ImageDraw, ImageFont
     W, H = 1920, 1080; im = Image.new("RGB", (W, H), (14, 12, 10)); d = ImageDraw.Draw(im)
-    fb = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", 72); fr = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 40)
-    lin = ["Modelos, texturas y HDRI: Poly Haven (CC0)", "Efectos de sonido: Kenney (CC0) y síntesis propia", "Música: síntesis propia", "",
-           "Fuentes de cada dato: en la descripción del vídeo", "Animación y personaje: Jager Stickman"]
-    d.text((W // 2, 260), "CRÉDITOS", font=fb, fill=(255, 210, 26), anchor="mm"); y = 400
+    logo = Image.open("canal/logo_jager_800.png").convert("RGBA").resize((560, 560), Image.LANCZOS)
+    im.paste(logo, (W // 2 - 280, 70), logo)
+    fb = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", 70); fr = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 30)
+    d.text((W // 2, 700), "JAGER STICKMAN", font=fb, fill=(255, 210, 26), anchor="mm")
+    lin = ["Modelos, texturas y HDRI: Poly Haven (CC0)  ·  Efectos: Kenney (CC0) y síntesis propia  ·  Música: síntesis propia",
+           "Fuentes de cada dato: en la descripción del vídeo"]
+    y = 830
     for l in lin:
-        if not l: y += 30; continue
-        d.text((W // 2, y), l, font=fr, fill=(240, 236, 228), anchor="mm"); y += 70
+        d.text((W // 2, y), l, font=fr, fill=(225, 220, 212), anchor="mm"); y += 52
     im.save(png)
 
 
@@ -352,9 +389,17 @@ def final():
     lst = f"{DIR}/_lista.txt"; png = f"{DIR}/creditos.png"; cred = f"{DIR}/creditos.mp4"
     tarjeta_creditos(png)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png, "-t", str(CRED), "-r", "30", "-vf", "fade=in:0:12,fade=out:st=" + str(CRED - 0.5) + ":d=0.5",
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", cred], check=True)
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-video_track_timescale", "15360", cred], check=True)
+    logo, stg = f"{DIR}/logo.mp4", f"{DIR}/stinger.mp4"
+    enc = ["-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-r", "30", "-video_track_timescale", "15360"]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", LOGO_V, "-t", str(LOGO_D)] + enc + [logo], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", LOGO_V, "-vf", f"setpts=PTS*{STG_D / LOGO_D}", "-t", str(STG_D)] + enc + [stg], check=True)
     with open(lst, "w") as f:
-        for nn in sorted(META): f.write(f"file '{os.path.abspath(f'{DIR}/b{nn}.mp4')}'\n")
+        for nn in sorted(META):
+            if nn in CON_STG: f.write(f"file '{os.path.abspath(stg)}'\n")
+            f.write(f"file '{os.path.abspath(f'{DIR}/b{nn}.mp4')}'\n")
+            if nn in CORTE: f.write(f"outpoint {CORTE[nn]:.3f}\n")
+            if nn == "00": f.write(f"file '{os.path.abspath(logo)}'\n")
         f.write(f"file '{os.path.abspath(cred)}'\n")
     unido = f"{DIR}/_unido.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30", "-an", unido], check=True)
