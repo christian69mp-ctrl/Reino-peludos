@@ -1,4 +1,4 @@
-# PILOTO M · Doc 4 · Guion visual plano a plano (norma 4b + guía de edición épica)
+# PILOTO M · Fase 3 · Guion visual plano a plano, v2 (cada plano con su porqué editorial)
 «Los 10 tratamientos médicos más ASQUEROSOS de la historia» · unos 13:35 · 1920×1080 · 24 fps · motor 3D real (three.js) · etalonaje LUT jager_cine + grano · −14 LUFS · ducking de la música bajo la voz o los subtítulos.
 
 **Reglas que aplico a cada fila**
@@ -21,200 +21,202 @@
 Columnas: t · voz (resumida) · imagen · texto en pantalla · animación · transición · sonido · interrupción · capa
 
 ## PRÓLOGO (0:00-0:45)
-| t | voz | imagen | texto | animación | trans. | sonido | interrupción | capa |
-|---|---|---|---|---|---|---|---|---|
-| 0:00 | «Si en 1780 te caías al Támesis…» | Primerísimo plano: boquilla de un fuelle humeante que entra en cuadro hacia la cámara | — | El fuelle se infla, sale humo | abre en negro de 2 fotogramas | soplido de fuelle + crujido de tabaco | el fuelle entra a cámara | humo en primer plano |
-| 0:02 | «…esto te salvaba la vida.» | Gran angular: Jager empapado, boca abajo en la camilla; médico con peluca y fuelle; Támesis de noche con farolas | **LONDRES · 1780** | Grúa que desciende 6 % | corte seco | agua que gotea + farola que zumba | cambio de ángulo | placa de lugar con línea dorada |
-| 0:05 | ⟂ «Sí. Por ahí.» | Punch-in 118 % a la cara de Jager, que gira los ojos hacia atrás | **POR AHÍ** (amarillo) | Congelado de 10 fotogramas + temblor | corte seco | silencio de 0,4 s y luego «boing» grave | PI + congelado | flecha roja curva señalando hacia abajo y atrás |
-| 0:08 | «Hoy eres el paciente…» | Plano medio: Jager se sienta en una camilla de hospital neutra, con babero de paciente; detrás, en un fondo blanco, entran 10 siluetas de instrumentos | **PACIENTE: TÚ** | Las siluetas entran en cascada | corte por barrido de las siluetas | 10 clics de cajón al ritmo | texto que entra | pulsera de hospital con «JAGER» |
-| 0:12 | «…10 tratamientos, todos reales, con fuente…» | Contador 10→1 sobre una pila de libros antiguos que se abren | **10 · REALES · CON FUENTE** | Un libro se abre en cada palabra | corte seco | golpes de tapa de libro (3) | cambio de objeto | sellos de lacre |
-| 0:16 | ⟂ «Y el número uno… te lo comías.» | Destello: una cuchara entra en un tarro de botica «MUMIA» y asoma la mano vendada de una momia | **N.º 1 = 🥄** | Zoom rápido al tarro y corte a negro | flash blanco de 3 fotogramas | silencio, «schlick» de cuchara y gong grave | adelanto del n.º 1 | círculo rojo en la etiqueta |
-| 0:20 | «Y no en la Edad Media: en 1924.» | Calendario de pared que pasa hojas desde 1600 hasta 1924; coche de época por la ventana | **1924** (enorme, amarillo) | Hojas que vuelan | corte seco | hojas aleteando + bocina de coche antiguo | dato sorpresa | marco de calendario |
-| 0:24 | (subida) | LOGO JAGER STICKMAN, 1,4 s | — | sting del logo | corte seco | sting del canal | logo | — |
-| 0:26 | «Agárrate…» | Jager se agarra a la camilla; el médico con peluca entra por la izquierda con una sierra… y se la guarda | **EMPEZAMOS SUAVE** | Cámara en mano ligera | corte seco | «gulp» de Jager | gag | — |
-| 0:30 | «Bueno… suave.» | Primer plano de la mirada a cámara | **…SUAVE** | Punch-in 110 % | corte seco | grillos (silencio cómico) | PI | — |
-| 0:33-0:45 | (transición musical) | TARJETA N.º 10: un «10» de lacre rojo cae sobre un pergamino | **N.º 10 · LA SANGRÍA** | El sello golpea y salpica cera | corte seco; 0,5 s de silencio; golpe | golpe de sello + entra el pizzicato | tarjeta | pergamino |
+| t | voz | imagen | texto | animación | trans. | sonido | interrupción | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0:00 | «Si en 1780 te caías al Támesis…» | Primerísimo plano: boquilla de un fuelle humeante que entra en cuadro hacia la cámara | — | El fuelle se infla, sale humo | abre en negro de 2 fotogramas | soplido de fuelle + crujido de tabaco | el fuelle entra a cámara | humo en primer plano | Gancho 0-2 s: un objeto raro apuntando al espectador crea la pregunta «¿qué es eso?» antes de que lea nada. |
+| 0:02 | «…esto te salvaba la vida.» | Gran angular: Jager empapado, boca abajo en la camilla; médico con peluca y fuelle; Támesis de noche con farolas | **LONDRES · 1780** | Grúa que desciende 6 % | corte seco | agua que gotea + farola que zumba | cambio de ángulo | placa de lugar con línea dorada | Abrimos el plano para que entienda la situación (ahogado + fuelle) y la pregunta se vuelva «¿para qué?». |
+| 0:05 | ⟂ «Sí. Por ahí.» | Punch-in 118 % a la cara de Jager, que gira los ojos hacia atrás | **POR AHÍ** (amarillo) | Congelado de 10 fotogramas + temblor | corte seco | silencio de 0,4 s y luego «boing» grave | PI + congelado | flecha roja curva señalando hacia abajo y atrás | Remate del gancho: la respuesta llega con un congelado para dar tiempo a la risa; es el momento que retiene a los primeros 5 s. |
+| 0:08 | «Hoy eres el paciente…» | Plano medio: Jager se sienta en una camilla de hospital neutra, con babero de paciente; detrás, en un fondo blanco, entran 10 siluetas de instrumentos | **PACIENTE: TÚ** | Las siluetas entran en cascada | corte por barrido de las siluetas | 10 clics de cajón al ritmo | texto que entra | pulsera de hospital con «JAGER» | Le convertimos en protagonista («tú eres el paciente»): pasa de ver una lista a vivirla. |
+| 0:12 | «…10 tratamientos, todos reales, con fuente…» | Contador 10→1 sobre una pila de libros antiguos que se abren | **10 · REALES · CON FUENTE** | Un libro se abre en cada palabra | corte seco | golpes de tapa de libro (3) | cambio de objeto | sellos de lacre | Promesa de credibilidad: los libros dicen «esto está investigado» sin dar una charla. |
+| 0:16 | ⟂ «Y el número uno… te lo comías.» | Destello: una cuchara entra en un tarro de botica «MUMIA» y asoma la mano vendada de una momia | **N.º 1 = 🥄** | Zoom rápido al tarro y corte a negro | flash blanco de 3 fotogramas | silencio, «schlick» de cuchara y gong grave | adelanto del n.º 1 | círculo rojo en la etiqueta | Adelanto del n.º 1: el motivo para quedarse hasta el final; se ve un trozo, no todo. |
+| 0:20 | «Y no en la Edad Media: en 1924.» | Calendario de pared que pasa hojas desde 1600 hasta 1924; coche de época por la ventana | **1924** (enorme, amarillo) | Hojas que vuelan | corte seco | hojas aleteando + bocina de coche antiguo | dato sorpresa | marco de calendario | El dato que choca (1924, no la Edad Media) remata el adelanto y sube la apuesta. |
+| 0:24 | (subida) | LOGO JAGER STICKMAN, 1,4 s | — | sting del logo | corte seco | sting del canal | logo | — | Logo después del gancho, nunca antes: ya le hemos enganchado. |
+| 0:26 | «Agárrate…» | Jager se agarra a la camilla; el médico con peluca entra por la izquierda con una sierra… y se la guarda | **EMPEZAMOS SUAVE** | Cámara en mano ligera | corte seco | «gulp» de Jager | gag | — | Gag de alivio tras 24 s de tensión: el médico con sierra fija el tono (humor, no gore). |
+| 0:30 | «Bueno… suave.» | Primer plano de la mirada a cámara | **…SUAVE** | Punch-in 110 % | corte seco | grillos (silencio cómico) | PI | — | Mirada a cámara = complicidad con el espectador; marca el estilo del personaje. |
+| 0:33-0:45 | (transición musical) | TARJETA N.º 10: un «10» de lacre rojo cae sobre un pergamino | **N.º 10 · LA SANGRÍA** | El sello golpea y salpica cera | corte seco; 0,5 s de silencio; golpe | golpe de sello + entra el pizzicato | tarjeta | pergamino | Tarjeta: corte de capítulo con silencio + golpe; ordena la cuenta atrás y resetea la atención. |
 
 ## N.º 10 · SANGRÍA (0:45-1:55) · Música: pizzicato
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 0:45 | «Diciembre de 1799, Virginia…» | Exterior de una casa colonial nevada, al atardecer | **VIRGINIA · 1799** | Dolly-in del 5 % | corte seco | viento + caballo que relincha | cambio de lugar | placa de lugar |
-| 0:49 | «Te duele la garganta.» | Jager en la cama con una bufanda; la garganta brilla en rojo | **GARGANTA 🔥** | Pulso rojo | corte seco | tos ronca | texto | brillo rojo en el cuello |
-| 0:52 | «¿La solución? Sacarte sangre.» | Tres médicos con peluca aparecen a la vez al lado de la cama | **SOLUCIÓN:** | Pop-in de los tres | corte seco | «tadaa» de trompeta desafinada | gag de entrada | — |
-| 0:55 | «Y si no mejoras… más.» | Cuencos de latón: 1, 2, 3 en fila sobre la mesilla | **+1 · +1 · +1** | Cada cuenco cae al ritmo | corte seco | tres «clonk» metálicos al ritmo | ritmo | contador |
-| 1:00 | «Se lo hicieron a George Washington…» | Retrato al óleo con marco dorado; Jager con peluca blanca encima | **GEORGE WASHINGTON** | Paneo lateral del 4 % | corte seco | campanita de museo | cambio de ángulo | marco dorado |
-| 1:04 | «…2,5 litros en 12 horas…» | Botellas de agua de 1 l que se llenan de rojo junto a Jager; reloj de pared | **2,4 L · 12 H** | Las botellas suben; el reloj gira rápido | corte seco | tictac acelerado | PI 115 % | flecha a las botellas |
-| 1:09 | «…según los historiadores, cerca del 40 %.» | Jager se vuelve gris por zonas (desaturación) | **40 %** (amarillo) | Barra de VIDA que baja | corte seco | glissando descendente | gráfico | barra de VIDA |
-| 1:13 | «2.000 años creyendo que tenías demasiado de algo…» | Los 4 humores: 4 jarras que hierven (sangre, flema, bilis amarilla y negra) | **LOS 4 HUMORES** | Burbujas | corte seco | burbujeo | dato | etiquetas de las jarras |
-| 1:19 | «Y lo más fácil de sacar…» | Un médico señala con el dedo la jarra roja | **↓** | Zoom a la jarra | corte seco | «ding» | flecha | — |
-| 1:23 | ⟂ «Washington murió esa noche.» | La vela de la mesilla se apaga | — | Humo de vela | silencio total de 0,6 s | soplo de vela | silencio | — |
-| 1:27 | (gag) | Jager-fantasma, transparente, se levanta de la cama y se mira las manos | **😐** | Flota 20 cm | corte seco | «uuuh» de fantasma de feria | gag | brillo azul |
-| 1:31 | «Y aún no hemos llegado a lo asqueroso.» | Primer plano del fantasma de Jager, que mira a cámara | **AÚN NO** | PI 120 % | corte seco | riser de 2 s | GIRO 1 | — |
-| 1:35 | «…lo vendía una farmacéutica que sigue existiendo.» | Destello: una fábrica de ladrillo con chimenea y un frasco con la etiqueta tapada «███» | **SIGUE ABIERTA** | Censura que parpadea | corte seco | sello de goma | misterio | barra de censura |
-| 1:40-1:55 | — | TARJETA N.º 9: un tarro de cristal cae y en él se forma un «9» con sanguijuelas | **N.º 9 · SANGUIJUELAS** | Las sanguijuelas forman el número | corte seco; 0,6 s de silencio; golpe | golpe + «squelch» | tarjeta | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 0:45 | «Diciembre de 1799, Virginia…» | Exterior de una casa colonial nevada, al atardecer | **VIRGINIA · 1799** | Dolly-in del 5 % | corte seco | viento + caballo que relincha | cambio de lugar | placa de lugar | Plano de situación corto: dónde y cuándo, en 4 s, para no perder ritmo. |
+| 0:49 | «Te duele la garganta.» | Jager en la cama con una bufanda; la garganta brilla en rojo | **GARGANTA 🔥** | Pulso rojo | corte seco | tos ronca | texto | brillo rojo en el cuello | El síntoma en imagen (garganta roja) hace que el espectador sienta el dolor antes de oír la cura. |
+| 0:52 | «¿La solución? Sacarte sangre.» | Tres médicos con peluca aparecen a la vez al lado de la cama | **SOLUCIÓN:** | Pop-in de los tres | corte seco | «tadaa» de trompeta desafinada | gag de entrada | — | Tres médicos a la vez exagera lo que pasó de verdad (varios médicos en la cama de Washington). |
+| 0:55 | «Y si no mejoras… más.» | Cuencos de latón: 1, 2, 3 en fila sobre la mesilla | **+1 · +1 · +1** | Cada cuenco cae al ritmo | corte seco | tres «clonk» metálicos al ritmo | ritmo | contador | El ritmo de los cuencos visualiza la repetición de la sangría: se entiende sin números. |
+| 1:00 | «Se lo hicieron a George Washington…» | Retrato al óleo con marco dorado; Jager con peluca blanca encima | **GEORGE WASHINGTON** | Paneo lateral del 4 % | corte seco | campanita de museo | cambio de ángulo | marco dorado | Revelamos quién era: el personaje famoso convierte un dato histórico en una historia. |
+| 1:04 | «…2,5 litros en 12 horas…» | Botellas de agua de 1 l que se llenan de rojo junto a Jager; reloj de pared | **2,4 L · 12 H** | Las botellas suben; el reloj gira rápido | corte seco | tictac acelerado | PI 115 % | flecha a las botellas | Las botellas de litro traducen «2,4 L» a algo que el espectador conoce. |
+| 1:09 | «…según los historiadores, cerca del 40 %.» | Jager se vuelve gris por zonas (desaturación) | **40 %** (amarillo) | Barra de VIDA que baja | corte seco | glissando descendente | gráfico | barra de VIDA | La barra de vida (lenguaje de videojuego) hace el 40 % intuitivo y gracioso a la vez. |
+| 1:13 | «2.000 años creyendo que tenías demasiado de algo…» | Los 4 humores: 4 jarras que hierven (sangre, flema, bilis amarilla y negra) | **LOS 4 HUMORES** | Burbujas | corte seco | burbujeo | dato | etiquetas de las jarras | Explica el porqué de la sangría (los humores): enseña algo nuevo, no solo asusta. |
+| 1:19 | «Y lo más fácil de sacar…» | Un médico señala con el dedo la jarra roja | **↓** | Zoom a la jarra | corte seco | «ding» | flecha | — | Conecta la teoría con la práctica: la sangre era lo más fácil de sacar. |
+| 1:23 | ⟂ «Washington murió esa noche.» | La vela de la mesilla se apaga | — | Humo de vela | silencio total de 0,6 s | soplo de vela | silencio | — | Silencio total y vela que se apaga: el golpe dramático pide quietud, no efecto. |
+| 1:27 | (gag) | Jager-fantasma, transparente, se levanta de la cama y se mira las manos | **😐** | Flota 20 cm | corte seco | «uuuh» de fantasma de feria | gag | brillo azul | Rompemos la tristeza con un gag del fantasma para que el tono no se hunda. |
+| 1:31 | «Y aún no hemos llegado a lo asqueroso.» | Primer plano del fantasma de Jager, que mira a cámara | **AÚN NO** | PI 120 % | corte seco | riser de 2 s | GIRO 1 | — | GIRO 1 (≈1:30): promesa de que lo peor viene ahora; aquí es donde más gente abandona. |
+| 1:35 | «…lo vendía una farmacéutica que sigue existiendo.» | Destello: una fábrica de ladrillo con chimenea y un frasco con la etiqueta tapada «███» | **SIGUE ABIERTA** | Censura que parpadea | corte seco | sello de goma | misterio | barra de censura | Misterio de la farmacéutica: deja un bucle abierto que se cierra más tarde. |
+| 1:40-1:55 | — | TARJETA N.º 9: un tarro de cristal cae y en él se forma un «9» con sanguijuelas | **N.º 9 · SANGUIJUELAS** | Las sanguijuelas forman el número | corte seco; 0,6 s de silencio; golpe | golpe + «squelch» | tarjeta | — | Tarjeta del n.º 9 con un número formado por el propio tratamiento: cada tarjeta es distinta. |
 
 ## N.º 9 · SANGUIJUELAS (1:55-3:05) · Música: pizzicato + acordeón parisino
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 1:55 | «En Francia, más "elegante"…» | Sala de hospital de París de 1833: filas de camas, ventanales | **PARÍS · 1833** | Travelling lateral | corte seco | murmullo de sala | lugar | placa |
-| 1:59 | «…que te la chuparan.» | Un médico con bigote abre un tarro enorme | **«ELEGANTE»** | La tapa salta | corte seco | «plop» de tapa | gag | comillas irónicas |
-| 2:03 | — | Sanguijuela que cae sobre el brazo de Jager, en primerísimo plano | — | Caída con rebote | corte seco | «splat» húmedo | detalle | — |
-| 2:06 | «Broussais: 30 a cada paciente…» | Retrato-cartel de Broussais con un megáfono | **BROUSSAIS** | Sacudida del cartel | corte seco | megáfono distorsionado | personaje | marco de cartel |
-| 2:10 | «¿Qué tenías? Daba igual.» | Tres pacientes: con tos, con una pierna rota, con hipo; a todos les cae una sanguijuela | **DA IGUAL** | Montaje de 3 en 1,5 s | cortes secos | tres «plic» distintos | ritmo | — |
-| 2:14 | «Treinta.» | Jager convertido en perchero de sanguijuelas, con un contador que llega a 30 | **30** (amarillo) | Contador que rueda | corte seco | máquina tragaperras | PI 112 % | contador |
-| 2:19 | «Francia importó 42 millones…» | Mapa de Europa de pergamino: barcos y carros desde España y Hungría | **42.000.000 · 1833** | Rutas animadas | corte seco | olas + carromato | gráfico | flechas de ruta |
-| 2:26 | «En un solo año.» | Una montaña de tarros cubre la torre de una iglesia de París | **1 AÑO** | La pila crece | corte seco | cristales que tintinean en cascada | escala | — |
-| 2:31 | «Casi las dejaron sin existencias…» | Un estanque vacío con un cartel: «AGOTADO» | **AGOTADO** | Una rana pasa y se encoge de hombros | corte seco | croar triste | gag | cartel |
-| 2:37 | ⟂ «Hoy se siguen usando…» | Quirófano moderno y limpio; una mano reimplantada con una sanguijuela en un dedo | **HOY · CIRUGÍA** | Luz blanca que entra | barrido blanco (única vez) | pitido de monitor | contraste de época | marco de quirófano |
-| 2:45 | «…sale en la lista y en el hospital.» | Jager con bata de cirujano le guiña el ojo a la sanguijuela | **AMBAS** | PI 116 % | corte seco | «ting» de guiño | PI | — |
-| 2:50 | REENGANCHE: «en el n.º 3 vuelve el señor del fuelle…» | El médico con peluca se asoma por la puerta del quirófano con el fuelle | **N.º 3 → 👀** | Se asoma y se esconde | corte seco | soplido corto | reenganche | círculo en el fuelle |
-| 2:55-3:05 | — | TARJETA N.º 8: un «8» de espuma dental en un espejo de bronce | **N.º 8 · ORINA EN LOS DIENTES** | La espuma se dibuja | corte seco; 0,5 s de silencio; golpe | golpe + gárgaras | tarjeta | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1:55 | «En Francia, más "elegante"…» | Sala de hospital de París de 1833: filas de camas, ventanales | **PARÍS · 1833** | Travelling lateral | corte seco | murmullo de sala | lugar | placa | Cambio de país y de luz (París, blanco) para que el ojo note que es otro capítulo. |
+| 1:59 | «…que te la chuparan.» | Un médico con bigote abre un tarro enorme | **«ELEGANTE»** | La tapa salta | corte seco | «plop» de tapa | gag | comillas irónicas | La ironía «elegante» en comillas anticipa el asco con humor. |
+| 2:03 | — | Sanguijuela que cae sobre el brazo de Jager, en primerísimo plano | — | Caída con rebote | corte seco | «splat» húmedo | detalle | — | Primerísimo plano del detalle: el asco visual dura 3 s, no más. |
+| 2:06 | «Broussais: 30 a cada paciente…» | Retrato-cartel de Broussais con un megáfono | **BROUSSAIS** | Sacudida del cartel | corte seco | megáfono distorsionado | personaje | marco de cartel | Ponerle cara a Broussais da un villano cómico a la historia. |
+| 2:10 | «¿Qué tenías? Daba igual.» | Tres pacientes: con tos, con una pierna rota, con hipo; a todos les cae una sanguijuela | **DA IGUAL** | Montaje de 3 en 1,5 s | cortes secos | tres «plic» distintos | ritmo | — | Montaje rápido de 3 pacientes: «daba igual qué tuvieras» se entiende por ritmo. |
+| 2:14 | «Treinta.» | Jager convertido en perchero de sanguijuelas, con un contador que llega a 30 | **30** (amarillo) | Contador que rueda | corte seco | máquina tragaperras | PI 112 % | contador | Contador hasta 30 sobre Jager: el número se vuelve imagen absurda y memorable. |
+| 2:19 | «Francia importó 42 millones…» | Mapa de Europa de pergamino: barcos y carros desde España y Hungría | **42.000.000 · 1833** | Rutas animadas | corte seco | olas + carromato | gráfico | flechas de ruta | Mapa con rutas: la escala (42 millones) necesita un gráfico, no una frase. |
+| 2:26 | «En un solo año.» | Una montaña de tarros cubre la torre de una iglesia de París | **1 AÑO** | La pila crece | corte seco | cristales que tintinean en cascada | escala | — | Comparar la pila de tarros con una torre de iglesia da escala física. |
+| 2:31 | «Casi las dejaron sin existencias…» | Un estanque vacío con un cartel: «AGOTADO» | **AGOTADO** | Una rana pasa y se encoge de hombros | corte seco | croar triste | gag | cartel | Gag de la rana: alivio cómico tras dos datos seguidos. |
+| 2:37 | ⟂ «Hoy se siguen usando…» | Quirófano moderno y limpio; una mano reimplantada con una sanguijuela en un dedo | **HOY · CIRUGÍA** | Luz blanca que entra | barrido blanco (única vez) | pitido de monitor | contraste de época | marco de quirófano | Contraste de época (quirófano moderno): el «¿en serio?» de que aún se usan. |
+| 2:45 | «…sale en la lista y en el hospital.» | Jager con bata de cirujano le guiña el ojo a la sanguijuela | **AMBAS** | PI 116 % | corte seco | «ting» de guiño | PI | — | Guiño de Jager: cierra el capítulo con complicidad. |
+| 2:50 | REENGANCHE: «en el n.º 3 vuelve el señor del fuelle…» | El médico con peluca se asoma por la puerta del quirófano con el fuelle | **N.º 3 → 👀** | Se asoma y se esconde | corte seco | soplido corto | reenganche | círculo en el fuelle | REENGANCHE (≈3:00): recordamos al señor del fuelle para que espere el n.º 3. |
+| 2:55-3:05 | — | TARJETA N.º 8: un «8» de espuma dental en un espejo de bronce | **N.º 8 · ORINA EN LOS DIENTES** | La espuma se dibuja | corte seco; 0,5 s de silencio; golpe | golpe + gárgaras | tarjeta | — | Tarjeta del n.º 8 con espejo de bronce: avisa de época antigua. |
 
 ## N.º 8 · ORINA PARA LOS DIENTES (3:05-4:15) · Música: lira romana cómica
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 3:05 | «Roma. Catulo…» | Foro romano soleado; Catulo con un rollo de papiro y cara de mala leche | **ROMA · S. I a. C.** | Grúa que sube | corte seco | lira + gaviotas | lugar | placa |
-| 3:10 | «…burla de un tal Egnatius…» | Egnatius sonríe con unos dientes que deslumbran (bloom) | **EGNATIUS** | Destellos «✦» | corte seco | «ding-ding» de brillo | personaje | estrellas de brillo |
-| 3:15 | «…siempre sonriendo.» | Montaje: Egnatius sonríe en un funeral y en un juicio | **SIEMPRE** | 2 planos en 2 s | cortes secos | murmullos de escándalo | ritmo | — |
-| 3:20 | «¿Su secreto?» | Catulo susurra a cámara tapándose la boca | **🤫** | PI 115 % | corte seco | «psst» | PI | — |
-| 3:24 | «…con su propio pis.» | Un vaso dorado sobre un pedestal con un foco | **PIS** (amarillo) | Foco que se enciende | corte seco | coro celestial cortado en seco | gag | foco |
-| 3:28 | ⟂ (Jager) | Jager se acerca el vaso a la boca y frena; congelado | **¿EN SERIO?** | Congelado de 12 fotogramas | corte seco | rasgado de disco | congelado | marco de cómic |
-| 3:32 | «¿De dónde era? Celtíbero.» | Mapa de Hispania de pergamino que se enrolla; una flecha cae en la Meseta | **CELTÍBERO** | La flecha cae | corte seco | flecha que se clava | dato local | flecha |
-| 3:37 | «Vamos, que era de aquí.» | Jager mira a cámara, señalando el mapa | **TU PUEBLO, MÁS O MENOS** | Inclinación de cámara | corte seco | «tachán» de pueblo (gaita breve) | texto | — |
-| 3:42 | «No te creas a un poeta cabreado…» | Catulo, rojo de ira, rompe el papiro | **POETA CABREADO** | Humo por las orejas | corte seco | silbido de olla | matiz | — |
-| 3:48 | «…no sabemos lo extendido que estaba.» | Gráfico con un signo de interrogación gigante sobre Hispania | **¿CUÁNTOS? ?** | Interrogación que palpita | corte seco | «hmm» de contrabajo | honestidad | — |
-| 3:53 | «La orina tiene amoniaco…» | Fórmula NH₃ que flota sobre el vaso; burbujas | **NH₃ = LIMPIA** | Moléculas que giran | corte seco | burbujas químicas | ciencia | molécula 3D |
-| 4:00 | ⟂ «…cómo le olía el aliento.» | Egnatius dice «hola» a Jager y a Jager se le marchitan las plantas de detrás | **🤢** | Las plantas se doblan | corte seco | marchitarse (gemido de trombón) | gag | onda de olor verde |
-| 4:07-4:15 | — | TARJETA N.º 7: un «7» de jeroglíficos que se graba en la piedra | **N.º 7 · CACA DE COCODRILO** | Cincel | corte seco; 0,4 s de silencio; golpe | martillo y cincel + entra la percusión egipcia | tarjeta (cambio de acto) | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 3:05 | «Roma. Catulo…» | Foro romano soleado; Catulo con un rollo de papiro y cara de mala leche | **ROMA · S. I a. C.** | Grúa que sube | corte seco | lira + gaviotas | lugar | placa | Sol romano tras París: cambio de paleta para refrescar. |
+| 3:10 | «…burla de un tal Egnatius…» | Egnatius sonríe con unos dientes que deslumbran (bloom) | **EGNATIUS** | Destellos «✦» | corte seco | «ding-ding» de brillo | personaje | estrellas de brillo | Los dientes que deslumbran presentan el chiste antes de contarlo. |
+| 3:15 | «…siempre sonriendo.» | Montaje: Egnatius sonríe en un funeral y en un juicio | **SIEMPRE** | 2 planos en 2 s | cortes secos | murmullos de escándalo | ritmo | — | Dos situaciones inapropiadas: el humor de Catulo se entiende en imagen. |
+| 3:20 | «¿Su secreto?» | Catulo susurra a cámara tapándose la boca | **🤫** | PI 115 % | corte seco | «psst» | PI | — | El susurro a cámara crea intriga sobre «el secreto». |
+| 3:24 | «…con su propio pis.» | Un vaso dorado sobre un pedestal con un foco | **PIS** (amarillo) | Foco que se enciende | corte seco | coro celestial cortado en seco | gag | foco | Presentamos el pis como un trofeo: el contraste solemne/asqueroso es el chiste. |
+| 3:28 | ⟂ (Jager) | Jager se acerca el vaso a la boca y frena; pantalla partida: su cara / el vaso | **¿EN SERIO?** | La pantalla se parte en dos con un golpe | corte seco | (ver guion sonoro) | pantalla partida | marco de cómic | Reacción de Jager en pantalla partida (no congelado: ya lo usamos en 0:05) para que la sorpresa no se repita. |
+| 3:32 | «¿De dónde era? Celtíbero.» | Mapa de Hispania de pergamino que se enrolla; una flecha cae en la Meseta | **CELTÍBERO** | La flecha cae | corte seco | flecha que se clava | dato local | flecha | Dato local (celtíbero): conecta con el público hispano, que es nuestro mercado. |
+| 3:37 | «Vamos, que era de aquí.» | Jager mira a cámara, señalando el mapa | **TU PUEBLO, MÁS O MENOS** | Inclinación de cámara | corte seco | «tachán» de pueblo (gaita breve) | texto | — | Jager remata el dato local con humor: «era de aquí». |
+| 3:42 | «No te creas a un poeta cabreado…» | Catulo, rojo de ira, rompe el papiro | **POETA CABREADO** | Humo por las orejas | corte seco | silbido de olla | matiz | — | Honestidad: Catulo es un poeta enfadado, no un historiador; lo decimos. |
+| 3:48 | «…no sabemos lo extendido que estaba.» | Gráfico con un signo de interrogación gigante sobre Hispania | **¿CUÁNTOS? ?** | Interrogación que palpita | corte seco | «hmm» de contrabajo | honestidad | — | La interrogación visual enseña la duda histórica sin aburrir. |
+| 3:53 | «La orina tiene amoniaco…» | Fórmula NH₃ que flota sobre el vaso; burbujas | **NH₃ = LIMPIA** | Moléculas que giran | corte seco | burbujas químicas | ciencia | molécula 3D | La ciencia (amoniaco) da sentido al disparate: el espectador aprende el porqué. |
+| 4:00 | ⟂ «…cómo le olía el aliento.» | Egnatius dice «hola» a Jager y a Jager se le marchitan las plantas de detrás | **🤢** | Las plantas se doblan | corte seco | marchitarse (gemido de trombón) | gag | onda de olor verde | Gag final del capítulo (plantas marchitas) en lugar de otra frase. |
+| 4:07-4:15 | — | TARJETA N.º 7: un «7» de jeroglíficos que se graba en la piedra | **N.º 7 · CACA DE COCODRILO** | Cincel | corte seco; 0,4 s de silencio; golpe | martillo y cincel + entra la percusión egipcia | tarjeta (cambio de acto) | — | Tarjeta del n.º 7 con cincel: cambio de acto (Egipto) marcado por el sonido. |
 
 ## N.º 7 · CACA DE COCODRILO (4:15-5:25) · Música: percusión egipcia
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 4:15 | «El papiro de Kahun…» | Templo egipcio con antorchas; un papiro gigante que se desenrolla por el suelo | **EGIPTO · 1825 a. C.** | Desenrollado | corte seco | papiro que cruje + antorcha | lugar | placa |
-| 4:21 | «…ginecología, casi 4.000 años.» | Jeroglíficos que se iluminan uno a uno | **3.850 AÑOS** | Brillo en cadena | corte seco | campanillas de sistro | dato | — |
-| 4:26 | «Un anticonceptivo…» | Jager con gafas de lectura, inclinado sobre el papiro | **ANTICONCEPTIVO** | Las gafas brillan | corte seco | lupa «zum» | texto | — |
-| 4:30 | «Ingrediente principal:» | Redoble; el jeroglífico del cocodrilo crece | **INGREDIENTE:** | Redoble visual (temblor) | corte seco | redoble de tambor | tensión | — |
-| 4:33 | ⟂ «excremento de cocodrilo.» | Un cocodrilo real aparece detrás de Jager | **💩🐊** | Pop del cocodrilo | silencio de 0,5 s y corte | rugido grave + pedorreta suave | gag | círculo en el cocodrilo |
-| 4:37 | (silencio incómodo) | Plano y contraplano: Jager ↔ cocodrilo, que se miran | — | Dos planos de 1,5 s | cortes secos | grillo egipcio (sistro lento) | contraplano | — |
-| 4:41 | «Se discute si dentro o quemado…» | Pizarra con dos columnas: «DENTRO?» / «QUEMADO?» | **DENTRO 🤔 QUEMADO** | La tiza escribe | corte seco | tiza que chirría | honestidad | pizarra |
-| 4:48 | «…ahuyentar el momento.» | Una pareja egipcia se aleja de una nube de humo verde | **AHUYENTA** | El humo los persigue | corte seco | «fiuuu» de huida | gag | onda de olor |
-| 4:53 | «Creo que las dos funcionan.» | Jager con una pinza en la nariz asiente a cámara | **FUNCIONAN** | PI 114 % | corte seco | pinza que hace «clac» | PI | — |
-| 4:57 | (huida) | Jager sale corriendo por el pasillo del templo; el cocodrilo bosteza | — | Carrera con estela | corte seco | pasos rápidos de dibujos animados | acción | — |
-| 5:01 | ⟂ «…prueba de embarazo con trigo y cebada…» | Dos macetas, una de trigo y otra de cebada, que crecen en time-lapse | **TRIGO · CEBADA** | Brotes rápidos | corte seco | brote «pop-pop» | dato bonito | etiquetas |
-| 5:10 | «Solo tenían mucho cocodrilo.» | Un río lleno de cocodrilos que saludan | **MUCHO 🐊** | Paneo | corte seco | chapoteo múltiple | remate | — |
-| 5:16-5:25 | — | TARJETA N.º 6: un «6» de mercurio líquido que rueda y se forma | **N.º 6 · MERCURIO** | Gota metálica | corte seco; 0,5 s de silencio; golpe | golpe + gota metálica | tarjeta | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 4:15 | «El papiro de Kahun…» | Templo egipcio con antorchas; un papiro gigante que se desenrolla por el suelo | **EGIPTO · 1825 a. C.** | Desenrollado | corte seco | papiro que cruje + antorcha | lugar | placa | El papiro desenrollándose es el documento real hecho espectáculo. |
+| 4:21 | «…ginecología, casi 4.000 años.» | Jeroglíficos que se iluminan uno a uno | **3.850 AÑOS** | Brillo en cadena | corte seco | campanillas de sistro | dato | — | Los jeroglíficos que se encienden visualizan «casi 4.000 años». |
+| 4:26 | «Un anticonceptivo…» | Jager con gafas de lectura, inclinado sobre el papiro | **ANTICONCEPTIVO** | Las gafas brillan | corte seco | lupa «zum» | texto | — | Jager estudiando el papiro: el espectador investiga con él. |
+| 4:30 | «Ingrediente principal:» | Redoble; el jeroglífico del cocodrilo crece | **INGREDIENTE:** | Redoble visual (temblor) | corte seco | redoble de tambor | tensión | — | Redoble = tensión antes del ingrediente; el silencio previo hace el remate. |
+| 4:33 | ⟂ «excremento de cocodrilo.» | Un cocodrilo real aparece detrás de Jager | **💩🐊** | Pop del cocodrilo | silencio de 0,5 s y corte | rugido grave + pedorreta suave | gag | círculo en el cocodrilo | El cocodrilo detrás de Jager convierte el dato en un susto cómico. |
+| 4:37 | (silencio incómodo) | Plano y contraplano: Jager ↔ cocodrilo, que se miran | — | Dos planos de 1,5 s | cortes secos | grillo egipcio (sistro lento) | contraplano | — | Plano/contraplano incómodo: el silencio es el chiste. |
+| 4:41 | «Se discute si dentro o quemado…» | Pizarra con dos columnas: «DENTRO?» / «QUEMADO?» | **DENTRO 🤔 QUEMADO** | La tiza escribe | corte seco | tiza que chirría | honestidad | pizarra | Honestidad sobre el debate (dentro/quemado) con una pizarra clara. |
+| 4:48 | «…ahuyentar el momento.» | Una pareja egipcia se aleja de una nube de humo verde | **AHUYENTA** | El humo los persigue | corte seco | «fiuuu» de huida | gag | onda de olor | El humo persiguiendo a la pareja explica «ahuyentar» sin decir nada explícito. |
+| 4:53 | «Creo que las dos funcionan.» | Jager con una pinza en la nariz asiente a cámara | **FUNCIONAN** | PI 114 % | corte seco | pinza que hace «clac» | PI | — | Pinza en la nariz: remate de Jager, punch-in para marcar el chiste. |
+| 4:57 | (huida) | Jager sale corriendo por el pasillo del templo; el cocodrilo bosteza | — | Carrera con estela | corte seco | pasos rápidos de dibujos animados | acción | — | Acción física (carrera) para romper 40 s de planos estáticos. |
+| 5:01 | ⟂ «…prueba de embarazo con trigo y cebada…» | Dos macetas, una de trigo y otra de cebada, que crecen en time-lapse | **TRIGO · CEBADA** | Brotes rápidos | corte seco | brote «pop-pop» | dato bonito | etiquetas | Dato bonito (trigo/cebada) para que no todo sea asco: equilibra el tono. |
+| 5:10 | «Solo tenían mucho cocodrilo.» | Un río lleno de cocodrilos que saludan | **MUCHO 🐊** | Paneo | corte seco | chapoteo múltiple | remate | — | Río de cocodrilos: remate visual de la frase. |
+| 5:16-5:25 | — | TARJETA N.º 6: un «6» de mercurio líquido que rueda y se forma | **N.º 6 · MERCURIO** | Gota metálica | corte seco; 0,5 s de silencio; golpe | golpe + gota metálica | tarjeta | — | Tarjeta del n.º 6 con mercurio líquido: textura distinta a las anteriores. |
 
 ## N.º 6 · MERCURIO (5:25-6:40) · Música: laúd renacentista desafinado
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 5:25 | «Una enfermedad nueva: la sífilis.» | Taberna del s. XVI, de noche y festiva; Jager brinda | **EUROPA · S. XVI** | Cámara en mano festiva | corte seco | taberna + jarras que chocan | lugar | placa |
-| 5:30 | (mañana siguiente) | Gallo; Jager en la cama con manchas rojas, horrorizado ante el espejo | **A LA MAÑANA SIGUIENTE** | Corte por elipsis | corte seco | quiquiriquí | elipsis | — |
-| 5:35 | «¿La cura? Mercurio.» | Un frasco de mercurio sobre la mesa, que refleja la cara de Jager | **Hg** | Reflejo líquido | corte seco | «gloop» metálico | objeto | símbolo químico |
-| 5:39 | «Untado, en pastillas o en vapor…» | Montaje: pomada plateada / pastilla / Jager en una caja de vapor con la cabeza fuera | **UNTA · TRAGA · RESPIRA** | 3 planos en 3 s | cortes secos | chapoteo de crema / glup / vapor | ritmo | — |
-| 5:45 | «¿Cómo sabías que funcionaba?» | Médico con lupa examina la boca de Jager | **¿FUNCIONA?** | La lupa amplía | corte seco | «hmm» del médico | texto | lupa |
-| 5:49 | «…babear sin parar. Litros.» | Un cubo bajo la barbilla que se llena; medidor de litros | **LITROS** (amarillo) | El cubo se desborda | corte seco | grifo goteando y luego cascada | PI 118 % | medidor |
-| 5:55 | «Se caían los dientes…» | Un diente cae en un plato de estaño | — | Rebote | corte seco | «tin» de diente | detalle | — |
-| 5:58 | «…el pelo…» | El flequillo de Jager cae en bloque | **– PELO** | Cae como un tejado | corte seco | «swish» de pelo | gag | — |
-| 6:02 | «Una noche con Venus…» | Una estatua de Venus guiña un ojo en un pedestal | **1 NOCHE: VENUS** | Destello rosa | corte seco | arpa | texto | — |
-| 6:07 | «…y toda la vida con Mercurio.» | Estatua de Mercurio con sandalias aladas que esposa a Jager | **TODA LA VIDA: MERCURIO** | Clic de esposas | corte seco | esposas «clic-clac» | remate | — |
-| 6:13 | ⟂ «Hasta los años 40.» | Jager desdentado mira a cámara; congelado | **HASTA 1940** | Congelado de 10 fotogramas | corte seco | rasgado de cinta | congelado | — |
-| 6:18 | «…llegó la penicilina.» | Una placa de Petri con moho verde que brilla; los microbios huyen | **PENICILINA ✔** | El moho crece | corte seco | fanfarria corta | dato | — |
-| 6:28-6:40 | — | TARJETA N.º 5: un «5» hecho con píldoras metálicas que ruedan | **N.º 5 · LA PÍLDORA ETERNA** | Ruedan hasta formar el número | corte seco; 0,7 s de silencio; golpe | golpe + bolitas de metal + clavecín | tarjeta | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 5:25 | «Una enfermedad nueva: la sífilis.» | Taberna del s. XVI, de noche y festiva; Jager brinda | **EUROPA · S. XVI** | Cámara en mano festiva | corte seco | taberna + jarras que chocan | lugar | placa | Taberna festiva: la noche de fiesta prepara la consecuencia. |
+| 5:30 | (mañana siguiente) | Gallo; Jager en la cama con manchas rojas, horrorizado ante el espejo | **A LA MAÑANA SIGUIENTE** | Corte por elipsis | corte seco | quiquiriquí | elipsis | — | Elipsis con gallo: la causa-efecto se entiende sin explicarla (y sin mostrar nada). |
+| 5:35 | «¿La cura? Mercurio.» | Un frasco de mercurio sobre la mesa, que refleja la cara de Jager | **Hg** | Reflejo líquido | corte seco | «gloop» metálico | objeto | símbolo químico | El reflejo en el mercurio presenta el material con atractivo visual. |
+| 5:39 | «Untado, en pastillas o en vapor…» | Montaje: pomada plateada / pastilla / Jager en una caja de vapor con la cabeza fuera | **UNTA · TRAGA · RESPIRA** | 3 planos en 3 s | cortes secos | chapoteo de crema / glup / vapor | ritmo | — | Tres formas en 3 s: el ritmo transmite «lo probaban todo». |
+| 5:45 | «¿Cómo sabías que funcionaba?» | Médico con lupa examina la boca de Jager | **¿FUNCIONA?** | La lupa amplía | corte seco | «hmm» del médico | texto | lupa | Pregunta en pantalla: el espectador se la hace con nosotros. |
+| 5:49 | «…babear sin parar. Litros.» | Un cubo bajo la barbilla que se llena; medidor de litros | **LITROS** (amarillo) | El cubo se desborda | corte seco | grifo goteando y luego cascada | PI 118 % | medidor | El cubo que se desborda hace visible lo absurdo del criterio («babear = funciona»). |
+| 5:55 | «Se caían los dientes…» | Un diente cae en un plato de estaño | — | Rebote | corte seco | «tin» de diente | detalle | — | Detalle pequeño y seco (diente) en vez de algo gráfico. |
+| 5:58 | «…el pelo…» | El flequillo de Jager cae en bloque | **– PELO** | Cae como un tejado | corte seco | «swish» de pelo | gag | — | Gag del flequillo: la caída del pelo con humor, no con dramatismo. |
+| 6:02 | «Una noche con Venus…» | Una estatua de Venus guiña un ojo en un pedestal | **1 NOCHE: VENUS** | Destello rosa | corte seco | arpa | texto | — | Preparamos el refrán con la estatua: la imagen precede al juego de palabras. |
+| 6:07 | «…y toda la vida con Mercurio.» | Estatua de Mercurio con sandalias aladas que esposa a Jager | **TODA LA VIDA: MERCURIO** | Clic de esposas | corte seco | esposas «clic-clac» | remate | — | Remate del refrán con las esposas: lo convierte en imagen. |
+| 6:13 | ⟂ «Hasta los años 40.» | Zoom lento hacia atrás: Jager desdentado mira a cámara rodeado de frascos | **HASTA 1940** | Zoom hacia atrás del 15 % | corte seco | (ver guion sonoro) | revelación | — | Zoom lento hacia atrás que revela a Jager desdentado (no congelado) para variar el recurso. |
+| 6:18 | «…llegó la penicilina.» | Una placa de Petri con moho verde que brilla; los microbios huyen | **PENICILINA ✔** | El moho crece | corte seco | fanfarria corta | dato | — | La penicilina cierra el capítulo con alivio y un dato positivo. |
+| 6:28-6:40 | — | TARJETA N.º 5: un «5» hecho con píldoras metálicas que ruedan | **N.º 5 · LA PÍLDORA ETERNA** | Ruedan hasta formar el número | corte seco; 0,7 s de silencio; golpe | golpe + bolitas de metal + clavecín | tarjeta | — | Tarjeta del n.º 5 con píldoras metálicas: anticipa el objeto del capítulo. |
 
 ## N.º 5 · PÍLDORA ETERNA (6:40-7:55) · Música: clavecín victoriano · GIRO 2
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 6:40 | «Una píldora de antimonio…» | Salón victoriano con chimenea; una cajita de terciopelo se abre y aparece una bolita brillante | **INGLATERRA · S. XIX** | La caja se abre | corte seco | bisagra + ✦ | lugar | placa |
-| 6:45 | «Era un purgante…» | Diagrama cómico del intestino como tobogán de parque acuático | **PURGANTE** | La bolita baja por el tobogán | corte seco | tobogán «wiii» | gráfico | diagrama |
-| 6:51 | (Jager se la traga) | Jager se la traga; se oye una tubería | — | El vientre de Jager vibra | corte seco | tubería a lo bestia | gag sonoro | — |
-| 6:55 | «El metal no se deshace. Sale entera.» | La bolita sale disparada al final del tobogán | **INTACTA** | Brillo | corte seco | «pling» | remate parcial | — |
-| 7:00 | «La buscabas… la lavabas…» | Jager con guantes de goma y un colador, de espaldas, junto a un orinal (sin mostrar nada) | **BUSCA · LAVA** | Sacude el colador | corte seco | guantes de goma «flap» | PI 115 % | — |
-| 7:06 | ⟂ «…y la volvías a usar.» | Jager mira a cámara con la bolita en dos dedos; congelado | **REUTILIZABLE ♻️** | Congelado | silencio de 0,6 s | — | GIRO 2 | marco de cómic |
-| 7:11 | «Servía a una familia entera…» | Retrato familiar victoriano: abuelo, padre e hijo con la misma cajita | **1 PÍLDORA = 1 FAMILIA** | La cajita pasa de mano en mano | corte seco | pasos de vals | dato | marco de retrato |
-| 7:18 | «…y pasarse en herencia.» | Testamento con lacre: «A mi hijo le dejo… la píldora» | **EN HERENCIA** | Pluma que escribe | corte seco | pluma rasgando | texto | lacre |
-| 7:25 | «Tu abuelo en su lecho de muerte…» | Abuelo en la cama le entrega la cajita a Jager con solemnidad | **«HA LLEGADO EL MOMENTO»** | Luz celestial | corte seco | coro solemne breve | gag | rayos de luz |
-| 7:33 | (reacción) | Jager, con cara de horror absoluto | — | PI 120 % | corte seco | trompeta «wah-wah» | reacción | — |
-| 7:37 | «…el n.º 4 te lo recetaba un médico con título en 1927.» | Un diploma enmarcado y un estetoscopio; una luz verde se cuela por la puerta | **CON TÍTULO · 1927** | La luz verde palpita | corte seco | zumbido eléctrico | reenganche | — |
-| 7:45-7:55 | — | TARJETA N.º 4: un «4» de neón verde que se enciende con chisporroteo | **N.º 4 · AGUA RADIACTIVA** | El neón parpadea | corte seco; 0,5 s de silencio; golpe | chispas + swing de los 20 | tarjeta (cambio de acto) | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 6:40 | «Una píldora de antimonio…» | Salón victoriano con chimenea; una cajita de terciopelo se abre y aparece una bolita brillante | **INGLATERRA · S. XIX** | La caja se abre | corte seco | bisagra + ✦ | lugar | placa | La cajita de terciopelo presenta la píldora como una joya: el contraste es el chiste. |
+| 6:45 | «Era un purgante…» | Diagrama cómico del intestino como tobogán de parque acuático | **PURGANTE** | La bolita baja por el tobogán | corte seco | tobogán «wiii» | gráfico | diagrama | El tobogán explica qué hace un purgante sin enseñar nada. |
+| 6:51 | (Jager se la traga) | Jager se la traga; se oye una tubería | — | El vientre de Jager vibra | corte seco | tubería a lo bestia | gag sonoro | — | Gag sonoro: el sonido cuenta lo que la imagen calla. |
+| 6:55 | «El metal no se deshace. Sale entera.» | La bolita sale disparada al final del tobogán | **INTACTA** | Brillo | corte seco | «pling» | remate parcial | — | La bolita sale entera: el dato clave («no se deshace») en imagen. |
+| 7:00 | «La buscabas… la lavabas…» | Jager con guantes de goma y un colador, de espaldas, junto a un orinal (sin mostrar nada) | **BUSCA · LAVA** | Sacude el colador | corte seco | guantes de goma «flap» | PI 115 % | — | Jager de espaldas con colador: sugerimos, no mostramos. |
+| 7:06 | ⟂ «…y la volvías a usar.» | Jager mira a cámara con la bolita en dos dedos; congelado | **REUTILIZABLE ♻️** | Congelado | silencio de 0,6 s | — | GIRO 2 | marco de cómic | GIRO 2 (mitad del vídeo): congelado reservado para los dos giros grandes; aquí está justificado. |
+| 7:11 | «Servía a una familia entera…» | Retrato familiar victoriano: abuelo, padre e hijo con la misma cajita | **1 PÍLDORA = 1 FAMILIA** | La cajita pasa de mano en mano | corte seco | pasos de vals | dato | marco de retrato | El retrato familiar da la escala del absurdo: una píldora para todos. |
+| 7:18 | «…y pasarse en herencia.» | Testamento con lacre: «A mi hijo le dejo… la píldora» | **EN HERENCIA** | Pluma que escribe | corte seco | pluma rasgando | texto | lacre | El testamento hace tangible «en herencia». |
+| 7:25 | «Tu abuelo en su lecho de muerte…» | Abuelo en la cama le entrega la cajita a Jager con solemnidad | **«HA LLEGADO EL MOMENTO»** | Luz celestial | corte seco | coro solemne breve | gag | rayos de luz | Escena solemne del abuelo: el contraste ceremonia/asco es el chiste. |
+| 7:33 | (reacción) | Jager, con cara de horror absoluto | — | PI 120 % | corte seco | trompeta «wah-wah» | reacción | — | Reacción de horror: el espectador necesita ver su propia cara en Jager. |
+| 7:37 | «…el n.º 4 te lo recetaba un médico con título en 1927.» | Un diploma enmarcado y un estetoscopio; una luz verde se cuela por la puerta | **CON TÍTULO · 1927** | La luz verde palpita | corte seco | zumbido eléctrico | reenganche | — | REENGANCHE (≈6:00-8:00): la luz verde anticipa el n.º 4 y mantiene la curiosidad. |
+| 7:45-7:55 | — | TARJETA N.º 4: un «4» de neón verde que se enciende con chisporroteo | **N.º 4 · AGUA RADIACTIVA** | El neón parpadea | corte seco; 0,5 s de silencio; golpe | chispas + swing de los 20 | tarjeta (cambio de acto) | — | Tarjeta del n.º 4 en neón: cambio de época (años 20) marcado por color y música. |
 
 ## N.º 4 · AGUA RADIACTIVA (7:55-9:10) · Música: swing de los años 20
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 7:55 | «Cuando se descubrió el radio…» | Escaparate art déco: crema, chocolate y pasta de dientes que brillan en verde | **RADIO EN TODO** | Paneo por el escaparate | corte seco | campanilla de tienda | lugar | brillo verde |
-| 8:01 | «…agua radiactiva para beber.» | Cartel publicitario: «RADITHOR ¡ENERGÍA PERPETUA!» | **«ENERGÍA PERPETUA»** | El cartel se despliega | corte seco | voz de anuncio de radio, ininteligible | texto | comillas |
-| 8:06 | (brindis) | Jager brinda con una botellita verde y empieza a brillar | — | Bloom en aumento | corte seco | glup + «zzzt» | gag | aura verde |
-| 8:10 | «Eben Byers, millonario y golfista…» | Campo de golf; Byers se lesiona el brazo con un swing | **EBEN BYERS** | Swing y «crac» | corte seco | golpe de golf + crac | personaje | placa |
-| 8:16 | «Su médico le recomendó Radithor.» | Consulta: un médico le receta las botellas con una sonrisa | **RECETADO** | Sello en la receta | corte seco | sello de goma «pum» | texto | receta |
-| 8:21 | «…unas 1.400 botellas.» | Montaña de botellas vacías que crece; contador | **1.400** (amarillo) | Contador que rueda | corte seco | cristales tintineando en aumento | PI 116 % | contador |
-| 8:28 | (rayos X) | Plano en rayos X: el esqueleto de Jager, verde y brillante | **☢️** | Pantalla de rayos X | corte seco | Geiger «tic-tic-tic» | cambio de lenguaje visual | marco de rayos X |
-| 8:34 | «Murió en 1932…» | Lápida art déco con «1932» | **1932** | Niebla | corte seco | campana lejana | dato | — |
-| 8:39 | «…el titular: funcionó hasta que se le cayó la mandíbula.» | Periódico que gira y se para en la portada | **«…HASTA QUE SE LE CAYÓ LA MANDÍBULA»** | Periódico giratorio | giro de periódico (única vez) | rotativa | dato viral | portada |
-| 8:47 | ⟂ (reacción) | Jager se tapa la boca con las dos manos; en los rayos X la mandíbula parpadea | — | Parpadeo | corte seco | Geiger que se dispara y corte | sin gore | — |
-| 8:52 | «Se prohibieron esos remedios…» | Sello rojo «PROHIBIDO» sobre el cartel de Radithor | **PROHIBIDO** | Golpe de sello | corte seco | sello grande metálico | remate | — |
-| 9:00-9:10 | — | TARJETA N.º 3: un «3» de humo que se forma y se deshace | **N.º 3 · EL ENEMA DE HUMO** | El humo dibuja el número | corte seco; 0,8 s de silencio; golpe | golpe + soplido grave + flauta de feria | tarjeta | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 7:55 | «Cuando se descubrió el radio…» | Escaparate art déco: crema, chocolate y pasta de dientes que brillan en verde | **RADIO EN TODO** | Paneo por el escaparate | corte seco | campanilla de tienda | lugar | brillo verde | Escaparate art déco: el radio estaba en todo, y lo vemos de un vistazo. |
+| 8:01 | «…agua radiactiva para beber.» | Cartel publicitario: «RADITHOR ¡ENERGÍA PERPETUA!» | **«ENERGÍA PERPETUA»** | El cartel se despliega | corte seco | voz de anuncio de radio, ininteligible | texto | comillas | El cartel publicitario muestra que se vendía como algo bueno. |
+| 8:06 | (brindis) | Jager brinda con una botellita verde y empieza a brillar | — | Bloom en aumento | corte seco | glup + «zzzt» | gag | aura verde | Jager brillando: humor visual que prepara la tragedia de Byers. |
+| 8:10 | «Eben Byers, millonario y golfista…» | Campo de golf; Byers se lesiona el brazo con un swing | **EBEN BYERS** | Swing y «crac» | corte seco | golpe de golf + crac | personaje | placa | Presentamos a Byers con una acción (swing) para recordarlo. |
+| 8:16 | «Su médico le recomendó Radithor.» | Consulta: un médico le receta las botellas con una sonrisa | **RECETADO** | Sello en la receta | corte seco | sello de goma «pum» | texto | receta | El sello de la receta subraya que era un médico quien lo recetaba. |
+| 8:21 | «…unas 1.400 botellas.» | Montaña de botellas vacías que crece; contador | **1.400** (amarillo) | Contador que rueda | corte seco | cristales tintineando en aumento | PI 116 % | contador | El contador de botellas hace sentir la cantidad. |
+| 8:28 | (rayos X) | Plano en rayos X: el esqueleto de Jager, verde y brillante | **☢️** | Pantalla de rayos X | corte seco | Geiger «tic-tic-tic» | cambio de lenguaje visual | marco de rayos X | Cambio de lenguaje visual (rayos X): enseña el daño sin gore. |
+| 8:34 | «Murió en 1932…» | Lápida art déco con «1932» | **1932** | Niebla | corte seco | campana lejana | dato | — | Lápida con niebla: momento serio y breve. |
+| 8:39 | «…el titular: funcionó hasta que se le cayó la mandíbula.» | Periódico que gira y se para en la portada | **«…HASTA QUE SE LE CAYÓ LA MANDÍBULA»** | Periódico giratorio | giro de periódico (única vez) | rotativa | dato viral | portada | El titular real del periódico es el dato más compartible; merece su transición única. |
+| 8:47 | ⟂ (reacción) | Jager se tapa la boca con las dos manos; en los rayos X la mandíbula parpadea | — | Parpadeo | corte seco | Geiger que se dispara y corte | sin gore | — | Reacción sin gore: la mandíbula parpadea en rayos X, no se muestra. |
+| 8:52 | «Se prohibieron esos remedios…» | Sello rojo «PROHIBIDO» sobre el cartel de Radithor | **PROHIBIDO** | Golpe de sello | corte seco | sello grande metálico | remate | — | El sello PROHIBIDO cierra el capítulo con consecuencia. |
+| 9:00-9:10 | — | TARJETA N.º 3: un «3» de humo que se forma y se deshace | **N.º 3 · EL ENEMA DE HUMO** | El humo dibuja el número | corte seco; 0,8 s de silencio; golpe | golpe + soplido grave + flauta de feria | tarjeta | — | Tarjeta del n.º 3 con humo: cumple el reenganche de 2:50. |
 
 ## N.º 3 · ENEMA DE HUMO (9:10-10:25) · Música: flauta y tambor de feria del s. XVIII · [ESCENA DE PRUEBA, junto con el prólogo]
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 9:10 | «¿Te acuerdas del principio?» | Mismo encuadre que en 0:02, pero desde el otro lado del río (espejo) | **¿TE ACUERDAS?** | Grúa inversa | corte seco | eco del soplido de 0:00 | callback | — |
-| 9:14 | «1774: sociedad para reanimar ahogados…» | Fachada georgiana con un cartel dorado: «SOCIEDAD PARA LA RECUPERACIÓN DE AHOGADOS» | **LONDRES · 1774** | Dolly-in del 4 % | corte seco | carruaje sobre adoquines | lugar | placa |
-| 9:20 | «…la futura Real Sociedad Humanitaria…» | Una corona dorada cae sobre el cartel | **«REAL»** | La corona rebota | corte seco | fanfarria de 2 notas | dato | — |
-| 9:25 | «…kits junto al Támesis.» | Casetas de madera a lo largo del río; en cada una, un maletín | **KITS PÚBLICOS** | Travelling por la orilla | corte seco | olas del Támesis + gaviota | escala | flechas a las casetas |
-| 9:31 | (se abre el maletín) | Maletín de madera abierto: fuelle, tubo de latón, pipa | **FUELLE · TUBO · TABACO** | Cada pieza se ilumina | corte seco | 3 «clic» de cierres | objeto | etiquetas |
-| 9:37 | (Jager empapado) | Jager, chorreando, mira el kit con pánico | — | PI 118 % | corte seco | gotas + «gulp» | PI | — |
-| 9:41 | «Calentar y "estimular"…» | El médico con peluca enciende la pipa y la bombea | **«ESTIMULAR»** | Brasa naranja | corte seco | chisporroteo de tabaco | texto irónico | — |
-| 9:47 | ⟂ «…por el único sitio que no te imaginas.» | Plano general lejano: nube de humo detrás de un barril; gaviotas que huyen | — | Humo que sube | silencio de 0,5 s y corte | pedorreta de fuelle + gaviotas | gag (sin mostrar) | — |
-| 9:52 | (reacción) | Primer plano de Jager tras el barril, con los ojos como platos | **🫣** | Temblor | corte seco | silbido de tetera | reacción | — |
-| 9:56 | «Lo consideraban de lo más eficaz…» | Panfleto de 1795 con un sello: «EFICACÍSIMO» | **«EFICACÍSIMO» · 1795** | El panfleto se despliega | corte seco | papel desplegándose | dato | — |
-| 10:03 | «Hoy: ninguna prueba.» | Tachón rojo sobre el panfleto | **0 PRUEBAS** | Rotulador | corte seco | rotulador chirriando | honestidad | tachón |
-| 10:08 | ⟂ «De ahí "soplar humo por el culo"…» | Jager con traje del s. XXI soplando un fuelle hacia un jefe que sonríe en una oficina | **«BLOWING SMOKE UP YOUR ASS»** | Corte a otra época | corte seco | teclado de oficina + soplido | callback lingüístico | — |
-| 10:15-10:25 | — | TARJETA N.º 2: una corona sobre una calavera de porcelana (simpática, no macabra) que forma un «2» | **N.º 2 · LAS GOTAS DEL REY** | La corona cae | corte seco; 0,5 s de silencio; golpe | golpe + clavecín barroco solemne | tarjeta (cambio de acto) | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 9:10 | «¿Te acuerdas del principio?» | Mismo encuadre que en 0:02, pero desde el otro lado del río (espejo) | **¿TE ACUERDAS?** | Grúa inversa | corte seco | eco del soplido de 0:00 | callback | — | Callback al principio: cierra el bucle abierto en 0:00 y premia al que se quedó. |
+| 9:14 | «1774: sociedad para reanimar ahogados…» | Fachada georgiana con un cartel dorado: «SOCIEDAD PARA LA RECUPERACIÓN DE AHOGADOS» | **LONDRES · 1774** | Dolly-in del 4 % | corte seco | carruaje sobre adoquines | lugar | placa | La fachada da autoridad histórica a algo que parece inventado. |
+| 9:20 | «…la futura Real Sociedad Humanitaria…» | Una corona dorada cae sobre el cartel | **«REAL»** | La corona rebota | corte seco | fanfarria de 2 notas | dato | — | La corona que cae: el «¿en serio?» de que era una sociedad REAL. |
+| 9:25 | «…kits junto al Támesis.» | Casetas de madera a lo largo del río; en cada una, un maletín | **KITS PÚBLICOS** | Travelling por la orilla | corte seco | olas del Támesis + gaviota | escala | flechas a las casetas | El travelling por las casetas da la escala: no fue un caso aislado. |
+| 9:31 | (se abre el maletín) | Maletín de madera abierto: fuelle, tubo de latón, pipa | **FUELLE · TUBO · TABACO** | Cada pieza se ilumina | corte seco | 3 «clic» de cierres | objeto | etiquetas | Abrimos el kit pieza a pieza: el espectador descubre las piezas a la vez que Jager. |
+| 9:37 | (Jager empapado) | Jager, chorreando, mira el kit con pánico | — | PI 118 % | corte seco | gotas + «gulp» | PI | — | Pánico de Jager: la reacción del protagonista anticipa la del espectador. |
+| 9:41 | «Calentar y "estimular"…» | El médico con peluca enciende la pipa y la bombea | **«ESTIMULAR»** | Brasa naranja | corte seco | chisporroteo de tabaco | texto irónico | — | El médico encendiendo la pipa crea suspense sobre «dónde». |
+| 9:47 | ⟂ «…por el único sitio que no te imaginas.» | Plano general lejano: nube de humo detrás de un barril; gaviotas que huyen | — | Humo que sube | silencio de 0,5 s y corte | pedorreta de fuelle + gaviotas | gag (sin mostrar) | — | Plano lejano con nube: el chiste por elipsis, sin mostrar nada. |
+| 9:52 | (reacción) | Primer plano de Jager tras el barril, con los ojos como platos | **🫣** | Temblor | corte seco | silbido de tetera | reacción | — | Reacción de Jager tras el barril: el silbido de tetera da el remate. |
+| 9:56 | «Lo consideraban de lo más eficaz…» | Panfleto de 1795 con un sello: «EFICACÍSIMO» | **«EFICACÍSIMO» · 1795** | El panfleto se despliega | corte seco | papel desplegándose | dato | — | El panfleto real con sello: «lo creían eficaz» con prueba documental. |
+| 10:03 | «Hoy: ninguna prueba.» | Tachón rojo sobre el panfleto | **0 PRUEBAS** | Rotulador | corte seco | rotulador chirriando | honestidad | tachón | El tachón da la versión de hoy: honestidad científica. |
+| 10:08 | ⟂ «De ahí "soplar humo por el culo"…» | Jager con traje del s. XXI soplando un fuelle hacia un jefe que sonríe en una oficina | **«BLOWING SMOKE UP YOUR ASS»** | Corte a otra época | corte seco | teclado de oficina + soplido | callback lingüístico | — | Callback lingüístico: el espectador se lleva una expresión que usará. |
+| 10:15-10:25 | — | TARJETA N.º 2: una corona sobre una calavera de porcelana (simpática, no macabra) que forma un «2» | **N.º 2 · LAS GOTAS DEL REY** | La corona cae | corte seco; 0,5 s de silencio; golpe | golpe + clavecín barroco solemne | tarjeta (cambio de acto) | — | Tarjeta del n.º 2 con corona y calavera simpática: tono regio, sin macabro. |
 
 ## N.º 2 · GOTAS DEL REY (10:25-11:40) · Música: clavecín barroco solemne
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 10:25 | «Carlos II tenía su remedio favorito.» | Salón de palacio de 1685; Carlos II, con peluca enorme, remueve un chocolate | **INGLATERRA · 1685** | Dolly-in | corte seco | cucharilla en porcelana | lugar | placa |
-| 10:31 | «Compró la receta por una fortuna…» | Saco de monedas que cae sobre la mesa | **💰 FORTUNA** | Las monedas rebotan | corte seco | lluvia de monedas | dato | — |
-| 10:36 | «"Las Gotas del Rey".» | Frasco con etiqueta caligráfica: «GOTAS DEL REY» | **GOTAS DEL REY** | Giro del frasco | corte seco | campanilla de cristal | objeto | etiqueta |
-| 10:40 | (Jager, de criado, lo huele) | Jager, de lacayo, huele el frasco y se le ponen los ojos en espiral | — | Espirales | corte seco | «boing» espiral | gag | — |
-| 10:44 | «Ingrediente estrella:» | Redoble barroco; la cámara se acerca al frasco | **INGREDIENTE ESTRELLA:** | PI 115 % | corte seco | timbal | tensión | — |
-| 10:47 | ⟂ «Cráneo humano. Destilado.» | Alambique de cobre con una calavera de porcelana dentro (estilizada) | **CRÁNEO. HUMANO.** | Congelado | silencio de 0,6 s | gota de alambique | congelado | círculo rojo |
-| 10:52 | «En vino o en chocolate.» | El rey echa gotas en el chocolate y lo sorbe con el meñique levantado | **+ CHOCOLATE** | Sorbo | corte seco | sorbo ruidoso | gag | — |
-| 10:58 | «Cuando enfermó en 1685…» | Cama real; médicos que se acercan con cuencos, fuelle y tarros (callback de la lista) | **SANGRÍA ✔ PURGA ✔ GOTAS ✔** | Tics que aparecen | corte seco | tres tics de pluma | callback | checklist |
-| 11:06 | «Murió a los pocos días.» | La corona rueda por el suelo y se para | — | Rodar | corte seco | moneda que gira hasta pararse | silencio | — |
-| 11:12 | ⟂ «Pero lo más loco: era normal.» | Mapa de Europa con decenas de boticas que se encienden | **ERA NORMAL** | Puntos que se encienden | corte seco | encendido en cadena | escala | mapa |
-| 11:20 | «…y el ingrediente más caro venía de Egipto.» | Una flecha cruza el mapa hasta Egipto; asoma un sarcófago | **→ EGIPTO** | Flecha + sarcófago | corte seco | riser grave de 3 s | reenganche final | flecha |
-| 11:28-11:40 | — | TARJETA N.º 1: un sarcófago que se abre y deja ver un «1» dorado | **N.º 1 · MOMIAS** | La tapa se desliza | corte seco; 0,8 s de silencio; golpe | golpe + coro grave | tarjeta (acto 4) | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 10:25 | «Carlos II tenía su remedio favorito.» | Salón de palacio de 1685; Carlos II, con peluca enorme, remueve un chocolate | **INGLATERRA · 1685** | Dolly-in | corte seco | cucharilla en porcelana | lugar | placa | Palacio barroco: subida de estatus visual hacia el final. |
+| 10:31 | «Compró la receta por una fortuna…» | Saco de monedas que cae sobre la mesa | **💰 FORTUNA** | Las monedas rebotan | corte seco | lluvia de monedas | dato | — | Las monedas dan valor al remedio: «el rey pagó una fortuna». |
+| 10:36 | «"Las Gotas del Rey".» | Frasco con etiqueta caligráfica: «GOTAS DEL REY» | **GOTAS DEL REY** | Giro del frasco | corte seco | campanilla de cristal | objeto | etiqueta | El frasco con nombre propio crea expectativa del ingrediente. |
+| 10:40 | (Jager, de criado, lo huele) | Jager, de lacayo, huele el frasco y se le ponen los ojos en espiral | — | Espirales | corte seco | «boing» espiral | gag | — | Gag de Jager lacayo: humor antes del dato fuerte. |
+| 10:44 | «Ingrediente estrella:» | Redoble barroco; la cámara se acerca al frasco | **INGREDIENTE ESTRELLA:** | PI 115 % | corte seco | timbal | tensión | — | Redoble: tensión de 3 s antes del ingrediente. |
+| 10:47 | ⟂ «Cráneo humano. Destilado.» | Alambique de cobre con una calavera de porcelana dentro (estilizada) | **CRÁNEO. HUMANO.** | Cambio de foco del frasco a la calavera | silencio de 0,6 s | gota de alambique | cambio de foco | círculo rojo | Revelación del cráneo con cambio de foco (no congelado) sobre la calavera estilizada. |
+| 10:52 | «En vino o en chocolate.» | El rey echa gotas en el chocolate y lo sorbe con el meñique levantado | **+ CHOCOLATE** | Sorbo | corte seco | sorbo ruidoso | gag | — | El meñique levantado del rey: lo asqueroso con modales es el chiste. |
+| 10:58 | «Cuando enfermó en 1685…» | Cama real; médicos que se acercan con cuencos, fuelle y tarros (callback de la lista) | **SANGRÍA ✔ PURGA ✔ GOTAS ✔** | Tics que aparecen | corte seco | tres tics de pluma | callback | checklist | Callback a la lista: los tratamientos anteriores vuelven en su lecho de muerte. |
+| 11:06 | «Murió a los pocos días.» | La corona rueda por el suelo y se para | — | Rodar | corte seco | moneda que gira hasta pararse | silencio | — | La corona rodando: la muerte del rey dicha con un objeto. |
+| 11:12 | ⟂ «Pero lo más loco: era normal.» | Mapa de Europa con decenas de boticas que se encienden | **ERA NORMAL** | Puntos que se encienden | corte seco | encendido en cadena | escala | mapa | El mapa de boticas: «era normal» necesita escala. |
+| 11:20 | «…y el ingrediente más caro venía de Egipto.» | Una flecha cruza el mapa hasta Egipto; asoma un sarcófago | **→ EGIPTO** | Flecha + sarcófago | corte seco | riser grave de 3 s | reenganche final | flecha | REENGANCHE final: la flecha a Egipto lleva directamente al n.º 1. |
+| 11:28-11:40 | — | TARJETA N.º 1: un sarcófago que se abre y deja ver un «1» dorado | **N.º 1 · MOMIAS** | La tapa se desliza | corte seco; 0,8 s de silencio; golpe | golpe + coro grave | tarjeta (acto 4) | — | Tarjeta del n.º 1 con sarcófago: el clímax, con coro y el silencio más largo. |
 
 ## N.º 1 · MOMIAS (11:40-13:00) · Música: coro grave y tensión
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 11:40 | «Durante siglos… "mumia".» | Botica del s. XVII: estantes de tarros; uno se ilumina: «MUMIA» | **BOTICA · S. XVII** | Travelling por los estantes | corte seco | crujido de suelo de madera | lugar | placa |
-| 11:46 | «Momia egipcia molida.» | Momia sentada en una caja, con cara de pocos amigos; el boticario la ralla como si fuera queso | **MOLIDA** | Rallador | corte seco | rallador «rasp-rasp» | gag | — |
-| 11:52 | (reacción de la momia) | Primer plano de la momia, ofendida; se le levanta una ceja vendada | **😑** | PI 118 % | corte seco | «ejem» de momia (tos de polvo) | PI | — |
-| 11:56 | «Un error de traducción…» | Diccionario antiguo: «mumia = betún» → tachado → «momia» | **ERROR DE TRADUCCIÓN** | Tachado animado | corte seco | goma de borrar | dato | diccionario |
-| 12:04 | «…betún mineral confundido con los embalsamados…» | Un tarro de betún negro al lado de la momia; signo «=» con interrogación | **BETÚN ≈ MOMIA?** | Balanza que oscila | corte seco | balanza «clinc» | gráfico | balanza |
-| 12:10 | «Para golpes, hemorragias, dolores…» | Clientes en fila: uno con un chichón, otro sangrando por la nariz y otro con dolor de muelas | **PARA TODO** | Fila que avanza | corte seco | campanilla de botica ×3 | ritmo | — |
-| 12:17 | «…se falsificaban momias con cadáveres recientes.» | Una sombra en un callejón envuelve un bulto en vendas; un cartel: «MOMIA AUTÉNTICA™» | **FALSIFICADAS** | La sombra se escabulle | corte seco | papel que se arruga + pasos furtivos | escándalo | ™ irónico |
-| 12:24 | (medidor) | Jager con una cuchara frente al tarro; medidor «¿TE LO HARÍAS?» al máximo, en rojo | **¿TE LO HARÍAS?** | La aguja sube y revienta | corte seco | aguja que revienta «spoing» | gráfico | medidor |
-| 12:30 | «¿Cuándo se dejó de vender? El giro…» | Pantalla negra; solo la voz | **¿CUÁNDO?** | Tipografía que respira | corte a negro (única vez) | silencio y un latido | silencio | — |
-| 12:34 | «Merck, en su lista de 1924…» | Lista de precios antigua que se despliega; una línea iluminada: «Mumia vera Aegyptiaca … 12 Gm/kg» | **LISTA DE PRECIOS · 1924** (fuente en pantalla: archivo histórico de Merck) | La línea se resalta | corte seco | máquina de escribir | dato fuerte | resaltado amarillo |
-| 12:41 | ⟂ «1924.» | Congelado de «1924» enorme; alrededor, coches, radio y jazz | **1924** | Congelado y luego explosión de color | silencio de 0,5 s y golpe | golpe + trompeta de jazz | GIRO FINAL | — |
-| 12:47 | «Tus bisabuelos ya habían nacido…» | Foto sepia de una familia de los años 20 en la que Jager se cuela | **TUS BISABUELOS** | Foto que se colorea | corte seco | obturador de cámara antigua | personal | marco de foto |
-| 12:53 | (gag) | La momia le quita la cuchara a Jager y se va, indignada | — | Persecución corta | corte seco | pasos de momia que se arrastran | gag final | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 11:40 | «Durante siglos… "mumia".» | Botica del s. XVII: estantes de tarros; uno se ilumina: «MUMIA» | **BOTICA · S. XVII** | Travelling por los estantes | corte seco | crujido de suelo de madera | lugar | placa | Botica con tarros: el lugar real donde se vendía. |
+| 11:46 | «Momia egipcia molida.» | Momia sentada en una caja, con cara de pocos amigos; el boticario la ralla como si fuera queso | **MOLIDA** | Rallador | corte seco | rallador «rasp-rasp» | gag | — | El rallador de queso convierte la momia molida en humor, no en horror. |
+| 11:52 | (reacción de la momia) | Primer plano de la momia, ofendida; se le levanta una ceja vendada | **😑** | PI 118 % | corte seco | «ejem» de momia (tos de polvo) | PI | — | La momia ofendida le da personalidad: se vuelve un personaje cómico recurrente. |
+| 11:56 | «Un error de traducción…» | Diccionario antiguo: «mumia = betún» → tachado → «momia» | **ERROR DE TRADUCCIÓN** | Tachado animado | corte seco | goma de borrar | dato | diccionario | El error de traducción explica el origen: el espectador aprende algo sorprendente. |
+| 12:04 | «…betún mineral confundido con los embalsamados…» | Un tarro de betún negro al lado de la momia; signo «=» con interrogación | **BETÚN ≈ MOMIA?** | Balanza que oscila | corte seco | balanza «clinc» | gráfico | balanza | La balanza visualiza la confusión betún/momia. |
+| 12:10 | «Para golpes, hemorragias, dolores…» | Clientes en fila: uno con un chichón, otro sangrando por la nariz y otro con dolor de muelas | **PARA TODO** | Fila que avanza | corte seco | campanilla de botica ×3 | ritmo | — | La fila de clientes: «para todo» en ritmo. |
+| 12:17 | «…se falsificaban momias con cadáveres recientes.» | Una sombra en un callejón envuelve un bulto en vendas; un cartel: «MOMIA AUTÉNTICA™» | **FALSIFICADAS** | La sombra se escabulle | corte seco | papel que se arruga + pasos furtivos | escándalo | ™ irónico | El escándalo de las falsificaciones sube la tensión antes del giro. |
+| 12:24 | (medidor) | Jager con una cuchara frente al tarro; medidor «¿TE LO HARÍAS?» al máximo, en rojo | **¿TE LO HARÍAS?** | La aguja sube y revienta | corte seco | aguja que revienta «spoing» | gráfico | medidor | El medidor implica al espectador: «¿te lo harías tú?». |
+| 12:30 | «¿Cuándo se dejó de vender? El giro…» | Pantalla negra; solo la voz | **¿CUÁNDO?** | Tipografía que respira | corte a negro (única vez) | silencio y un latido | silencio | — | Única pantalla negra del vídeo: el silencio antes del giro final. |
+| 12:34 | «Merck, en su lista de 1924…» | Lista de precios antigua que se despliega; una línea iluminada: «Mumia vera Aegyptiaca … 12 Gm/kg» | **LISTA DE PRECIOS · 1924** (fuente en pantalla: archivo histórico de Merck) | La línea se resalta | corte seco | máquina de escribir | dato fuerte | resaltado amarillo | La lista de precios de Merck (fuente citada por la voz, por eso sí en pantalla). |
+| 12:41 | ⟂ «1924.» | Congelado de «1924» enorme; alrededor, coches, radio y jazz | **1924** | Congelado y luego explosión de color | silencio de 0,5 s y golpe | golpe + trompeta de jazz | GIRO FINAL | — | GIRO FINAL: congelado justificado (es el tercer y último), con explosión de color. |
+| 12:47 | «Tus bisabuelos ya habían nacido…» | Foto sepia de una familia de los años 20 en la que Jager se cuela | **TUS BISABUELOS** | Foto que se colorea | corte seco | obturador de cámara antigua | personal | marco de foto | Lo hacemos personal (tus bisabuelos): el dato pasa de curioso a cercano. |
+| 12:53 | (gag) | La momia le quita la cuchara a Jager y se va, indignada | — | Persecución corta | corte seco | pasos de momia que se arrastran | gag final | — | Gag final de la momia: cerramos el acto con risa, no con asco. |
 
 ## CIERRE (13:00-13:35) · Música: pizzicato del principio (vuelve)
-| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa |
-|---|---|---|---|---|---|---|---|---|
-| 13:00 | «La medicina ha mejorado…» | Jager en un hospital moderno, sonriendo con una tirita | **HOY** | Luz cálida | corte seco | pitido amable de monitor | contraste | — |
-| 13:05 | «…dentro de 200 años alguien se reirá…» | Un Jager futurista con holograma ve este mismo vídeo y se ríe | **AÑO 2226** | Holograma | corte seco | risa enlatada futurista | giro reflexivo | holograma |
-| 13:12 | «¿Cuál te harías? ¿El 3 o el 1?» | Pantalla dividida: el fuelle frente a la cuchara de momia | **3 🌬️ o 1 🥄 · COMENTA** | Votación animada | corte seco | «ding» de votación | CTA | pantalla dividida |
-| 13:20 | (loop) | Jager pasea junto al Támesis; el médico con peluca sale: «¿Se ha caído usted?»; Jager huye | **SÍGUEME** (solo rótulo) | Huida | corte seco | soplido de fuelle = el mismo de 0:00 | loop | — |
-| 13:30 | — | Encadena con el plano de 0:00 (la boquilla del fuelle) | — | — | corte seco | — | LOOP | — |
+| t | voz | imagen | texto | animación | trans. | sonido | interr. | capa | por qué (editorial) |
+|---|---|---|---|---|---|---|---|---|---|
+| 13:00 | «La medicina ha mejorado…» | Jager en un hospital moderno, sonriendo con una tirita | **HOY** | Luz cálida | corte seco | pitido amable de monitor | contraste | — | Contraste con hoy: alivio y perspectiva. |
+| 13:05 | «…dentro de 200 años alguien se reirá…» | Un Jager futurista con holograma ve este mismo vídeo y se ríe | **AÑO 2226** | Holograma | corte seco | risa enlatada futurista | giro reflexivo | holograma | Giro reflexivo: también nosotros seremos «la historia asquerosa» de alguien. |
+| 13:12 | «¿Cuál te harías? ¿El 3 o el 1?» | Pantalla dividida: el fuelle frente a la cuchara de momia | **3 🌬️ o 1 🥄 · COMENTA** | Votación animada | corte seco | «ding» de votación | CTA | pantalla dividida | Pregunta de comentarios con dos opciones claras (fáciles de contestar). |
+| 13:20 | (loop) | Jager pasea junto al Támesis; el médico con peluca sale: «¿Se ha caído usted?»; Jager huye | **SÍGUEME** (solo rótulo) | Huida | corte seco | soplido de fuelle = el mismo de 0:00 | loop | — | Loop: Jager huye del médico y enlaza con el plano inicial. |
+| 13:30 | — | Encadena con el plano de 0:00 (la boquilla del fuelle) | — | — | corte seco | — | LOOP | — | Cierre en loop perfecto: el final empalma con el 0:00. |
 
 ## Resumen técnico para producción
 - **Decorados nuevos (11):** Támesis de noche con casetas · dormitorio colonial de 1799 · hospital de París de 1833 · foro romano · templo egipcio · taberna y alcoba del s. XVI · salón victoriano · escaparate art déco + campo de golf · palacio de 1685 · botica del s. XVII · hospital moderno.
 - **Personajes:** Jager original (todas las escenas, con vestuario de época por encima: babero, peluca, librea) · médico con peluca (recurrente) · Washington · Broussais · Catulo · Egnatius · cocodrilo · Byers · Carlos II · boticario · momia (recurrente, cómica).
 - **Recursos libres (Poly Haven/Kenney, CC0):** muebles, madera, cristal, HDRI de interior y nocturno, texturas de piedra y ladrillo.
 - **Sonido:** banco de efectos CC0 (Kenney Audio, más los nuestros). Ningún efecto se repite, salvo los callbacks intencionados (el soplido de 0:00 = 13:20).
-- **Fuentes en pantalla:** esquina inferior izquierda, 3 s en el primer plano de cada puesto.
+- **Créditos y fuentes (regla de Christian):** nada de rótulos de fuente o licencia en la esquina. Las fuentes de los datos y los créditos de imagen van en CREDITOS_IMAGEN.txt (para la descripción) y en un rótulo final de 3-5 s. En pantalla, solo el documento que la voz cita (lista de Merck de 1924, panfleto de 1795).
+- **Congelados:** solo 3 en todo el vídeo (gancho 0:05, giro 2 7:06 y giro final 12:41); en 3:28, 6:13 y 10:47 se usan pantalla partida, zoom de revelación y cambio de foco.
+- **Sonido:** se detalla plano a plano en el doc de la fase 4 (guion sonoro, PILOTO_M07_guion_sonoro.md); la columna «sonido» de aquí es orientativa.

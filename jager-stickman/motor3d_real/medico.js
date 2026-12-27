@@ -531,7 +531,7 @@ window.renderAt = function (tb) {
   if (e.rot && tb >= e.rot[1] && tb < e.rot[2]) { const r = e.rot; const a = cl((tb - r[1]) / 0.12) * cl((r[2] - tb) / 0.12); rot.textContent = r[0]; rot.className = r[3] || ''; rot.style.fontSize = r[0].length > 18 ? '64px' : '92px'; rot.style.opacity = a;
     const congelado = e.congela && tb > e.congela[0] && tb < e.congela[1]; rot.style.transform = `translateX(-50%) scale(${0.6 + 0.4 * spring((tb - r[1]) * 1.8)}) rotate(${congelado ? Math.sin(tb * 60) * 1.5 : 0}deg)`; }
   else rot.style.opacity = 0;
-  pintaSub(tb); pintaFranja(PLACAS, placa, tb); pintaFranja(FUENTES, fuente, tb);
+  pintaSub(tb); pintaFranja(PLACAS, placa, tb);   // regla de créditos: sin rótulos de fuente en la esquina (las fuentes van en CREDITOS_IMAGEN.txt y en el rótulo final)
   flash.style.opacity = (e.flashIn && lt < 0.1) ? 0.9 * (1 - lt / 0.1) : (e.congela && tb > e.congela[0] && tb < e.congela[0] + 0.06 ? 0.5 : 0);
   comp.render();
 };

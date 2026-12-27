@@ -1,0 +1,19 @@
+FUENTES Y CRÉDITOS · «Los 10 tratamientos médicos más ASQUEROSOS de la historia»
+(Para la descripción del vídeo y el rótulo final de 3-5 s.)
+
+Fuentes de los datos
+- N.º 10 Sangría de George Washington (1799): PBS / National Library of Medicine; las cifras (~2,4 l, ~40 %) son cálculos de historiadores.
+- N.º 9 Sanguijuelas en Francia (1833, ~42 millones; Broussais): James Lind Library; Science History Institute.
+- N.º 8 Orina para los dientes (Egnatius, celtíbero): Catulo, poemas 37 y 39.
+- N.º 7 Excremento de cocodrilo: papiro de Kahun (c. 1825 a. C.); se discute si se aplicaba o se quemaba.
+- N.º 6 Mercurio contra la sífilis, hasta la penicilina (años 40): O'Shea, J. G. (1990), Journal of the Royal Society of Medicine.
+- N.º 5 Píldora eterna de antimonio: Dr. J. A. Paris, citado en 1907.
+- N.º 4 Radithor y Eben Byers (1932): The Wall Street Journal, titular de 1990.
+- N.º 3 Enema de humo de tabaco: Royal Humane Society (1774); kit de reanimación de 1785, Science Museum Group; informes de la Humane Society de 1795.
+- N.º 2 Gotas del Rey de Carlos II (1685).
+- N.º 1 Momia como medicina: lista de precios de Merck de 1924 («Mumia vera Aegyptiaca», 12 marcos oro/kg), archivo histórico de Merck.
+
+Recursos 3D y de sonido
+- Modelos, texturas y HDRI: Poly Haven (CC0).
+- Efectos de sonido: Kenney (CC0) y síntesis propia.
+- Música: síntesis propia.
