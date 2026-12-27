@@ -71,10 +71,24 @@ set('pizarra', PIZ, { fondo: 0x2a2018, exp: 1.0, bloom: 0.1 });
 function pizarra(k1, k2, cruz = 0) { const kk = [k1, k2, cruz].map(v => v.toFixed(2)).join(); if (PZ.k === kk) return; PZ.k = kk; const x = PZ.x; x.fillStyle = '#1e3a2a'; x.fillRect(0, 0, 1600, 1000);
   for (let i = 0; i < 400; i++) { x.fillStyle = `rgba(255,255,255,${hash(i) * 0.04})`; x.fillRect(hash(i * 3) * 1600, hash(i * 5) * 1000, 40, 4); }
   x.strokeStyle = 'rgba(240,240,230,0.85)'; x.lineWidth = 8; x.beginPath(); x.moveTo(800, 120); x.lineTo(800, 900); x.stroke();
-  x.font = `900 150px ${FONT}`; x.textAlign = 'center'; x.fillStyle = '#f2efe2';
-  const esc = (txt, cx, k) => { x.save(); const w = x.measureText(txt).width; x.beginPath(); x.rect(cx - w / 2, 0, w * k, 1000); x.clip(); x.fillText(txt, cx, 380); x.restore(); };
+  // cada palabra centrada en su mitad, con ≥100 px de margen a la línea central (ancho máx. 600 px), e icono de tiza debajo
+  x.textAlign = 'center'; x.fillStyle = '#f2efe2';
+  const tam = txt => { let f = 130; x.font = `900 ${f}px ${FONT}`; while (x.measureText(txt).width > 560 && f > 60) { f -= 4; x.font = `900 ${f}px ${FONT}`; } return f; };
+  const fs = Math.min(tam('¿DENTRO?'), tam('¿QUEMADO?'));
+  const esc = (txt, cx, k) => { if (k <= 0) return; x.font = `900 ${fs}px ${FONT}`; x.save(); const w = x.measureText(txt).width; x.beginPath(); x.rect(cx - w / 2 - 10, 0, (w + 20) * k, 1000); x.clip(); x.fillText(txt, cx, 250); x.restore(); };
+  const tiza = (k, f) => { if (k <= 0) return; x.save(); x.globalAlpha = Math.min(1, k * 1.5); x.strokeStyle = '#f2efe2'; x.lineWidth = 12; x.lineCap = 'round'; x.lineJoin = 'round'; f(); x.restore(); };
+  // vasija (izquierda): ánfora con asas y un cuerpo esquemático al lado
+  tiza(k1, () => { const cx = 400, y0 = 330; x.beginPath(); x.moveTo(cx - 40, y0); x.lineTo(cx + 40, y0); x.moveTo(cx - 30, y0); x.bezierCurveTo(cx - 30, y0 + 50, cx - 120, y0 + 70, cx - 115, y0 + 170);
+    x.bezierCurveTo(cx - 110, y0 + 260, cx - 40, y0 + 300, cx, y0 + 300); x.bezierCurveTo(cx + 40, y0 + 300, cx + 110, y0 + 260, cx + 115, y0 + 170); x.bezierCurveTo(cx + 120, y0 + 70, cx + 30, y0 + 50, cx + 30, y0);
+    x.moveTo(cx - 70, y0 + 60); x.bezierCurveTo(cx - 150, y0 + 40, cx - 150, y0 + 130, cx - 105, y0 + 125); x.moveTo(cx + 70, y0 + 60); x.bezierCurveTo(cx + 150, y0 + 40, cx + 150, y0 + 130, cx + 105, y0 + 125);
+    x.moveTo(cx - 90, y0 + 170); x.lineTo(cx + 90, y0 + 170); x.stroke();
+    x.beginPath(); x.moveTo(cx, y0 + 360); x.lineTo(cx, y0 + 420); x.moveTo(cx - 25, y0 + 395); x.lineTo(cx, y0 + 365); x.lineTo(cx + 25, y0 + 395); x.stroke(); });
+  // llama (derecha) sobre unas brasas
+  tiza(k2, () => { const cx = 1200, yb = 640; const fl = (s, dx) => { x.beginPath(); x.moveTo(cx + dx, yb - 300 * s); x.bezierCurveTo(cx + dx + 110 * s, yb - 170 * s, cx + dx + 120 * s, yb - 40 * s, cx + dx, yb);
+      x.bezierCurveTo(cx + dx - 120 * s, yb - 40 * s, cx + dx - 110 * s, yb - 170 * s, cx + dx - 25 * s, yb - 220 * s); x.bezierCurveTo(cx + dx - 20 * s, yb - 150 * s, cx + dx + 10 * s, yb - 200 * s, cx + dx, yb - 300 * s); x.stroke(); };
+    fl(1, 0); fl(0.5, 0); x.beginPath(); x.moveTo(cx - 150, yb + 30); x.lineTo(cx + 150, yb + 30); x.moveTo(cx - 110, yb + 60); x.lineTo(cx + 110, yb + 60); x.stroke(); });
   esc('¿DENTRO?', 400, k1); esc('¿QUEMADO?', 1200, k2);
-  if (cruz) { x.font = `900 ${Math.round(260 * cruz)}px ${FONT}`; x.fillStyle = '#ffd23a'; x.fillText('?', 400, 740); x.fillText('?', 1200, 740); }
+  if (cruz) { x.font = `900 ${Math.round(170 * cruz)}px ${FONT}`; x.fillStyle = '#ffd23a'; x.fillText('?', 400 + 190, 600); x.fillText('?', 1200 + 210, 470); }
   PZ.t.needsUpdate = true; }
 
 // ===== RÍO con cocodrilos (x = -200)
@@ -141,7 +155,7 @@ plano(tS2, T('los', 1), { set: 'templo', pone: (t) => { flicker(t); desenrolla(1
   CROC.visible = true; CROC.position.set(-0.6, 0, -0.8); CROC.rotation.y = -0.5; CROC.userData.anima(t); CROC.userData.sup.children[5] && (CROC.userData.sup.children[5].visible = true); },
   cam: () => ({ p: V3(0.35, 0.65, 0.4), t: V3(-0.2, 0.35, -0.9), fov: 36 }) });
 // pizarra: ¿DENTRO? / ¿QUEMADO?
-plano(T('los', 1), T('ahuyentar'), { set: 'pizarra', pone: (t, u, tb) => { pizarra(cl((tb - T('dentro')) / 0.5), cl((tb - T('quemaba')) / 0.5), eo(cl((tb - T('quemaba') - 0.6) / 0.3))); },
+plano(T('los', 1), T('ahuyentar'), { set: 'pizarra', pone: (t, u, tb) => { const t0 = T('los', 1); pizarra(cl((tb - t0 - 0.1) / 0.5), cl((tb - t0 - 0.5) / 0.5), eo(cl((tb - T('quemaba') - 0.6) / 0.3))); },
   cam: u => ({ p: V3(-100, 1.5, lerp(3.0, 2.75, u)), t: V3(-100, 1.5, 0), fov: 42 }), fija: true });
 // «…ahuyentar el momento»: pareja egipcia que huye de una nube verde
 plano(T('ahuyentar'), T('personalmente'), { set: 'templo', pone: (t, u, tb) => { flicker(t); desenrolla(1); const t0 = T('ahuyentar');
