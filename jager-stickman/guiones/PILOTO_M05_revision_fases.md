@@ -32,3 +32,9 @@ Montaje · Sonido · Título y miniatura · Short — se revisan al acabar cada 
 | Voz | narrador con mucha personalidad | sin voz (solo subtítulos) por falta de créditos | **por debajo** |
 
 Veredicto sincero: **sirve para validar la imagen, todavía no es el nivel final.** Para estar a la altura faltan dos cosas: la voz (decide Christian) y más gesto en los personajes (lo mejoro al hacer el resto de decorados: animación de manos, cabeza y squash & stretch en los remates).
+
+## Fase 3 ter · Prueba 4 (animación)
+- Capa de animación nueva: movimiento secundario continuo (ninguna pose fija > 2 s), anticipación → estirón → rebote en los remates, cambios de pose con sobreimpulso y gesto de manos.
+- Comprobado en movimiento (tiras a 5 fps): Jager levanta los brazos de miedo al ver la sierra; el médico la saca con el brazo extendido y luego se rasca la cabeza; Jager se estira del susto en el plano de pánico (que ahora enseña la cara); en el cierre señala a cámara.
+- Animación frente a Chat History: **casi igual**. Sigue siendo 3D de formas simples, pero ya no hay poses rígidas. En el vídeo entero añado paseos (ciclo de andar) y más acting.
+- Pendiente para el nivel final: **la voz**.
