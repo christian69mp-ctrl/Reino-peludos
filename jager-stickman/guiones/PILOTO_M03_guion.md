@@ -15,7 +15,7 @@ Agárrate, que empezamos suave. Bueno… suave.
 [Dormitorio de 1799. Jager en la cama con la garganta hinchada. Tres médicos con un cuenco.]
 Diciembre de 1799, Virginia. Te duele la garganta. ¿La solución? Sacarte sangre. Y, si no mejoras… sacarte más.
 [Cuenco 1, cuenco 2, cuenco 3. Jager cada vez más pálido, en escala de grises.]
-Esto se lo hicieron a George Washington, el primer presidente de Estados Unidos. Le sacaron unos dos litros y medio en doce horas: según los cálculos de los historiadores, cerca del cuarenta por ciento de su sangre.
+Esto se lo hicieron a George Washington, el primer presidente de Estados Unidos. Le sacaron unos 2,4 litros en doce horas: según los cálculos de los historiadores, cerca del cuarenta por ciento de su sangre.
 [El medidor de VIDA de Jager baja por pasos.]
 ¿Por qué? Porque la medicina llevaba dos mil años creyendo que enfermabas por tener «demasiado» de algo dentro. Y lo más fácil de sacar… era la sangre.
 ⟂ Washington murió esa misma noche.
@@ -83,7 +83,7 @@ Cuando se descubrió el radio, el mundo se volvió loco: cremas, chocolates, pas
 [Jager brinda con una botellita verde fosforito. Empieza a brillar un poco.]
 Eben Byers, millonario y campeón de golf, se hizo daño en un brazo. Su médico le recomendó Radithor. Se bebió unas mil cuatrocientas botellas.
 [Contador de botellas que sube. Jager brilla cada vez más; en rayos X se ve el esqueleto verde.]
-Murió en 1932. Antes había perdido parte de la mandíbula. El titular que se recuerda: «El agua de radio funcionó muy bien… hasta que se le cayó la mandíbula».
+Murió en 1932. Antes había perdido parte de la mandíbula. Décadas después, en 1990, el Wall Street Journal lo resumió en un titular: «El agua de radio funcionó muy bien… hasta que se le cayó la mandíbula».
 [Jager se lleva las manos a la cara, asustado. Sin gore: la mandíbula solo parpadea en la radiografía.]
 ⟂ Su muerte fue tan escandalosa que en Estados Unidos se prohibieron casi todos esos «remedios» radiactivos. Por fin.
 
@@ -95,7 +95,7 @@ En 1774 nace en Londres una sociedad para reanimar a los ahogados, que con el ti
 ¿Qué había dentro? Un fuelle y tabaco. La idea era calentar al ahogado y «estimularlo»… metiéndole el humo por el único sitio que no te imaginas.
 [Corte a plano general, de lejos: una nube de humo sale de detrás de un barril. Gaviotas que huyen.]
 Algunos médicos de la época lo consideraban de lo más eficaz. Hoy no hay ninguna prueba de que funcionara.
-⟂ Por eso en inglés existe la expresión «soplar humo por el culo», que significa hacerle la pelota a alguien. Ahora ya sabes de dónde viene.
+⟂ Se dice que de ahí viene la expresión inglesa «soplar humo por el culo», que significa hacerle la pelota a alguien. No está demostrado… pero cuadra demasiado bien.
 
 ## 10:25-11:40 · N.º 2 · LAS GOTAS DEL REY
 [Palacio inglés, 1685. Carlos II, con peluca enorme, removiendo una taza de chocolate. Un frasco: «GOTAS DEL REY».]
@@ -114,7 +114,7 @@ Número uno. Durante siglos, en boticas de toda Europa, podías comprar «mumia�
 Empezó, en parte, por un error de traducción: «mumia» era un betún mineral que se usaba como medicina, y acabó confundiéndose con los cuerpos embalsamados con betún.
 Resultado: se tomaba para golpes, hemorragias, dolores… Y había tanta demanda que se falsificaban momias con cadáveres recientes.
 [Jager con una cuchara delante de un tarro, el medidor «¿TE LO HARÍAS?» al máximo, en rojo.]
-¿Y cuándo se dejó de vender? Aquí está el giro. La farmacéutica alemana Merck aún la tenía en su lista de precios de 1924, con su nombre en latín, «Mumia vera Aegyptiaca»: doce marcos oro el kilo. Lo cuenta el propio archivo histórico de Merck.
+¿Y cuándo se dejó de vender? Aquí está el giro. Según la historia de la propia empresa, la farmacéutica alemana Merck aún la tenía en su lista de precios de 1924, con su nombre en latín, «Mumia vera Aegyptiaca»: doce marcos oro el kilo. Lo cuenta el propio archivo histórico de Merck.
 [CONGELADO: «1924». Coches, radio y jazz alrededor de la botica.]
 ⟂ Tus bisabuelos ya habían nacido, y había gente comprando momia por kilos.
 [La momia le quita la cuchara a Jager y se va, indignada.]

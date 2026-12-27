@@ -355,7 +355,7 @@ const SUBS = [
   [50.2, 51.8, 'Y pone junto al Támesis'], [51.8, 55.6, 'kits de *emergencia*.'], [56.2, 57.8, '¿Qué había dentro?'], [57.8, 59.6, 'Un *fuelle*…'], [59.6, 61.7, '…y *tabaco*.'],
   [66.2, 67.8, 'La idea: calentarte'], [67.8, 69.4, 'y *«estimularte»*…'], [69.4, 71.8, 'metiéndote el humo'], [72.4, 76.6, 'por el sitio que *no te imaginas*.'],
   [81.2, 82.8, 'Para algunos médicos'], [82.8, 85.0, 'era de lo más *eficaz*.'], [85.0, 87.6, 'Hoy:'], [88.2, 92.6, 'ninguna *prueba*.'],
-  [93.3, 95.0, 'De ahí viene'], [95.0, 97.4, '«soplar *humo*'], [97.4, 99.6, 'por el *culo*».'], [100.3, 103.6, '¿Cuál te harías?'],
+  [93.3, 95.0, 'Se dice que de ahí viene'], [95.0, 97.4, '«soplar *humo*'], [97.4, 99.0, 'por el *culo*».'], [99.0, 100.2, 'No está *demostrado*.'], [100.3, 103.6, '¿Cuál te harías?'],
 ];
 function pintaSub(tb) { const s = SUBS.find(x => tb >= x[0] && tb < x[1]); if (!s) { sub.style.opacity = 0; return; }
   const lt = tb - s[0]; sub.innerHTML = s[2].replace(/\*(.+?)\*/g, '<b>$1</b>'); sub.style.opacity = 1;

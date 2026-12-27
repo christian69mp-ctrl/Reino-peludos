@@ -8,10 +8,10 @@ Fuentes de los datos
 - N.º 7 Excremento de cocodrilo: papiro de Kahun (c. 1825 a. C.); se discute si se aplicaba o se quemaba.
 - N.º 6 Mercurio contra la sífilis, hasta la penicilina (años 40): O'Shea, J. G. (1990), Journal of the Royal Society of Medicine.
 - N.º 5 Píldora eterna de antimonio: Dr. J. A. Paris, citado en 1907.
-- N.º 4 Radithor y Eben Byers (1932): The Wall Street Journal, titular de 1990.
-- N.º 3 Enema de humo de tabaco: Royal Humane Society (1774); kit de reanimación de 1785, Science Museum Group; informes de la Humane Society de 1795.
+- N.º 4 Radithor y Eben Byers (murió en 1932): titular retrospectivo de The Wall Street Journal (1990), «The Radium Water Worked Fine Until His Jaw Came Off».
+- N.º 3 Enema de humo de tabaco (el origen de «blowing smoke up your ass» en esta práctica es lo que se cuenta, no está demostrado): Royal Humane Society (1774); kit de reanimación de 1785, Science Museum Group; informes de la Humane Society de 1795.
 - N.º 2 Gotas del Rey de Carlos II (1685).
-- N.º 1 Momia como medicina: lista de precios de Merck de 1924 («Mumia vera Aegyptiaca», 12 marcos oro/kg), archivo histórico de Merck.
+- N.º 1 Momia como medicina: lista de precios de Merck de 1924 («Mumia vera Aegyptiaca», 12 marcos oro/kg), según la historia corporativa de Merck KGaA (emdgroup.com, «Powdered mummies used as medicine»); no hemos visto el catálogo original.
 
 Recursos 3D y de sonido
 - Modelos, texturas y HDRI: Poly Haven (CC0).

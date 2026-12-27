@@ -847,9 +847,47 @@ def western_banjo(d, bpm=104):
     return out[: int(SR * d)]
 
 
+def feria_pifano(d, bpm=112):
+    """Pífano y tambor de feria del s. XVIII (2/4, re mayor): pífano con aire, caja con redobles, bombo y bajo de zanfona."""
+    beat = 60 / bpm
+    mel = [74, 76, 78, 79, 81, 79, 78, 76, 74, 78, 81, 86, 85, 83, 81, 79, 78, 79, 81, 78, 76, 74, 73, 74,
+           81, 83, 81, 79, 78, 76, 78, 74]
+    n = int(SR * d) + SR * 2
+    fif, cj, bo, zf = (np.zeros(n) for _ in range(4))
+    rng = np.random.default_rng(4)
+    k = 0
+    while k * beat / 2 < d:                                   # corcheas
+        t0 = k * beat / 2
+        m = mel[k % len(mel)]; dur = beat / 2 * (0.9 if k % 4 != 3 else 0.6)
+        tt = np.arange(int(SR * dur)) / SR
+        f = _midi(m) * (1 + 0.005 * np.sin(2 * np.pi * 5.5 * tt))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        tono = np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
+        aire = _lowpass(rng.standard_normal(len(tt)), 5000.0) * 0.08
+        env = np.minimum(1, tt / 0.015) * np.minimum(1, (dur - tt) / 0.03)
+        _place(fif, (tono + aire) * env * 0.5, t0)
+        if k % 2 == 0:                                        # caja en cada negra
+            L = int(SR * 0.12); tc = np.arange(L) / SR
+            _place(cj, rng.standard_normal(L) * np.exp(-tc * 35) * 0.5, t0)
+        if k % 8 == 6:                                        # redoble antes del compás
+            for r in range(6):
+                L = int(SR * 0.05); tc = np.arange(L) / SR
+                _place(cj, rng.standard_normal(L) * np.exp(-tc * 60) * (0.25 + r * 0.05), t0 + r * beat / 12)
+        if k % 4 == 0:                                        # bombo
+            L = int(SR * 0.3); tb = np.arange(L) / SR
+            _place(bo, np.sin(2 * np.pi * (70 - 30 * tb) * tb) * np.exp(-tb * 9), t0)
+        if k % 8 == 0:                                        # bordón de zanfona
+            L = int(SR * beat * 4); tz = np.arange(L) / SR
+            zz = np.sign(np.sin(2 * np.pi * _midi(50) * tz)) + 0.5 * np.sign(np.sin(2 * np.pi * _midi(57) * tz))
+            _place(zf, _lowpass(zz, 900.0) * 0.12 * np.minimum(1, tz / 0.1), t0)
+        k += 1
+    out = fif * 0.5 + cj * 0.35 + bo * 0.5 + zf
+    return (out / (np.abs(out).max() + 1e-9))[: int(SR * d)] * 0.8
+
+
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto, "ragtime_inventos": ragtime_inventos, "western_banjo": western_banjo}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto, "ragtime_inventos": ragtime_inventos, "western_banjo": western_banjo, "feria_pifano": feria_pifano}
 
 
 def music(style, d):

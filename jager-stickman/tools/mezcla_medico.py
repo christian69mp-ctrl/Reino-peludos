@@ -118,7 +118,7 @@ def tramo(estilo, t0, t1, g, silencios=()):
 
 
 tramo("polka_asco", 0.0, 31.0, 0.33, silencios=[(4.9, 5.6), (15.9, 16.5), (19.7, 20.0), (23.9, 24.2), (27.9, 28.4)])
-tramo("minueto_moda", 35.0, 104.0, 0.30, silencios=[(45.1, 46.5), (61.8, 62.3), (71.8, 72.6), (76.8, 77.2), (87.9, 88.5), (92.9, 93.4)])
+tramo("feria_pifano", 35.0, 104.0, 0.30, silencios=[(45.1, 46.5), (61.8, 62.3), (71.8, 72.6), (76.8, 77.2), (87.9, 88.5), (92.9, 93.4)])
 
 # ---------- AMBIENTE
 pon(0.0, ambiente_rio(8.0), 1.0); pon(35.0, ambiente_rio(4.0), 1.0); pon(50.0, ambiente_rio(31.0), 1.0); pon(100.0, ambiente_rio(4.0), 1.0)
@@ -177,9 +177,46 @@ def teclas(d=3.0):                       # máquina de oficina: teclas sintetiza
     return y
 
 
+def fuelle_cuero(d=1.9):        # A: bombeo largo y grave con crujido de cuero
+    x = A._lowpass(np.random.default_rng(1).standard_normal(int(SR * d)).astype(np.float32), 600); n = len(x)
+    e = np.sin(np.linspace(0, np.pi, n)) ** 1.3; cr = crepita(d, 25) * 0.5
+    return (0.6 * x / (np.abs(x).max() + 1e-6) + cr[:n]) * e
+
+
+def fuelle_silbido(d=0.5):       # C: aire fino con silbido de boquilla
+    t = np.arange(int(SR * d)) / SR; x = np.random.default_rng(2).standard_normal(len(t)).astype(np.float32); x = x - A._lowpass(x, 2500)
+    w = np.sin(2 * np.pi * (1900 + 400 * t / d) * t) * 0.25
+    return (0.35 * x / (np.abs(x).max() + 1e-6) + w) * np.sin(np.pi * t / d) ** 1.5
+
+
+def fuelle_ronco(d=0.6):         # D: ronquido grave con vibración
+    t = np.arange(int(SR * d)) / SR; x = A._lowpass(np.random.default_rng(3).standard_normal(len(t)).astype(np.float32), 300)
+    am = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 38 * t))
+    return 0.9 * x / (np.abs(x).max() + 1e-6) * am * np.sin(np.pi * t / d)
+
+
+def fuelle_rapido():             # E: doble soplo corto
+    y = np.zeros(int(SR * 0.42), np.float32)
+    for i, c in enumerate([1400, 1000]):
+        z = A._lowpass(np.random.default_rng(10 + i).standard_normal(int(SR * 0.14)).astype(np.float32), c)
+        pon_local(y, i * 0.2, 0.6 * z / (np.abs(z).max() + 1e-6) * np.sin(np.linspace(0, np.pi, len(z))))
+    return y
+
+
+def fuelle_chirrido(d=0.55):     # F: bisagra del fuelle que chirría + aire medio
+    t = np.arange(int(SR * d)) / SR; ch = np.sin(2 * np.pi * np.cumsum(700 + 500 * np.sin(2 * np.pi * 3 * t)) / SR) * 0.18
+    x = A._lowpass(np.random.default_rng(5).standard_normal(len(t)).astype(np.float32), 1100)
+    return (ch + 0.4 * x / (np.abs(x).max() + 1e-6)) * np.sin(np.pi * t / d)
+
+
+def fuelle_largo(d=2.6):         # oficina: un único soplido largo y suave
+    x = A._lowpass(np.random.default_rng(7).standard_normal(int(SR * d)).astype(np.float32), 800)
+    return 0.45 * x / (np.abs(x).max() + 1e-6) * np.sin(np.linspace(0, np.pi, len(x))) ** 0.8
+
+
 AIRE, AGUA, OBJ, IMP, UI, COM = "aire", "agua", "objetos/foley", "impactos", "interfaz", "cómicos/animales"
 # prólogo
-for i, (d, c, tn) in enumerate([(0.5, 900, 1.0), (0.42, 1300, 1.2), (0.55, 650, 0.8)]): S(0.05 + i * 0.9, f"soplo_fuelle_{i + 1}", AIRE, soplo(i + 1, d, c, tn), 0.9)
+S(0.05, "soplo_fuelle_A_cuero", AIRE, fuelle_cuero(), 0.9)
 S(0.1, "tabaco_crepita_1", OBJ, crepita(1.8), 0.5)
 for i, f in enumerate([1500, 1720, 1610, 1880, 1450, 1790]): S(2.1 + i * 0.47 + (i % 2) * 0.1, f"gota_{f}", AGUA, gota(f), 0.6)
 K(2.0, "impactGlass_light_001", IMP, 0.15)
@@ -204,9 +241,9 @@ S(50.5, "gaviota_a", COM, gavi(2200, 0), 0.8); S(53.2, "gaviota_b", COM, gavi(26
 K(56.35, "metalLatch", OBJ, 0.9); K(56.65, "beltHandle1", OBJ, 0.9); K(56.95, "creak1", OBJ, 0.8)
 K(58.3, "select_002", UI, 0.9); K(59.14, "pluck_001", UI, 0.9); K(59.98, "select_005", UI, 0.9)
 for i, f in enumerate([1350, 1980, 1550, 1420, 1690, 2050, 1580, 1260]): S(62.1 + i * 0.4, f"gota_{f}", AGUA, gota(f), 0.5)
-S(63.05, "whoosh_susto", AIRE, A.whoosh(0.3, True), 0.6); K(63.25, "cloth3", OBJ, 0.9); K(63.3, "impactSoft_heavy_002", IMP, 0.5)
+K(63.25, "cloth3", OBJ, 0.9)
 K(66.3, "scratch_001", OBJ, 0.8); S(66.4, "tabaco_crepita_2", OBJ, crepita(3.0, 80), 0.7)
-for i, (d, c, tn) in enumerate([(0.4, 1000, 1.1), (0.36, 1500, 1.3), (0.45, 820, 0.9), (0.38, 1150, 1.0)]): S(68.75 + i * 0.785, f"soplo_fuelle_{i + 4}", AIRE, soplo(10 + i, d, c, tn), 0.8)
+for i, (nm, f) in enumerate([("C_silbido", fuelle_silbido()), ("D_ronco", fuelle_ronco()), ("E_rapido", fuelle_rapido()), ("F_chirrido", fuelle_chirrido())]): S(68.75 + i * 0.785, f"soplo_fuelle_{nm}", AIRE, f, 0.8)
 K(68.6, "clothBelt", OBJ, 0.8)
 S(72.5, "puf_nube", AIRE, puf(), 0.8); S(72.6, "pedorreta", COM, pedorreta())
 for i, f in enumerate([2400, 2000, 2800, 2300, 1900]): S(73.0 + i * 0.3, f"gaviota_{i + 3}", COM, gavi(f, i + 2), 0.7)
@@ -215,7 +252,7 @@ K(81.2, "cloth2", OBJ, 0.9); K(81.5, "bookPlace1", OBJ, 0.7)
 S(84.15, "sello", IMP, A.stamp_hit())
 S(88.5, "rotulador", OBJ, rotulador(2.4), 0.5)
 S(93.2, "teclas_oficina", UI, teclas(3.0))
-for i, (d, c, tn) in enumerate([(0.5, 950, 1.0), (0.44, 1250, 1.15), (0.52, 720, 0.85), (0.4, 1400, 1.25), (0.48, 880, 0.95)]): S(94.0 + i * 1.26, f"soplo_fuelle_{i + 8}", AIRE, soplo(20 + i, d, c, tn), 0.6)
+S(94.2, "soplo_oficina_largo", AIRE, fuelle_largo(), 0.6)
 K(98.5, "clothBelt2", OBJ, 0.8)
 K(100.3, "confirmation_002", UI, 0.9); K(101.65, "bong_001", UI, 0.8)
 
