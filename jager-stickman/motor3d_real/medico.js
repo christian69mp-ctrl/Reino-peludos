@@ -481,7 +481,7 @@ plano(56.0, 62.0, { set: 'tam', pone: (t, u) => { KIT.visible = true; KIT.positi
 // Q6 62-66 · Jager, chorreando, mira el kit con pánico (punch-in)
 plano(62.0, 66.0, { set: 'tam', pone: (t, u) => { J.root.visible = true; J.root.position.set(-2.2, 0, 3.4); J.root.rotation.y = -2.4; J.aplica({ ...POSES.miedo, mirar: -0.3, golpes: [63.25] }, t); goteo(t, V3(-2.2, 1.6, 3.4), 22);
   KIT.visible = true; KIT.position.set(-3.2, 0.93, 2.2); KIT.rotation.y = 0.2; KIT.userData.bis.rotation.x = -1.9; },
-  cam: u => ({ p: V3(-3.4, 1.45, 4.9), t: V3(-2.25, 1.38, 3.4), fov: lerp(30, 24, eo(cl((u - 0.3) * 4))) }) });
+  cam: u => ({ p: V3(-2.95, 1.5, 2.05), t: V3(-2.2, 1.36, 3.4), fov: lerp(34, 28, eo(cl((u - 0.3) * 4))) }) });
 // Q7 66-72 · el médico enciende la pipa y bombea: «estimular»
 plano(66.0, 72.0, { set: 'tam', pone: (t, u) => { DOC.root.visible = true; DOC.root.position.set(-3.6, 0, 3.0); DOC.root.rotation.y = -0.8;
   DOC.aplica({ ...tr(u, 0.42, 0.12, { brazoD: [0.4, 1.9], frenteD: 1.3, brazoI: [0.4, 1.5], frenteI: 1.0, expr: 'feliz', mirar: -0.3, cabezaX: -0.1 }, { brazoD: [0.5, 1.2], frenteD: 1.1, brazoI: [0.5, 1.1], frenteI: 1.0, expr: 'feliz', inclina: 0.1 }), golpes: [68.6], gesto: u < 0.4 ? 0.25 : 0 }, t);
