@@ -158,7 +158,7 @@ post('2:06 cartel de Broussais', { set: 'sala', pone: t => { BROU.root.visible =
   cam: () => ({ p: V3(1.6, 1.8, 1.6), t: V3(4.6, 1.9, -0.4), fov: 42 }) });
 post('2:10 tres pacientes, a todos les cae una', { set: 'sala', pone: t => { PAC.forEach((P, i) => { P.root.visible = true; P.root.position.set(-1.0 + i * 1.0, 0, 7.5); P.root.rotation.y = 0; P.aplica(i === 0 ? { ...POSES.cansado } : i === 1 ? { ...POSES.miedo, piernaD: [0.5, 0.1] } : { ...POSES.asco }, t); pegaSang(PAC[1], 0); }); },
   cam: () => ({ p: V3(0, 1.4, 11.2), t: V3(0, 1.0, 7.5), fov: 36 }) });
-post('2:14 Jager perchero de sanguijuelas', { set: 'sala', pone: t => { J.root.visible = true; J.root.position.set(0, 0, 6.5); J.aplica({ brazoI: [1.4, 0.2], brazoD: [1.4, 0.2], frenteI: 0.1, frenteD: 0.1, expr: 'agotado' }, t); pegaSang(J, 22); CONT.textContent = '× 50'; CONT.style.opacity = 1; },
+post('2:14 Jager perchero de sanguijuelas', { set: 'sala', pone: t => { J.root.visible = true; J.root.position.set(0, 0, 6.5); J.aplica({ brazoI: [1.4, 0.2], brazoD: [1.4, 0.2], frenteI: 0.1, frenteD: 0.1, expr: 'agotado' }, t); pegaSang(J, 22); CONT.textContent = '× 30'; CONT.style.opacity = 1; },
   cam: () => ({ p: V3(0.4, 1.3, 9.2), t: V3(0, 1.0, 6.5), fov: 36 }) });
 post('2:26 montaña de tarros', { set: 'sala', pone: () => { PROPS.monton.visible = true; }, cam: () => ({ p: V3(2.4, 1.4, -4.5), t: V3(0, 1.1, -10), fov: 44 }) });
 post('2:31 estanque vacío, AGOTADO', { set: 'estanque', pone: () => {}, cam: () => ({ p: V3(OFF + 2.0, 1.5, 5.6), t: V3(OFF + 0.2, 0.0, 0.0), fov: 40 }) });
