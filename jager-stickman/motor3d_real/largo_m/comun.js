@@ -154,7 +154,7 @@ const TJ = lienzo(6.4, 3.6, 1600); TJ.m.material.transparent = false; TARJ.add(T
 function tarjDib(num, titulo, k) { const kk = num + titulo + k.toFixed(2); if (TJ.k === kk) return; TJ.k = kk; const x = TJ.x; pergamino(x, 1600, 900);
   x.save(); x.globalAlpha = Math.min(1, 0.25 + k * 1.6); x.filter = `blur(${Math.max(0, (1 - k) * 14)}px)`; x.fillStyle = '#1a120a'; x.textAlign = 'center'; x.font = `900 ${num.length > 1 ? 400 : 520}px ${FONT}`; x.fillText(num, 560, 620); x.restore();
   x.globalAlpha = cl((k - 0.3) * 2.5); x.fillStyle = '#9a1a10'; x.textAlign = 'left'; x.font = `900 140px ${FONT}`; x.fillText('N.º ' + num, 860, 360);
-  x.fillStyle = '#1a120a'; const lin = titulo.split('\n'); x.font = `900 ${lin.some(l => l.length > 10) ? 84 : 104}px ${FONT}`; lin.forEach((l, i) => x.fillText(l, 840, 510 + i * 112)); x.globalAlpha = 1; TJ.t.needsUpdate = true; }
+  x.fillStyle = '#1a120a'; const lin = titulo.split('\n'); x.font = `900 104px ${FONT}`; const anchoM = Math.max(...lin.map(l => x.measureText(l).width)); x.font = `900 ${Math.min(104, Math.floor(104 * 400 / anchoM))}px ${FONT}`; lin.forEach((l, i) => x.fillText(l, 840, 510 + i * 112)); x.globalAlpha = 1; TJ.t.needsUpdate = true; }
 export function tarjeta(num, titulo) { return { set: '__tarj', pone: (t, u) => { tarjDib(num, titulo, eo(cl((u - 0.04) / 0.4))); humo(V3(-1.2, -200 + 0.1, 0.4), V3(0.3, 0.6, 0.1), t, 26, 2.2, 0.9, 0.35 * (1 - u)); },
   cam: u => ({ p: V3(0, -200 + 0.05, lerp(3.9, 3.5, eo(u))), t: V3(0, -200, 0), fov: 40 }), entorno: { env: null, fondo: 0x1a120a, exp: 1.0, bloom: 0.2 } }; }
 
