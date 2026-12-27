@@ -899,6 +899,14 @@ function renderPlans() {
   $('payCrypto').hidden = !p.methods.crypto;
   $('payCardSub').textContent = t(selectedPlan === 'week' ? 'pay.cardSubWeek' : 'pay.cardSub', { price: money(p.price) });
   $('payCryptoSub').textContent = t('pay.cryptoSub', { price: money(p.price), days: p.days });
+  // Solo cripto (aún sin tarjeta): textos de pago de cripto en vez de los de Segpay
+  const cryptoOnly = !plans.week.methods.card && !plans.month.methods.card && p.methods.crypto;
+  for (const [id, normal, crypto] of [['payLogos', 'prem.payLogos', 'prem.payLogosCrypto'], ['payHint', 'prem.segpay', 'prem.nowpayments']]) {
+    const el = $(id);
+    if (!el) continue;
+    el.dataset.i18n = cryptoOnly ? crypto : normal;
+    el.textContent = t(el.dataset.i18n);
+  }
 }
 
 $('planPicker').addEventListener('click', (e) => {

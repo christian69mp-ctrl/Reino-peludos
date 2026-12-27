@@ -230,7 +230,7 @@ Abre dos navegadores (o una ventana normal y otra privada), crea una cuenta en c
   - *Ganancias*: quien recibe gana `COIN_VALUE_EUR` (0,10 €) por moneda menos `TIP_FEE_PCT` (40 %) =
     0,06 €; queda retenido `TIP_HOLD_DAYS` (14) días y luego pasa a disponible. Estados de cada
     propina (tabla `tips`): `held` → `payout` → `paid`, o `reversed`.
-  - *Retiradas* (tabla `payouts`): desde `PAYOUT_MIN_EUR` (50 €), con la identidad verificada en
+  - *Retiradas* (tabla `payouts`): desde `PAYOUT_MIN_EUR` (100 €), con la identidad verificada en
     Veriff (`POST /api/age/start` con `{ purpose: 'payout' }`) y titular, IBAN, dirección, país,
     NIF y fecha de nacimiento. Una pendiente a la vez. El dueño paga por transferencia y la marca
     como pagada con la referencia en `/admin` → Propinas, o la rechaza con un motivo que ve la persona.
@@ -367,6 +367,7 @@ Diseño hecho con Gemini y redibujado en vector para que se vea nítido a cualqu
 - `sitelock.js` — cierra toda la web con una contraseña (`SITE_PASSWORD`) hasta abrir al público
 - `gifts.js` — Premium de regalo: invita a un amigo (1 día cada uno), premios semanales del ranking y prueba al registrarse (desactivada salvo `TRIAL_DAYS`).
 - `friends.js` — historial de chats, amigos y solicitudes (las llamadas y el «en línea» están en `server.js`).
+- `nowpayments.js` — cobros en criptomonedas con NOWPayments para Premium y monedas (ver docs/cripto.md).
 - `tips.js` — monedas 🪙, propinas durante la llamada, ganancias y retiradas (apagado salvo `TIPS=on`; ver docs/propinas.md).
 - `privacy.js` — cabeceras de seguridad, descargar/borrar datos, limpieza automática y código de marca de agua.
 - `public/` — la web: `index.html` (portada + chat), `app.js`, `style.css`, `admin.html`,
@@ -395,7 +396,7 @@ SEGPAY_POSTBACK_KEY=...
 # PAYOUTS=on                  # retiradas de lo ganado (solo con TIPS=on)
 # TIP_FEE_PCT=40              # comisión de la web (%)
 # COIN_VALUE_EUR=0.10         # valor de una moneda para quien la recibe, antes de la comisión
-# PAYOUT_MIN_EUR=50           # mínimo para retirar
+# PAYOUT_MIN_EUR=100          # mínimo para retirar
 # TIP_HOLD_DAYS=14            # días de retención por reembolsos y contracargos
 # TIP_DAILY_MAX=2000          # máximo de monedas enviadas por persona en 24 h
 # SEGPAY_ETICKET_COINS_S=...  # 50 monedas 5,99 € (pago único)

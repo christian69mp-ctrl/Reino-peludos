@@ -8,7 +8,7 @@ abogado antes de activar nada.*
 
 ## 1. Qué hace
 
-- Las personas compran **monedas 🪙** en paquetes (pago único con Segpay):
+- Las personas compran **monedas 🪙** en paquetes (pago único con Segpay, o con cripto vía NOWPayments: ver docs/cripto.md):
 
   | Paquete | Monedas | Precio | Variable del paquete de Segpay |
   |---|---|---|---|
@@ -38,7 +38,7 @@ abogado antes de activar nada.*
   cuenta **ya no puede dar propinas** (queda bloqueada para propinas). Las propinas que ya estaban en
   una retirada o pagadas **no se anulan**: esa pérdida es tuya.
 - **Retirar** (solo con `PAYOUTS=on`):
-  - A partir de `PAYOUT_MIN_EUR` disponibles (50 € por defecto).
+  - A partir de `PAYOUT_MIN_EUR` disponibles (100 € por defecto).
   - Solo con la **identidad verificada con Veriff** (documento + selfie). La pestaña Monedero tiene
     un botón «Verificar mi identidad» que abre Veriff (se pide con el propósito `payout`, aunque a esa
     persona no se le exija verificarse para chatear). Si ya se verificó antes (por ejemplo, por una
@@ -61,7 +61,7 @@ TIPS=on                 # activa monedas y propinas (por defecto: apagado)
 PAYOUTS=on              # activa las retiradas (solo funciona con TIPS=on; por defecto: apagado)
 TIP_FEE_PCT=40          # comisión de la web en % sobre el valor de la propina (0–90)
 COIN_VALUE_EUR=0.10     # lo que vale una moneda para quien la recibe, antes de la comisión
-PAYOUT_MIN_EUR=50       # mínimo para pedir una retirada
+PAYOUT_MIN_EUR=100      # mínimo para pedir una retirada
 TIP_HOLD_DAYS=14        # días que queda retenido lo ganado (0–180)
 TIP_DAILY_MAX=2000      # máximo de monedas que una persona puede dar en 24 h
 SEGPAY_ETICKET_COINS_S=123456:7901   # paquete de 50 monedas (5,99 €)

@@ -1,6 +1,7 @@
 // Propinas durante la videollamada y retirada de lo ganado.
 //
-// - Las monedas 🪙 se compran en paquetes (pago único con Segpay; en modo DEMO se simula).
+// - Las monedas 🪙 se compran en paquetes (pago único con Segpay o con cripto vía NOWPayments;
+//   en modo DEMO se simula).
 // - Durante una llamada se puede dar una propina en monedas a la otra persona.
 // - Quien la recibe gana su valor en euros (COIN_VALUE_EUR por moneda) menos la comisión de la
 //   web (TIP_FEE_PCT %). Lo ganado queda retenido TIP_HOLD_DAYS días (por si el pago de quien la
@@ -21,7 +22,7 @@ const ENABLED = process.env.TIPS === 'on';
 const PAYOUTS = ENABLED && process.env.PAYOUTS === 'on';
 const FEE_PCT = num(process.env.TIP_FEE_PCT, 40, 0, 90);
 const COIN_EUR = num(process.env.COIN_VALUE_EUR, 0.1, 0.01, 10);
-const PAYOUT_MIN = num(process.env.PAYOUT_MIN_EUR, 50, 1, 100000);
+const PAYOUT_MIN = num(process.env.PAYOUT_MIN_EUR, 100, 1, 100000);
 const HOLD_DAYS = num(process.env.TIP_HOLD_DAYS, 14, 0, 180);
 const DAILY_SEND_MAX = num(process.env.TIP_DAILY_MAX, 2000, 10, 1000000);
 const DAY = 24 * 3600 * 1000;
@@ -143,7 +144,7 @@ module.exports = function createTips({ notify }) {
     return {
       enabled: ENABLED, payouts: PAYOUTS, demo: DEMO,
       coins: user.coins || 0, blocked: !!user.tipsBlocked, tipsOff: !!user.tipsOff,
-      packs: Object.fromEntries(Object.entries(PACKS).map(([id, p]) => [id, { coins: p.coins, price: p.price, available: DEMO || !!p.eticket }])),
+      packs: Object.fromEntries(Object.entries(PACKS).map(([id, p]) => [id, { coins: p.coins, price: p.price, available: DEMO || !!p.eticket || payments.CRYPTO }])),
       amounts: AMOUNTS, max: MAX_TIP, feePct: FEE_PCT, coinEur: COIN_EUR, minPayout: PAYOUT_MIN, holdDays: HOLD_DAYS,
       earnings: earnings(user.id), verified: verified(user),
       payoutData: user.payout ? { holder: user.payout.holder, ibanEnd: user.payout.iban.slice(-4), country: user.payout.country } : null,
@@ -161,7 +162,7 @@ module.exports = function createTips({ notify }) {
     });
 
     // Comprar monedas
-    app.post('/api/coins/checkout', requireUser, (req, res) => {
+    app.post('/api/coins/checkout', requireUser, async (req, res) => {
       if (!ENABLED) return res.status(409).json({ code: 'off' });
       if (req.user.guest) return res.status(403).json({ code: 'needAccount' });
       if (needsEmail(req.user)) return res.status(403).json({ code: 'emailUnverified' });
@@ -169,12 +170,28 @@ module.exports = function createTips({ notify }) {
       if (!pack) return res.status(400).json({ code: 'payUnavailable' });
       const p = PACKS[pack];
       const orderId = `o${crypto.randomBytes(12).toString('hex')}`;
-      const order = { kind: 'coins', pack, coins: p.coins, price: p.price, method: 'card', userId: req.user.id };
+      // Con tarjeta (Segpay) si está configurada; si no, o si se pide, con cripto (NOWPayments)
+      const method = !DEMO && payments.CRYPTO && (req.body?.method === 'crypto' || !p.eticket) ? 'crypto' : 'card';
+      const order = { kind: 'coins', pack, coins: p.coins, price: p.price, method, userId: req.user.id };
       if (DEMO) {
         store.createOrder(orderId, { ...order, demo: true });
         store.updateOrder(orderId, { status: 'paid', paidAt: Date.now() });
         payments.ledger({ orderId, userId: req.user.id, plan: `coins-${pack}`, method: 'card', type: 'coins', amount: p.price, demo: true }, orderId);
         return res.json({ coins: addCoins(req.user.id, p.coins) });
+      }
+      if (method === 'crypto') {
+        store.createOrder(orderId, { ...order, provider: 'nowpayments' });
+        try {
+          const url = await payments.cryptoInvoice({
+            orderId, amount: p.price, req, baseUrl, back: (origin) => `${origin}/?coins=${orderId}`,
+            description: `La Ruleta Caliente ${p.coins} monedas`,
+          });
+          return res.json({ url });
+        } catch (e) {
+          console.error('[cripto] No se pudo crear la factura de monedas:', e.message);
+          store.updateOrder(orderId, { status: 'failed' });
+          return res.status(502).json({ code: 'payUnavailable' });
+        }
       }
       if (!p.eticket) return res.status(400).json({ code: 'payUnavailable' });
       store.createOrder(orderId, order);

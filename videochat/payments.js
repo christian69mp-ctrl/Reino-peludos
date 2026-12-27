@@ -16,7 +16,12 @@
 //    y el servidor actualiza hasta cuándo dura el Premium de ese pedido.
 // 3. El Premium va ligado a la cuenta, así que funciona en cualquier dispositivo.
 //
-// Si falta la configuración de Segpay funciona en modo DEMO: el pago se simula.
+// Criptomonedas con NOWPayments (nowpayments.js): si están NOWPAYMENTS_API_KEY y
+// NOWPAYMENTS_IPN_SECRET, el botón «Criptomonedas» usa NOWPayments en vez de Segpay.
+// Así se puede cobrar en cripto antes de tener la tarjeta: el botón de tarjeta solo
+// aparece cuando están los SEGPAY_ETICKET_CARD*.
+//
+// Si no hay ni Segpay ni NOWPayments funciona en modo DEMO: el pago se simula.
 // Con PREMIUM_MODE=free (lanzamiento, mientras no se puede cobrar) los filtros
 // son gratis para todas las cuentas y no se puede pagar.
 
@@ -25,6 +30,7 @@ const express = require('express');
 const store = require('./store');
 const { safeEqual } = require('./tokens');
 const { requireUser, needsEmail } = require('./auth');
+const np = require('./nowpayments');
 
 const CURRENCY = 'eur';
 const PLANS = {
@@ -41,12 +47,13 @@ const ETICKETS = {
 };
 const POSTBACK_KEY = process.env.SEGPAY_POSTBACK_KEY;
 const CANCEL_URL = process.env.SEGPAY_CANCEL_URL || 'https://cs.segpay.com';
-const DEMO = !Object.values(ETICKETS).some((m) => m.card || m.crypto);
+const DEMO = !np.ENABLED && !Object.values(ETICKETS).some((m) => m.card || m.crypto);
 const FREE = process.env.PREMIUM_MODE === 'free';
 
 if (FREE) console.warn('[pagos] PREMIUM_MODE=free: los filtros son gratis para todos y no se cobra nada.');
 else if (DEMO) console.warn('[pagos] Modo DEMO: los pagos se simulan. Configura los SEGPAY_ETICKET_* para cobrar de verdad.');
-if (!DEMO && !POSTBACK_KEY) console.warn('[pagos] Falta SEGPAY_POSTBACK_KEY: no se aceptarán los avisos de Segpay.');
+const SEGPAY = Object.values(ETICKETS).some((m) => m.card || m.crypto);
+if (SEGPAY && !POSTBACK_KEY) console.warn('[pagos] Falta SEGPAY_POSTBACK_KEY: no se aceptarán los avisos de Segpay.');
 
 // Pedido Premium activo de un usuario (el que dura más), o null
 function activeOrder(userId) {
@@ -160,6 +167,62 @@ function applyPostback(raw) {
 let coinHandler = null;
 const onCoins = (fn) => { coinHandler = fn; };
 
+// Aplica un aviso de NOWPayments (ya comprobada la firma)
+function applyCryptoIpn(body) {
+  const order = store.getOrder(String(body.order_id || ''));
+  if (!order || order.provider !== 'nowpayments') return 'unknown-order';
+  const status = np.statusOf(body.payment_status);
+  const paymentId = String(body.payment_id || '');
+  const amount = Number(body.price_amount) || order.price || 0;
+  const key = `np:${paymentId || order.id}:${status}`;
+
+  if (order.kind === 'coins') {
+    if (status === 'paid' || status === 'refunded') {
+      return coinHandler ? coinHandler(order, {
+        trantype: status === 'paid' ? 'sale' : 'credit', action: 'auth', approved: status === 'paid',
+        amount, key, purchaseId: undefined,
+      }) : 'ignored';
+    }
+    if ((status === 'partial' || status === 'failed') && order.status === 'pending') {
+      store.updateOrder(order.id, { status, paymentId, cryptoStatus: body.payment_status });
+    }
+    return status;
+  }
+
+  const base = { orderId: order.id, userId: order.userId, plan: order.plan || 'month', method: 'crypto' };
+  if (status === 'paid') {
+    if (order.status === 'active') return 'already-active';
+    // Si ya tenía Premium, los días nuevos se suman al final (no se pierde nada)
+    const current = activeOrder(order.userId);
+    const from = Math.max(Date.now(), current ? current.expires - GRACE_MS : 0);
+    store.updateOrder(order.id, {
+      status: 'active', paymentId, cryptoStatus: body.payment_status,
+      expires: from + PLANS[base.plan].days * DAY + GRACE_MS, lastPayment: Date.now(),
+    });
+    ledger({ ...base, type: 'new', amount }, key);
+    return 'active';
+  }
+  if (status === 'refunded') {
+    if (order.status === 'active') {
+      store.updateOrder(order.id, { status: 'revoked', revokedAt: Date.now(), cryptoStatus: body.payment_status });
+      ledger({ ...base, type: 'refund', amount: -Math.abs(amount) }, key);
+    }
+    return 'revoked';
+  }
+  if ((status === 'partial' || status === 'failed') && order.status === 'pending') {
+    store.updateOrder(order.id, { status, paymentId, cryptoStatus: body.payment_status });
+  }
+  return status;
+}
+
+// Factura de NOWPayments para un pedido ya creado (la usan también las monedas, tips.js)
+async function cryptoInvoice({ orderId, amount, description, req, baseUrl, back }) {
+  const origin = originOf(req, baseUrl);
+  const inv = await np.createInvoice({ orderId, amount, description, origin, back: back(origin) });
+  store.updateOrder(orderId, { invoiceId: inv.invoiceId });
+  return inv.url;
+}
+
 // Dirección de la página de pago de Segpay para un pedido
 function segpayUrl({ eticket, orderId, email, origin, back, text }) {
   const params = new URLSearchParams({
@@ -177,13 +240,13 @@ function routes(app, baseUrl) {
       free: FREE,
       plans: Object.fromEntries(Object.entries(PLANS).map(([id, plan]) => [id, {
         ...plan,
-        methods: { card: DEMO || !!ETICKETS[id].card, crypto: DEMO || !!ETICKETS[id].crypto },
+        methods: { card: DEMO || !!ETICKETS[id].card, crypto: DEMO || np.ENABLED || !!ETICKETS[id].crypto },
       }])),
     });
   });
 
   // Empieza el pago: crea el pedido y devuelve la URL de Segpay
-  app.post('/api/checkout', requireUser, (req, res) => {
+  app.post('/api/checkout', requireUser, async (req, res) => {
     if (FREE) return res.status(409).json({ code: 'free' });
     // Para pagar hace falta una cuenta con email (no de invitado)
     if (req.user.guest) return res.status(403).json({ code: 'needAccount' });
@@ -198,6 +261,22 @@ function routes(app, baseUrl) {
       store.updateOrder(orderId, { status: 'active', expires: Date.now() + PLANS[plan].days * DAY });
       ledger({ orderId, userId: req.user.id, plan, method, type: 'new', amount: PLANS[plan].price, demo: true }, orderId);
       return res.json({ activated: true });
+    }
+    if (method === 'crypto' && np.ENABLED) {
+      store.createOrder(orderId, { method, plan, userId: req.user.id, provider: 'nowpayments', price: PLANS[plan].price });
+      const origin = originOf(req, baseUrl);
+      try {
+        const inv = await np.createInvoice({
+          orderId, amount: PLANS[plan].price, origin, back: `${origin}/?order=${orderId}`,
+          description: `La Ruleta Caliente Premium ${plan === 'week' ? '7' : '30'} días`,
+        });
+        store.updateOrder(orderId, { invoiceId: inv.invoiceId });
+        return res.json({ url: inv.url });
+      } catch (e) {
+        console.error('[cripto] No se pudo crear la factura:', e.message);
+        store.updateOrder(orderId, { status: 'failed' });
+        return res.status(502).json({ code: 'payUnavailable', error: 'Método de pago no disponible' });
+      }
     }
     if (!ETICKETS[plan][method]) return res.status(400).json({ code: 'payUnavailable', error: 'Método de pago no disponible' });
 
@@ -227,6 +306,16 @@ function routes(app, baseUrl) {
     res.type('text').send('OK');
   });
 
+  // Avisos de NOWPayments (pagos con cripto). Firmados con el IPN secret.
+  app.post('/api/crypto/ipn', (req, res) => {
+    if (!np.ENABLED || !np.verifyIpn(req.body, req.get('x-nowpayments-sig'))) {
+      return res.status(403).type('text').send('FORBIDDEN');
+    }
+    const result = applyCryptoIpn(req.body);
+    console.log(`[cripto] aviso NOWPayments: ${result}`, req.body.order_id || '', req.body.payment_status || '');
+    res.type('text').send('OK');
+  });
+
   // El usuario vuelve de Segpay: la web pregunta hasta que el pago se confirma
   app.get('/api/checkout/confirm', requireUser, (req, res) => {
     const order = store.getOrder(String(req.query.order || ''));
@@ -237,4 +326,4 @@ function routes(app, baseUrl) {
   });
 }
 
-module.exports = { routes, isPremium, premiumInfo, activeOrder, PLANS, FREE, DEMO, onCoins, segpayUrl, ledger, originOf, _test: { applyPostback } };
+module.exports = { routes, isPremium, premiumInfo, activeOrder, PLANS, FREE, DEMO, CRYPTO: np.ENABLED, onCoins, segpayUrl, cryptoInvoice, ledger, originOf, _test: { applyPostback, applyCryptoIpn } };
