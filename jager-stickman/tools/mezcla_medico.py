@@ -135,7 +135,33 @@ pon(0.0, ambiente_rio(5.0, 1), 1.0); pon(50.0, ambiente_rio(8.0, 2), 1.0); pon(6
 REG = []   # (t, id, familia)
 
 
+def paso_bajo(x, fc):                   # paso bajo empinado (FFT, caída suave de una octava, ~-60 dB arriba)
+    n = len(x); X = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR)
+    h = np.clip(1 - np.log2(np.maximum(f, 1) / fc), 0, 1) ** 2 * (f > fc) + (f <= fc); h = np.maximum(h, 1e-3)
+    return np.fft.irfft(X * h, n).astype(np.float32)
+
+
+_FQ = np.fft.rfftfreq(4096, 1 / SR); _B = (_FQ >= 50) & (_FQ <= 16000); _ULT = [-9.0]
+
+
+def planitud(x):                        # planitud espectral (magnitud, 50 Hz-16 kHz), el método de Operaciones
+    x = np.asarray(x, np.float32); w = np.zeros(4096, np.float32); seg = x[:4096] if len(x) >= 4096 else x; w[:len(seg)] = seg
+    m = np.abs(np.fft.rfft(w * np.hanning(4096)))[_B] + 1e-9
+    return float(np.exp(np.mean(np.log(m))) / np.mean(m))
+
+
 def S(t, ident, fam, sig, g=1.0):
+    # regla anti-ruido: un efecto ruidoso (paper, aire, fuelle) dura como mucho 0,8 s, se filtra por encima de 3,5 kHz (deja sitio a las sibilantes de la voz), va 8 dB más bajo
+    # y no se encadena con otro ruidoso a menos de 0,6 s (la lista sigue igual de variada, pero no hay «cama»)
+    sig = np.asarray(sig, np.float32)
+    if planitud(sig) > 0.3:
+        if t - _ULT[0] < 0.6:
+            return
+        _ULT[0] = t; L = int(0.8 * SR)
+        if len(sig) > L:
+            sig = sig[:L].copy(); f = int(0.08 * SR); sig[-f:] *= np.linspace(1, 0, f)
+        pk = np.abs(sig).max() + 1e-9; sig = paso_bajo(sig, 3500.0); sig *= pk / (np.abs(sig).max() + 1e-9)
+        g *= 0.4
     REG.append((t, ident, fam)); pon(t, sig, g)
 
 
@@ -282,5 +308,5 @@ print("distintos", len(por), "familias", len(fams), "fallos", fallos)
 out *= 0.8 / (np.abs(out).max() + 1e-6)
 st = np.stack([out, out], 1)
 pcm = (np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes()
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "acompressor=threshold=-20dB:ratio=4:attack=4:release=90:makeup=2,alimiter=limit=0.5:attack=2:release=50:level=false", "-t", str(DUR), sys.argv[1]], input=pcm, check=True)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "volume=8.2dB,aresample=176400,alimiter=limit=0.76:attack=5:release=250:level=false,aresample=44100", "-t", str(DUR), sys.argv[1]], input=pcm, check=True)
 print("ok", sys.argv[1])
