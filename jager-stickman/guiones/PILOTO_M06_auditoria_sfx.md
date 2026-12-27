@@ -118,7 +118,8 @@
 | 100.30 | confirmation_002 | interfaz |
 | 101.65 | bong_001 | interfaz |
 
-## Nota (prueba 6, con el guion sonoro de la fase 4)
-- Bombeos de fuelle en la escena: 7, y cada uno con otro carácter, para que al oído no suenen igual: A cuero largo (0:00), eco (callback), C silbido, D ronco, E doble soplo rápido, F chirrido de bisagra y uno largo en la oficina.
-- Algunas acciones siguen teniendo varios golpes de la misma familia, ligados a lo que se ve en pantalla: gotas (14, cada una con su tono), cascos (10) y gaviotas (7).
-- Música: polka en el prólogo y pífano y tambor de feria en el n.º 3 (un tema por capítulo, como dice la fase 4).
+## Prueba 7 · ruido de fondo continuo (detectado por Operaciones en la prueba 6)
+- Causa, medida pista a pista (planitud espectral de ffmpeg aspectralstats): el ambiente del río daba 0,52 (lecho de ruido continuo durante 47 s), el pífano 0,32 (soplo de ruido y caja de ruido blanco) y la polka 0,10 (caja de ruido).
+- Arreglo: el río pasa a chapoteos sueltos, solo con el río en cuadro, con fundidos (0,05); el pífano queda sin soplo y con caja tonal (0,05); el prólogo usa polka_limpia (la polka_asco original no se toca porque la usan vídeos ya publicados).
+- Mezcla final de la prueba 7, en los fotogramas audibles: planitud media 0,064 (antes, alrededor de 0,2). Solo el 3,9 % de los fotogramas pasa de 0,3, y son efectos ligados a una acción en pantalla. −14,0 LUFS / −1,9 dBTP.
+- Regla para el vídeo largo: nada de ruido continuo; los ambientes, a nivel de ambiente, solo en momentos concretos y con fundidos.

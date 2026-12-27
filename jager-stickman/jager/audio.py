@@ -594,7 +594,7 @@ def lofi_insomnio(d, bpm=82):
     return out[: int(SR * d)]
 
 
-def polka_asco(d, bpm=120):
+def polka_asco(d, bpm=120, limpia=False):
     """Polka cómica: tuba oom-pah, clarinete pícaro, caja y un «plof» de trombón de vez en cuando
     (serie «Los trabajos más asquerosos de la historia»)."""
     beat = 60 / bpm
@@ -621,7 +621,9 @@ def polka_asco(d, bpm=120):
             _place(chords, _lowpass(x * np.exp(-tt * 12), 2500.0), t0 + b * beat)
             l3 = int(SR * 0.12)
             nz = rng.standard_normal(l3) * np.exp(-np.arange(l3) / SR * 30)
-            _place(drums, _lowpass(nz, 4000.0) * 0.6, t0 + b * beat)
+            if limpia:                                    # caja tonal (sin ruido blanco), para mezclas con voz
+                tq = np.arange(l3) / SR; nz = (np.sin(2 * np.pi * 380 * tq) + 0.4 * np.sin(2 * np.pi * 620 * tq)) * np.exp(-tq * 45)
+            _place(drums, (nz if limpia else _lowpass(nz, 4000.0)) * 0.6, t0 + b * beat)
         l2 = int(SR * 0.25); t2 = np.arange(l2) / SR
         _place(drums, np.sin(2 * np.pi * (80 - 30 * t2) * t2) * np.exp(-t2 * 14), t0)
         if (k // 8) % 2 == 0:                                 # clarinete
@@ -863,16 +865,15 @@ def feria_pifano(d, bpm=112):
         f = _midi(m) * (1 + 0.005 * np.sin(2 * np.pi * 5.5 * tt))
         ph = 2 * np.pi * np.cumsum(f) / SR
         tono = np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
-        aire = _lowpass(rng.standard_normal(len(tt)), 5000.0) * 0.08
         env = np.minimum(1, tt / 0.015) * np.minimum(1, (dur - tt) / 0.03)
-        _place(fif, (tono + aire) * env * 0.5, t0)
+        _place(fif, tono * env * 0.5, t0)
         if k % 2 == 0:                                        # caja en cada negra
-            L = int(SR * 0.12); tc = np.arange(L) / SR
-            _place(cj, rng.standard_normal(L) * np.exp(-tc * 35) * 0.5, t0)
+            L = int(SR * 0.09); tc = np.arange(L) / SR
+            _place(cj, (np.sin(2 * np.pi * 410 * tc) + 0.5 * np.sin(2 * np.pi * 690 * tc)) * np.exp(-tc * 45) * 0.45, t0)
         if k % 8 == 6:                                        # redoble antes del compás
             for r in range(6):
                 L = int(SR * 0.05); tc = np.arange(L) / SR
-                _place(cj, rng.standard_normal(L) * np.exp(-tc * 60) * (0.25 + r * 0.05), t0 + r * beat / 12)
+                _place(cj, np.sin(2 * np.pi * (430 + r * 12) * tc) * np.exp(-tc * 70) * (0.2 + r * 0.04), t0 + r * beat / 12)
         if k % 4 == 0:                                        # bombo
             L = int(SR * 0.3); tb = np.arange(L) / SR
             _place(bo, np.sin(2 * np.pi * (70 - 30 * tb) * tb) * np.exp(-tb * 9), t0)
@@ -887,7 +888,7 @@ def feria_pifano(d, bpm=112):
 
 MUSICAS = {"caja_musica": music_box, "vals_oscuro": vals_oscuro, "swing_jugueteria": swing_jugueteria,
            "danza_medieval": danza_medieval, "marcha_romana": marcha_romana, "saga_nordica": saga_nordica,
-           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto, "ragtime_inventos": ragtime_inventos, "western_banjo": western_banjo, "feria_pifano": feria_pifano}
+           "jiga_pirata": jiga_pirata, "tribal_hielo": tribal_hielo, "lofi_insomnio": lofi_insomnio, "polka_asco": polka_asco, "vals_titanic": vals_titanic, "minueto_moda": minueto_moda, "arena_egipto": arena_egipto, "ragtime_inventos": ragtime_inventos, "western_banjo": western_banjo, "feria_pifano": feria_pifano, "polka_limpia": lambda d: polka_asco(d, limpia=True)}
 
 
 def music(style, d):

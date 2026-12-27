@@ -101,9 +101,16 @@ def pon_local(y, t, s):
     i = int(t * SR); j = min(len(y), i + len(s)); y[i:j] += s[: j - i]
 
 
-def ambiente_rio(d):
-    x = ruido(d, 500) * 0.25; ola = A._lowpass(np.random.default_rng(5).standard_normal(int(SR * d)).astype(np.float32), 180)
-    return x / (np.abs(x).max() + 1e-6) * 0.06 + ola / (np.abs(ola).max() + 1e-6) * 0.05
+def ambiente_rio(d, sem=0):
+    # chapoteos de agua contra el muro: golpes graves sueltos (no un lecho de ruido), con fundido de entrada y salida
+    y = np.zeros(int(SR * d), np.float32); rng = np.random.default_rng(40 + sem); t = 0.3
+    while t < d - 0.8:
+        L = int(SR * (0.35 + rng.random() * 0.3)); tt = np.arange(L) / SR
+        f0 = 90 + rng.random() * 50; g = np.sin(2 * np.pi * f0 * tt * (1 - 0.4 * tt)) * np.exp(-tt * 9)
+        z = A._lowpass(rng.standard_normal(L).astype(np.float32), 350) * np.exp(-tt * 14) * 0.35
+        pon_local(y, t, (g + z / (np.abs(z).max() + 1e-6) * 0.25) * (0.5 + rng.random() * 0.5)); t += 1.4 + rng.random() * 1.6
+    f = int(0.8 * SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
+    return y / (np.abs(y).max() + 1e-6) * 0.035
 
 
 # ---------- MÚSICA por actos (se calla antes de cada remate)
@@ -117,11 +124,11 @@ def tramo(estilo, t0, t1, g, silencios=()):
     pon(t0, m * env, g)
 
 
-tramo("polka_asco", 0.0, 31.0, 0.33, silencios=[(4.9, 5.6), (15.9, 16.5), (19.7, 20.0), (23.9, 24.2), (27.9, 28.4)])
+tramo("polka_limpia", 0.0, 31.0, 0.33, silencios=[(4.9, 5.6), (15.9, 16.5), (19.7, 20.0), (23.9, 24.2), (27.9, 28.4)])
 tramo("feria_pifano", 35.0, 104.0, 0.30, silencios=[(45.1, 46.5), (61.8, 62.3), (71.8, 72.6), (76.8, 77.2), (87.9, 88.5), (92.9, 93.4)])
 
 # ---------- AMBIENTE
-pon(0.0, ambiente_rio(8.0), 1.0); pon(35.0, ambiente_rio(4.0), 1.0); pon(50.0, ambiente_rio(31.0), 1.0); pon(100.0, ambiente_rio(4.0), 1.0)
+pon(0.0, ambiente_rio(5.0, 1), 1.0); pon(50.0, ambiente_rio(8.0, 2), 1.0); pon(66.0, ambiente_rio(6.0, 3), 1.0); pon(100.0, ambiente_rio(4.0, 4), 1.0)   # solo cuando el río está en cuadro, con fundidos
 
 # ---------- EFECTOS · REGLA DE VARIEDAD SONORA: cada sonido tiene un id único (archivo de Kenney o síntesis con
 # parámetros propios); ningún id se repite antes de 90 s ni más de 3 veces; 6 familias; foley ligado a la acción.
