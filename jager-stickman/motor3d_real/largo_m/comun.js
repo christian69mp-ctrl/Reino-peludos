@@ -196,6 +196,6 @@ export function arranca({ V, clave = [], placas = [], duracion }) {
     comp.render();
   };
   window.duracion = duracion ?? (V.fin + 0.8);
-  window.subs = SUBS; window.planos = P.map(p => [p.t0, p.t1]); window.cortesVoz = V.cortes; window.offVoz = V.off;
+  window.subs = SUBS; window.planos = P.map(p => [p.t0, p.t1]); window.planosInfo = P.map(p => ({ t0: p.t0, t1: p.t1, set: p.set, rot: p.rot ? [p.rot[0], p.rot[1], p.rot[2], p.rot[3] || ''] : null, flash: !!p.flashIn, congela: p.congela || null })); window.palabras = V.W; window.cortesVoz = V.cortes; window.offVoz = V.off;
   return Promise.all(CARGAS).then(() => { window.ready = true; });
 }
