@@ -76,7 +76,7 @@ export function recolor(P, { chaqueta, calzon, medias = 0xf2f2f2, zapato = 0x111
   return P;
 }
 export const sinPelo = P => P.cabeza.children.forEach(c => { if (c.isGroup) c.visible = false; });
-export function bigote(P, color = 0x2a1a10) { const m = mat(color, 0.8); for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.09, 4, 8), m); b.rotation.z = s * 1.2; b.position.set(s * 0.06, -0.06, 0.29); P.cabeza.add(b); } }
+export function bigote(P, color = 0x2a1a10) { const m = mat(color, 0.8); for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.09, 4, 8), m); b.rotation.z = s * 1.2; b.position.set(s * 0.06, -0.06, 0.29); P.cabeza.add(b); } return P; }
 export function peluca(P, color = 0xc9ccd8) { const m = mat(color, 0.95); sinPelo(P);
   const cas = new THREE.Mesh(new THREE.SphereGeometry(0.315, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), m); cas.position.y = 0.02; cas.rotation.x = -0.25; P.cabeza.add(cas);
   for (const s of [-1, 1]) for (const k of [0, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.04, 8, 16), m); r.position.set(s * 0.29, -0.02 - k * 0.11, -0.02); r.rotation.y = Math.PI / 2; P.cabeza.add(r); }
