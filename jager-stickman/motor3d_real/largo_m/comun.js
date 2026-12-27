@@ -80,8 +80,9 @@ export function bigote(P, color = 0x2a1a10) { const m = mat(color, 0.8); for (co
 export function peluca(P, color = 0xc9ccd8) { const m = mat(color, 0.95); sinPelo(P);
   const cas = new THREE.Mesh(new THREE.SphereGeometry(0.315, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), m); cas.position.y = 0.02; cas.rotation.x = -0.25; P.cabeza.add(cas);
   for (const s of [-1, 1]) for (const k of [0, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.04, 8, 16), m); r.position.set(s * 0.29, -0.02 - k * 0.11, -0.02); r.rotation.y = Math.PI / 2; P.cabeza.add(r); }
-  const col = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.22, 4, 8), m); col.position.set(0, -0.2, -0.3); P.cabeza.add(col); }
-export function nuevo(col, escala = 0.78, semilla = 1) { const P = col ? recolor(new Jager(), col) : new Jager(); P.root.scale.setScalar(escala); P.vivo = true; P.semilla = semilla; S.add(P.root); return P; }
+  const col = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.22, 4, 8), m); col.position.set(0, -0.2, -0.3); P.cabeza.add(col); return P; }
+export const PERS = [];
+export function nuevo(col, escala = 0.78, semilla = 1) { const P = col ? recolor(new Jager(), col) : new Jager(); P.root.scale.setScalar(escala); P.vivo = true; P.semilla = semilla; S.add(P.root); PERS.push(P); return P; }
 export const J = nuevo(null, 0.74, 1);   // Jager original (camiseta 69, sin «NATOS Y WAOR»)
 
 // ---------- humo (sprites deterministas)
@@ -160,7 +161,7 @@ export function tarjeta(num, titulo) { return { set: '__tarj', pone: (t, u) => {
 // ---------- planos y reloj
 export const P = []; export function plano(t0, t1, o) { P.push({ t0, t1, ...o }); }
 const SETS = {}; export function set(nombre, grupo, entorno) { SETS[nombre] = { grupo, entorno }; S.add(grupo); }
-export const PERS = [J]; export function reparto(...ps) { PERS.push(...ps); }
+export function reparto(...ps) { for (const p of ps) if (!PERS.includes(p)) PERS.push(p); }
 const extrasReset = []; export function alReiniciar(f) { extrasReset.push(f); }
 function aplicaEntorno(e) {
   S.environment = e.env ? ENV[e.env] : null; S.environmentIntensity = e.envI ?? 0.6;
