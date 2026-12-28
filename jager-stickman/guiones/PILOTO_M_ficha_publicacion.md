@@ -1,4 +1,4 @@
-# PILOTO M · Ficha de publicación (APROBADA por Christian, D-ESTUDIO-065: sale el viernes 01-01-2027 a las 19:00 y la sube él)
+# PILOTO M · Ficha de publicación (PROGRAMADO: sale HOY, 28-12-2026, a las 19:00 — D-ESTUDIO-069 y 074; lo sube Christian)
 
 **Archivo para programar:** salida/PILOTO_M_tratamientos_asquerosos_sinsubs.mp4, versión final **sin subtítulos grabados** (decisión de Christian del 28-12-2026). Es la v2 aprobada el 27-12-2026 sin la capa de subtítulos; rótulos, tarjetas «N.º X», marca, audio y voz no cambian. Dura 8:37, en 1080p30, a −14,1 LUFS / −1,6 dBTP.
 **Enlace (vidIQ):** uploadId 51fe1f29-b032-4825-852d-388ac40d35b4. La v2 con subtítulos grabados (uploadId ac6ab32f-167c-4694-a000-cd588a7f27ed) queda solo como referencia.
