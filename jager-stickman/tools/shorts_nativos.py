@@ -122,8 +122,15 @@ def beats(spans, maxlen=2.2):
     return bs
 
 
+CLAVES = None                                     # tanda 3: palabras clave (amarillo y grande); el resto en blanco
+
+
 def draw_caption(ctx, g, t):
     size = 150 if CAP_MODE == "palabra" else 96
+    clave = None
+    if CLAVES is not None:
+        clave = re.sub(r"[^\wáéíóúñü0-9.]", "", g[0][2].lower()).strip(".") in CLAVES or any(ch.isdigit() for ch in g[0][2])
+        size = 160 if clave else 112
     ctx.select_font_face("Inter Display", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     texts = [w[2].upper().strip("¿¡") for w in g]
     texts = [re.sub(r"[,.:;…]+$", "", s) for s in texts]
@@ -143,7 +150,8 @@ def draw_caption(ctx, g, t):
         cur = a <= t < b + 0.04
         sc = (1.14 if cur else 1.0) * (0.82 + 0.18 * k_in)
         ctx.save(); ctx.translate(x + w / 2, CAP_Y); ctx.scale(sc, sc)
-        text_center(ctx, s, 0, 0, size, YEL if cur else WHITE, "Inter Display", outline=17, outline_color=INK)
+        col = (YEL if clave else WHITE) if clave is not None else (YEL if cur else WHITE)
+        text_center(ctx, s, 0, 0, size, col, "Inter Display", outline=17, outline_color=INK)
         ctx.restore()
         x += w + 26
 
@@ -258,6 +266,12 @@ def montar(mod, sid, frames=None, out=None):
     global CAP_MODE, RITMO
     if getattr(mod, "FORMATO", None) == "palabra":           # formato aprobado el 22-12 (D-ESTUDIO-038)
         CAP_MODE, RITMO = "palabra", True
+    global CLAVES
+    t3 = getattr(mod, "T3", False)                            # tanda 3 (2D mejorado): ver guiones/REELS_T3_propuesta.md
+    if t3:
+        CLAVES = {w.lower() for w in getattr(mod, "CLAVES", ())}
+        from jager import rig as _rig
+        _rig.JERSEY_NAME = ""                                 # personaje original: espalda solo con el 69
     tm = Timing(sid)
     voice = f"salida/voz_shorts/{sid}.mp3"
     scenes = mod.escenas(tm)
@@ -268,6 +282,9 @@ def montar(mod, sid, frames=None, out=None):
     gs = palabra_groups(spans) if CAP_MODE == "palabra" else caption_groups(spans)
     bts = beats(spans) if RITMO else []
     overlays = mod.overlays(tm)              # [(t0, t1, fn(ctx, u))]
+    golpes = sorted(mod.golpes(tm)) if hasattr(mod, "golpes") else []      # remates: punch-in sostenido + destello
+    if t3:
+        overlays.append((total - 1.0, total + 1, lambda ctx, u: cta_pill(ctx, u, "PARTE 1 EN EL PERFIL ↑", 46)))
     events = [(0.0, A.boom(0.8), 0.7)]
     for sc in scenes[1:]:
         events.append((sc.t0 - 0.1, A.whoosh(0.3), 0.55))
@@ -275,6 +292,8 @@ def montar(mod, sid, frames=None, out=None):
         for t, s, g in sc.sfx():
             events.append((sc.t0 + t, s, g))
     events += mod.sfx(tm)
+    for g in golpes:
+        events.append((g, A.stamp_hit(), 0.65))
     out = out or f"salida/shorts/{sid}.mp4"
     os.makedirs("salida/shorts", exist_ok=True)
     wav = out[:-4] + "_mezcla.wav"
@@ -303,10 +322,17 @@ def montar(mod, sid, frames=None, out=None):
                 lb = t - bts[k]
                 punch = (1.0 + 0.10 * (1 - ease_out(min(1.0, lb / PUNCH)))) * (1.16 if k % 2 else 1.0)
         sh = mod.SACUDIDA(t) if hasattr(mod, "SACUDIDA") else (0.0, 0.0, 0.0)
+        gp = [g for g in golpes if sc.t0 <= g <= t]                         # remate: zoom del 15 % en 4 fotogramas, se queda
+        if gp:
+            lg = t - gp[-1]; punch *= 1.0 + 0.15 * len(gp) * back(min(1.0, lg / 0.13)) / max(1, len(gp))
+            if lg < 0.35:
+                a = 6 * (1 - lg / 0.35); sh = (sh[0] + a * math.sin(lg * 90), sh[1] + a * math.cos(lg * 77), sh[2])
         render_v(sc, lt, jp, surf, punch, sh)
         ctx = cairo.Context(surf)
         if lb is not None and lb < 0.07:
             ctx.set_source_rgba(1, 1, 1, 0.3 * (1 - lb / 0.07)); ctx.paint()
+        if golpes and any(0 <= t - g < 0.06 for g in golpes):
+            ctx.set_source_rgba(1, 1, 1, 0.45); ctx.paint()
         if i > 0 and lt < 0.09:                                   # destello del corte
             ctx.set_source_rgba(1, 1, 1, 0.5 * (1 - lt / 0.09)); ctx.paint()
         for (a, b, fn) in overlays:
