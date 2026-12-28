@@ -120,7 +120,7 @@ Te lo prometí. 1885, Albany, Nueva York: «Gotas de cocaína para el dolor de m
 Te estarás preguntando cómo era esto legal. Pues porque no había casi ninguna ley.
 [Pizarra: «1906».]
 En Estados Unidos, la primera ley importante llega en 1906, y ni siquiera prohibía nada: solo obligaba a poner en la etiqueta que el producto llevaba opio, morfina o cocaína.
-[Jager lee una etiqueta con lupa: «contiene cocaína». Se encoge de hombros y se la bebe.]
+[Jager lee una etiqueta con lupa: «contiene cocaína». Se encoge de hombros y la deja en el mostrador.]
 ⟂ O sea, que te lo avisaban… y te lo vendían igual.
 [Pizarra: «1914».]
 Hasta 1914 no empiezan a controlar de verdad el opio y la cocaína. Y, para entonces, el problema ya era enorme.
