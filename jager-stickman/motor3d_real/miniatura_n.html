@@ -30,7 +30,7 @@ const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antial
 R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
 const S = new THREE.Scene(); S.background = new THREE.Color(0x0c0805);
-const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50); cam.position.set(0.15, 0.19, 0.62); cam.lookAt(0.06, 0.16, 0);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50); cam.position.set(+(Q.get('cx') || 0.15), +(Q.get('cy') || 0.19), +(Q.get('cz') || 0.62)); cam.lookAt(+(Q.get('lx') || 0.06), +(Q.get('ly') || 0.16), 0);
 const PH = 'assets/ph/';
 const env = await new RGBELoader().loadAsync(PH + 'hdri/fireplace_2k.hdr'); env.mapping = THREE.EquirectangularReflectionMapping;
 S.environment = env; S.environmentIntensity = 0.22;
@@ -126,6 +126,27 @@ if (V === 'A') { t1.innerHTML = 'PARA<br>LA TOS'; Object.assign(t1.style, { left
 if (V === 'B') { sello.style.display = 'block'; Object.assign(sello.style, { left: '560px', top: '150px', fontSize: '230px' }); }
 // encuadre: el frasco a la izquierda, el texto a la derecha
 frasco.position.set(-0.09, 0, 0);
+// ?jager=1 → v5: Jager ORIGINAL (camiseta 69) resfriado y encantado, abrazado al frasco (más pequeño, -20 %)
+if (Q.get('jager')) {
+  const { Jager } = await import('./jager.js');
+  const J = new Jager(); const js = +(Q.get('js') || 0.36); J.root.scale.setScalar(js); S.add(J.root);
+  J.root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  frasco.scale.setScalar(0.8); frasco.position.set(+(Q.get('fx') || 0.0), 0, 0.02);
+  J.root.position.set(+(Q.get('jx') || -0.24), +(Q.get('jy') || -0.2), +(Q.get('jz') || -0.02)); J.root.rotation.y = +(Q.get('jr') || 0.5);
+  const uy = V === 'B';
+  J.aplica(uy ? { brazoI: [0.7, 2.0], brazoD: [0.7, 2.0], frenteI: 1.0, frenteD: 1.0, expr: 'sorpresa', cabezaZ: -0.1 }
+              : { brazoD: [0.25, 0.9], frenteD: 1.5, brazoI: [0.9, 0.4], frenteI: 0.3, expr: 'feliz', cabezaZ: -0.25, cabezaY: 0, cabezaX: 0.05, inclina: 0.1, giraTronco: 0.25 }, 0.4);
+  J.aplica(uy ? { brazoI: [0.7, 2.0], brazoD: [0.7, 2.0], frenteI: 1.0, frenteD: 1.0, expr: 'sorpresa', cabezaZ: -0.1 } : { brazoD: [0.25, 0.9], frenteD: 1.5, brazoI: [0.9, 0.4], frenteI: 0.3, expr: 'feliz', cabezaZ: -0.25, cabezaY: 0, cabezaX: 0.05, inclina: 0.1, giraTronco: 0.25 }, 0.41);
+  // nariz roja de resfriado
+  const nz = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), new THREE.MeshStandardMaterial({ color: 0xe0242a, roughness: 0.35 })); nz.position.set(0, -0.01, 0.3); J.cabeza.add(nz);
+  // pañuelo blanco atado a la cabeza (nudo arriba) y otro en la mano izquierda
+  const tela = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.95 });
+  const venda = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.045, 10, 40), tela); venda.rotation.x = Math.PI / 2 - 0.35; venda.position.y = 0.19; venda.scale.setScalar(0.92); J.cabeza.add(venda);
+  for (const s2 of [-1, 1]) { const o = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.16, 10), tela); o.position.set(s2 * 0.06, 0.36, -0.02); o.rotation.z = -s2 * 0.6; J.cabeza.add(o); }
+  // luz de relleno suave sobre la cara (que se lea la expresión a 168 px)
+  const cara = new THREE.SpotLight(0xffe6c8, +(Q.get('cf') || 3), 1.5, 0.5, 0.6, 1.2); cara.position.set(0.15, 0.45, 0.6); cara.target = J.cabeza; S.add(cara);
+  window.J = J;
+}
 await new Promise(r => setTimeout(r, 300));
 C.render(); C.render();
 window.listo = true;
