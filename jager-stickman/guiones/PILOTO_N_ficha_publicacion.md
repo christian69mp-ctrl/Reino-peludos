@@ -13,12 +13,21 @@
 2. **«10 cosas que te vendían en la FARMACIA (y hoy te llevarían a la cárcel)»**. Hipótesis: lista con número más consecuencia extrema. Funciona en búsqueda («farmacia antigua», «lo vendían en la farmacia»). Riesgo: suena a la fórmula top 10 de M.
 3. **«La farmacia de tu bisabuelo vendía ESTO»**. Hipótesis: lo personal (tu familia) y el «ESTO» abierto empujan al clic, con la miniatura del frasco tapado o a medio revelar. Riesgo: es más ambiguo en búsqueda.
 
-## Miniaturas (prueba A/B) · se preparan después de la voz
-- **A:** foto realista de un frasco antiguo de farmacia, ámbar, con la etiqueta «HEROÍNA» y sin logo, en primer plano con luz dura. Texto enorme en Anton: «EN LA FARMACIA».
-- **B:** Jager horrorizado junto al frasco. Solo vale si se entiende en el móvil (prueba a 168×94 px).
+## Título elegido (Operaciones, OK)
+**«Antes lo vendían en la FARMACIA… hoy es ILEGAL»**. El n.º 2 se queda de reserva para el cambio a las 48 h.
+
+## Prueba del clic (D-ESTUDIO-075; solo pasa con más del 90 %)
+- **Persona tipo 1, Laura, 24 años.** Ve vídeos de curiosidades en el móvil en el metro. Ve un frasco antiguo que dice HEROÍNA, con «PARA LA TOS» y «hoy es ILEGAL». Piensa «¿esto se vendía de verdad?» y pulsa. ✅
+- **Persona tipo 2, Javi, 38 años.** Le gusta la historia y ve documentales de YouTube en la tele. Le choca que lo vendiera una farmacia y con su abuelo vivo. Pulsa para ver qué más vendían. ✅
+- **Veredicto:** pasa. Sigue el patrón del cartel ganador del tablero de competencia (92 K) y el objeto que impacta del vídeo de 460 K.
+
+## Miniaturas (prueba A/B): v2 en salida/miniaturas_N/
+- El texto ya NO repite «farmacia», que está en el título (D-075).
+- **A:** foto realista de un frasco antiguo de farmacia, ámbar, con la etiqueta «HEROÍNA» y sin logo, en primer plano con luz dura. Texto enorme en Anton: **«PARA LA TOS»**. Es el giro: la etiqueta ya dice HEROÍNA.
+- **B:** el mismo frasco con un sello rojo **«ILEGAL»** que no tapa la etiqueta. Mide sello frente a texto. La variante con el Jager horrorizado queda de reserva.
 - **Puerta B+:** cada miniatura tiene que cumplir al menos 3 de 5 criterios antes de proponerla.
 - **Nada de grabados ni fotogramas del vídeo:** Christian llamó «basura» a las miniaturas de M.
-- [PENDIENTE] Producir la foto realista: o en el motor 3D (frasco de vidrio PBR, 0 créditos) o con un generador de imagen de pago con el OK de Christian. Propuesta: el motor 3D primero.
+- Hechas en el motor 3D (motor3d_real/miniatura_n.html, 0 créditos). Operaciones dio el OK a hacerlas así.
 
 ## Descripción, capítulos, fuentes y créditos
 Pendientes del montaje final, con los minutos reales. Créditos de imagen: LoC «The age of drugs» (Puck, 1900), The Tacoma Times (30-05-1910) y Evening Star (24-06-1898). Recreaciones: motor 3D propio.

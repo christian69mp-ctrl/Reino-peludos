@@ -29,7 +29,7 @@ const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antial
 R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
 const S = new THREE.Scene(); S.background = new THREE.Color(0x0c0805);
-const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50); cam.position.set(0.16, 0.2, 0.74); cam.lookAt(0.06, 0.16, 0);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50); cam.position.set(0.15, 0.19, 0.62); cam.lookAt(0.06, 0.16, 0);
 const PH = 'assets/ph/';
 const env = await new RGBELoader().loadAsync(PH + 'hdri/fireplace_2k.hdr'); env.mapping = THREE.EquirectangularReflectionMapping;
 S.environment = env; S.environmentIntensity = 0.22;
@@ -117,7 +117,7 @@ C.addPass(new OutputPass());
 
 // ---------- texto (Anton) y sello
 const t1 = document.getElementById('t1'), sello = document.getElementById('sello');
-if (V === 'A') { t1.innerHTML = 'EN LA<br>FARMACIA'; Object.assign(t1.style, { left: '640px', top: '96px', fontSize: '150px' }); }
+if (V === 'A') { t1.innerHTML = 'PARA<br>LA TOS'; Object.assign(t1.style, { left: '690px', top: '70px', fontSize: '205px' }); }
 if (V === 'B') { sello.style.display = 'block'; Object.assign(sello.style, { left: '560px', top: '150px', fontSize: '230px' }); }
 // encuadre: el frasco a la izquierda, el texto a la derecha
 frasco.position.set(-0.09, 0, 0);
