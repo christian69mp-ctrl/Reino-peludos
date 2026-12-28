@@ -3,7 +3,12 @@
 **Voz:** EXACTAMENTE la de M (voice_id cfU714yVeokYQrpdyev5, eleven_v4, una toma por bloque; D-ESTUDIO-071). **Pendiente del OK de Christian en el chat de Stickman.**
 **Categoría:** Educación · No es contenido para niños · Español (España)
 
-## Criterios de aprobación (D-ESTUDIO-077)
+## Criterios de aprobación (D-ESTUDIO-078, sustituye a la 077)
+- Solo se publica si pasa TODAS las pruebas. Un vídeo por canal y todos a la misma hora.
+- **CTR ≥ 10 % · ≥ 80 % de retención a los 30 s · duración media ≥ 50 %.**
+- Reglas del primer segundo: en el guion visual. La prueba, en la hoja de contactos de 0 a 30 s.
+
+### Objetivos anteriores (D-077)
 - **CTR ≥ 8 %** en las primeras 24 h.
 - **≥ 70 % de retención a los 30 s.**
 - **Duración media ≥ 40 %**, es decir, unos 4 min de un vídeo de unos 10.

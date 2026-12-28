@@ -3,6 +3,13 @@
 Formato: unos 9:10 · 1920×1080 · 30 fps · motor 3D real (three.js, motor3d_real) · Jager ORIGINAL (camiseta negra con cuello de pico blanco, ribetes blancos, escudo pequeño y «69»; el 69 grande a la espalda; sin «NATOS Y WAOR») · −14 LUFS.
 **Estado:** APROBADO por Operaciones el 28-12-2026, con el rótulo de cierre «¿CUÁL ES MÁS BESTIA?». Las gotas de cocaína van RECREADAS: no se ha podido verificar la NLM.
 
+## Reglas del primer segundo (D-ESTUDIO-078)
+1. **El primer fotograma** es el frasco de la miniatura A, con HEROÍNA y «para la tos».
+2. **La voz suena desde el fotograma 1.**
+3. **De 0 a 30 s** hay un cambio cada 2-3 s, cada uno con su gag o su SFX, el dato que asombra y la pregunta abierta «¿QUIÉN LA FABRICABA?».
+4. **El logo va solo después del gancho**, hacia el segundo 30.
+→ En la hoja de contactos de 0 a 30 s (un fotograma cada segundo) se marca la prueba de cada regla.
+
 ## Reglas para cada fila
 - **Sin subtítulos grabados** (decisión de Christian del 28-12). La franja inferior, del 18 % de alto, queda LIMPIA. Los subtítulos van en un .srt aparte, que se genera de la voz final con tools/srt_largo_m.py.
 - **Rótulos:** solo en la franja superior o en placa arriba a la izquierda. Un rótulo nunca repite la voz: añade un dato.
@@ -41,7 +48,7 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 ## GANCHO (0:00-0:35) · música: caja de música de botica (vals lento, celesta)
 | t | voz | imagen | texto | anim. | trans. | por qué |
 |---|---|---|---|---|---|---|
-| 0:00 | «En 1900, si entrabas tosiendo en una farmacia…» | D1. Puerta con campanilla; Jager entra tosiendo, encogido | placa «1900» | Dolly in del 5 % | abre en negro de 2 fotogramas | 0-2 s: un personaje con un problema y un lugar reconocible: la farmacia. |
+| 0:00 | «En 1900, si entrabas tosiendo en una farmacia…» (voz DESDE EL FOTOGRAMA 1) | **Fotograma 1 = la miniatura A:** el frasco ámbar con «HEROÍNA · para la tos» sobre el mármol, con luz dura lateral. A los 1,2 s, corte a Jager entrando por la puerta con campanilla, tosiendo | — | Fotograma 1 fijo y dolly in del 3 % | sin negro de entrada | D-ESTUDIO-078: el primer fotograma es la miniatura, y así el clic encuentra lo que se le prometió. |
 | 0:03 | «…te podían dar esto.» | Primer plano: la mano del boticario deja un frasco ámbar sobre el mármol y se aparta. La etiqueta, igual que en la miniatura: «HEROÍNA · para la tos», sin fabricante | — | Frasco al centro, como en la miniatura | corte seco | Confirma enseguida lo que prometió la miniatura (Operaciones, 28-12). |
 | 0:05 | ⟂ «Heroína. Para la tos.» | Jager destapa el frasco y lo huele, encantado | **HEROÍNA · PARA LA TOS** | PI 115 % a la cara | corte seco | Lo que promete la miniatura, cumplido en el segundo 5. |
 | 0:08 | «…la fabricaba una empresa que seguramente tienes hoy en el botiquín. Cuál, te lo digo al final.» | El boticario gira el frasco hacia él y tapa con el pulgar la otra cara de la etiqueta. Jager mira su propio botiquín de casa (inserto) | **¿QUIÉN LA FABRICABA?** | PI al pulgar | corte seco | Bucle NUEVO, que se cierra en el n.º 1 (9:05). |
