@@ -4,9 +4,10 @@
 **Categoría:** Educación · No es contenido para niños · Español (España)
 
 ## Payoff (D-ESTUDIO-073)
-- El dato que más se quiere escuchar es **qué pone la etiqueta del frasco del gancho**. Se revela en el **n.º 1, a las 9:12 del guion visual** («Heroína. De Bayer.»), al 89 % de un vídeo de unos 10:15. Pasa de sobra la mitad.
+- El gancho CONFIRMA la miniatura («Heroína. Para la tos.») y abre un misterio nuevo: **QUIÉN la fabricaba** («una empresa que seguramente tienes hoy en el botiquín»).
+- Se revela en el **n.º 1, a las 9:12 del guion visual** («Bayer. La de la aspirina.»), al 89 % de un vídeo de unos 10:15. Pasa de sobra la mitad.
 - El minuto exacto se recalcula con la voz real; se actualiza aquí al montar.
-- Hasta entonces el frasco solo aparece tapado: 0:03-0:12 y el callback de 9:05.
+- Hasta entonces la etiqueta nunca enseña el fabricante: «Bayer» solo está en la cara de atrás.
 
 ## Títulos candidatos (con su hipótesis)
 1. **«Antes lo vendían en la FARMACIA… hoy es ILEGAL»**. Hipótesis: copia la estructura del cartel ganador del tablero (92 K): contraste antes/hoy y curiosidad sin revelar qué. Es el favorito.

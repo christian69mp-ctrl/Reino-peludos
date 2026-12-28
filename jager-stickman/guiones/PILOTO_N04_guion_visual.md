@@ -42,8 +42,9 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 | t | voz | imagen | texto | anim. | trans. | por qué |
 |---|---|---|---|---|---|---|
 | 0:00 | «En 1900, si entrabas tosiendo en una farmacia…» | D1. Puerta con campanilla; Jager entra tosiendo, encogido | placa «1900» | Dolly in del 5 % | abre en negro de 2 fotogramas | 0-2 s: un personaje con un problema y un lugar reconocible: la farmacia. |
-| 0:03 | «…te podían dar esto.» | Primer plano: la mano del boticario deja un frasco ámbar sobre el mármol, con la etiqueta TAPADA | — | Frasco al centro, foco en la mano | corte seco | El misterio es un objeto concreto: «¿qué hay bajo la mano?». |
-| 0:06 | «Lo que pone en la etiqueta te lo enseño al final.» | Jager destapa el frasco y lo huele, encantado | **¿QUÉ PONE?** | PI 115 % a la cara | corte seco | Bucle abierto, que se cierra en el n.º 1 (9:05). |
+| 0:03 | «…te podían dar esto.» | Primer plano: la mano del boticario deja un frasco ámbar sobre el mármol y se aparta. La etiqueta, igual que en la miniatura: «HEROÍNA · para la tos», sin fabricante | — | Frasco al centro, como en la miniatura | corte seco | Confirma enseguida lo que prometió la miniatura (Operaciones, 28-12). |
+| 0:05 | ⟂ «Heroína. Para la tos.» | Jager destapa el frasco y lo huele, encantado | **HEROÍNA · PARA LA TOS** | PI 115 % a la cara | corte seco | Lo que promete la miniatura, cumplido en el segundo 5. |
+| 0:08 | «…la fabricaba una empresa que seguramente tienes hoy en el botiquín. Cuál, te lo digo al final.» | El boticario gira el frasco hacia él y tapa con el pulgar la otra cara de la etiqueta. Jager mira su propio botiquín de casa (inserto) | **¿QUIÉN LA FABRICABA?** | PI al pulgar | corte seco | Bucle NUEVO, que se cierra en el n.º 1 (9:05). |
 | 0:10 | ⟂ «Solo te digo una cosa…» | Primer plano del frasco; el boticario mira a cámara | — | Congelado de 8 fotogramas | corte seco | Silencio antes del remate. |
 | 0:12 | «…hoy, por vender esto, vas a la cárcel.» | Al boticario se le caen unas esposas de juguete del bolsillo | **HOY: ILEGAL** | Las esposas rebotan | corte seco | Sube la apuesta: es peor de lo que parece. |
 | 0:16 | «Hoy vamos de compras: diez cosas… todas reales, todas con fuente.» | Jager con una cesta de la compra recorre las estanterías; 10 frascos se iluminan uno a uno | **10 · REALES · CON FUENTE** | Cascada de luz por los frascos | corte seco | Promesa de lista y de credibilidad. |
@@ -181,16 +182,16 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 | 8:41 | «…1906… solo obligaba a poner en la etiqueta…» | Pizarra «1906 → ETIQUETA»; una etiqueta gigante con «contiene cocaína» | **1906: SOLO ETIQUETA** | Se escribe con tiza | corte seco | — |
 | 8:50 | ⟂ «O sea, que te lo avisaban… y te lo vendían igual.» | Jager lee la etiqueta con lupa, se encoge de hombros y la deja | — | — | corte seco | Cambio respecto al guion (no se la bebe): no mostramos consumo. |
 | 8:56 | «Hasta 1914 no empiezan a controlar de verdad…» | Pizarra «1914 → CONTROL»; un candado se cierra sobre los frascos | **1914: CONTROL** | El candado cae | corte seco | — |
-| 9:01 | — | STINGER + TARJETA «N.º 1 · LO QUE PONÍA LA ETIQUETA» | — | — | silencio y golpe | — |
+| 9:01 | — | STINGER + TARJETA «N.º 1 · QUIÉN LA FABRICABA» | — | — | silencio y golpe | — |
 
-## N.º 1 · LO QUE PONÍA LA ETIQUETA (9:05-9:50) · música: caja de música del gancho, ahora en menor (callback)
+## N.º 1 · QUIÉN LA FABRICABA (9:05-9:50) · música: caja de música del gancho, ahora en menor (callback)
 | t | voz | imagen | texto | anim. | trans. | por qué |
 |---|---|---|---|---|---|---|
-| 9:05 | «¿Te acuerdas del frasco del principio?» | D1 otra vez: el mismo encuadre que a las 0:03 | — | Encuadre espejo | corte seco | Cierre del bucle: el espectador lo reconoce. |
-| 9:09 | «Esto es lo que ponía.» | La mano del boticario se aparta despacio | — | Paneo lento | corte seco | Suspense. |
-| 9:12 | ⟂ «Heroína. De Bayer.» | Macro de la etiqueta RECREADA: «HEROIN» y «Bayer» solo como texto en tipografía de 1900; SIN la cruz de Bayer ni ningún logotipo | **RECREACIÓN** | Congelado | corte seco | Condición: el nombre se dice, el logo no aparece. |
+| 9:05 | «¿Te acuerdas de la empresa del botiquín?» | D1 otra vez: el mismo encuadre que a las 0:08, con el pulgar del boticario tapando | — | Encuadre espejo | corte seco | Cierre del bucle: el espectador lo reconoce. |
+| 9:09 | ⟂ (silencio) | El pulgar se aparta despacio | — | Paneo lento | corte seco | Suspense. |
+| 9:12 | ⟂ «Bayer. La de la aspirina.» | Macro de la etiqueta RECREADA: «HEROIN» y «Bayer» solo como texto en tipografía de 1900; SIN la cruz de Bayer ni ningún logotipo | **RECREACIÓN** | Congelado | corte seco | Condición: el nombre se dice, el logo no aparece. |
 | 9:15 | (rótulo) | — | **1898 · PARA LA TOS** | — | — | — |
-| 9:17 | «…el mismo laboratorio que… lanzaba la aspirina.» | Dos frascos genéricos lado a lado: «ASPIRIN» y «HEROIN», sin logos | **MISMO LABORATORIO** | — | corte seco | Contraste que sorprende. |
+| 9:17 | «Por aquellos años lanzaba la aspirina… y, en 1898, la heroína.» | Dos frascos genéricos lado a lado: «ASPIRIN» y «HEROIN», sin logos | **MISMO LABORATORIO** | — | corte seco | Contraste que sorprende. |
 | 9:24 | «…sustituto de la morfina que, en teoría, no enganchaba.» | Balanza: morfina contra heroína; el platillo de la heroína marca «NO ENGANCHA*» | **\*EN TEORÍA** | La balanza oscila | corte seco | Ironía visual. |
 | 9:31 | «Un anuncio de 1901… el remedio más barato para la tos.» | Anuncio RECREADO en tipografía de 1901 | **RECREACIÓN** | Ken Burns | corte seco | Condición: anuncio recreado y rotulado. |
 | 9:37 | ⟂ «Para la tos… de cualquiera.» | Jager, de pronto muy tranquilo, abrazado al frasco | — | PI 115 % | corte seco | — |

@@ -1,5 +1,5 @@
 # PILOTO N · Doc 3 · Guion (9-10 min): «Lo vendían en la FARMACIA»
-**Estado:** v2, con las correcciones de Operaciones del 28-12 (OK condicionado). EN REVISIÓN. No hay voz ni render hasta que lo aprueben.
+**Estado:** v3. APROBADO por Operaciones el 28-12 con 3 cambios ya aplicados: el gancho confirma la miniatura y abre un misterio nuevo (QUIÉN la fabricaba), el payoff del n.º 1 pasa a ser «Bayer» y el cierre dice «cuéntamelo abajo». La voz se graba cuando lo diga Operaciones y con el OK de Christian.
 **Narrador:** tono «Jager stickman». Tutea, va rápido y es irónico. Unas 1200 palabras habladas, lo que da unos 9:15 con tarjetas y stingers. El piloto M tenía 1131 palabras y duró 8:37.
 **Notación:** [ ] = acción de Jager en pantalla. ⟂ = silencio antes del remate. (F) = dato con su fuente en guiones/PILOTO_N_fase1_investigacion.md.
 
@@ -14,8 +14,9 @@
 ## 0:00-0:35 · GANCHO
 [Botica de 1900, con luz de gas. Jager tose. El boticario, con bigote y manguitos, le pone un frasco ámbar en el mostrador, con la etiqueta tapada por su mano.]
 En 1900, si entrabas tosiendo en una farmacia, te podían dar esto.
-[Jager destapa el frasco y lo huele, encantado.]
-Lo que pone en la etiqueta te lo enseño al final. ⟂ Solo te digo una cosa: hoy, por vender esto, vas a la cárcel.
+[El boticario aparta la mano: la etiqueta dice «HEROÍNA · para la tos», sin el nombre del fabricante. Jager destapa el frasco y lo huele, encantado.]
+⟂ Heroína. Para la tos.
+Y no te la vendía un camello: la fabricaba una empresa que seguramente tienes hoy en el botiquín. ⟂ Cuál, te lo digo al final.
 [CONGELADO: «1900 · REAL».]
 Hoy vamos de compras: diez cosas que se vendían en la farmacia, todas reales, todas con fuente. Y no hablo de la Edad Media: hablo de cuando tus bisabuelos ya iban al colegio. ⟂ Y en el anuncio de la número dos… salen niños.
 [LOGO JAGER STICKMAN, 1,4 s.]
@@ -125,13 +126,13 @@ En Estados Unidos, la primera ley importante llega en 1906, y ni siquiera prohib
 [Pizarra: «1914».]
 Hasta 1914 no empiezan a controlar de verdad el opio y la cocaína. Y, para entonces, el problema ya era enorme.
 
-## 9:05-9:50 · N.º 1 · LO QUE PONÍA LA ETIQUETA
-[Volvemos a la botica del principio. El boticario aparta por fin la mano de la etiqueta.]
-¿Te acuerdas del frasco del principio? Esto es lo que ponía.
+## 9:05-9:50 · N.º 1 · QUIÉN LA FABRICABA
+[Volvemos a la botica del principio. El boticario gira el frasco: en la otra cara de la etiqueta está el fabricante.]
+¿Te acuerdas de la empresa del botiquín?
 [Primer plano de la etiqueta RECREADA: «HEROIN», con «Bayer» solo en texto. SIN la cruz de Bayer ni ningún logotipo.]
-⟂ Heroína. De Bayer.
+⟂ Bayer. La de la aspirina.
 [CONGELADO: «1898 · BAYER · PARA LA TOS».]
-Sí, el mismo laboratorio que por aquellos años lanzaba la aspirina. En 1898 la vendía como remedio para la tos y como sustituto de la morfina que, en teoría, no enganchaba.
+Por aquellos años lanzaba la aspirina… y, en 1898, la heroína. La vendía como remedio para la tos y como sustituto de la morfina que, en teoría, no enganchaba.
 [Anuncio con el rótulo RECREACIÓN: «El remedio más barato para la tos».]
 Un anuncio de 1901 la presentaba como el remedio más barato para la tos. ⟂ Para la tos… de cualquiera.
 [Jager, de pronto muy tranquilo, abrazado al frasco.]
@@ -143,7 +144,7 @@ Lo de la caricatura de 1900, la farmacia «Mátalos Rápido», era una broma. �
 Y ojo: ninguno de estos productos lo vendía un brujo en una cueva. Los vendían laboratorios, farmacias y periódicos serios, con su etiqueta y su anuncio.
 [Jager mira a cámara.]
 Así que dime en los comentarios: ¿cuál te parece más bestia, las gotas de cocaína con niños en el anuncio o la heroína para la tos?
-Y, si conoces otro remedio de farmacia de la época, déjalo en los comentarios.
+Y, si conoces otro remedio de farmacia de la época, cuéntamelo abajo.
 [TARJETA FINAL CON LOGO, 4,5 s.]
 
 ---
