@@ -1,7 +1,7 @@
 # PILOTO N · Fase 3 · Guion visual plano a plano (v1)
 «Lo vendían en la FARMACIA» · se lee con el guion v2 (PILOTO_N03_guion.md, aprobado el 28-12-2026).
 Formato: unos 9:10 · 1920×1080 · 30 fps · motor 3D real (three.js, motor3d_real) · Jager ORIGINAL (camiseta negra con cuello de pico blanco, ribetes blancos, escudo pequeño y «69»; el 69 grande a la espalda; sin «NATOS Y WAOR») · −14 LUFS.
-**Estado:** EN REVISIÓN por Operaciones. No hay voz ni render hasta su OK.
+**Estado:** APROBADO por Operaciones el 28-12-2026, con el rótulo de cierre «¿CUÁL ES MÁS BESTIA?». Las gotas de cocaína van RECREADAS: no se ha podido verificar la NLM.
 
 ## Reglas para cada fila
 - **Sin subtítulos grabados** (decisión de Christian del 28-12). La franja inferior, del 18 % de alto, queda LIMPIA. Los subtítulos van en un .srt aparte, que se genera de la voz final con tools/srt_largo_m.py.
@@ -32,7 +32,7 @@ Formato: unos 9:10 · 1920×1080 · 30 fps · motor 3D real (three.js, motor3d_r
 | 1 | «The age of drugs», Dalrymple, Puck, 10-10-1900 (loc.gov/item/2010651336) | 0:35-1:10 | Ken Burns lento sobre la lámina entera y tres zooms: el letrero «Killem' Quick», el «Soothing Syrup» de la niña y el mostrador con «Opium, Cocaine» y «The Needle». Placa «ARCHIVO · LoC · PUCK, 1900». |
 | 4 | Evening Star (Washington), 24-06-1898, anuncio de «Mariani Wine» | 5:40-6:00 | La página de periódico entra en la escena 3D como un papel sobre la mesa y luego hace dos zooms: «testimonials from eminent people» y la línea de los «sickly children». Placa «ARCHIVO · LoC · EVENING STAR, 1898». |
 | 3 | The Tacoma Times, 30-05-1910, «The poisons we give to our babies» | 7:27-7:45 | La página del periódico, primero el titular y después la lista: zoom a «Mrs. Winslow's… (morphine sulphate)» y a «Dr. James' Soothing Sirup Cordial (heroin)». Placa «ARCHIVO · LoC · TACOMA TIMES, 1910». |
-| (NLM) | Cocaine Toothache Drops, 1885 | 7:55-8:35 | SOLO si la ficha de la NLM confirma el dominio público. Si no, RECREACIÓN con el mismo diseño: título, «15 cts», «instantaneous cure» y dos niños jugando. |
+| (NLM) | Cocaine Toothache Drops, 1885 | 7:55-8:35 | DECIDIDO: RECREACIÓN, porque la ficha de la NLM no se ha podido verificar. Es una RECREACIÓN con el mismo diseño: título, «15 cts», «instantaneous cure» y dos niños jugando. |
 
 Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se usa). «Recreaciones: motor 3D propio».
 
@@ -201,7 +201,7 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 |---|---|---|---|---|---|---|
 | 9:50 | «Lo de la caricatura de 1900… era una broma. ⟂ Lo de la vida real era el catálogo.» | La botica se vacía; la lámina de Puck en un marco en la pared | — | Grúa hacia atrás | corte seco | Callback del archivo 1. |
 | 9:58 | «…ninguno de estos productos lo vendía un brujo en una cueva…» | Un brujo de cueva (silueta) se cruza de brazos ofendido | — | — | corte seco | Gag de cierre. |
-| 10:04 | «¿Cuál te parece más bestia…?» | Jager a cámara con un frasco en cada mano (las gotas y la «heroína» recreada), sin consumir nada | **¿2 O 1?** + 💬 | — | corte seco | Pregunta de opinión, no de consumo (condición). |
+| 10:04 | «¿Cuál te parece más bestia…?» | Jager a cámara con un frasco en cada mano (las gotas y la «heroína» recreada), sin consumir nada | **¿CUÁL ES MÁS BESTIA?** + 💬 | — | corte seco | Pregunta de opinión, no de consumo (condición). |
 | 10:10 | — | TARJETA FINAL con el logo grande, 4,5 s | — | — | — | Hueco para la pantalla final de Studio. |
 
 ## Comprobaciones antes del render

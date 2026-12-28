@@ -1,6 +1,6 @@
 # PILOTO N · Fase 4 · Guion sonoro plano a plano (v1)
 «Lo vendían en la FARMACIA» · se lee junto al guion visual (PILOTO_N04_guion_visual.md), con los mismos tiempos.
-**Estado:** EN REVISIÓN por Operaciones. **Coste: 0 créditos.** Todo sale de Kenney (CC0, ya descargado en motor3d_real/assets/kenney) o de la síntesis propia de tools/mezcla_largo_m.py. No hay que generar nada de pago.
+**Estado:** APROBADO por Operaciones el 28-12-2026. **Coste: 0 créditos.** Todo sale de Kenney (CC0, ya descargado en motor3d_real/assets/kenney) o de la síntesis propia de tools/mezcla_largo_m.py. No hay que generar nada de pago.
 
 ## Reglas (las mismas que en M, auditadas por la herramienta)
 - **Variedad:** mínimo 40 sonidos distintos en 6 familias (aire, agua, objetos/foley, impactos, interfaz, cómicos). Cada archivo de Kenney se usa como mucho 3 veces y nunca dos veces en menos de 90 s. Las variantes sintetizadas cambian de semilla en cada uso, así que nunca suenan igual.
@@ -142,7 +142,7 @@
 | 9:41 | Se vuelca la balanza; sello «PROHIBIDO · 1924» | seco | **impactos** · `impactMetal_heavy_002` (balanza)<br>**impactos** · `impactPunch_heavy_002` (sello) | CALLA en el sello | Consecuencia: golpe seco, no gag. |
 | 9:50 | La botica se vacía | seco | **objetos** · `footstep_wood_003..004` (pasos que se alejan) | polka_limpia (cierre) | — |
 | 9:58 | El brujo ofendido | seco | **cómicos** · `boing_v` (última semilla)<br>**cómicos** · `grillo_v` (otra semilla) | polka | — |
-| 10:04 | Jager con un frasco en cada mano | seco | **interfaz** · `maximize_009` (aparece «¿2 O 1?») | polka | — |
+| 10:04 | Jager con un frasco en cada mano | seco | **interfaz** · `maximize_009` (aparece «¿CUÁL ES MÁS BESTIA?») | polka | — |
 | 10:10 | TARJETA FINAL con el logo | seco | **interfaz** · `logo_sting` (2.º uso, más de 9 min) | final | — |
 
 ## Recuento previsto (lo audita mezcla_largo_m.py al montar)
