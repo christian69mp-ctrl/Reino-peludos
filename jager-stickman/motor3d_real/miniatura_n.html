@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2')}
+html,body{margin:0;background:#000;overflow:hidden}
+#c{position:absolute;inset:0}
+.txt{position:absolute;font-family:Anton;color:#FFD21A;letter-spacing:1px;line-height:.92;text-transform:uppercase;
+ -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 8px 18px rgba(0,0,0,.65)}
+#sello{position:absolute;font-family:Anton;color:#d3121b;border:14px solid #d3121b;padding:4px 34px 0;font-size:168px;
+ transform:rotate(-14deg);opacity:.9;background:rgba(255,240,220,.08);letter-spacing:6px;display:none;
+filter:drop-shadow(0 0 1px #d3121b)}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="t1" class="txt"></div><div id="sello">ILEGAL</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Miniatura del piloto N «Lo vendían en la FARMACIA». Se renderiza en el motor (0 créditos).
+// ?v=A  → frasco + «EN LA FARMACIA» · ?v=B → frasco + sello rojo «ILEGAL» · ?v=X → sin texto (revisión)
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'A';
+const W = 1280, H = 720;
+await document.fonts.load('100px Anton');
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
+const S = new THREE.Scene(); S.background = new THREE.Color(0x0c0805);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 50); cam.position.set(0.16, 0.2, 0.74); cam.lookAt(0.06, 0.16, 0);
+const PH = 'assets/ph/';
+const env = await new RGBELoader().loadAsync(PH + 'hdri/fireplace_2k.hdr'); env.mapping = THREE.EquirectangularReflectionMapping;
+S.environment = env; S.environmentIntensity = 0.22;
+const rnd = (a => () => (a = (a * 16807) % 2147483647) / 2147483647)(7);
+
+// ---------- texturas procedurales: arañazos del vidrio y papel envejecido
+function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+const [rc, rx] = cv(1024, 1024); rx.fillStyle = '#262626'; rx.fillRect(0, 0, 1024, 1024);
+for (let i = 0; i < 900; i++) { rx.strokeStyle = `rgba(255,255,255,${0.05 + rnd() * 0.35})`; rx.lineWidth = rnd() * 1.6; rx.beginPath();
+  const x = rnd() * 1024, y = rnd() * 1024, a = rnd() * 6.28, l = 6 + rnd() * 70; rx.moveTo(x, y); rx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); rx.stroke(); }
+for (let i = 0; i < 4000; i++) { rx.fillStyle = `rgba(255,255,255,${rnd() * 0.5})`; rx.fillRect(rnd() * 1024, rnd() * 1024, 1 + rnd() * 2.5, 1 + rnd() * 2.5); }
+const rough = new THREE.CanvasTexture(rc); rough.wrapS = rough.wrapT = THREE.RepeatWrapping;
+
+const [pc, px] = cv(1024, 1024);
+const g0 = px.createRadialGradient(512, 512, 80, 512, 512, 720); g0.addColorStop(0, '#efe2bf'); g0.addColorStop(0.7, '#d9c393'); g0.addColorStop(1, '#9c7a45');
+px.fillStyle = g0; px.fillRect(0, 0, 1024, 1024);
+for (let i = 0; i < 26; i++) { const x = rnd() * 1024, y = rnd() * 1024, r = 20 + rnd() * 120; const g = px.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(120,80,30,${0.08 + rnd() * 0.18})`); g.addColorStop(1, 'rgba(120,80,30,0)'); px.fillStyle = g; px.fillRect(x - r, y - r, 2 * r, 2 * r); }
+for (let i = 0; i < 60000; i++) { px.fillStyle = `rgba(60,40,15,${rnd() * 0.08})`; px.fillRect(rnd() * 1024, rnd() * 1024, 1, 1); }
+px.strokeStyle = '#3b2612'; px.lineWidth = 7; px.strokeRect(70, 130, 884, 764); px.lineWidth = 2; px.strokeRect(92, 152, 840, 720);
+px.fillStyle = '#2a1a0c'; px.textAlign = 'center';
+px.font = 'italic 46px "DejaVu Serif"'; px.fillText('Farmacia · 1900', 512, 250);
+px.save(); px.translate(512, 520); px.rotate(-0.05); px.font = 'bold 205px "Caladea"'; px.fillStyle = '#1d1209';
+px.fillText('HEROÍNA', 0, 0, 860); px.restore();
+px.strokeStyle = '#1d1209'; px.lineWidth = 4; px.beginPath(); px.moveTo(250, 570); px.bezierCurveTo(400, 600, 650, 550, 780, 585); px.stroke();
+px.font = 'italic 50px "DejaVu Serif"'; px.fillText('para la tos', 512, 690); px.font = '34px "DejaVu Serif"'; px.fillText('—  uso interno  —', 512, 800);
+// bordes rotos y mancha de líquido
+px.globalCompositeOperation = 'destination-out';
+for (let i = 0; i < 160; i++) { const e = rnd() < 0.5; const x = e ? (rnd() < 0.5 ? rnd() * 30 : 1024 - rnd() * 30) : rnd() * 1024, y = e ? rnd() * 1024 : (rnd() < 0.5 ? rnd() * 40 : 1024 - rnd() * 40);
+  px.beginPath(); px.arc(x, y, 2 + rnd() * 6, 0, 7); px.fill(); }
+px.globalCompositeOperation = 'source-over';
+const papel = new THREE.CanvasTexture(pc); papel.colorSpace = THREE.SRGBColorSpace; papel.anisotropy = 8;
+
+// ---------- frasco de botica (torno)
+const prof = [[0, 0], [0.085, 0], [0.093, 0.006], [0.095, 0.02], [0.095, 0.2], [0.093, 0.215], [0.08, 0.245], [0.055, 0.265], [0.034, 0.275],
+  [0.031, 0.29], [0.031, 0.31], [0.04, 0.315], [0.041, 0.33], [0.034, 0.335]].map(([x, y]) => new THREE.Vector2(x, y));
+const vidrio = new THREE.MeshPhysicalMaterial({ color: 0xb2641c, metalness: 0, roughness: 0.08, roughnessMap: rough, transmission: 0.82,
+  thickness: 0.6, ior: 1.52, attenuationColor: new THREE.Color(0x6a2c05), attenuationDistance: 0.12, clearcoat: 1, clearcoatRoughness: 0.12,
+  clearcoatRoughnessMap: rough, specularIntensity: 1, envMapIntensity: 1.4, side: THREE.DoubleSide });
+const frasco = new THREE.Group(); S.add(frasco);
+const fm = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), vidrio); fm.castShadow = true; frasco.add(fm);
+const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.088, 0.15, 64), new THREE.MeshPhysicalMaterial({ color: 0x4a1d04, roughness: 0.2, transmission: 0.3, thickness: 0.2 }));
+liq.position.y = 0.08; frasco.add(liq);
+const corcho = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.03, 0.06, 48), new THREE.MeshStandardMaterial({ color: 0x8a6136, roughness: 0.95 }));
+corcho.position.y = 0.35; corcho.castShadow = true; frasco.add(corcho);
+const etiqueta = new THREE.Mesh(new THREE.CylinderGeometry(0.0965, 0.0965, 0.15, 96, 1, true, -0.95, 1.9),
+  new THREE.MeshStandardMaterial({ map: papel, roughness: 0.92, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }));
+etiqueta.position.y = 0.11; etiqueta.rotation.y = 0.55; frasco.add(etiqueta);
+frasco.rotation.y = -0.35;
+
+// ---------- mesa y botica desenfocada
+const TL = new THREE.TextureLoader();
+const tx = n => { const t = TL.load(n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); return t; };
+const fdir = PH + 't/worn_planks/'; const fs = await (await fetch(fdir)).text();
+const pick = k => (fs.match(new RegExp(`href="([^"]*${k}[^"]*\\.(?:jpg|png))"`, 'i')) || [])[1];
+const mesaMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 0.8 });
+const dif = pick('diff'); if (dif) { mesaMat.map = tx(fdir + dif); mesaMat.map.colorSpace = THREE.SRGBColorSpace; mesaMat.color.set(0xffffff); }
+const nor = pick('nor_gl') || pick('nor'); if (nor) mesaMat.normalMap = tx(fdir + nor);
+const mesa = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), mesaMat); mesa.rotation.x = -Math.PI / 2; mesa.receiveShadow = true; S.add(mesa);
+const GL = new GLTFLoader();
+const carga = async (n, x, z, s = 1, ry = 0, y = 0) => { const g = await GL.loadAsync(`${PH}m/${n}/${n}_1k.gltf`); g.scene.position.set(x, y, z); g.scene.scale.setScalar(s); g.scene.rotation.y = ry; S.add(g.scene); return g.scene; };
+await carga('wooden_bookshelf_worn', -0.35, -1.7, 1.25, 0.05);
+await carga('brass_pot_01', -0.55, -0.55, 1.3);
+await carga('vintage_oil_lamp', 0.55, -0.7, 1.0, 0.6);
+await carga('ceramic_pot', -0.95, -1.2, 1.2);
+// tarros pequeños en las baldas (siluetas de vidrio que dan bokeh)
+for (let i = 0; i < 14; i++) { const h = 0.12 + rnd() * 0.12, r = 0.04 + rnd() * 0.03;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24), new THREE.MeshPhysicalMaterial({ color: [0x2d6b3c, 0xb2641c, 0xe8e0c8, 0x2a3f7a][i % 4], roughness: 0.1, transmission: 0.6, thickness: 0.3 }));
+  m.position.set(-0.95 + (i % 7) * 0.27, 0.62 + Math.floor(i / 7) * 0.48 + h / 2, -1.55); S.add(m); }
+
+// ---------- luz dura lateral + polvo en el haz
+const key = new THREE.SpotLight(0xffd9a0, 26, 6, 0.42, 0.25, 1.3); key.position.set(-1.6, 1.0, 0.55); key.target.position.set(0, 0.14, 0);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; S.add(key, key.target);
+const rim = new THREE.DirectionalLight(0x9ab8ff, 2.2); rim.position.set(1.2, 0.8, -1.2); S.add(rim);
+const fondo = new THREE.PointLight(0xff9a4a, 1.6, 3); fondo.position.set(0.5, 0.6, -1.1); S.add(fondo);
+const pg = new THREE.BufferGeometry(), pp = [];
+for (let i = 0; i < 700; i++) pp.push(-0.9 + rnd() * 1.4, rnd() * 0.8, -0.4 + rnd() * 0.9);
+pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3));
+S.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffe2b0, size: 0.004, transparent: true, opacity: 0.55, depthWrite: false })));
+
+// ---------- profundidad de campo
+const C = new EffectComposer(R); C.addPass(new RenderPass(S, cam));
+C.addPass(new BokehPass(S, cam, { focus: cam.position.distanceTo(new THREE.Vector3(-0.09, 0.14, 0.05)), aperture: 0.012, maxblur: 0.018 }));
+C.addPass(new OutputPass());
+
+// ---------- texto (Anton) y sello
+const t1 = document.getElementById('t1'), sello = document.getElementById('sello');
+if (V === 'A') { t1.innerHTML = 'EN LA<br>FARMACIA'; Object.assign(t1.style, { left: '640px', top: '96px', fontSize: '150px' }); }
+if (V === 'B') { sello.style.display = 'block'; Object.assign(sello.style, { left: '560px', top: '150px', fontSize: '230px' }); }
+// encuadre: el frasco a la izquierda, el texto a la derecha
+frasco.position.set(-0.09, 0, 0);
+await new Promise(r => setTimeout(r, 300));
+C.render(); C.render();
+window.listo = true;
+</script></body></html>
