@@ -26,7 +26,7 @@
 ## Miniaturas (prueba A/B): v2 en salida/miniaturas_N/
 - El texto ya NO repite «farmacia», que está en el título (D-075).
 - La etiqueta ocupa un 50 % del alto del encuadre.
-- **v2:** «HEROÍNA» en serif de imprenta, la que mejor se lee a 168 px.
+- **v2:** «HEROÍNA» en serif de imprenta, la que mejor se lee a 168 px. **APROBADA por Operaciones (A «PARA LA TOS», B «ILEGAL»).**
 - **v3:** «Heroína» manuscrita en tinta (Pinyon Script). Tiene más aspecto de época, pero a 168 px se lee algo peor.
 - **A:** foto realista de un frasco antiguo de farmacia, ámbar, con la etiqueta «HEROÍNA» y sin logo, en primer plano con luz dura. Texto enorme en Anton: **«PARA LA TOS»**. Es el giro: la etiqueta ya dice HEROÍNA.
 - **B:** el mismo frasco con un sello rojo **«ILEGAL»** que no tapa la etiqueta. Mide sello frente a texto. La variante con el Jager horrorizado queda de reserva.
