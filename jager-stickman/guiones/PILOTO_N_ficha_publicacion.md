@@ -63,6 +63,11 @@ Minutos del guion visual. Se recalculan con la voz real.
 - **¿9 de cada 10 del público del canal?** Sí: es el público de curiosidades e historia que ya vio M, y no hace falta saber nada para entender el choque.
 - **Veredicto:** pasa. Sigue el patrón del cartel ganador del tablero de competencia (92 K) y el objeto que impacta del vídeo de 460 K.
 
+## MINIATURAS DEFINITIVAS (Operaciones, 28-12 por la tarde)
+- **A = v4_halo:** el frasco con halo y «PARA LA TOS» (salida/miniaturas_N/PILOTO_N_miniatura_A_v4_halo.jpg).
+- **B = v4_halo:** el frasco y el sello «ILEGAL» (PILOTO_N_miniatura_B_v4_halo.jpg).
+- **v5 con Jager:** en RESERVA y no se prueba. Regla de Christian: Jager no va en las miniaturas mientras no se le conozca.
+
 ## Miniaturas (prueba A/B): v2 en salida/miniaturas_N/
 - El texto ya NO repite «farmacia», que está en el título (D-075).
 - La etiqueta ocupa un 50 % del alto del encuadre.
