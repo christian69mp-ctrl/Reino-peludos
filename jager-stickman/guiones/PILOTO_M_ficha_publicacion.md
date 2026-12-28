@@ -1,7 +1,8 @@
 # PILOTO M · Ficha de publicación (preparada, NO publicada: falta el OK de Christian, D-058)
 
-**Archivo:** salida/PILOTO_M_tratamientos_asquerosos.mp4, v2 aprobada por Operaciones el 27-12-2026. Dura 8:37, en 1080p30, a −14,1 LUFS.
-**Enlace de revisión (vidIQ):** uploadId ac6ab32f-167c-4694-a000-cd588a7f27ed
+**Archivo para programar:** salida/PILOTO_M_tratamientos_asquerosos_sinsubs.mp4, versión final **sin subtítulos grabados** (decisión de Christian del 28-12-2026). Es la v2 aprobada el 27-12-2026 sin la capa de subtítulos; rótulos, tarjetas «N.º X», marca, audio y voz no cambian. Dura 8:37, en 1080p30, a −14,1 LUFS / −1,6 dBTP.
+**Enlace (vidIQ):** uploadId 51fe1f29-b032-4825-852d-388ac40d35b4. La v2 con subtítulos grabados (uploadId ac6ab32f-167c-4694-a000-cd588a7f27ed) queda solo como referencia.
+**Subtítulos:** guiones/PILOTO_M_tratamientos_asquerosos.es.srt, en español de España. Tiene 159 bloques de 42 caracteres por línea como máximo y 2 líneas por bloque, sincronizados con la voz final. Súbelo en YouTube Studio → Subtítulos → Español (España) → Subir archivo → «Con sincronización».
 **Categoría:** Educación · **No es contenido para niños** · Idioma: español (España)
 
 ## Título
