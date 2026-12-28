@@ -53,8 +53,8 @@ for (let i = 0; i < 60000; i++) { px.fillStyle = `rgba(60,40,15,${rnd() * 0.08})
 px.strokeStyle = '#3b2612'; px.lineWidth = 7; px.strokeRect(70, 130, 884, 764); px.lineWidth = 2; px.strokeRect(92, 152, 840, 720);
 px.fillStyle = '#2a1a0c'; px.textAlign = 'center';
 px.font = 'italic 46px "DejaVu Serif"'; px.fillText('Farmacia · 1900', 512, 250);
-px.save(); px.translate(512, 520); px.rotate(-0.05); px.font = '300px Pinyon'; px.fillStyle = '#1a0f06'; px.strokeStyle = '#1a0f06'; px.lineWidth = 9; px.lineJoin = 'round';
-px.strokeText('Heroína', 0, 40, 860); px.fillText('Heroína', 0, 40, 860); px.restore();
+px.save(); px.translate(512, 520); px.rotate(-0.05); if (Q.get('letra') === 'mano') { px.font = '300px Pinyon'; px.fillStyle = '#1a0f06'; px.strokeStyle = '#1a0f06'; px.lineWidth = 9; px.lineJoin = 'round';
+px.strokeText('Heroína', 0, 40, 860); px.fillText('Heroína', 0, 40, 860); } else { px.font = 'bold 205px "Caladea"'; px.fillStyle = '#1d1209'; px.fillText('HEROÍNA', 0, 0, 860); } px.restore();
 px.strokeStyle = '#1d1209'; px.lineWidth = 4; px.beginPath(); px.moveTo(220, 610); px.bezierCurveTo(400, 640, 650, 590, 810, 625); px.stroke();
 px.font = 'italic 50px "DejaVu Serif"'; px.fillText('para la tos', 512, 690); px.font = '34px "DejaVu Serif"'; px.fillText('—  uso interno  —', 512, 800);
 // bordes rotos y mancha de líquido
@@ -104,8 +104,12 @@ for (let i = 0; i < 14; i++) { const h = 0.12 + rnd() * 0.12, r = 0.04 + rnd() *
 // ---------- luz dura lateral + polvo en el haz
 const key = new THREE.SpotLight(0xffd9a0, 26, 6, 0.42, 0.25, 1.3); key.position.set(-1.6, 1.0, 0.55); key.target.position.set(0, 0.14, 0);
 key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; S.add(key, key.target);
-const rim = new THREE.DirectionalLight(0x9ab8ff, 2.2); rim.position.set(1.2, 0.8, -1.2); S.add(rim);
+const rim = new THREE.DirectionalLight(0x9ab8ff, Q.get('halo') ? 4.5 : 2.2); rim.position.set(1.2, 0.8, -1.2); S.add(rim);
 const fondo = new THREE.PointLight(0xff9a4a, 1.6, 3); fondo.position.set(0.5, 0.6, -1.1); S.add(fondo);
+// ?halo=1 → resplandor cálido detrás del frasco para separarlo del fondo en el móvil
+if (Q.get('halo')) { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, 'rgba(255,190,110,0.95)'); g.addColorStop(0.45, 'rgba(255,140,60,0.45)'); g.addColorStop(1, 'rgba(255,120,40,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false })); sp.scale.set(0.75, 0.9, 1); sp.position.set(-0.2, 0.2, -0.4); S.add(sp); }
 const pg = new THREE.BufferGeometry(), pp = [];
 for (let i = 0; i < 700; i++) pp.push(-0.9 + rnd() * 1.4, rnd() * 0.8, -0.4 + rnd() * 0.9);
 pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3));
