@@ -3,6 +3,13 @@
 **Voz:** EXACTAMENTE la de M (voice_id cfU714yVeokYQrpdyev5, eleven_v4, una toma por bloque; D-ESTUDIO-071). **Pendiente del OK de Christian en el chat de Stickman.**
 **Categoría:** Educación · No es contenido para niños · Español (España)
 
+## Criterios de aprobación (D-ESTUDIO-077)
+- **CTR ≥ 8 %** en las primeras 24 h.
+- **≥ 70 % de retención a los 30 s.**
+- **Duración media ≥ 40 %**, es decir, unos 4 min de un vídeo de unos 10.
+- **Miniatura:** la A, «PARA LA TOS», tiene que ser la que antes se ve cuando aparece junto al frasco «Heroin» de 460 K y al cartel «ANTES LA VENDÍAN EN LA FARMACIA» de 92 K. Prueba: mosaico de resultados de búsqueda en el móvil (168×94) con las tres juntas. Si no gana, se rehace antes de entregar.
+- **Cómo se revisa:** a las 24 h y a las 48 h. Si el CTR es < 8 %, se cambia al título 2 y a la miniatura B.
+
 ## Payoff (D-ESTUDIO-073)
 - El gancho CONFIRMA la miniatura («Heroína. Para la tos.») y abre un misterio nuevo: **QUIÉN la fabricaba** («una empresa que seguramente tienes hoy en el botiquín»).
 - Se revela en el **n.º 1, a las 9:12 del guion visual** («Bayer. La de la aspirina.»), al 89 % de un vídeo de unos 10:15. Pasa de sobra la mitad.
