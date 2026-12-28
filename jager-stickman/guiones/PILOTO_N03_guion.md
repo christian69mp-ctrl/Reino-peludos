@@ -16,7 +16,7 @@
 En 1900, si entrabas tosiendo en una farmacia, te podían dar esto.
 [El boticario aparta la mano: la etiqueta dice «HEROÍNA · para la tos», sin el nombre del fabricante. Jager destapa el frasco y lo huele, encantado.]
 ⟂ Heroína. Para la tos.
-Y no te la vendía un camello: la fabricaba una empresa que seguramente tienes hoy en el botiquín. ⟂ Cuál, te lo digo al final.
+Y no te la vendía un camello: la fabricaba una empresa que seguramente tienes hoy en el botiquín. ⟂ ¿Sabes cuál? Apuéstalo en los comentarios: te lo digo al final.
 [CONGELADO: «1900 · REAL».]
 Te llevo de compras a la farmacia de tus bisabuelos: diez productos, todos reales y todos con fuente. ⟂ Y en el anuncio de la número dos… salen niños.
 [LOGO JAGER STICKMAN, 1,4 s.]
