@@ -30,8 +30,8 @@ Formato: unos 9:10 · 1920×1080 · 30 fps · motor 3D real (three.js, motor3d_r
 | n.º | ítem | minuto | tratamiento |
 |---|---|---|---|
 | 1 | «The age of drugs», Dalrymple, Puck, 10-10-1900 (loc.gov/item/2010651336) | 0:35-1:10 | Ken Burns lento sobre la lámina entera y tres zooms: el letrero «Killem' Quick», el «Soothing Syrup» de la niña y el mostrador con «Opium, Cocaine» y «The Needle». Placa «ARCHIVO · LoC · PUCK, 1900». |
-| 4 | Evening Star (Washington), 24-06-1898, anuncio de «Mariani Wine» | 5:55-6:15 | La página de periódico entra en la escena 3D como un papel sobre la mesa y luego hace dos zooms: «testimonials from eminent people» y la línea de los «sickly children». Placa «ARCHIVO · LoC · EVENING STAR, 1898». |
-| 3 | The Tacoma Times, 30-05-1910, «The poisons we give to our babies» | 7:25-7:45 | La página del periódico, primero el titular y después la lista: zoom a «Mrs. Winslow's… (morphine sulphate)» y a «Dr. James' Soothing Sirup Cordial (heroin)». Placa «ARCHIVO · LoC · TACOMA TIMES, 1910». |
+| 4 | Evening Star (Washington), 24-06-1898, anuncio de «Mariani Wine» | 5:40-6:00 | La página de periódico entra en la escena 3D como un papel sobre la mesa y luego hace dos zooms: «testimonials from eminent people» y la línea de los «sickly children». Placa «ARCHIVO · LoC · EVENING STAR, 1898». |
+| 3 | The Tacoma Times, 30-05-1910, «The poisons we give to our babies» | 7:27-7:45 | La página del periódico, primero el titular y después la lista: zoom a «Mrs. Winslow's… (morphine sulphate)» y a «Dr. James' Soothing Sirup Cordial (heroin)». Placa «ARCHIVO · LoC · TACOMA TIMES, 1910». |
 | (NLM) | Cocaine Toothache Drops, 1885 | 7:55-8:35 | SOLO si la ficha de la NLM confirma el dominio público. Si no, RECREACIÓN con el mismo diseño: título, «15 cts», «instantaneous cure» y dos niños jugando. |
 
 Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se usa). «Recreaciones: motor 3D propio».
