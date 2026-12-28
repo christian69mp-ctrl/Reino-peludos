@@ -16,7 +16,7 @@
 En 1900, si entrabas tosiendo en una farmacia, te podían dar esto.
 [El boticario aparta la mano: la etiqueta dice «HEROÍNA · para la tos», sin el nombre del fabricante. Jager destapa el frasco y lo huele, encantado.]
 ⟂ Heroína. Para la tos.
-Y no te la vendía un camello: la fabricaba una empresa que seguramente tienes hoy en el botiquín. ⟂ ¿Sabes cuál? Apuéstalo en los comentarios: te lo digo al final.
+Y no te la vendía un traficante: la fabricaba una empresa que seguramente tienes hoy en el botiquín. ⟂ Si crees que sabes cuál, escríbelo ahora en los comentarios. Al final lo comprobamos.
 [CONGELADO: «1900 · REAL».]
 Te llevo de compras a la farmacia de tus bisabuelos: diez productos, todos reales y todos con fuente. ⟂ Y en el anuncio de la número dos… salen niños.
 [LOGO JAGER STICKMAN, 1,4 s.]
@@ -67,7 +67,7 @@ Años después lo cambiaron por otro inhalador… sin anfetamina.
 
 ## 4:30-5:25 · N.º 6 · EL ESTUCHE DE COCAÍNA  ← GIRO 1 (reenganche)
 [Despacho de 1885. El estuche lleva el rótulo RECREACIÓN: es un estuche de lujo, forrado de terciopelo, con frasquitos y una jeringuilla.]
-Ahora, un regalo elegante. 1885: un laboratorio de Detroit, Parke-Davis, vende varios preparados de cocaína. Y no era un camello de callejón: era uno de los grandes laboratorios farmacéuticos de Estados Unidos.
+Ahora, un regalo elegante. 1885: un laboratorio de Detroit, Parke-Davis, vende varios preparados de cocaína. Y no era un traficante de callejón: era uno de los grandes laboratorios farmacéuticos de Estados Unidos.
 [Jager abre el estuche como si fuera una caja de bombones.]
 Entre sus productos se anunciaba incluso un estuche con su cocaína y su jeringuilla, listo para usar.
 [Un señor con barba escribe a toda prisa en un cuaderno.]
