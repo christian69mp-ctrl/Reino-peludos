@@ -1,5 +1,5 @@
 # PILOTO N · Fase 1: investigación · «Lo vendían en la FARMACIA»
-Estado: **EN REVISIÓN por Operaciones.** No se produce nada (ni guion, ni voz, ni render) hasta que la apruebe.
+Estado: **APROBADA por Operaciones el 28-12-2026, con condiciones** (ver el final). Siguiente paso: guion (fase 2) en guiones/PILOTO_N03_guion.md.
 Fecha: 28-12-2026.
 
 Desde este entorno están bloqueados loc.gov, la BNE, Wikipedia, archive.org y Commons. Las fuentes se han localizado con búsqueda web: las institucionales (NLM, Smithsonian, Museo de la DEA, PMC/NLM) cuentan como sólidas, y las de divulgación solo como apoyo.
@@ -97,3 +97,19 @@ Desde este entorno están bloqueados loc.gov, la BNE, Wikipedia, archive.org y C
 - [ ] Bayer: el año de fin de la heroína (1913 o 1940) y el «para niños» en un anuncio original.
 - [ ] «Nostrums and Quackery» (1911): la página escaneada del capítulo «Baby Killers» (HathiTrust o archive.org, que aquí están bloqueados).
 - [ ] Imágenes: decidir cuáles son reproducciones de dominio público (NLM, LoC) y cuáles se recrean en el motor 3D, como en el piloto M.
+
+## Verificación de la LoC y OK de la fase 1 (Operaciones, 28-12-2026)
+1. ✅ «The age of drugs» (Puck, 10-10-1900): «No known restrictions». Es la imagen de apertura (la «Killem' Quick Pharmacy»).
+2. 🟡 Cady, en Life (29-04-1909): «Rights status not evaluated». Publicada en EE. UU. antes de 1930: solo de apoyo y con crédito.
+3. ✅ The Tacoma Times, 30-05-1910, «The poisons we give to our babies»: Dr. James' Soothing Sirup Cordial (heroin) y Mrs. Winslow's (morphine sulphate). Con esto, la morfina de Mrs. Winslow's queda CONFIRMADA. Los 65 mg siguen fuera.
+4. ✅ Evening Star, 24-06-1898: anuncio de «Mariani Wine», con «testimonials from eminent people» y «sickly children».
+5. ✅ «Mr. Porter's… Sugar Pills» (1845): «No known restrictions». Opcional.
+6. ❌ No localizado; descartado.
+
+**BNE:** no se puede consultar porque tiene página anti-bots. El ÁNGULO ESPAÑA queda FUERA, salvo que Christian encuentre a mano un anuncio de época.
+
+**Condiciones del OK:**
+- Bayer: «acabó retirándola», sin año y sin «para niños».
+- Fórmulas prudentes: «hacia 1917», «más de 250 mg», «a principios del s. XX».
+- El refresco: ni marca ni logo.
+- Imágenes de época: los ítems 1, 3 y 4, más NLM y Smithsonian si su ficha confirma el dominio público. El resto, RECREACIÓN con rótulo.
