@@ -11,7 +11,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 filter:drop-shadow(0 0 1px #d3121b)}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="t1" class="txt"></div><div id="sello">ILEGAL</div>
+<div id="t1" class="txt"></div><div id="t2" class="txt"></div><div id="sello">ILEGAL</div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 // Miniatura del piloto N «Lo vendían en la FARMACIA». Se renderiza en el motor (0 créditos).
@@ -123,6 +123,10 @@ C.addPass(new OutputPass());
 // ---------- texto (Anton) y sello
 const t1 = document.getElementById('t1'), sello = document.getElementById('sello');
 if (V === 'A') { t1.innerHTML = 'PARA<br>LA TOS'; Object.assign(t1.style, { left: '690px', top: '70px', fontSize: '205px' }); }
+if (V === 'A6') { const t2 = document.getElementById('t2');
+  t1.innerHTML = 'HEROÍNA'; Object.assign(t1.style, { left: '585px', top: '150px', fontSize: '218px', color: '#ffffff' });
+  t2.innerHTML = 'PARA LA TOS'; Object.assign(t2.style, { left: '600px', top: '385px', fontSize: '122px' }); }
+if (V === 'B6') { sello.style.display = 'block'; Object.assign(sello.style, { left: '95px', top: '-10px', fontSize: '175px', transform: 'rotate(-24deg)' }); }
 if (V === 'B') { sello.style.display = 'block'; Object.assign(sello.style, { left: '560px', top: '150px', fontSize: '230px' }); }
 // encuadre: el frasco a la izquierda, el texto a la derecha
 frasco.position.set(-0.09, 0, 0);
