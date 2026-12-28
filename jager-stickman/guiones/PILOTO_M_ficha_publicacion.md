@@ -1,16 +1,16 @@
-# PILOTO M · Ficha de publicación (preparada, NO publicada: falta el OK de Christian, D-058)
+# PILOTO M · Ficha de publicación (APROBADA por Christian, D-ESTUDIO-065: sale el viernes 01-01-2027 a las 19:00 y la sube él)
 
 **Archivo para programar:** salida/PILOTO_M_tratamientos_asquerosos_sinsubs.mp4, versión final **sin subtítulos grabados** (decisión de Christian del 28-12-2026). Es la v2 aprobada el 27-12-2026 sin la capa de subtítulos; rótulos, tarjetas «N.º X», marca, audio y voz no cambian. Dura 8:37, en 1080p30, a −14,1 LUFS / −1,6 dBTP.
 **Enlace (vidIQ):** uploadId 51fe1f29-b032-4825-852d-388ac40d35b4. La v2 con subtítulos grabados (uploadId ac6ab32f-167c-4694-a000-cd588a7f27ed) queda solo como referencia.
 **Subtítulos:** guiones/PILOTO_M_tratamientos_asquerosos.es.srt, en español de España. Tiene 159 bloques de 42 caracteres por línea como máximo y 2 líneas por bloque, sincronizados con la voz final. Súbelo en YouTube Studio → Subtítulos → Español (España) → Subir archivo → «Con sincronización».
 **Categoría:** Educación · **No es contenido para niños** · Idioma: español (España)
 
-## Título
-Los tratamientos médicos más ASQUEROSOS
+## Título (definitivo)
+10 tratamientos médicos REALES que te darán asco
 
 ## Miniatura (A/B)
-- **A, «TE LO COMÍAS»:** Jager con una cuchara delante del tarro de botica «MUMIA», con la momia ofendida detrás.
-- **B, «1924»:** el «1924» gigante con la lista de precios y la línea «Mumia vera Aegyptiaca · 12 M/kg» resaltada.
+- **A, «LE SACARON 2,4 LITROS»:** George Washington, sacado de un grabado de la Library of Congress (dominio público). El crédito va en la descripción.
+- **B, «¿TE LO COMERÍAS?»**
 
 ## Descripción
 ```
@@ -48,6 +48,7 @@ FUENTES
 
 CRÉDITOS
 Animación y personaje: Jager Stickman (motor 3D propio).
+Miniatura: retrato grabado de George Washington, Library of Congress, Prints & Photographs Division (dominio público) [NÚMERO DE CATÁLOGO LoC: PENDIENTE, lo pasa Operaciones].
 Modelos, texturas y HDRI: Poly Haven (CC0). Efectos de sonido: Kenney (CC0) y síntesis propia. Música: síntesis propia.
 
 Ningún tratamiento de este vídeo es un consejo médico. No lo intentes en casa (de verdad).
