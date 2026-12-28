@@ -1,5 +1,5 @@
 # PILOTO N · Doc 3 · Guion (9-10 min): «Lo vendían en la FARMACIA»
-**Estado:** v3. APROBADO por Operaciones el 28-12 con 3 cambios ya aplicados: el gancho confirma la miniatura y abre un misterio nuevo (QUIÉN la fabricaba), el payoff del n.º 1 pasa a ser «Bayer» y el cierre dice «cuéntamelo abajo». La voz se graba cuando lo diga Operaciones y con el OK de Christian.
+**Estado:** v3 APROBADO por Operaciones el 28-12 (sin repetir «aspirina»). Antes de la voz, esperar el pase de ganchos de la competencia de Operaciones (~01:00). con 3 cambios ya aplicados: el gancho confirma la miniatura y abre un misterio nuevo (QUIÉN la fabricaba), el payoff del n.º 1 pasa a ser «Bayer» y el cierre dice «cuéntamelo abajo». La voz se graba cuando lo diga Operaciones y con el OK de Christian.
 **Narrador:** tono «Jager stickman». Tutea, va rápido y es irónico. Unas 1200 palabras habladas, lo que da unos 9:15 con tarjetas y stingers. El piloto M tenía 1131 palabras y duró 8:37.
 **Notación:** [ ] = acción de Jager en pantalla. ⟂ = silencio antes del remate. (F) = dato con su fuente en guiones/PILOTO_N_fase1_investigacion.md.
 
@@ -132,7 +132,7 @@ Hasta 1914 no empiezan a controlar de verdad el opio y la cocaína. Y, para ento
 [Primer plano de la etiqueta RECREADA: «HEROIN», con «Bayer» solo en texto. SIN la cruz de Bayer ni ningún logotipo.]
 ⟂ Bayer. La de la aspirina.
 [CONGELADO: «1898 · BAYER · PARA LA TOS».]
-Por aquellos años lanzaba la aspirina… y, en 1898, la heroína. La vendía como remedio para la tos y como sustituto de la morfina que, en teoría, no enganchaba.
+Y en 1898, la heroína. La vendía como remedio para la tos y como sustituto de la morfina que, en teoría, no enganchaba.
 [Anuncio con el rótulo RECREACIÓN: «El remedio más barato para la tos».]
 Un anuncio de 1901 la presentaba como el remedio más barato para la tos. ⟂ Para la tos… de cualquiera.
 [Jager, de pronto muy tranquilo, abrazado al frasco.]

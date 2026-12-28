@@ -191,7 +191,7 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 | 9:09 | ⟂ (silencio) | El pulgar se aparta despacio | — | Paneo lento | corte seco | Suspense. |
 | 9:12 | ⟂ «Bayer. La de la aspirina.» | Macro de la etiqueta RECREADA: «HEROIN» y «Bayer» solo como texto en tipografía de 1900; SIN la cruz de Bayer ni ningún logotipo | **RECREACIÓN** | Congelado | corte seco | Condición: el nombre se dice, el logo no aparece. |
 | 9:15 | (rótulo) | — | **1898 · PARA LA TOS** | — | — | — |
-| 9:17 | «Por aquellos años lanzaba la aspirina… y, en 1898, la heroína.» | Dos frascos genéricos lado a lado: «ASPIRIN» y «HEROIN», sin logos | **MISMO LABORATORIO** | — | corte seco | Contraste que sorprende. |
+| 9:17 | «Y en 1898, la heroína.» | Dos frascos genéricos lado a lado: «ASPIRIN» y «HEROIN», sin logos | **MISMO LABORATORIO** | — | corte seco | Contraste que sorprende. |
 | 9:24 | «…sustituto de la morfina que, en teoría, no enganchaba.» | Balanza: morfina contra heroína; el platillo de la heroína marca «NO ENGANCHA*» | **\*EN TEORÍA** | La balanza oscila | corte seco | Ironía visual. |
 | 9:31 | «Un anuncio de 1901… el remedio más barato para la tos.» | Anuncio RECREADO en tipografía de 1901 | **RECREACIÓN** | Ken Burns | corte seco | Condición: anuncio recreado y rotulado. |
 | 9:37 | ⟂ «Para la tos… de cualquiera.» | Jager, de pronto muy tranquilo, abrazado al frasco | — | PI 115 % | corte seco | — |
