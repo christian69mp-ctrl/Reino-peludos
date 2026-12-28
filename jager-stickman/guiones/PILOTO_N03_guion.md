@@ -74,7 +74,8 @@ Entre sus productos se anunciaba incluso un estuche con su cocaína y su jeringu
 [Un señor con barba escribe a toda prisa en un cuaderno.]
 ¿Y quién le había dado fama a la cocaína? Un año antes, un joven médico vienés publicaba un estudio entero alabando la coca: que si quitaba el cansancio, que si levantaba el ánimo… Se llamaba Sigmund Freud.
 ⟂ Sí, ese Freud.
-[REENGANCHE] Y si esto te parece fuerte, espera, que la cocaína todavía no ha llegado a lo que más vas a reconocer de esta lista: una bebida. Bueno, dos.
+[SUSCRIPCIÓN, D-ESTUDIO-076: Jager a cámara, con el estuche en la mano.] Por cierto: si a estas alturas sigues aquí, suscríbete. Te prometo que lo que viene es peor.
+[REENGANCHE] Porque la cocaína todavía no ha llegado a lo que más vas a reconocer de esta lista: una bebida. Bueno, dos.
 
 ## 5:25-6:15 · N.º 5 · EL VINO CON COCA
 [Cartel modernista de 1890, RECREACIÓN. Una botella de Burdeos con hojas verdes.]

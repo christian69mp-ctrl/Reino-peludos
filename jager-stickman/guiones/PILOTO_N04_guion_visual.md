@@ -125,6 +125,8 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 | 5:01 | REENGANCHE: «…lo que más vas a reconocer de esta lista: una bebida. Bueno, dos.» | Dos copas que se llenan: vino y refresco (genérico), a contraluz | **2 BEBIDAS** | Burbujas | corte seco | Reenganche en el 55 % del vídeo. |
 | 5:14 | — | STINGER + TARJETA «N.º 5 · VINO CON COCA» | — | — | silencio y golpe | — |
 
+> **SUSCRIPCIÓN (D-ESTUDIO-076), justo antes del stinger del n.º 5:** «Por cierto: si a estas alturas sigues aquí, suscríbete. Te prometo que lo que viene es peor.» Jager a cámara con el estuche cerrado bajo el brazo, guiña un ojo y aparece un botón de suscripción dibujado a mano (sin el logo de YouTube). SFX: ding + campanilla de la puerta de la botica.
+
 ## N.º 5 · EL VINO CON COCA (5:20-6:15) · música: valse musette (acordeón)
 | t | voz | imagen | texto | anim. | trans. | por qué |
 |---|---|---|---|---|---|---|

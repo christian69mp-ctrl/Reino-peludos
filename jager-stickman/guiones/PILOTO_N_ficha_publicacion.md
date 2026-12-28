@@ -9,7 +9,34 @@
 - El minuto exacto se recalcula con la voz real; se actualiza aquí al montar.
 - Hasta entonces la etiqueta nunca enseña el fabricante: «Bayer» solo está en la cara de atrás.
 
-## Títulos candidatos (con su hipótesis)
+## Mapa de retención (D-ESTUDIO-076: un re-gancho cada 45-60 s)
+Minutos del guion visual. Se recalculan con la voz real.
+| Min. | Re-gancho | Tipo |
+|---|---|---|
+| 0:00-0:12 | «Heroína. Para la tos.» + «¿quién la fabricaba? Te lo digo al final» | bucle principal (se cierra a las 9:12) |
+| 0:30 | «Y en el anuncio de la número dos… salen niños» | bucle secundario (se cierra a las 8:05) |
+| 1:05 | «Pero, como vas a ver, se quedaba corto» | promesa |
+| 1:50 | «"snake oil" significa "timo"» | remate y sorpresa |
+| 2:40 | «el número ocho te lo recetaba el médico… para respirar mejor» | puente al siguiente número |
+| 3:30 | «Hasta 1988. Ya había ordenadores en las casas» | remate y choque de fechas |
+| 4:25 | «pimiento picante para que nadie se lo comiera» + gag del fuego | gag visual |
+| 5:15 | **«Sí, ese Freud.»** + **SUSCRIPCIÓN** («si a estas alturas sigues aquí, suscríbete: lo que viene es peor») + «una bebida. Bueno, dos» | GIRO 1, suscripción al ~52 % |
+| 6:10 | «una medalla… del Papa» + «¿EN SERIO?» | remate |
+| 6:55 | «llevaba coca de verdad» + Jager aparta el vaso | gag y sorpresa |
+| 7:50 | «"asesino de bebés"» | golpe emocional |
+| 8:15 | «Dos niños jugando. Para anunciar cocaína» | cierra el bucle secundario |
+| 8:35 | «¿Cómo era esto legal?» | GIRO 2, cambio de formato (pizarra) |
+| 9:05 | «¿Te acuerdas de la empresa del botiquín?» → «Bayer» | PAYOFF al ~89 % |
+| 10:04 | «¿Cuál es más bestia: las gotas o la heroína?» + «cuéntamelo abajo» | pregunta de dos opciones para los comentarios |
+
+**Posibles caídas y su arreglo** (se comprueba en la hoja de contactos antes de entregar):
+- **0:35-1:10, la caricatura de Puck:** es imagen fija y puede caer. Arreglo: zooms a los detalles cada 3-4 s y un rótulo «MÁTALOS RÁPIDO».
+- **1:10-1:30, el arranque de la lista:** el primer número es el más flojo. Arreglo: el gag de la serpiente que no suelta nada, en los primeros 5 s del número.
+- **2:45-3:00, el estramonio:** es el dato más técnico. Arreglo: un plano por frase y la planta en macro.
+- **5:25-5:45, el vino Mariani:** justo después de la suscripción. Arreglo: entrar con el anuncio real del Evening Star y su zoom.
+- **8:35-9:05, el bloque legal:** sin gag, es el que más riesgo tiene. Arreglo: Jager con toga y lupa, y el «te lo avisaban… y te lo vendían igual» con corte seco.
+
+ (con su hipótesis)
 1. **«Antes lo vendían en la FARMACIA… hoy es ILEGAL»**. Hipótesis: copia la estructura del cartel ganador del tablero (92 K): contraste antes/hoy y curiosidad sin revelar qué. Es el favorito.
 2. **«10 cosas que te vendían en la FARMACIA (y hoy te llevarían a la cárcel)»**. Hipótesis: lista con número más consecuencia extrema. Funciona en búsqueda («farmacia antigua», «lo vendían en la farmacia»). Riesgo: suena a la fórmula top 10 de M.
 3. **«La farmacia de tu bisabuelo vendía ESTO»**. Hipótesis: lo personal (tu familia) y el «ESTO» abierto empujan al clic, con la miniatura del frasco tapado o a medio revelar. Riesgo: es más ambiguo en búsqueda.
