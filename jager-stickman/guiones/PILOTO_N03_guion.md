@@ -128,7 +128,7 @@ Hasta 1914 no empiezan a controlar de verdad el opio y la cocaína. Y, para ento
 
 ## 9:05-9:50 · N.º 1 · QUIÉN LA FABRICABA
 [Volvemos a la botica del principio. El boticario gira el frasco: en la otra cara de la etiqueta está el fabricante.]
-¿Te acuerdas de la empresa del botiquín?
+¿Te acuerdas de la empresa del botiquín? Vamos a comprobar si acertaste.
 [Primer plano de la etiqueta RECREADA: «HEROIN», con «Bayer» solo en texto. SIN la cruz de Bayer ni ningún logotipo.]
 ⟂ Bayer. La de la aspirina.
 [CONGELADO: «1898 · BAYER · PARA LA TOS».]

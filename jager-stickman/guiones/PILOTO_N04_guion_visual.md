@@ -10,6 +10,13 @@ Formato: unos 9:10 · 1920×1080 · 30 fps · motor 3D real (three.js, motor3d_r
 4. **El logo va solo después del gancho**, hacia el segundo 30.
 → En la hoja de contactos de 0 a 30 s (un fotograma cada segundo) se marca la prueba de cada regla.
 
+## Biblia cinematográfica (Operaciones, 28-12) · se aplica en TODAS las escenas
+- **Animación:** anticipación antes de cada gesto grande; rebote (overshoot `backOut`/`spring`) al llegar; estirar y encoger en saltos, sustos e impactos (escala ±8-12 % que conserva el volumen).
+- ***Punch-in* en cada remate:** zoom digital del 8-15 % en 3-4 fotogramas, que se mantiene hasta el siguiente corte.
+- **Parallax de 3 capas** en los planos abiertos: primer término (atrezo desenfocado), personajes y fondo. La cámara hace travelling lateral.
+- **Desenfoque de movimiento** en los movimientos rápidos (latigazos de cámara, brazos): mezcla de subfotogramas.
+- **Pausa cómica de 0,4-0,8 s** antes de cada remate: gesto congelado o mirada a cámara, sin voz encima.
+
 ## Reglas para cada fila
 - **Sin subtítulos grabados** (decisión de Christian del 28-12). La franja inferior, del 18 % de alto, queda LIMPIA. Los subtítulos van en un .srt aparte, que se genera de la voz final con tools/srt_largo_m.py.
 - **Rótulos:** solo en la franja superior o en placa arriba a la izquierda. Un rótulo nunca repite la voz: añade un dato.
@@ -194,7 +201,7 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 ## N.º 1 · QUIÉN LA FABRICABA (9:05-9:50) · música: caja de música del gancho, ahora en menor (callback)
 | t | voz | imagen | texto | anim. | trans. | por qué |
 |---|---|---|---|---|---|---|
-| 9:05 | «¿Te acuerdas de la empresa del botiquín?» | D1 otra vez: el mismo encuadre que a las 0:08, con el pulgar del boticario tapando | — | Encuadre espejo | corte seco | Cierre del bucle: el espectador lo reconoce. |
+| 9:05 | «¿Te acuerdas de la empresa del botiquín? Vamos a comprobar si acertaste.» | D1 otra vez: el mismo encuadre que a las 0:08, con el pulgar del boticario tapando | — | Encuadre espejo | corte seco | Cierre del bucle: el espectador lo reconoce. |
 | 9:09 | ⟂ (silencio) | El pulgar se aparta despacio | — | Paneo lento | corte seco | Suspense. |
 | 9:12 | ⟂ «Bayer. La de la aspirina.» | Macro de la etiqueta RECREADA: «HEROIN» y «Bayer» solo como texto en tipografía de 1900; SIN la cruz de Bayer ni ningún logotipo | **RECREACIÓN** | Congelado | corte seco | Condición: el nombre se dice, el logo no aparece. |
 | 9:15 | (rótulo) | — | **1898 · PARA LA TOS** | — | — | — |
