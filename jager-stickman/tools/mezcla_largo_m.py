@@ -18,9 +18,9 @@ from jager import audio as A
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SR = A.SR
-DIR = "salida/largo_M"
+DIR = os.environ.get("DIR_M", "salida/largo_M")   # DIR_M=salida/largo_M_ss → versión sin subtítulos grabados
 KEN = "motor3d_real/assets/kenney"
-META = json.load(open(f"{DIR}/meta.json"))
+META = json.load(open("salida/largo_M/meta.json"))
 VOZ = {"00": "b00_gancho", "01": "b01_n10", "02": "b02_n09", "03": "b03_n08", "04": "b04_n07", "05": "b05_n06", "06": "b06_n05",
        "07": "b07_n04", "08": "b08_n03", "09": "b09_n02", "10": "b10_n01", "11": "b11_cierre"}
 TEMA = {"00": "polka_limpia", "01": "saga_nordica", "02": "jiga_pirata", "03": "marcha_romana", "04": "arena_egipto", "05": "polka_asco",
@@ -403,7 +403,7 @@ def final():
         f.write(f"file '{os.path.abspath(cred)}'\n")
     unido = f"{DIR}/_unido.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30", "-an", unido], check=True)
-    out = "salida/PILOTO_M_tratamientos_asquerosos.mp4"; obj = "I=-14:TP=-1.5:LRA=11"; pre = "alimiter=limit=0.5:attack=3:release=60:level=false,"
+    out = os.environ.get("OUT_M", "salida/PILOTO_M_tratamientos_asquerosos.mp4"); obj = "I=-14:TP=-1.5:LRA=11"; pre = "alimiter=limit=0.5:attack=3:release=60:level=false,"
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", f"{DIR}/banda_completa.wav", "-af", pre + f"loudnorm={obj}:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     mm = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     af = (pre + f"loudnorm={obj}:linear=true:measured_I={mm['input_i']}:measured_TP={mm['input_tp']}:measured_LRA={mm['input_lra']}:measured_thresh={mm['input_thresh']}:offset={mm['target_offset']}"

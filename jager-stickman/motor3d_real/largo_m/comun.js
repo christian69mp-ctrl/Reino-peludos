@@ -169,6 +169,8 @@ function aplicaEntorno(e) {
   R.toneMappingExposure = e.exp ?? 1.0; bloom.strength = e.bloom ?? 0.25; relleno.intensity = e.relleno ?? 0;
 }
 let SUBS = [], PLACAS = [];
+// ?sinsubs=1 → sin la capa de subtítulos grabados (D-Christian 28-12-2026: van como .srt aparte en YouTube)
+const SIN_SUBS = new URLSearchParams(location.search).get('sinsubs') === '1';
 export function arranca({ V, clave = [], placas = [], duracion }) {
   SUBS = subtitulos(V, clave); PLACAS = placas; P.sort((a, b) => a.t0 - b.t0);
   window.renderAt = function (tb) {
@@ -190,7 +192,7 @@ export function arranca({ V, clave = [], placas = [], duracion }) {
       const cg = e.congela && tb > e.congela[0] && tb < e.congela[1]; r.style.transform = `translateX(-50%) scale(${0.6 + 0.4 * spring((tb - e.rot[1]) * 1.8)}) rotate(${cg ? Math.sin(tb * 60) * 1.5 : 0}deg)`; }
     else r.style.opacity = 0;
     const s = SUBS.find(x => tb >= x.a && tb < x.b), sb = $('sub');
-    if (s && !e.sinSub) { sb.innerHTML = s.html; sb.style.opacity = 1; sb.style.transform = `translateX(-50%) scale(${0.82 + 0.18 * spring((tb - s.a) * 2.2)})`; } else sb.style.opacity = 0;
+    if (s && !e.sinSub && !SIN_SUBS) { sb.innerHTML = s.html; sb.style.opacity = 1; sb.style.transform = `translateX(-50%) scale(${0.82 + 0.18 * spring((tb - s.a) * 2.2)})`; } else sb.style.opacity = 0;
     const pl = PLACAS.find(x => tb >= x[0] && tb < x[1]), pe = $('placa'); if (pl) { pe.textContent = pl[2]; pe.style.opacity = cl((tb - pl[0]) / 0.2) * cl((pl[1] - tb) / 0.2); } else pe.style.opacity = 0;
     $('flash').style.opacity = (e.flashIn && lt < 0.1) ? 0.9 * (1 - lt / 0.1) : (e.congela && tb > e.congela[0] && tb < e.congela[0] + 0.06 ? 0.5 : 0);
     comp.render();
