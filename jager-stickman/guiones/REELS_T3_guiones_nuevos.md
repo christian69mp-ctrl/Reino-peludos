@@ -8,8 +8,8 @@ Sin serie «PARTE 2». En cada guion:
 - la última frase enlaza con la primera (bucle).
 
 ## 1 · t4_01_pinguino — «UN PINGÜINO ES GENERAL»
-- **Fuente:** Guardia Real de Noruega y zoo de Edimburgo (nombrado caballero en 2008, general de brigada en 2023).
-- **Guion:** Este pingüino tiene más rango que tú. Se llama Sir Nils Olav, vive en el zoo de Edimburgo y es general de brigada del ejército de Noruega. Sí, general. Lo nombraron caballero con una espada de verdad, y cada vez que la Guardia Real visita el zoo, él pasa revista a las tropas. Cientos de soldados firmes… mientras un pingüino los inspecciona andando así. [pausa] Y si un soldado se ríe, el arrestado es el soldado. Porque este pingüino tiene más rango que tú.
+- **Fuente:** Guardia Real de Noruega y zoo de Edimburgo (caballero en 2008, general de brigada en 2023; estatua de bronce en el zoo de Edimburgo desde 2008).
+- **Guion:** Este pingüino tiene más rango que tú. Se llama Sir Nils Olav, vive en el zoo de Edimburgo y es general de brigada del ejército de Noruega. Sí, general. Lo nombraron caballero con una espada de verdad, y cada vez que la Guardia Real visita el zoo, él pasa revista a las tropas. Cientos de soldados firmes… mientras un pingüino los inspecciona andando así. [pausa] Y en el zoo tiene una estatua de bronce. Tú, de momento, no. Porque este pingüino tiene más rango que tú.
 - **Gags:** V el pingüino con boina y medallas que le tapan la barriga · R Jager recluta, firme y aguantando la risa, con la cara roja · T la etiqueta «GENERAL ≫ TÚ» · V el andar de pato frente a la fila de soldados, a cámara rápida.
 - **Pregunta:** ¿Le harías el saludo militar? ¿Sí o no?
 
@@ -22,7 +22,7 @@ Sin serie «PARTE 2». En cada guion:
 
 ## 3 · t4_03_plastilina — «ERA PARA LIMPIAR PAREDES»
 - **Fuente:** historia de Kutol Products (Cincinnati, 1955); Museo Nacional del Juguete.
-- **Guion:** Tu plastilina de niño era para limpiar paredes. En los años treinta, las casas se calentaban con carbón y el hollín ponía negro el papel pintado. Una empresa vendía una masa para frotarlo y dejarlo limpio. Pero llegó la calefacción moderna, el hollín desapareció y la masa ya no la quería nadie. Entonces una maestra la usó con sus alumnos para hacer figuritas. Le cambiaron el color, le pusieron nombre de juguete… [pausa] y se hicieron millonarios. Tu plastilina de niño era para limpiar paredes.
+- **Guion:** Tu plastilina de niño era para limpiar paredes. En los años treinta, las casas se calentaban con carbón y el hollín ponía negro el papel pintado. Una empresa de Cincinnati vendía una masa para frotarlo y dejarlo limpio. Pero llegó la calefacción moderna, el hollín desapareció y la masa ya no la quería nadie. Entonces una maestra la usó con sus alumnos para hacer figuritas. Le cambiaron el color, le pusieron nombre de juguete… [pausa] y se hicieron millonarios. Una empresa de Cincinnati había fracasado… con el juguete más famoso del mundo. Tu plastilina de niño era para limpiar paredes.
 - **Gags:** V Jager frotando la pared, que queda limpia solo con la forma de su cara · T «PRODUCTO: FRACASO» con sello rojo · R Jager amasando con cara de desconfianza · V la figurita de Jager que le guiña un ojo.
 - **Pregunta:** ¿Te la comías de pequeño? ¿Sí o no?
 - **Marcas:** sin marca ni logo; se dice «tu plastilina».
@@ -35,8 +35,8 @@ Sin serie «PARTE 2». En cada guion:
 - **Nota de veracidad:** el caso es el de May Pierstorff (1914, Idaho; unos 117 km; 53 céntimos de sellos), del Museo Postal Nacional. Se comprueba la fuente antes de grabar.
 
 ## 5 · t4_05_ratas — «LAS RATAS SE RÍEN»
-- **Fuente:** J. Panksepp (1999 y 2003); Ishiyama y Brecht, *Science* (2016).
-- **Guion:** Si le haces cosquillas a una rata, se ríe. No la oyes porque se ríe en ultrasonido, pero con un micrófono especial se oyen pequeñas carcajadas. Los científicos lo descubrieron haciéndoles cosquillas en la barriga. Y las ratas, en vez de huir, perseguían la mano para que les hicieran más. Incluso pegaban saltitos de alegría. [pausa] Y si el científico estaba de mal humor… no se reían. Si le haces cosquillas a una rata, se ríe.
+- **Fuente:** J. Panksepp (1999 y 2003); Ishiyama y Brecht, *Science* (2016): la ansiedad (luz intensa, plataforma elevada) inhibe la risa.
+- **Guion:** Si le haces cosquillas a una rata, se ríe. No la oyes porque se ríe en ultrasonido, pero con un micrófono especial se oyen pequeñas carcajadas. Los científicos lo descubrieron haciéndoles cosquillas en la barriga. Y las ratas, en vez de huir, perseguían la mano para que les hicieran más. Incluso pegaban saltitos de alegría. [pausa] Pero si a la rata la ponías nerviosa, con mucha luz… dejaba de reírse. Como tú en el dentista. Si le haces cosquillas a una rata, se ríe.
 - **Gags:** V un científico con bata haciendo cosquillas con cara seria · T las ondas «JI JI JI» que aparecen al poner el micrófono · R Jager pidiendo cosquillas también · V la rata dando saltitos.
 - **Pregunta:** ¿Se lo harías a una rata? ¿Sí o no?
 
@@ -46,29 +46,30 @@ Sin serie «PARTE 2». En cada guion:
 - **Gags:** V un frasco de botica con la etiqueta «JARABE DE KÉTCHUP» · R Jager con el termómetro en la boca y una cuchara de kétchup · T «EFECTOS SECUNDARIOS: HAMBRE» · V el imitador con bigote falso.
 - **Pregunta:** ¿Kétchup o mayonesa?
 
-## 7 · t4_07_motosierra — «LA MOTOSIERRA ERA PARA PARTOS»
-- **Fuente:** J. Aitken y J. Jeffray (Escocia, hacia 1780-1800); historia de la medicina.
-- **Guion:** La motosierra no se inventó para los árboles. Hacia 1780, dos médicos escoceses inventaron una sierra de cadena pequeñita, con manivela, para cirugías de hueso en partos muy difíciles. Sí: antes de la anestesia. Se usó en hospitales durante décadas. Cien años más tarde, alguien vio que eso servía para cortar árboles, le puso motor… [pausa] y ahora sale en todas las películas de miedo. La motosierra no se inventó para los árboles.
-- **Gags:** V la sierra de manivela, diminuta, al lado de una motosierra enorme · R Jager médico mirando la sierra y luego a cámara, aterrorizado · T «ANESTESIA: TODAVÍA NO» · V el árbol que se pone nervioso.
-- **Pregunta:** ¿Habrías nacido en 1780? ¿Sí o no?
-- **Tono:** nada de sangre ni de pacientes; solo la herramienta y las reacciones.
-
-## 8 · t4_08_rayos — «LE CAYERON 7 RAYOS»
+## 7 · t4_07_rayos — «LE CAYERON 7 RAYOS»
+- **Tono:** no se menciona su muerte (1983); todo el chiste va de los rayos.
 - **Fuente:** Guinness World Records; Servicio de Parques Nacionales de EE. UU.
-- **Guion:** A este hombre le cayeron siete rayos. Roy Sullivan era guardabosques en Virginia, y entre 1942 y 1977 le cayó un rayo siete veces. Le quemó las cejas, le prendió el pelo dos veces y le hizo volar un zapato. Sobrevivió a todos. Y la gente empezó a no querer ponerse a su lado cuando había tormenta. [pausa] El récord Guinness todavía es suyo… y nadie quiere quitárselo. A este hombre le cayeron siete rayos.
-- **Gags:** V el contador «RAYOS: 1… 2… 7» · V un zapato volando · R Jager se aparta despacito de él · T «NO SE ACERQUE EN DÍAS DE LLUVIA».
+- **Guion:** A este hombre le cayeron siete rayos. Roy Sullivan era guardabosques en Virginia, y entre 1942 y 1977 le cayó un rayo siete veces. Le quemó las cejas, le prendió el pelo dos veces y le agujereó un zapato. Sobrevivió a todos. Y la gente empezó a no querer ponerse a su lado cuando había tormenta. [pausa] El récord Guinness todavía es suyo… y nadie quiere quitárselo. A este hombre le cayeron siete rayos.
+- **Gags:** V el contador «RAYOS: 1… 2… 7» · V un zapato humeante con un agujero · R Jager se aparta despacito de él · T «NO SE ACERQUE EN DÍAS DE LLUVIA».
 - **Pregunta:** ¿Serías su amigo? ¿Sí o no?
 
-## 9 · t4_09_guisantes — «TE DESPERTABAN A GUISANTAZOS»
+## 8 · t4_08_guisantes — «TE DESPERTABAN A GUISANTAZOS»
 - **Fuente:** BBC; fotos de época de los knocker-uppers (Reino Unido, años 1920-30; famosa la de Mary Smith en Londres).
 - **Guion:** Antes de los despertadores, te despertaban a guisantazos. En Inglaterra había un trabajo: ir de madrugada casa por casa, despertando a los obreros. Unos golpeaban la ventana con un palo largo. Otros, como una señora de Londres, disparaban guisantes secos con una cerbatana. No se iban hasta que te asomabas a la ventana. [pausa] ¿Y a ellos quién los despertaba? Pues nadie: no dormían en toda la noche. Antes de los despertadores, te despertaban a guisantazos.
 - **Gags:** V un guisante a cámara lenta hacia el cristal · R Jager dormido que se asoma con el pelo de punta · T «POSPONER (NO DISPONIBLE)» · V un vecino que recibe guisantes por error.
 - **Pregunta:** ¿Guisantazo o alarma del móvil?
 - **Nota de veracidad:** lo de que «no dormían en toda la noche» es lo que cuentan las crónicas (muchos dormían de día); se dice como chiste.
 
-## 10 · t4_10_momias — «SE COMÍAN MOMIAS»
-- **Fuente:** R. Sugg, *Mummies, Cannibals and Vampires* (2011); Smithsonian.
-- **Guion:** En Europa se comían momias como medicina. Durante siglos, en las boticas se vendía «mumia»: polvo de momia egipcia molida. Lo tomaban para los golpes, el dolor de cabeza y casi todo. Había tanta demanda que se acabaron las momias de verdad, y empezaron a hacer momias falsas. [pausa] Así que mucha gente, encima de comerse una momia, se la comía falsificada. En Europa se comían momias como medicina.
-- **Gags:** V la etiqueta «POLVO DE MOMIA · 2 CUCHARADAS» · R Jager remueve la taza y, al ver la etiqueta, escupe · T «ENVASADO: HACE 3.000 AÑOS» · V la momia que se asoma a pedir su parte.
-- **Tono:** momia de dibujo, cómica; nada macabro.
-- **Pregunta:** ¿Te lo tomarías si te curase? ¿Sí o no?
+## 9 · t4_09_burbujas — «ERA PAPEL PINTADO»
+- **Fuente:** A. Fielding y M. Chavannes (patente de 1957, Hawthorne, Nueva Jersey); Smithsonian.
+- **Guion:** El plástico de burbujas era papel pintado. En 1957, dos ingenieros pegaron dos cortinas de ducha de plástico, con aire atrapado en medio, y pensaron: «Esto es la decoración del futuro». Papel pintado con relieve. No lo compró nadie. Luego intentaron venderlo para aislar invernaderos. Tampoco. Hasta que una empresa de ordenadores lo usó para proteger sus máquinas en los envíos. [pausa] Hoy nadie lo pone en la pared… pero todos lo explotamos. El plástico de burbujas era papel pintado.
+- **Gags:** V Jager apoyado en la pared y ¡plop, plop, plop! · T «DECORACIÓN DEL FUTURO» tachado · R Jager en el salón, tentado de explotar una burbuja y aguantándose · V un invernadero con burbujas y una planta que pone cara rara.
+- **Pregunta:** ¿Tú las explotas de una en una o a puñados?
+- **Marcas:** sin nombres de marca ni de empresa.
+
+## 10 · t4_10_cuervos — «LOS CUERVOS NO OLVIDAN»
+- **Fuente:** J. Marzluff y otros, Universidad de Washington (*Animal Behaviour*, 2010; *PNAS*, 2012).
+- **Guion:** Si molestas a un cuervo, no te olvida. En Seattle, unos científicos se pusieron una máscara de monstruo para atrapar unos cuervos, anillarlos y soltarlos sin hacerles daño. Años después, cuando alguien salía con esa máscara, los cuervos le chillaban y lo perseguían. Y no solo los atrapados: también otros cuervos que ni lo habían visto. Se lo habían contado. [pausa] Los científicos, sin máscara, pasaban tan tranquilos. Si molestas a un cuervo, no te olvida.
+- **Gags:** V la máscara de monstruo, ridícula · V una nube de cuervos detrás de Jager con máscara · T «SE BUSCA» con la cara de la máscara en un cartel de cuervos · R Jager se quita la máscara despacito y se la pone a otro.
+- **Pregunta:** ¿Has molestado alguna vez a un cuervo? ¿Sí o no?
+- **Tono:** a los cuervos nunca se les hace daño (se anillan y se sueltan).
