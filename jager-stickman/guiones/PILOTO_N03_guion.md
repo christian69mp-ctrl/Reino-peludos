@@ -1,5 +1,5 @@
 # PILOTO N · Doc 3 · Guion (9-10 min): «Lo vendían en la FARMACIA»
-**Estado:** v3.1 (retoques de Operaciones del 28-12 por la tarde: frase de compras unida, Puck recortado a ~14 s y n.º 10 directo). v3 APROBADO por Operaciones el 28-12 (sin repetir «aspirina»). Antes de la voz, esperar el pase de ganchos de la competencia de Operaciones (~01:00). con 3 cambios ya aplicados: el gancho confirma la miniatura y abre un misterio nuevo (QUIÉN la fabricaba), el payoff del n.º 1 pasa a ser «Bayer» y el cierre dice «cuéntamelo abajo». La voz se graba cuando lo diga Operaciones y con el OK de Christian.
+**Estado:** v3.1 APROBADO (retoques de Operaciones del 28-12 por la tarde: frase de compras unida, Puck recortado a ~14 s y n.º 10 directo). v3 APROBADO por Operaciones el 28-12 (sin repetir «aspirina»). Antes de la voz, esperar el pase de ganchos de la competencia de Operaciones (~01:00). con 3 cambios ya aplicados: el gancho confirma la miniatura y abre un misterio nuevo (QUIÉN la fabricaba), el payoff del n.º 1 pasa a ser «Bayer» y el cierre dice «cuéntamelo abajo». La voz se graba cuando lo diga Operaciones y con el OK de Christian.
 **Narrador:** tono «Jager stickman». Tutea, va rápido y es irónico. Unas 1200 palabras habladas, lo que da unos 9:15 con tarjetas y stingers. El piloto M tenía 1131 palabras y duró 8:37.
 **Notación:** [ ] = acción de Jager en pantalla. ⟂ = silencio antes del remate. (F) = dato con su fuente en guiones/PILOTO_N_fase1_investigacion.md.
 
@@ -29,7 +29,7 @@ Una caricatura de 1900: la farmacia «Killem' Quick». O sea, «Mátalos Rápido
 
 ## 0:45-1:30 · N.º 10 · ACEITE DE SERPIENTE… SIN SERPIENTE
 [Feria del Oeste, RECREACIÓN. Un vendedor con sombrero vaquero y una serpiente de cascabel de atrezo. Jager, en primera fila, con la cartera en la mano.]
-Número diez. Un tipo que se hacía llamar «el Rey de las Serpientes de Cascabel», Clark Stanley, vendía su linimento de aceite de serpiente. Para el dolor, para los músculos, para las articulaciones… para todo.
+Número diez. Clark Stanley, un tipo que se hacía llamar «el Rey de las Serpientes de Cascabel», vendía su linimento de aceite de serpiente. Para el dolor, para los músculos, para las articulaciones… para todo.
 [El vendedor exprime una serpiente que no suelta nada. Jager compra igual.]
 Hacia 1917, los químicos del Gobierno americano analizaron el frasco. Llevaba aceite mineral, grasa animal, guindilla y trementina. ⟂ De serpiente, nada.
 [CONGELADO: «MULTA: 20 $».]
