@@ -1,5 +1,5 @@
 # PILOTO N · Doc 3 · Guion (9-10 min): «Lo vendían en la FARMACIA»
-**Estado:** EN REVISIÓN por Operaciones. No hay voz ni render hasta que lo aprueben.
+**Estado:** v2, con las correcciones de Operaciones del 28-12 (OK condicionado). EN REVISIÓN. No hay voz ni render hasta que lo aprueben.
 **Narrador:** tono «Jager stickman». Tutea, va rápido y es irónico. Unas 1200 palabras habladas, lo que da unos 9:15 con tarjetas y stingers. El piloto M tenía 1131 palabras y duró 8:37.
 **Notación:** [ ] = acción de Jager en pantalla. ⟂ = silencio antes del remate. (F) = dato con su fuente en guiones/PILOTO_N_fase1_investigacion.md.
 
@@ -17,7 +17,7 @@ En 1900, si entrabas tosiendo en una farmacia, te podían dar esto.
 [Jager destapa el frasco y lo huele, encantado.]
 Lo que pone en la etiqueta te lo enseño al final. ⟂ Solo te digo una cosa: hoy, por vender esto, vas a la cárcel.
 [CONGELADO: «1900 · REAL».]
-Hoy vamos de compras: diez cosas que se vendían en la farmacia, todas reales, todas con fuente. Y no hablo de la Edad Media: hablo de cuando tus bisabuelos ya iban al colegio. ⟂ Y la número dos… se la daban a los niños.
+Hoy vamos de compras: diez cosas que se vendían en la farmacia, todas reales, todas con fuente. Y no hablo de la Edad Media: hablo de cuando tus bisabuelos ya iban al colegio. ⟂ Y en el anuncio de la número dos… salen niños.
 [LOGO JAGER STICKMAN, 1,4 s.]
 
 ## 0:35-1:10 · LA FARMACIA MÁTALOS-RÁPIDO
@@ -42,8 +42,6 @@ Si querías una piel bonita, en la farmacia tenías las obleas del doctor Campbe
 El ingrediente estaba en el nombre: arsénico. Sí, el veneno de las novelas de misterio.
 [Primer plano de la caja. Una palabra brilla: «SAFE».]
 Pero tranquilo, que en la caja ponía «seguras». Ciento veinte obleas por un dólar. Y los anuncios venían con testimonios de señoras de la alta sociedad, encantadas con su piel.
-[Versión británica en un periódico de Londres: «HARMLESS».]
-Cuando cruzaron el charco, en Inglaterra, cambiaron «seguras» por otra palabra todavía mejor: «inofensivas».
 ⟂ Y, si el arsénico te parece poco, el número ocho te lo recetaba el médico… para respirar mejor.
 
 ## 2:45-3:35 · N.º 8 · CIGARRILLOS PARA EL ASMA
@@ -68,10 +66,10 @@ Y la gente lo descubrió enseguida: abrían el tubo, sacaban el relleno… y se 
 Años después lo cambiaron por otro inhalador… sin anfetamina.
 
 ## 4:30-5:25 · N.º 6 · EL ESTUCHE DE COCAÍNA  ← GIRO 1 (reenganche)
-[Despacho de 1885, RECREACIÓN. Un estuche de lujo, forrado de terciopelo, con frasquitos y una jeringuilla.]
+[Despacho de 1885. El estuche lleva el rótulo RECREACIÓN: es un estuche de lujo, forrado de terciopelo, con frasquitos y una jeringuilla.]
 Ahora, un regalo elegante. 1885: un laboratorio de Detroit, Parke-Davis, vende varios preparados de cocaína. Y no era un camello de callejón: era uno de los grandes laboratorios farmacéuticos de Estados Unidos.
 [Jager abre el estuche como si fuera una caja de bombones.]
-Entre ellos, un estuche con su cocaína y su jeringuilla, listo para usar.
+Entre sus productos se anunciaba incluso un estuche con su cocaína y su jeringuilla, listo para usar.
 [Un señor con barba escribe a toda prisa en un cuaderno.]
 ¿Y quién le había dado fama a la cocaína? Un año antes, un joven médico vienés publicaba un estudio entero alabando la coca: que si quitaba el cansancio, que si levantaba el ánimo… Se llamaba Sigmund Freud.
 ⟂ Sí, ese Freud.
@@ -93,7 +91,7 @@ Esto es un anuncio de 1898, en un periódico de Washington, la capital. Nada de 
 El vino de coca tuvo tanto éxito que en Atlanta un farmacéutico, John Pemberton, sacó su propia versión: el «vino francés de coca». Lo vendía como remedio para los nervios y para el dolor de cabeza.
 [La ciudad se llena de carteles de «LEY SECA». El farmacéutico mira su botella, preocupado.]
 Pero en 1886 Atlanta prohíbe el alcohol. Así que le quita el vino, añade azúcar y agua con gas…
-[La botella se transforma en un vaso de refresco oscuro con burbujas. Sin ninguna marca.]
+[La botella se transforma en un vaso liso de refresco oscuro con burbujas. Genérico: sin marca, sin colores corporativos y sin ninguna forma de botella reconocible.]
 …y nace un refresco de cola muy famoso que, seguro, has probado. Del vino para los nervios al refresco del cumpleaños.
 ⟂ Y sí: al principio llevaba coca de verdad. Se la quitaron a principios del siglo veinte.
 [Jager mira su vaso de refresco y lo aparta despacio.]
@@ -101,18 +99,19 @@ Pero en 1886 Atlanta prohíbe el alcohol. Así que le quita el vino, añade azú
 ## 7:00-7:55 · N.º 3 · EL JARABE «CALMANTE» PARA BEBÉS
 [Habitación infantil de 1900, RECREACIÓN. Un bebé llora con los dientes saliendo. Jager, de niñero, ojeroso.]
 Si tu bebé lloraba porque le salían los dientes, la farmacia tenía la solución: el jarabe calmante de la señora Winslow.
-[Jager le da una cucharadita. El bebé cae dormido al instante. Demasiado al instante.]
-Funcionaba de maravilla. Normal: llevaba morfina y alcohol. El bebé no se calmaba… se quedaba K.O. Y, como la morfina estriñe, de paso le cortaba las diarreas. Un dos por uno.
+[Jager le da una cucharadita al bebé, fuera de plano (al bebé no se le ve sufrir). Jager mira el frasco, lee la etiqueta y pone cara de horror.]
+Y «funcionaba». Normal: llevaba morfina y alcohol. El bebé no se calmaba: se quedaba drogado.
+[Jager, el adulto, se toma una cucharada «para probar» y se queda dormido de pie, roncando apoyado en la cuna.]
 [IMAGEN DE ÉPOCA: The Tacoma Times, 30-05-1910 (LoC). Titular: «The poisons we give to our babies».]
 Y no lo decimos ahora, con ojos del siglo veintiuno. En 1910, este periódico americano ya publicaba la lista de «los venenos que damos a nuestros bebés». Ahí está: morfina. Y, al lado, otro jarabe para bebés… con heroína.
-[CONGELADO: «"BABY KILLER" · 1911».]
-⟂ Un año después, la Asociación Médica Americana ya lo tenía clasificado en una sección con un nombre muy claro: «asesinos de bebés».
+[CONGELADO: «"BABY KILLER"».]
+⟂ A principios del siglo veinte, los médicos ya lo llamaban con un nombre muy claro: «asesino de bebés».
 
 ## 7:55-8:35 · N.º 2 · GOTAS DE COCAÍNA PARA EL DOLOR DE MUELAS
 [Anuncio de época: «Cocaine Toothache Drops», 1885, si la ficha de la NLM confirma el dominio público; si no, RECREACIÓN con el mismo diseño. Dos niños juegan en el anuncio.]
 Te lo prometí. 1885, Albany, Nueva York: «Gotas de cocaína para el dolor de muelas». Cura instantánea. Quince centavos.
 [Zoom a los dos niños del anuncio.]
-¿Y a quién sale el anuncio? A dos niños jugando, porque iban pensadas para el dolor de muelas de los críos.
+¿Y quién sale en el anuncio? ⟂ Dos niños jugando. Para anunciar cocaína.
 [Jager, con un pañuelo atado a la cabeza por el dolor de muelas, se echa unas gotas. Sonríe. Ya no le duele nada. Ni las muelas, ni la cara, ni nada.]
 ⟂ Y no hacía falta ir a ningún sitio raro: según la etiqueta, se vendían en todas las droguerías.
 
@@ -129,11 +128,11 @@ Hasta 1914 no empiezan a controlar de verdad el opio y la cocaína. Y, para ento
 ## 9:05-9:50 · N.º 1 · LO QUE PONÍA LA ETIQUETA
 [Volvemos a la botica del principio. El boticario aparta por fin la mano de la etiqueta.]
 ¿Te acuerdas del frasco del principio? Esto es lo que ponía.
-[Primer plano de la etiqueta: «HEROIN · BAYER».]
+[Primer plano de la etiqueta RECREADA: «HEROIN», con «Bayer» solo en texto. SIN la cruz de Bayer ni ningún logotipo.]
 ⟂ Heroína. De Bayer.
 [CONGELADO: «1898 · BAYER · PARA LA TOS».]
 Sí, el mismo laboratorio que por aquellos años lanzaba la aspirina. En 1898 la vendía como remedio para la tos y como sustituto de la morfina que, en teoría, no enganchaba.
-[Un anuncio RECREADO: «El remedio más barato para la tos».]
+[Anuncio con el rótulo RECREACIÓN: «El remedio más barato para la tos».]
 Un anuncio de 1901 la presentaba como el remedio más barato para la tos. ⟂ Para la tos… de cualquiera.
 [Jager, de pronto muy tranquilo, abrazado al frasco.]
 Spoiler: enganchaba más que la morfina. Bayer acabó retirándola, y en Estados Unidos se prohibió fabricarla en 1924.
@@ -143,8 +142,8 @@ Spoiler: enganchaba más que la morfina. Bayer acabó retirándola, y en Estados
 Lo de la caricatura de 1900, la farmacia «Mátalos Rápido», era una broma. ⟂ Lo de la vida real era el catálogo.
 Y ojo: ninguno de estos productos lo vendía un brujo en una cueva. Los vendían laboratorios, farmacias y periódicos serios, con su etiqueta y su anuncio.
 [Jager mira a cámara.]
-Así que dime en los comentarios: si tuvieras que elegir…
-¿las gotas de cocaína del dos… o la heroína del uno?
+Así que dime en los comentarios: ¿cuál te parece más bestia, las gotas de cocaína con niños en el anuncio o la heroína para la tos?
+Y, si conoces otro remedio de farmacia de la época, déjalo en los comentarios.
 [TARJETA FINAL CON LOGO, 4,5 s.]
 
 ---
@@ -154,5 +153,5 @@ Así que dime en los comentarios: si tuvieras que elegir…
 - **Rótulo «RECREACIÓN»:** en cualquier etiqueta, anuncio o documento que se haya hecho en el motor.
 - **Sin marca del refresco:** el vaso, la botella y el cartel van genéricos.
 - **«Sígueme»:** solo en el comentario fijado y en la descripción. Nunca se dice en la voz.
-- **Pregunta para comentarios:** 2 frente a 1. Comentario fijado con votación de emojis, como en M.
+- **Pregunta para comentarios:** «¿cuál te parece más bestia?» (nunca «¿cuál elegirías?»). Comentario fijado con votación de emojis, como en M.
 - **Duración:** unas 1200 palabras. Hay que medirlas con la voz real y ajustar los ⟂. Si pasa de 10 min, lo primero que se recorta es el bloque legal.
