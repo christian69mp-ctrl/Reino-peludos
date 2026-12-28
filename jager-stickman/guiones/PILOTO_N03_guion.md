@@ -58,7 +58,7 @@ Se vendía en cigarrillos y en polvos: los quemabas en un platito y te inclinaba
 
 ## 3:35-4:30 · N.º 7 · EL INHALADOR DE ANFETAMINA
 [Farmacia de 1935, RECREACIÓN. Jager, resfriado, compra un tubito inhalador.]
-1933. Tienes la nariz tapada y vas a la farmacia. Sin receta te dan un inhalador: Benzedrine. Te lo metes en la nariz, aprietas… y la nariz se te destapa. Bueno, la nariz y todo lo demás.
+1933. Tienes la nariz tapada y vas a la farmacia. Sin receta te dan un inhalador: Benzedrine. Te lo acercas a la nariz, inspiras fuerte… y la nariz se te destapa. Bueno, la nariz y todo lo demás.
 [Jager inhala. Se le abren los ojos como platos y empieza a ordenar la farmacia entera a toda velocidad.]
 Lo que había dentro era anfetamina, más de 250 miligramos en cada tubo. Y así, sin receta, se vendió durante unos quince años.
 [Jager abre el tubo con una navaja y saca la tira de papel empapada.]
@@ -108,7 +108,7 @@ Y no lo decimos ahora, con ojos del siglo veintiuno. En 1910, este periódico am
 [CONGELADO: «"BABY KILLER" · 1911».]
 ⟂ Un año después, la Asociación Médica Americana ya lo tenía clasificado en una sección con un nombre muy claro: «asesinos de bebés».
 
-## 7:55-8:40 · N.º 2 · GOTAS DE COCAÍNA PARA EL DOLOR DE MUELAS
+## 7:55-8:35 · N.º 2 · GOTAS DE COCAÍNA PARA EL DOLOR DE MUELAS
 [Anuncio de época: «Cocaine Toothache Drops», 1885, si la ficha de la NLM confirma el dominio público; si no, RECREACIÓN con el mismo diseño. Dos niños juegan en el anuncio.]
 Te lo prometí. 1885, Albany, Nueva York: «Gotas de cocaína para el dolor de muelas». Cura instantánea. Quince centavos.
 [Zoom a los dos niños del anuncio.]
@@ -144,7 +144,7 @@ Lo de la caricatura de 1900, la farmacia «Mátalos Rápido», era una broma. �
 Y ojo: ninguno de estos productos lo vendía un brujo en una cueva. Los vendían laboratorios, farmacias y periódicos serios, con su etiqueta y su anuncio.
 [Jager mira a cámara.]
 Así que dime en los comentarios: si tuvieras que elegir…
-¿las gotas de cocaína del dos… o el jarabe del uno?
+¿las gotas de cocaína del dos… o la heroína del uno?
 [TARJETA FINAL CON LOGO, 4,5 s.]
 
 ---
