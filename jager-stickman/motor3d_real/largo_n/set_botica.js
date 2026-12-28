@@ -36,7 +36,7 @@ export function frascoHeroe() {
   const F = new THREE.Group(); const m = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), vid); m.castShadow = true; F.add(m);
   const corcho = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.03, 0.06, 32), mat(0x8a6136, 0.95)); corcho.position.y = 0.35; F.add(corcho); F.userData.corcho = corcho;
   for (const [cara, rot] of [['frente', 0], ['trasera', Math.PI]]) {
-    const e = new THREE.Mesh(new THREE.CylinderGeometry(0.0965, 0.0965, 0.15, 64, 1, true, -0.95 + rot, 1.9), new THREE.MeshStandardMaterial({ map: etiqueta(cara), roughness: 0.92, side: THREE.DoubleSide }));
+    const e = new THREE.Mesh(new THREE.CylinderGeometry(0.0965, 0.0965, 0.15, 64, 1, true, -0.95 + rot, 1.9), new THREE.MeshStandardMaterial({ map: etiqueta(cara), roughness: 0.92, side: cara === 'trasera' ? THREE.FrontSide : THREE.DoubleSide }));
     // el centro de la etiqueta mira a +Z cuando rot = 0
     e.position.y = 0.11; F.add(e);
   }
