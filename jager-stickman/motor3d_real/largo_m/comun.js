@@ -35,6 +35,13 @@ export const cam = new THREE.PerspectiveCamera(38, W / H, 0.03, 400);
 export const comp = new EffectComposer(R); comp.addPass(new RenderPass(S, cam));
 export const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.3, 0.5, 0.82); comp.addPass(bloom); comp.addPass(new OutputPass());
 export const relleno = new THREE.PointLight(0xffe2c0, 0, 8, 1.5); S.add(relleno);
+// Biblia cinematográfica (piloto N): capa de desenfoque de movimiento (promedio de subfotogramas), opcional por plano
+const MB = document.createElement('canvas'); MB.width = W; MB.height = H; MB.style.cssText = 'position:absolute;left:0;top:0;display:none;pointer-events:none';
+R.domElement.after(MB); const MBx = MB.getContext('2d');
+// estirar y encoger que conserva el volumen: k > 0 estira en vertical, k < 0 aplasta
+export function estira(P, k) { P._s ??= P.root.scale.x; const s = P._s; P.root.scale.set(s / Math.sqrt(1 + k), s * (1 + k), s / Math.sqrt(1 + k)); }
+// rebote de llegada amortiguado (para el estirar/encoger tras un impacto): 0 en x<=0, oscila y se apaga
+export const rebote = (x, a = 0.12) => x <= 0 ? 0 : a * Math.exp(-7 * x) * Math.sin(18 * x);
 
 // ---------- assets CC0 (Poly Haven)
 const PH = 'assets/ph/'; const pmrem = new THREE.PMREMGenerator(R);
@@ -173,18 +180,21 @@ let SUBS = [], PLACAS = [];
 const SIN_SUBS = new URLSearchParams(location.search).get('sinsubs') === '1';
 export function arranca({ V, clave = [], placas = [], duracion }) {
   SUBS = subtitulos(V, clave); PLACAS = placas; P.sort((a, b) => a.t0 - b.t0);
-  window.renderAt = function (tb) {
+  function dibuja(tb) {
     const e = P.find(p => tb >= p.t0 && tb < p.t1) || P[P.length - 1];
     let ts = tb; if (e.congela && tb > e.congela[0]) ts = tb < e.congela[1] ? e.congela[0] : tb - (e.congela[1] - e.congela[0]);
     const u = cl((ts - e.t0) / (e.t1 - e.t0)), lt = tb - e.t0;
     TARJ.visible = e.set === '__tarj';
     for (const k in SETS) SETS[k].grupo.visible = k === e.set || (e.tambien || []).includes(k);
-    for (const p of PERS) { p.root.visible = false; p.root.rotation.set(0, 0, 0); if (p.root.parent !== S) S.add(p.root); }
+    for (const p of PERS) { p.root.visible = false; p.root.rotation.set(0, 0, 0); if (p._s) p.root.scale.setScalar(p._s); if (p.root.parent !== S) S.add(p.root); }
     humoReset(); extrasReset.forEach(f => f()); $('svg').innerHTML = ''; $('negro').style.opacity = 0; $('cont').style.opacity = 0;
     aplicaEntorno(e.entorno || SETS[e.set]?.entorno || {});
-    const c = e.cam(u, tb); cam.position.copy(c.p); if (!e.fija) { cam.position.x += Math.sin(tb * 1.3) * 0.012; cam.position.y += Math.sin(tb * 1.9) * 0.01; }
+    const c = e.cam(u, tb); cam.position.copy(c.p); let fov = c.fov;
+    // punch-in en cada remate: e.golpes = [t absolutos]; zoom del 12 % en 4 fotogramas, que se mantiene hasta el corte
+    if (e.golpes) { const g = e.golpes.filter(x => x <= tb).length; const ult = e.golpes.filter(x => x <= tb).pop();
+      if (g) fov = fov / (1 + (e.punch ?? 0.12) * (g - 1 + backOut(cl((tb - ult) / 0.13)))); } if (!e.fija) { cam.position.x += Math.sin(tb * 1.3) * 0.012; cam.position.y += Math.sin(tb * 1.9) * 0.01; }
     if (c.sacude) { cam.position.x += Math.sin(tb * 47) * c.sacude; cam.position.y += Math.cos(tb * 53) * c.sacude; }
-    cam.lookAt(c.t); cam.fov = c.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.lookAt(c.t); cam.fov = fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     relleno.position.copy(cam.position).add(V3(0.4, 0.5, 0));
     e.pone(ts, u, tb);
     const r = $('rot');
@@ -195,7 +205,16 @@ export function arranca({ V, clave = [], placas = [], duracion }) {
     if (s && !e.sinSub && !SIN_SUBS) { sb.innerHTML = s.html; sb.style.opacity = 1; sb.style.transform = `translateX(-50%) scale(${0.82 + 0.18 * spring((tb - s.a) * 2.2)})`; } else sb.style.opacity = 0;
     const pl = PLACAS.find(x => tb >= x[0] && tb < x[1]), pe = $('placa'); if (pl) { pe.textContent = pl[2]; pe.style.opacity = cl((tb - pl[0]) / 0.2) * cl((pl[1] - tb) / 0.2); } else pe.style.opacity = 0;
     $('flash').style.opacity = (e.flashIn && lt < 0.1) ? 0.9 * (1 - lt / 0.1) : (e.congela && tb > e.congela[0] && tb < e.congela[0] + 0.06 ? 0.5 : 0);
-    comp.render();
+    comp.render(); return e;
+  }
+  // desenfoque de movimiento: e.mb = [[t0, t1], ...] tramos rápidos → 5 subfotogramas en 1/2 de obturador (180°)
+  window.renderAt = function (tb) {
+    const e = P.find(p => tb >= p.t0 && tb < p.t1) || P[P.length - 1];
+    const mb = e.mb && e.mb.some(([a, b]) => tb >= a && tb < b);
+    if (!mb) { MB.style.display = 'none'; dibuja(tb); return; }
+    const n = 5, dt = 1 / 30 / 2 / n;
+    for (let k = n - 1, i = 1; k >= 0; k--, i++) { dibuja(Math.max(e.t0, tb - k * dt)); MBx.globalAlpha = 1 / i; MBx.drawImage(R.domElement, 0, 0); }
+    MBx.globalAlpha = 1; MB.style.display = 'block';
   };
   window.duracion = duracion ?? (V.fin + 0.8);
   window.subs = SUBS; window.planos = P.map(p => [p.t0, p.t1]); window.planosInfo = P.map(p => ({ t0: p.t0, t1: p.t1, set: p.set, rot: p.rot ? [p.rot[0], p.rot[1], p.rot[2], p.rot[3] || ''] : null, flash: !!p.flashIn, congela: p.congela || null })); window.palabras = V.W; window.cortesVoz = V.cortes; window.offVoz = V.off;
