@@ -54,22 +54,20 @@ Créditos de la descripción: los ítems 1, 3 y 4 de la LoC (más la NLM si se u
 | 0:07 | «Y no te la vendía un camello…» | Gag: en un callejón oscuro, un tipo con gabardina abre el abrigo lleno de frascos; un sello rojo «NO» lo tacha | **NO** | Sello que entra con rebote | corte seco | Un gag y un SFX (sello) en 2 s. |
 | 0:09 | «…la fabricaba una empresa que seguramente tienes hoy en el botiquín.» | Inserto: el botiquín de un baño de hoy se abre solo y Jager mira dentro, desconfiado | — | Puerta del botiquín que se abre de golpe | corte seco | Lo lleva a su casa: es personal. |
 | 0:12 | ⟂ «Cuál, te lo digo al final.» | Botica: el boticario gira el frasco hacia él y tapa con el pulgar la otra cara de la etiqueta; guiña un ojo a cámara | **¿QUIÉN LA FABRICABA?** | PI al pulgar y congelado de 8 fotogramas | corte seco | Bucle NUEVO, que se cierra en el n.º 1 (9:05). |
-| 0:16 | «Hoy vamos de compras: diez cosas… todas reales, todas con fuente.» | Jager con una cesta de la compra recorre las estanterías; 10 frascos se iluminan uno a uno | **10 · REALES · CON FUENTE** | Cascada de luz por los frascos | corte seco | Promesa de lista y de credibilidad. |
-| 0:22 | «Y no hablo de la Edad Media: hablo de cuando tus bisabuelos ya iban al colegio.» | Foto escolar de 1905 en sepia (RECREACIÓN, en el motor), con un Jager-niño en la fila | **1885-1935** | La foto se gira y entra | corte seco | Acerca el tema a la familia del espectador. |
+| 0:16 | «Te llevo de compras a la farmacia de tus bisabuelos: diez productos, todos reales y todos con fuente.» | Jager con una cesta de la compra recorre las estanterías; 10 frascos se encienden uno a uno, y en el cristal del fondo se refleja una foto familiar en sepia de 1905 | **10 · REALES · CON FUENTE** | Cascada de luz por los frascos | corte seco | Promesa de lista, de credibilidad y de cercanía familiar, todo en una frase (v3.1). |
 | 0:28 | ⟂ «Y en el anuncio de la número dos… salen niños.» | Destello: un anuncio antiguo con dos siluetas infantiles, borroso y casi sin leer | **N.º 2 = 👀** | Zoom rápido y corte a negro | flash blanco de 3 fotogramas | Adelanto del n.º 2: un motivo para quedarse. |
 | 0:33 | — | LOGO JAGER STICKMAN, 1,4 s | — | sting del logo | corte seco | Logo después del gancho. |
 
-## LA FARMACIA MÁTALOS-RÁPIDO (0:35-1:10) · música: caja de música (sigue)
+## LA FARMACIA MÁTALOS-RÁPIDO (0:31-0:45, recortada a ~14 s en la v3.1) · música: caja de música (sigue)
 | t | voz | imagen | texto | anim. | trans. | por qué |
 |---|---|---|---|---|---|---|
-| 0:35 | «Esto es una caricatura de 1900…» | ARCHIVO 1 (Puck), lámina entera | placa «ARCHIVO · LoC · PUCK, 1900» | Ken Burns del 4 % | **desplazamiento del archivo** (única; el decorado se aplana en papel) | Prueba visual: la época se burlaba de esto. |
-| 0:42 | «…“Killem' Quick”: algo así como “Mátalos Rápido”.» | Zoom al letrero de la farmacia | **MÁTALOS RÁPIDO** | Zoom al 160 % | corte seco por zoom | Traducción en el rótulo, sin repetir la voz. |
-| 0:48 | «Jarabe calmante para una niña.» | Zoom al «Soothing Syrup» | **SOOTHING SYRUP** | Paneo | corte seco | Siembra el n.º 3 (jarabe calmante). |
-| 0:52 | «Opio, cocaína y una jeringuilla en el mostrador.» | Zoom al mostrador: «Opium, Cocaine», «The Needle» | — | 3 golpes de zoom | corte seco | Siembra el n.º 6 y el n.º 1. |
-| 0:58 | ⟂ «Era humor… Pero se quedaba corto.» | Jager (3D) aparece de recorte delante de la lámina, mirando a cámara | **SE QUEDABA CORTO** | PI 112 % | corte seco | Puente de vuelta al 3D y promesa. |
-| 1:04 | — | STINGER 0,7 s + TARJETA «N.º 10 · ACEITE DE SERPIENTE» | — | tarjeta() | 0,5 s de silencio y golpe | Tarjeta de capítulo. |
+| 0:31 | «Una caricatura de 1900: la farmacia "Killem' Quick".» | ARCHIVO 1 (Puck), lámina entera | placa «ARCHIVO · LoC · PUCK, 1900» | Ken Burns rápido | desplazamiento del archivo | Prueba visual de la época. |
+| 0:34 | «O sea, "Mátalos Rápido".» | Zoom al letrero | **MÁTALOS RÁPIDO** | Zoom al 160 % | corte por zoom | Remate. |
+| 0:36 | (SIN VOZ, 3 s) | 3 zooms secos: «Soothing Syrup» (niña) → «Opium, Cocaine» → la jeringuilla | — | 3 golpes de zoom, con SFX de golpe en cada uno | cortes secos | Siembra el n.º 3, el n.º 6 y el n.º 1 sin gastar voz. |
+| 0:39 | ⟂ «Era humor. Pero se quedaba corto.» | Jager (3D) recortado delante de la lámina, mirando a cámara | **SE QUEDABA CORTO** | PI 112 % | corte seco | Puente y promesa. |
+| 0:42 | — | STINGER 0,7 s + TARJETA «N.º 10 · ACEITE DE SERPIENTE» | — | tarjeta() | golpe | El n.º 10 empieza antes del 0:55 (Operaciones). |
 
-## N.º 10 · ACEITE DE SERPIENTE (1:10-1:55) · música: banjo de feria
+## N.º 10 · ACEITE DE SERPIENTE (0:45-1:30; a partir de aquí, todos los minutos se adelantan unos 25 s y se recalculan con la voz) · música: banjo de feria
 | t | voz | imagen | texto | anim. | trans. | por qué |
 |---|---|---|---|---|---|---|
 | 1:10 | «Un tal Clark Stanley… “el Rey de las Serpientes de Cascabel”…» | D2. Vendedor en la tarima con sombrero vaquero y serpiente de atrezo; Jager con la cartera en la mano | placa «OESTE · h. 1900» + **RECREACIÓN** | Grúa que baja | corte seco | Personaje pintoresco y fácil de leer. |

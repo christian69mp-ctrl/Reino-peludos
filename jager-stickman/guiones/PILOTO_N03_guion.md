@@ -1,5 +1,5 @@
 # PILOTO N · Doc 3 · Guion (9-10 min): «Lo vendían en la FARMACIA»
-**Estado:** v3 APROBADO por Operaciones el 28-12 (sin repetir «aspirina»). Antes de la voz, esperar el pase de ganchos de la competencia de Operaciones (~01:00). con 3 cambios ya aplicados: el gancho confirma la miniatura y abre un misterio nuevo (QUIÉN la fabricaba), el payoff del n.º 1 pasa a ser «Bayer» y el cierre dice «cuéntamelo abajo». La voz se graba cuando lo diga Operaciones y con el OK de Christian.
+**Estado:** v3.1 (retoques de Operaciones del 28-12 por la tarde: frase de compras unida, Puck recortado a ~14 s y n.º 10 directo). v3 APROBADO por Operaciones el 28-12 (sin repetir «aspirina»). Antes de la voz, esperar el pase de ganchos de la competencia de Operaciones (~01:00). con 3 cambios ya aplicados: el gancho confirma la miniatura y abre un misterio nuevo (QUIÉN la fabricaba), el payoff del n.º 1 pasa a ser «Bayer» y el cierre dice «cuéntamelo abajo». La voz se graba cuando lo diga Operaciones y con el OK de Christian.
 **Narrador:** tono «Jager stickman». Tutea, va rápido y es irónico. Unas 1200 palabras habladas, lo que da unos 9:15 con tarjetas y stingers. El piloto M tenía 1131 palabras y duró 8:37.
 **Notación:** [ ] = acción de Jager en pantalla. ⟂ = silencio antes del remate. (F) = dato con su fuente en guiones/PILOTO_N_fase1_investigacion.md.
 
@@ -18,19 +18,18 @@ En 1900, si entrabas tosiendo en una farmacia, te podían dar esto.
 ⟂ Heroína. Para la tos.
 Y no te la vendía un camello: la fabricaba una empresa que seguramente tienes hoy en el botiquín. ⟂ Cuál, te lo digo al final.
 [CONGELADO: «1900 · REAL».]
-Hoy vamos de compras: diez cosas que se vendían en la farmacia, todas reales, todas con fuente. Y no hablo de la Edad Media: hablo de cuando tus bisabuelos ya iban al colegio. ⟂ Y en el anuncio de la número dos… salen niños.
+Te llevo de compras a la farmacia de tus bisabuelos: diez productos, todos reales y todos con fuente. ⟂ Y en el anuncio de la número dos… salen niños.
 [LOGO JAGER STICKMAN, 1,4 s.]
 
-## 0:35-1:10 · LA FARMACIA MÁTALOS-RÁPIDO
+## 0:31-0:45 · LA FARMACIA MÁTALOS-RÁPIDO (recortada a ~14 s en la v3.1)
 [IMAGEN DE ÉPOCA: «The age of drugs», Puck, 10-10-1900 (LoC). Lenta aproximación a la caricatura.]
-Esto es una caricatura de 1900, de una revista de humor americana. La farmacia se llama «Killem' Quick»: algo así como «Mátalos Rápido».
-[Zoom al bote de «Soothing Syrup» para una niña, y después al mostrador: «Opium, Cocaine» y una jeringuilla.]
-Jarabe calmante para una niña. Opio, cocaína y una jeringuilla en el mostrador.
-⟂ Era humor. Era una exageración para hacer reír. Pero, como vas a ver, se quedaba corto.
+Una caricatura de 1900: la farmacia «Killem' Quick». O sea, «Mátalos Rápido».
+[SIN VOZ, 3 s: zooms rápidos al «Soothing Syrup» de la niña, a «Opium, Cocaine» y a la jeringuilla, con un SFX de golpe en cada zoom.]
+⟂ Era humor. Pero se quedaba corto.
 
-## 1:10-1:55 · N.º 10 · ACEITE DE SERPIENTE… SIN SERPIENTE
+## 0:45-1:30 · N.º 10 · ACEITE DE SERPIENTE… SIN SERPIENTE
 [Feria del Oeste, RECREACIÓN. Un vendedor con sombrero vaquero y una serpiente de cascabel de atrezo. Jager, en primera fila, con la cartera en la mano.]
-Empezamos por un clásico. Un tal Clark Stanley, que se hacía llamar «el Rey de las Serpientes de Cascabel», vendía su linimento de aceite de serpiente. Para el dolor, para los músculos, para las articulaciones… para todo.
+Número diez. Un tipo que se hacía llamar «el Rey de las Serpientes de Cascabel», Clark Stanley, vendía su linimento de aceite de serpiente. Para el dolor, para los músculos, para las articulaciones… para todo.
 [El vendedor exprime una serpiente que no suelta nada. Jager compra igual.]
 Hacia 1917, los químicos del Gobierno americano analizaron el frasco. Llevaba aceite mineral, grasa animal, guindilla y trementina. ⟂ De serpiente, nada.
 [CONGELADO: «MULTA: 20 $».]
