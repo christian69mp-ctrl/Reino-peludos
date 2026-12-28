@@ -19,10 +19,15 @@
 ## Prueba del clic (D-ESTUDIO-075; solo pasa con más del 90 %)
 - **Persona tipo 1, Laura, 24 años.** Ve vídeos de curiosidades en el móvil en el metro. Ve un frasco antiguo que dice HEROÍNA, con «PARA LA TOS» y «hoy es ILEGAL». Piensa «¿esto se vendía de verdad?» y pulsa. ✅
 - **Persona tipo 2, Javi, 38 años.** Le gusta la historia y ve documentales de YouTube en la tele. Le choca que lo vendiera una farmacia y con su abuelo vivo. Pulsa para ver qué más vendían. ✅
+- **Qué llama la atención, en 1 frase:** un frasco de farmacia de verdad que pone HEROÍNA… y debajo, «para la tos».
+- **¿9 de cada 10 del público del canal?** Sí: es el público de curiosidades e historia que ya vio M, y no hace falta saber nada para entender el choque.
 - **Veredicto:** pasa. Sigue el patrón del cartel ganador del tablero de competencia (92 K) y el objeto que impacta del vídeo de 460 K.
 
 ## Miniaturas (prueba A/B): v2 en salida/miniaturas_N/
 - El texto ya NO repite «farmacia», que está en el título (D-075).
+- La etiqueta ocupa un 50 % del alto del encuadre.
+- **v2:** «HEROÍNA» en serif de imprenta, la que mejor se lee a 168 px.
+- **v3:** «Heroína» manuscrita en tinta (Pinyon Script). Tiene más aspecto de época, pero a 168 px se lee algo peor.
 - **A:** foto realista de un frasco antiguo de farmacia, ámbar, con la etiqueta «HEROÍNA» y sin logo, en primer plano con luz dura. Texto enorme en Anton: **«PARA LA TOS»**. Es el giro: la etiqueta ya dice HEROÍNA.
 - **B:** el mismo frasco con un sello rojo **«ILEGAL»** que no tapa la etiqueta. Mide sello frente a texto. La variante con el Jager horrorizado queda de reserva.
 - **Puerta B+:** cada miniatura tiene que cumplir al menos 3 de 5 criterios antes de proponerla.

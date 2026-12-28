@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:Pinyon;src:url(assets/fonts/pinyon-script-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2')}
 html,body{margin:0;background:#000;overflow:hidden}
 #c{position:absolute;inset:0}
@@ -24,7 +25,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const Q = new URLSearchParams(location.search), V = Q.get('v') || 'A';
 const W = 1280, H = 720;
-await document.fonts.load('100px Anton');
+await document.fonts.load('100px Anton'); await document.fonts.load('100px Pinyon');
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 R.setSize(W, H); R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = THREE.SRGBColorSpace;
@@ -52,9 +53,9 @@ for (let i = 0; i < 60000; i++) { px.fillStyle = `rgba(60,40,15,${rnd() * 0.08})
 px.strokeStyle = '#3b2612'; px.lineWidth = 7; px.strokeRect(70, 130, 884, 764); px.lineWidth = 2; px.strokeRect(92, 152, 840, 720);
 px.fillStyle = '#2a1a0c'; px.textAlign = 'center';
 px.font = 'italic 46px "DejaVu Serif"'; px.fillText('Farmacia · 1900', 512, 250);
-px.save(); px.translate(512, 520); px.rotate(-0.05); px.font = 'bold 205px "Caladea"'; px.fillStyle = '#1d1209';
-px.fillText('HEROÍNA', 0, 0, 860); px.restore();
-px.strokeStyle = '#1d1209'; px.lineWidth = 4; px.beginPath(); px.moveTo(250, 570); px.bezierCurveTo(400, 600, 650, 550, 780, 585); px.stroke();
+px.save(); px.translate(512, 520); px.rotate(-0.05); px.font = '300px Pinyon'; px.fillStyle = '#1a0f06'; px.strokeStyle = '#1a0f06'; px.lineWidth = 9; px.lineJoin = 'round';
+px.strokeText('Heroína', 0, 40, 860); px.fillText('Heroína', 0, 40, 860); px.restore();
+px.strokeStyle = '#1d1209'; px.lineWidth = 4; px.beginPath(); px.moveTo(220, 610); px.bezierCurveTo(400, 640, 650, 590, 810, 625); px.stroke();
 px.font = 'italic 50px "DejaVu Serif"'; px.fillText('para la tos', 512, 690); px.font = '34px "DejaVu Serif"'; px.fillText('—  uso interno  —', 512, 800);
 // bordes rotos y mancha de líquido
 px.globalCompositeOperation = 'destination-out';
