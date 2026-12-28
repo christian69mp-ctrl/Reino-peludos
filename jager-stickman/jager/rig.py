@@ -530,6 +530,9 @@ def _fit_text(ctx, s, cx, base_y, max_w, size, font="Inter", weight=cairo.FONT_W
 def _jersey_back(ctx):
     """Nombre en arco y dorsal en la espalda."""
     name = JERSEY_NAME
+    if not name:                          # tanda 3 en adelante: espalda solo con el 69 (sin «NATOS Y WAOR»)
+        _fit_text(ctx, JERSEY_NUMBER, 0, -17, 34, 34, font="Inter Display")
+        return
     ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(10)
     total10 = sum(ctx.text_extents(c).x_advance for c in name)
