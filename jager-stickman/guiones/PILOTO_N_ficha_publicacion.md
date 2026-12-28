@@ -56,6 +56,19 @@ Minutos del guion visual. Se recalculan con la voz real.
 ## Título elegido (Operaciones, OK)
 **«Antes lo vendían en la FARMACIA… hoy es ILEGAL»**. El n.º 2 se queda de reserva para el cambio a las 48 h.
 
+## Propuestas del informe de empaquetado (Operaciones, 28-12 por la noche) · PENDIENTES DE DECIDIR
+- **Títulos alternativos:**
+  - «Hace más de 100 años esto se vendía en la FARMACIA» (50 caracteres).
+  - «Antes de ser DROGA, se vendía en la farmacia» (44).
+  - Evitar «Bayer vendía heroína como jarabe para la tos», que ya lo usan varios canales pequeños.
+- **Miniatura A:** que «HEROÍNA» ocupe ≥ 1/5 del alto. En la v4 la palabra de la etiqueta ocupa ~1/18. Para llegar habría que hacer un macro de la etiqueta o poner «HEROÍNA» como rótulo encima, sin la cruz ni la marca de Bayer.
+- **Miniatura B:** el sello «ILEGAL» cruzando en DIAGONAL el frasco. Ahora va al lado, para no tapar la etiqueta.
+- **Comprobación del «ILEGAL»:** NO lo son los 10.
+  - Hoy siguen siendo legales: el linimento (n.º 10), el refresco de cola (n.º 4, hoy sin coca) y el vino Mariani (n.º 5: el vino de coca está prohibido, pero el vino no).
+  - El estramonio (n.º 8) está restringido pero no prohibido en todas partes.
+  - Por tanto, ningún título puede decir «y hoy son ILEGALES» (en plural).
+  - El título 1, «Antes lo vendían en la FARMACIA… hoy es ILEGAL», va en singular y se refiere al frasco de la miniatura (la heroína), que sí es ilegal: vale.
+
 ## Prueba del clic (D-ESTUDIO-075; solo pasa con más del 90 %)
 - **Persona tipo 1, Laura, 24 años.** Ve vídeos de curiosidades en el móvil en el metro. Ve un frasco antiguo que dice HEROÍNA, con «PARA LA TOS» y «hoy es ILEGAL». Piensa «¿esto se vendía de verdad?» y pulsa. ✅
 - **Persona tipo 2, Javi, 38 años.** Le gusta la historia y ve documentales de YouTube en la tele. Le choca que lo vendiera una farmacia y con su abuelo vivo. Pulsa para ver qué más vendían. ✅
