@@ -32,3 +32,6 @@
 
 ## Recomendación
 **1 (farmacia).** No está quemado, la demanda está probada y es la continuación directa del piloto M: si M funciona, el público que llega ya está pedido. El 2 queda de reserva sólida y el 3 solo con un ángulo muy diferenciado.
+
+## Decisión (Operaciones, 28-12-2026)
+El n.º 1, «Lo vendían en la FARMACIA», queda APROBADO como candidato para abrir la **fase 1**: investigación con fuentes primarias (catálogos de Bayer y Parke-Davis, anuncios de época en la LoC o la NLM, prensa). No se produce nada hasta que pase la fase 1.

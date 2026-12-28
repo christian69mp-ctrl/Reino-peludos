@@ -9,7 +9,8 @@
 10 tratamientos médicos REALES que te darán asco
 
 ## Miniatura (A/B)
-- **A, «LE SACARON 2,4 LITROS»:** George Washington, sacado de un grabado de la Library of Congress (dominio público). El crédito va en la descripción.
+- **A, «LE SACARON 2,4 LITROS»:** George Washington, sacado de un grabado de la Library of Congress (dominio público). El crédito va en la descripción. Fuente: https://www.loc.gov/item/91711959/; imagen: tile.loc.gov/storage-services/service/pnp/cph/3c00000/3c02000/3c02500/3c02570v.jpg.
+  ⚠️ **Christian: antes de publicar, confirma en esa ficha de la LoC que pone «Rights Advisory: No known restrictions on publication».** Desde aquí loc.gov está bloqueado y no se ha podido comprobar.
 - **B, «¿TE LO COMERÍAS?»**
 
 ## Descripción
@@ -48,7 +49,7 @@ FUENTES
 
 CRÉDITOS
 Animación y personaje: Jager Stickman (motor 3D propio).
-Miniatura: retrato grabado de George Washington, Library of Congress, Prints & Photographs Division (dominio público) [NÚMERO DE CATÁLOGO LoC: PENDIENTE, lo pasa Operaciones].
+Miniatura: «[George Washington, portrait, bust, facing right, after Gilbert Stuart]», Library of Congress, Prints & Photographs Division (dominio público). https://www.loc.gov/item/91711959/
 Modelos, texturas y HDRI: Poly Haven (CC0). Efectos de sonido: Kenney (CC0) y síntesis propia. Música: síntesis propia.
 
 Ningún tratamiento de este vídeo es un consejo médico. No lo intentes en casa (de verdad).
