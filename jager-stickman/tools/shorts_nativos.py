@@ -259,6 +259,34 @@ def sombra_contacto(ctx, x, y, rx, a=0.42):
     ctx.set_source(g); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.fill(); ctx.restore()
 
 
+class PlacaVideo:
+    """Placa de vídeo real (banco libre) como fondo: se lee en orden con ffmpeg, recortada a 9:16 que cubra el cuadro.
+    v = dict(src=ruta, t=segundo de entrada, zoom=1.0, cx=0.5, cy=0.5, vel=1.0). Una instancia por escena."""
+
+    def __init__(self, v):
+        self.v = v; self.p = None; self.n = 0; self.buf = None
+
+    def frame(self, lt):
+        v = self.v; want = int(lt * FPS)
+        if self.p is None:
+            z = v.get("zoom", 1.0); cx, cy = v.get("cx", 0.5), v.get("cy", 0.5)
+            vf = (f"setpts=PTS/{v.get('vel', 1.0)},fps={FPS},scale={int(W * z)}:{int(H * z)}:force_original_aspect_ratio=increase,"
+                  f"crop={W}:{H}:(iw-{W})*{cx}:(ih-{H})*{cy},eq=contrast=1.08:saturation=1.1,format=bgra")
+            self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-ss", str(v.get("t", 0)), "-i", v["src"],
+                                       "-vf", vf, "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+            self.n = -1
+        while self.n < want:
+            b = self.p.stdout.read(W * H * 4)
+            if len(b) < W * H * 4:
+                break
+            self.buf = bytearray(b); self.n += 1
+        return cairo.ImageSurface.create_for_data(self.buf, cairo.FORMAT_ARGB32, W, H, W * 4)
+
+    def close(self):
+        if self.p:
+            self.p.kill(); self.p = None
+
+
 def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
     """D-087: fondo realista de Blender (capas fondo/frente en pantalla 1080×1920) + Jager 2D. Aquí el «mundo» es la
     pantalla: cam() devuelve (fx, fy, zoom) con el punto al que se acerca la cámara; zoom ≥ 1."""
@@ -270,7 +298,13 @@ def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
     def tr(f=1.0):
         zz = 1 + (z - 1) * f
         ctx.translate(W / 2 + shake[0], H / 2 + shake[1]); ctx.rotate(shake[2]); ctx.scale(zz, zz); ctx.translate(-fx, -fy)
-    ctx.save(); tr(); ctx.set_source_surface(_img_capa(f"{sc.capas}/fondo.png", True)[0], 0, 0); ctx.paint()
+    if getattr(sc, "video", None):
+        if getattr(sc, "_placa", None) is None:
+            sc._placa = PlacaVideo(sc.video)
+        base = sc._placa.frame(lt)
+    else:
+        base = _img_capa(f"{sc.capas}/fondo.png", True)[0]
+    ctx.save(); tr(); ctx.set_source_surface(base, 0, 0); ctx.paint()
     sc.bg(ctx, lt)
     sc.mid(ctx, lt, jp)
     if sc.show_jager:
@@ -278,8 +312,8 @@ def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
         draw_jager(ctx, jp)
     sc.front(ctx, lt, jp)
     ctx.restore()
-    fr = f"{sc.capas}/frente.png"
-    if os.path.exists(fr):
+    fr = f"{sc.capas}/frente.png" if sc.capas else ""
+    if fr and os.path.exists(fr):
         ctx.save(); tr(1.25); ctx.set_source_surface(_img_capa(fr)[0], 0, 0); ctx.paint(); ctx.restore()
     ctx.save(); tr(); sc.fg(ctx, lt); ctx.restore()
     _vineta(ctx)
@@ -287,7 +321,7 @@ def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
 
 
 def render_v(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
-    if getattr(sc, "capas", None):
+    if getattr(sc, "capas", None) or getattr(sc, "video", None):
         return render_cine(sc, lt, jp, surf, punch, shake)
     ctx = cairo.Context(surf)
     ctx.set_antialias(cairo.ANTIALIAS_BEST)

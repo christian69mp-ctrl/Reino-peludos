@@ -82,8 +82,8 @@ def escenas(tm):
     return [
         # 0 · «Este pingüino tiene más rango que tú.» — el recinto; Jager señala al pingüino real (ya con la boina: fotograma 1 = portada)
         S_(0.0, "Se llama", "01",
-           cam=lambda self, lt: (640, 1100, 1.06 + 0.03 * lt),
-           jager=lambda self, lt: (pose("senalar", J(), expr="nervioso", look_x=1), ()),
+           cam=lambda self, lt: (700, 800, 1.3 + 0.02 * lt),
+           jager=lambda self, lt: (pose("senalar", J(x=430, ground=1450), expr="nervioso", look_x=1), ()),
            mid=lambda self, ctx, lt, jp: general(ctx, "01", 1.0)),
         # 1 · «Se llama Sir Nils Olav, vive en el zoo de Edimburgo» — contrapicado: el pingüino domina; Jager pequeño y tímido
         S_("Se llama", "y es general", "02",
@@ -91,8 +91,8 @@ def escenas(tm):
            jager=lambda self, lt: (pose("saludo", J(x=200, ground=1700, scale=1.6), expr="nervioso", look_x=1, look_y=-0.6), ())),
         # 2 · «y es general del ejército de Noruega. Sí, general.» — la boina cae sobre el pingüino real; golpe en «Sí, general»
         S_("y es general", "Lo nombraron", "01",
-           cam=lambda self, lt: (700, 1050, 1.25),
-           jager=lambda self, lt: (pose("flipando", J(x=450), expr="flipando", look_x=1).copy(hip_lift=hop(lt, 1.2, 50)), ()),
+           cam=lambda self, lt: (720, 820, 1.45),
+           jager=lambda self, lt: (pose("flipando", J(x=520, ground=1440), expr="flipando", look_x=1).copy(hip_lift=hop(lt, 1.2, 50)), ()),
            mid=lambda self, ctx, lt, jp: general(ctx, "01", win(lt, 0.15, 0.55))),
         # 3 · «Lo nombraron caballero con una espada de verdad,» — detalle de la espada; Jager asoma enorme por el borde
         S_("Lo nombraron", "y cada vez", "04",
@@ -100,30 +100,30 @@ def escenas(tm):
            jager=lambda self, lt: (pose("sorpresa", J(x=lerp(-120, 120, ease_out(win(lt, 0.0, 0.5))), ground=2350, scale=3.4), expr="flipando", look_x=1, look_y=0.3), ())),
         # 4 · «y cada vez que la Guardia Real visita el zoo,» — patio de armas; Jager se cuadra delante de la fila
         S_("y cada vez", "él pasa", "03",
-           cam=lambda self, lt: (lerp(460, 600, ease(lt / 2)), 1000, 1.05),
-           jager=lambda self, lt: (pose("saludo", J(x=760, ground=1640, scale=1.9), expr="neutral", look_x=-0.3), ())),
+           cam=lambda self, lt: (lerp(480, 600, ease(lt / 2)), 860, 1.3),
+           jager=lambda self, lt: (pose("saludo", J(x=700, ground=1500, scale=1.9), expr="neutral", look_x=-0.3), ())),
         # 5 · «él pasa revista a las tropas.» — pasillo entre las filas: el pingüino real avanza hacia cámara
         S_("él pasa", "La Guardia Real, firme", "05",
-           cam=lambda self, lt: (540, 1000, 1.0 + 0.12 * lt),
-           jager=lambda self, lt: (pose("saludo", J(x=170, ground=1720, scale=1.5), expr="nervioso", look_x=1), ()),
+           cam=lambda self, lt: (540, 900, 1.25 + 0.08 * lt),
+           jager=lambda self, lt: (pose("saludo", J(x=270, ground=1520, scale=1.7), expr="nervioso", look_x=1), ()),
            mid=lambda self, ctx, lt, jp: general(ctx, "05", 1.0)),
         # 6 · «La Guardia Real, firme… mientras un pingüino la inspecciona andando así.» — Jager imita el andar del pingüino
         S_("La Guardia Real, firme", "Y en el zoo", "05",
-           cam=lambda self, lt: (540, 1050, 1.15),
-           jager=lambda self, lt: (anda_pinguino(lt, 330 + 60 * lt, 1640, 1.9), ()),
+           cam=lambda self, lt: (540, 920, 1.35),
+           jager=lambda self, lt: (anda_pinguino(lt, 360 + 50 * lt, 1500, 1.9), ()),
            mid=lambda self, ctx, lt, jp: general(ctx, "05", 1.0)),
         # 7 · «Y en el zoo tiene una estatua de bronce en su honor.» — la estatua; Jager la mira de abajo arriba
         S_("Y en el zoo", "Tú no.", "06",
-           cam=lambda self, lt: (600, 1000 - 60 * ease(lt / 2.5), 1.08),
-           jager=lambda self, lt: (pose("mirar_lejos", J(x=230), expr="flipando", look_x=1, look_y=-0.7), ())),
+           cam=lambda self, lt: (600, 880 - 50 * ease(lt / 2.5), 1.25),
+           jager=lambda self, lt: (pose("mirar_lejos", J(x=330, ground=1470), expr="flipando", look_x=1, look_y=-0.7), ())),
         # 8 · REMATE «Tú no.» — garita vacía; Jager señala a cámara, punch-in y golpe
         S_("Tú no.", "Porque este", "07",
-           cam=lambda self, lt: (560, 1150, 1.05),
-           jager=lambda self, lt: (pose("senalar", J(x=260, ground=1620, scale=2.2), expr="picaro", look_x=0).copy(hip_lift=hop(lt, 0.0, 30)), ())),
+           cam=lambda self, lt: (560, 950, 1.25),
+           jager=lambda self, lt: (pose("senalar", J(x=340, ground=1480, scale=2.2), expr="picaro", look_x=0).copy(hip_lift=hop(lt, 0.0, 30)), ())),
         # 9 · bucle: «Porque este pingüino tiene más rango que tú.» = plano 01 (el 08 de la lista)
         S_("Porque este", tm.end + 1, "01",
-           cam=lambda self, lt: (640, 1100, 1.06 + 0.03 * lt),
-           jager=lambda self, lt: (pose("senalar", J(), expr="nervioso", look_x=1), ()),
+           cam=lambda self, lt: (700, 800, 1.3 + 0.02 * lt),
+           jager=lambda self, lt: (pose("senalar", J(x=430, ground=1450), expr="nervioso", look_x=1), ()),
            mid=lambda self, ctx, lt, jp: general(ctx, "01", 1.0)),
     ]
 
