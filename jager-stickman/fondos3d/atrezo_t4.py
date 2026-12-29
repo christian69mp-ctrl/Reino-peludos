@@ -1165,6 +1165,40 @@ elif SP == "cerebro":                  # cerebrito rosa (pequeño)
     K.esfera(sc, "nucleo", 0.17, m, (0, 0, 0.15), (1.2, 0.8, 0.8))
     foto((0, -1.6, 0.2), (0, 0, 0.15), 50, (360, 280), fuerza=1.3)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "pollo":                    # Mike, el pollo sin cabeza (a/b: andando · c: picoteando al aire · d: de frente). Sin sangre:
+    pl = K.mat("pluma_p", (0.95, 0.93, 0.88), 0.8, sheen=0.5)     # el cuello acaba en una venda blanca con una tirita
+    pata = K.mat("pata_p", (0.95, 0.65, 0.15), 0.5)
+    inc = {"a": 0, "b": 0, "c": 25, "d": 0}[PO]
+    K.esfera(sc, "cuerpo_p", 0.22, pl, (0, 0, 0.42), (1.3, 0.95, 1.0))
+    K.esfera(sc, "cola_p", 0.12, pl, (-0.27, 0, 0.6), (0.7, 0.4, 1.2))
+    for sy in (-1, 1): K.esfera(sc, f"ala_p{sy}", 0.13, K.mat("ala_p", (0.88, 0.85, 0.8), 0.8, sheen=0.5), (0.0, sy * 0.2, 0.45), (1.4, 0.35, 0.8))
+    cx, cz = 0.2 + 0.08 * math.sin(R(inc)), 0.66
+    K.cilindro(sc, "cuello_p", 0.07, 0.24, pl, (cx, 0, cz), (0, R(20 + inc), 0))
+    vx, vz = cx + 0.11 * math.sin(R(20 + inc)), cz + 0.11 * math.cos(R(20 + inc))
+    K.cilindro(sc, "venda_p", 0.078, 0.07, K.mat("venda", (0.98, 0.98, 0.96), 0.6), (vx, 0, vz), (0, R(20 + inc), 0))
+    K.caja(sc, "tirita_p", (0.05, 0.19, 0.012), K.mat("tirita", (0.9, 0.7, 0.55), 0.5), (vx + 0.036 * math.sin(R(20 + inc)), 0, vz + 0.036 * math.cos(R(20 + inc))), (0, R(20 + inc), 0), bisel=0.004)
+    paso = {"a": 25, "b": -25, "c": 0, "d": 0}[PO]
+    for k, sy in enumerate((-1, 1)):
+        a_ = R(paso * sy)
+        K.cilindro(sc, f"pata_p{sy}", 0.018, 0.24, pata, (0.02 + 0.1 * math.sin(a_), sy * 0.08, 0.14), (0, a_, 0))
+        K.caja(sc, f"pie_p{sy}", (0.12, 0.06, 0.015), pata, (0.06 + 0.2 * math.sin(a_), sy * 0.08, 0.02), bisel=0.005)
+    sombra()
+    if PO == "d": foto((1.6, -0.1, 0.5), (0, 0, 0.42), 50, (360, 380), fuerza=1.2)
+    else: foto((0, -2.0, 0.5), (0, 0, 0.42), 50, (420, 400), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "tocon":                    # tocón con el hacha clavada
+    K.cilindro(sc, "tocon", 0.3, 0.45, C.pbr("tocon", "wood_table_001", escala=1.0, tinte=(0.9, 0.72, 0.5)), (0, 0, 0.225))
+    K.cilindro(sc, "anillos", 0.29, 0.01, K.mat("anillos", (0.75, 0.6, 0.42), 0.7), (0, 0, 0.455))
+    K.caja(sc, "mango", (0.05, 0.04, 0.6), K.mat("mango", (0.55, 0.38, 0.2), 0.6), (0.12, 0, 0.72), (0, R(25), 0), bisel=0.01)
+    K.caja(sc, "hoja_h", (0.2, 0.025, 0.14), K.mat("hoja_h", (0.6, 0.6, 0.62), 0.25, metal=1.0), (0.0, 0, 0.47), (0, R(25), 0), bisel=0.01)
+    sombra(); foto((0.3, -2.0, 0.7), (0, 0, 0.4), 50, (360, 420), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "cuentagotas":              # cuentagotas de cristal con perilla roja
+    vid = K.mat("vidrio_cg", (0.85, 0.92, 0.95), 0.05); vid.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.6
+    K.cilindro(sc, "tubo_cg", 0.025, 0.3, vid, (0, 0, 0.2)); K.esfera(sc, "pera_cg", 0.045, K.mat("pera_cg", (0.75, 0.08, 0.06), 0.4), (0, 0, 0.38), (1, 1, 1.4))
+    K.cilindro(sc, "punta_cg", 0.01, 0.08, vid, (0, 0, 0.02)); K.cilindro(sc, "liquido", 0.02, 0.15, K.mat("liq_cg", (0.85, 0.75, 0.45), 0.2), (0, 0, 0.12))
+    foto((0, -1.2, 0.2), (0, 0, 0.2), 50, (200, 420), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

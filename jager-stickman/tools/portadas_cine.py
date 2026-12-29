@@ -112,6 +112,11 @@ def p_pulpo(ctx):                      # tres corazones azules latiendo en la pe
         TC.sprite(ctx, "corazon_a", x, y, 1.7)
 
 
+def p_pollo(ctx):                      # el tocón con el hacha y la silueta del pollo sin cabeza
+    TC.sprite(ctx, "tocon_a", 300, 1880, 1.3)
+    TC.sprite(ctx, "pollo_d", 470, 1760, 1.35, sil=1)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -135,6 +140,7 @@ PORT = [
     ("t5_06_jinete", "A", ["GANÓ LA CARRERA", "Y NO SE ENTERÓ"], "t4_escenarios/hipodromo_a", (540, 1250, 1.15), p_jinete, "victoria", "feliz", (820, 1880, 1.8)),
     ("t5_07_wombat", "B", ["LO HACE", "EN CUBOS"], "t4_escenarios/bush_a", (540, 1250, 1.15), p_wombat, "agachado", "sorprendido", (800, 1900, 1.9)),
     ("t5_08_pulpo", "C", ["TRES CORAZONES", "Y SANGRE AZUL"], "t4_escenarios/mar_a", (540, 1150, 1.12), p_pulpo, "flipando", "flipando", (810, 1900, 1.9)),
+    ("t6_01_pollo", "A", ["VIVIÓ 18 MESES", "SIN CABEZA"], "t4_escenarios/granja_a", (540, 1300, 1.2), p_pollo, "senalar", "asustado", (820, 1900, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

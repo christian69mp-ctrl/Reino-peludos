@@ -583,6 +583,32 @@ elif ES == "bush":                     # monte australiano: tierra roja, eucalip
     bpy.ops.object.light_add(type="SUN", rotation=(R(45), 0, R(-35))); s_ = bpy.context.object; s_.data.energy = 4.0; s_.data.color = (1.0, 0.88, 0.7)
     cam((0.3, -3.0, 1.4), (0, 20, 2.6), 24, 8.0, niebla=(0.9, 0.8, 0.7), niebla_ini=12.0, niebla_prof=80.0, niebla_fuerza=0.04)
     CERCA = -100.0
+elif ES == "granja":                   # granja de Colorado, 1945: hierba, valla de madera, granero rojo, almiar, tocón con hacha
+    bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 30, 0)); bpy.context.object.data.materials.append(K.mat("hierba_g", (0.16, 0.26, 0.07), 0.9))
+    K.caja(sc, "camino_g", (2.2, 40, 0.02), C.pbr("tierra_g", "gravel_floor_02", escala=0.5, tinte=(0.6, 0.48, 0.32)), (1.2, 20, 0.01), bisel=0.0)
+    mad = C.pbr("valla_g", "wood_table_001", escala=1.0, tinte=(0.75, 0.62, 0.48))
+    for k in range(16):
+        K.caja(sc, f"poste_g{k}", (0.1, 0.1, 1.1), mad, (-8 + k * 1.1 if k < 8 else 2.6 + (k - 8) * 1.1, 4.0, 0.55), bisel=0.01)
+    for z in (0.5, 0.9):
+        K.caja(sc, f"tabla_gi{z}", (7.8, 0.05, 0.12), mad, (-4.15, 4.0, z), bisel=0.01); K.caja(sc, f"tabla_gd{z}", (7.8, 0.05, 0.12), mad, (6.45, 4.0, z), bisel=0.01)
+    rojo = K.mat("granero", (0.5, 0.08, 0.05), 0.7); blanco = K.mat("marco_g", (0.92, 0.9, 0.85), 0.5)
+    K.caja(sc, "granero", (6, 5, 4), rojo, (-5, 16, 2), bisel=0.05)
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=4.4, depth=2.4, location=(-5, 16, 5.2), rotation=(0, 0, R(45))); t_ = bpy.context.object; t_.scale = (0.98, 0.82, 1); t_.data.materials.append(K.mat("tejado_g", (0.15, 0.13, 0.12), 0.6))
+    K.caja(sc, "puerta_g", (2.2, 0.1, 2.8), blanco, (-5, 13.45, 1.4), bisel=0.02); K.caja(sc, "puerta_g2", (2.0, 0.12, 2.6), rojo, (-5, 13.42, 1.35), bisel=0.02)
+    for d in (-1, 1): K.caja(sc, f"aspa_g{d}", (2.6, 0.13, 0.12), blanco, (-5, 13.38, 1.35), (0, R(d * 47), 0), bisel=0.01)
+    K.caja(sc, "ventana_g", (1.0, 0.1, 0.8), blanco, (-5, 13.45, 3.6), bisel=0.02)
+    paja = K.mat("paja_g", (0.8, 0.65, 0.3), 0.9)
+    for k, (x, y) in enumerate(((3.5, 12), (5.5, 18))):
+        K.esfera(sc, f"almiar{k}", 1.2, paja, (x, y, 0.6), (1.0, 1.0, 1.2))
+    K.cilindro(sc, "silo", 1.3, 7, K.mat("silo", (0.7, 0.72, 0.74), 0.4, metal=0.6), (0.5, 24, 3.5)); K.esfera(sc, "silo_t", 1.3, K.mat("silo", (0.7, 0.72, 0.74), 0.4, metal=0.6), (0.5, 24, 7))
+    for k in range(8):
+        x = random.choice((-1, 1)) * random.uniform(8, 14); y = random.uniform(10, 30)
+        K.cilindro(sc, f"tronco_g{k}", 0.2, 3, K.mat("tronco_g", (0.3, 0.2, 0.12), 0.8), (x, y, 1.5))
+        for c in range(6): K.esfera(sc, f"copa_g{k}{c}", random.uniform(0.8, 1.3), K.mat("copa_g", (0.15, 0.3, 0.08), 0.8), (x + random.uniform(-1, 1), y + random.uniform(-0.6, 0.6), 3.6 + random.uniform(-0.5, 0.8)))
+    K.cielo(sc, "cloudy_vondelpark_4k.hdr", 0.9, 200)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 3.2; s_.data.color = (1.0, 0.92, 0.78)
+    cam((0.3, -3.2, 1.4), (0.3, 14, 2.4), 24, 8.0, niebla=(0.85, 0.85, 0.8), niebla_ini=15.0, niebla_prof=90.0, niebla_fuerza=0.03)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))
