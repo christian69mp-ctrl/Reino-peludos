@@ -1372,6 +1372,75 @@ elif SP == "acorazado":                # crucero victoriano: casco negro con lí
     K.caja(sc, "insignia", (0.3, 0.01, 0.18), K.mat("ens", (0.75, 0.1, 0.1), 0.6), (-0.9, 0, 2.0), bisel=0.0)
     foto((0, -8.0, 0.8), (0, 0, 0.8), 50, (760, 400), fuerza=1.2)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "granjero":                 # granjero de 1922 con peto vaquero y sombrero (a: de pie · b: brazos arriba levantando · c: hipo, saltito y ojos como platos)
+    piel = K.mat("piel_g", (0.95, 0.75, 0.62), 0.5); camisa = K.mat("camisa_g", (0.85, 0.82, 0.75), 0.8); peto = K.mat("peto_g", (0.2, 0.3, 0.55), 0.85, sheen=0.3)
+    botas = K.mat("botas_g", (0.25, 0.15, 0.08), 0.5); paja = K.mat("paja_g", (0.85, 0.72, 0.4), 0.8)
+    root = bpy.data.objects.new("raiz_g", None); sc.collection.objects.link(root); antes = set(sc.objects)
+    z0 = 0.08 if PO == "c" else 0.0
+    for sx in (-1, 1):
+        K.cilindro(sc, f"pierna_g{sx}", 0.045, 0.36, peto, (sx * 0.07, 0, z0 + 0.2), (0, R(sx * 6 if PO == "c" else 0), 0)); K.esfera(sc, f"bota_g{sx}", 0.055, botas, (sx * 0.075, -0.02, z0 + 0.03), (0.9, 1.4, 0.6))
+    K.cilindro(sc, "cuerpo_g", 0.15, 0.36, camisa, (0, 0, z0 + 0.55)); K.caja(sc, "peto_frente", (0.22, 0.02, 0.2), peto, (0, -0.15, z0 + 0.5), bisel=0.01)
+    K.cilindro(sc, "cadera_g", 0.155, 0.12, peto, (0, 0, z0 + 0.42))
+    for sx in (-1, 1): K.caja(sc, f"tirante{sx}", (0.03, 0.01, 0.2), peto, (sx * 0.07, -0.152, z0 + 0.66), bisel=0.003)
+    for sx in (-1, 1):
+        if PO == "b":
+            K.cilindro(sc, f"brazo_g{sx}", 0.035, 0.32, camisa, (sx * 0.2, 0, z0 + 0.86), (0, R(sx * 15), 0)); K.esfera(sc, f"mano_g{sx}", 0.04, piel, (sx * 0.24, 0, z0 + 1.03))
+        elif PO == "c":
+            K.cilindro(sc, f"brazo_g{sx}", 0.035, 0.3, camisa, (sx * 0.24, 0, z0 + 0.66), (0, R(sx * 60), 0)); K.esfera(sc, f"mano_g{sx}", 0.04, piel, (sx * 0.36, 0, z0 + 0.74))
+        else:
+            K.cilindro(sc, f"brazo_g{sx}", 0.035, 0.3, camisa, (sx * 0.19, 0, z0 + 0.55), (0, R(sx * -8), 0)); K.esfera(sc, f"mano_g{sx}", 0.04, piel, (sx * 0.21, 0, z0 + 0.39))
+    K.esfera(sc, "cabeza_g", 0.13, piel, (0, 0, z0 + 0.86), (1, 0.95, 1.05))
+    K.cilindro(sc, "ala_g", 0.22, 0.015, paja, (0, 0, z0 + 0.96)); K.cilindro(sc, "copa_g", 0.12, 0.1, paja, (0, 0, z0 + 1.01)); K.cilindro(sc, "cinta_g", 0.122, 0.025, K.mat("cinta_g", (0.5, 0.1, 0.08), 0.6), (0, 0, 0.985 + z0))
+    K.esfera(sc, "bigote_g", 0.05, K.mat("bigote_g", (0.35, 0.22, 0.12), 0.6), (0, -0.12, z0 + 0.82), (1.4, 0.4, 0.35))
+    ojo = 0.024 if PO == "c" else 0.015
+    for sx in (-1, 1):
+        if PO == "c": K.esfera(sc, f"blanco_g{sx}", ojo + 0.012, K.mat("blanco_g", (1, 1, 1), 0.3), (sx * 0.045, -0.115, z0 + 0.88))
+        K.esfera(sc, f"ojo_g{sx}", ojo * (0.6 if PO == "c" else 1), K.mat("ojo_g", (0.02, 0.02, 0.02), 0.1), (sx * 0.045, -0.127 if PO == "c" else -0.12, z0 + 0.88))
+        K.esfera(sc, f"mej_g{sx}", 0.025, K.mat("mej_g", (0.95, 0.5, 0.45), 0.6), (sx * 0.08, -0.105, z0 + 0.83), (1, 0.4, 0.7))
+    if PO == "c": K.esfera(sc, "boca_g", 0.022, K.mat("boca_g", (0.4, 0.05, 0.05), 0.5), (0, -0.125, z0 + 0.77), (0.8, 0.4, 1.0))
+    for o in set(sc.objects) - antes:
+        if o.parent is None: o.parent = root
+    sombra(); foto((0.25, -2.6, 0.62), (0, 0, 0.56), 50, (700, 1000), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.2, rot=140)
+    PUNTOS.update(ancla=(0, 0, 0), cabeza=(0, 0, 1.05), manos=(0, 0, 1.03))
+elif SP == "cerdo":                    # cerdo rosa enorme
+    rosa = K.mat("cerdo", (0.95, 0.6, 0.62), 0.6, sheen=0.3); osc = K.mat("cerdo_o", (0.7, 0.35, 0.4), 0.6)
+    K.esfera(sc, "cuerpo_c", 0.4, rosa, (0, 0, 0.42), (1.35, 0.95, 0.9))
+    K.esfera(sc, "cabeza_c", 0.24, rosa, (-0.55, 0, 0.5)); K.cilindro(sc, "hocico", 0.1, 0.08, osc, (-0.78, 0, 0.47), (0, R(90), 0))
+    for sy in (-1, 1):
+        K.esfera(sc, f"orificio{sy}", 0.02, K.mat("ori", (0.3, 0.1, 0.12), 0.5), (-0.82, sy * 0.035, 0.47))
+        K.esfera(sc, f"ojo_c{sy}", 0.025, K.mat("ojo_c", (0.02, 0.02, 0.02), 0.1), (-0.72, sy * 0.1, 0.58))
+        bpy.ops.mesh.primitive_cone_add(radius1=0.08, depth=0.14, location=(-0.5, sy * 0.13, 0.75), rotation=(R(sy * -25), R(-20), 0)); bpy.context.object.data.materials.append(rosa)
+    for k, (x, y) in enumerate(((-0.3, -0.2), (-0.3, 0.2), (0.3, -0.2), (0.3, 0.2))): K.cilindro(sc, f"pata_c{k}", 0.07, 0.2, rosa, (x, y, 0.1))
+    bpy.ops.curve.primitive_bezier_circle_add(radius=0.06, location=(0.6, 0, 0.55), rotation=(R(90), 0, 0)); c_ = bpy.context.object; c_.data.bevel_depth = 0.012; c_.data.materials.append(rosa)
+    sombra(); foto((-0.3, -3.2, 0.6), (0, 0, 0.42), 50, (700, 480), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.2, rot=140)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "calendario":               # calendario de pared con anilla y hoja de año (el año se escribe en 2D)
+    papel = K.mat("papel_cal", (0.97, 0.96, 0.92), 0.8); rojo = K.mat("rojo_cal", (0.8, 0.1, 0.1), 0.6)
+    K.caja(sc, "hoja_cal", (0.8, 0.03, 1.0), papel, (0, 0, 0.5), bisel=0.01); K.caja(sc, "cab_cal", (0.8, 0.035, 0.22), rojo, (0, -0.002, 0.89), bisel=0.01)
+    for k in range(6): K.cilindro(sc, f"anilla{k}", 0.025, 0.04, K.mat("anilla", (0.7, 0.7, 0.72), 0.3, metal=1.0), (-0.3 + k * 0.12, -0.02, 1.0), (R(90), 0, 0))
+    for f in range(4):
+        for c in range(6): K.caja(sc, f"dia{f}{c}", (0.08, 0.005, 0.06), K.mat("dia", (0.7, 0.7, 0.7), 0.8), (-0.3 + c * 0.12, -0.02, 0.18 + f * 0.1), bisel=0.0)
+    foto((0, -3.0, 0.5), (0, 0, 0.5), 50, (440, 520), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0.5)
+elif SP == "vaso":                     # vaso de agua
+    vid = K.mat("vidrio_v", (0.85, 0.95, 1.0), 0.05); g = vid.node_tree.nodes["Principled BSDF"]; g.inputs["Transmission Weight"].default_value = 1.0
+    agua = K.mat("agua_v", (0.5, 0.75, 0.95), 0.05); a = agua.node_tree.nodes["Principled BSDF"]; a.inputs["Alpha"].default_value = 0.6
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.2, depth=0.5, location=(0, 0, 0.25)); v = bpy.context.object; v.data.materials.append(vid)
+    m = v.modifiers.new("hueco", "SOLIDIFY"); m.thickness = 0.015
+    K.cilindro(sc, "agua_v", 0.185, 0.36, agua, (0, 0, 0.2))
+    sombra(); foto((0, -3.0, 0.6), (0, 0, 0.25), 50, (300, 420), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "tarta":                    # tarta de boda de tres pisos
+    nata = K.mat("nata", (0.98, 0.96, 0.9), 0.5); rosa = K.mat("rosa_t", (0.95, 0.6, 0.7), 0.5)
+    for k, (r, h) in enumerate(((0.5, 0.3), (0.36, 0.26), (0.24, 0.22))):
+        z = sum(x[1] for x in ((0.5, 0.3), (0.36, 0.26), (0.24, 0.22))[:k])
+        K.cilindro(sc, f"piso{k}", r, h, nata, (0, 0, z + h / 2), v=64)
+        for j in range(14): K.esfera(sc, f"perla{k}{j}", 0.03, rosa, (r * math.cos(j * 0.449), r * math.sin(j * 0.449), z + h))
+    for sx in (-1, 1):
+        K.esfera(sc, f"novio{sx}", 0.05, K.mat("nov", (0.1, 0.1, 0.1) if sx < 0 else (1, 1, 1), 0.5), (sx * 0.06, 0, 0.88), (1, 1, 1.4))
+        K.esfera(sc, f"cab_n{sx}", 0.035, K.mat("piel_n", (0.95, 0.75, 0.62), 0.5), (sx * 0.06, 0, 0.98))
+    sombra(); foto((0, -3.2, 0.7), (0, 0, 0.48), 50, (500, 560), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

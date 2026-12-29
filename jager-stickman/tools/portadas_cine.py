@@ -149,6 +149,13 @@ def p_zanzibar(ctx):                   # el gran reloj marcando 9:40 y la flota 
     ctx.set_source_rgb(0.75, 0.1, 0.1); ctx.arc(x, y, 9 * s, 0, 6.3); ctx.fill(); ctx.restore()
 
 
+def p_hipo(ctx):                       # el granjero en silueta dando un respingo y el calendario 1922 → 1990
+    TC.sprite(ctx, "granjero_c", 330, 1860, 1.0, sil=1)
+    TC.sprite(ctx, "calendario_a", 650, 1180, 1.2, rot=-0.08)
+    TC.st("1922", 650, 1140, 105, TC.WHITE, -5, (0.85, 0.1, 0.1))(ctx, 1.0)
+    TC.st("1990", 650, 1310, 105, TC.WHITE, 4, (0.1, 0.1, 0.12))(ctx, 1.0)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -176,6 +183,7 @@ PORT = [
     ("t6_02_violet", "B", ["SOBREVIVIÓ", "A LOS TRES"], "t4_escenarios/oceano_a", (540, 1250, 1.1), p_violet, "biceps", "picaro", (820, 1900, 1.9)),
     ("t6_03_medusa", "C", ["NO PUEDE MORIR", "DE VIEJA"], "t4_escenarios/mar_b", (540, 1250, 1.15), p_medusa, "rascarse", "confundido", (820, 1900, 1.9)),
     ("t6_04_zanzibar", "A", ["DURÓ 38", "MINUTOS"], "t4_escenarios/zanzibar_a", (540, 1250, 1.12), p_zanzibar, "mirar_lejos", "sorprendido", (830, 1900, 1.9)),
+    ("t6_05_hipo", "B", ["68 AÑOS", "SIN PARAR"], "t4_escenarios/granja_a", (540, 1250, 1.15), p_hipo, "brazos_cruzados", "picaro", (840, 1910, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 
