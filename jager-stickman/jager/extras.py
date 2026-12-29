@@ -105,6 +105,9 @@ def draw_extra(ctx: cairo.Context, p: Pose, kind: str = "basico", body=INK, ghos
         _coat(ctx, (0.40, 0.28, 0.20), fat=True)
     elif kind == "duende":
         _coat(ctx, (0.25, 0.45, 0.30), short=True)
+    elif kind == "soldado":
+        _coat(ctx, (0.55, 0.48, 0.30))
+        ctx.move_to(-24, -70); ctx.line_to(24, -70); _stroke(ctx, (0.35, 0.25, 0.15), 6)
     elif kind == "abuela":
         _coat(ctx, (0.55, 0.30, 0.40))
         ctx.move_to(-28, -92); ctx.line_to(28, -92); ctx.line_to(0, -55); ctx.close_path()
@@ -299,6 +302,12 @@ def _head(ctx, p: Pose, kind, tongue=0.0):
             ctx.move_to(fx + tx * R, 0.45 * R); ctx.line_to(fx + (tx + 0.06) * R, 0.62 * R)
             ctx.line_to(fx + (tx + 0.12) * R, 0.45 * R); ctx.close_path()
             ctx.set_source_rgb(1, 1, 0.9); ctx.fill()
+    elif kind == "soldado":                                 # sombrero de ala ancha australiano
+        ctx.move_to(-1.45 * R, -0.55 * R); ctx.curve_to(-0.6 * R, -0.75 * R, 0.6 * R, -0.75 * R, 1.45 * R, -0.55 * R)
+        _stroke(ctx, (0.45, 0.38, 0.22), 14)
+        ctx.move_to(-0.75 * R, -0.6 * R); ctx.curve_to(-0.7 * R, -1.45 * R, 0.7 * R, -1.45 * R, 0.75 * R, -0.6 * R); ctx.close_path()
+        ctx.set_source_rgb(0.55, 0.47, 0.28); ctx.fill_preserve(); _stroke(ctx, INK, 4)
+        ctx.rectangle(-0.75 * R, -0.78 * R, 1.5 * R, 0.16 * R); ctx.set_source_rgb(0.3, 0.22, 0.12); ctx.fill()
     elif kind == "duende":
         ctx.move_to(-0.95 * R, -0.45 * R); ctx.line_to(0.2 * R, -2.0 * R); ctx.line_to(0.95 * R, -0.45 * R)
         ctx.close_path(); ctx.set_source_rgb(0.80, 0.15, 0.15); ctx.fill()
