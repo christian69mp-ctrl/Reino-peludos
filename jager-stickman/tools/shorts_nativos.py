@@ -326,7 +326,7 @@ def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
     ctx.restore()
     fr = f"{sc.capas}/frente.png" if sc.capas else ""
     if fr and os.path.exists(fr):
-        ctx.save(); tr(1.3); ctx.set_source_surface(_img_capa(fr, True)[0], 0, 0); ctx.paint(); ctx.restore()
+        ctx.save(); tr(getattr(sc, "par_frente", 1.3)); ctx.set_source_surface(_img_capa(fr, True)[0], 0, 0); ctx.paint(); ctx.restore()
     ctx.save(); tr(); sc.fg(ctx, lt); ctx.restore()
     if bar and lt < 0.22:                                     # desenfoque de movimiento del barrido
         k = (1 - lt / 0.22); cp = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c2 = cairo.Context(cp)

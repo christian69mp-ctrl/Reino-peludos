@@ -182,7 +182,20 @@ CABEZA = {"emu_pie": (722, 280), "emu_corre1": (722, 280), "emu_corre2": (722, 2
 
 def _spr(nombre):
     if nombre not in _SC:
-        _SC[nombre] = _cairo.ImageSurface.create_from_png(os.path.join(SPR, nombre + ".png"))
+        import numpy as _np
+        from PIL import Image
+        im = _np.array(Image.open(os.path.join(SPR, nombre + ".png")).convert("RGBA")).astype(_np.float32)
+        a = im[..., 3:4]
+        a2 = _np.clip((a - 22) / (255 - 22), 0, 1) * 255            # fuera el velo de la sombra (rectángulo tenue)
+        rgb = im[..., :3] * (a2 / 255)                               # premultiplicado para cairo
+        bgra = _np.dstack([rgb[..., 2], rgb[..., 1], rgb[..., 0], a2[..., 0]]).astype(_np.uint8)
+        h, w = bgra.shape[:2]; buf = bytearray(bgra.tobytes())
+        srf = _cairo.ImageSurface.create_for_data(buf, _cairo.FORMAT_ARGB32, w, h, w * 4)
+        _SC[nombre] = srf; _SC["_buf_" + nombre] = buf
+        a3 = _np.clip((a - 150) / 60, 0, 1) * 255                    # versión sin sombra, para la silueta a contraluz
+        rgb3 = im[..., :3] * (a3 / 255)
+        b3 = _np.dstack([rgb3[..., 2], rgb3[..., 1], rgb3[..., 0], a3[..., 0]]).astype(_np.uint8); buf3 = bytearray(b3.tobytes())
+        _SC["_sol_" + nombre] = _cairo.ImageSurface.create_for_data(buf3, _cairo.FORMAT_ARGB32, w, h, w * 4); _SC["_bsol_" + nombre] = buf3
     return _SC[nombre]
 
 
@@ -245,6 +258,9 @@ def sprite(ctx, nombre, x, y, s=1.0, flip=False, sil=0.0, alpha=1.0, rot=0.0, ap
     if sil <= 0.001:
         ctx.set_source_surface(im, 0, 0); ctx.paint_with_alpha(alpha)
     else:
+        im0 = im; _spr(nombre); im = _SC["_sol_" + nombre]
+        if sil < 1:
+            ctx.set_source_surface(im0, 0, 0); ctx.paint_with_alpha(alpha * (1 - sil) * 0.0)
         ctx.push_group()
         ctx.set_source_surface(im, 0, 0); ctx.paint()
         ctx.set_operator(_cairo.OPERATOR_ATOP)
@@ -257,7 +273,7 @@ def sprite(ctx, nombre, x, y, s=1.0, flip=False, sil=0.0, alpha=1.0, rot=0.0, ap
         ctx.set_operator(_cairo.OPERATOR_OVER)
         ctx.pop_group_to_source(); ctx.paint_with_alpha(alpha * sil)
         if sil < 1:
-            ctx.set_source_surface(im, 0, 0); ctx.paint_with_alpha(alpha * (1 - sil))
+            ctx.set_source_surface(im0, 0, 0); ctx.paint_with_alpha(alpha * (1 - sil))
     ctx.restore()
 
 

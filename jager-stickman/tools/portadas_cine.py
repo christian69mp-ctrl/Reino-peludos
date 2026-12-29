@@ -26,14 +26,20 @@ def p_pinguino(ctx):                   # silueta del «general» con su boina 3D
     PING.medallas(ctx, "pinguino_pie", 470, 1330, 0.95, False, 1.0)
 
 
+def p_correo(ctx):                     # el paquete con agujeros para respirar, a punto de abrirse
+    SN.sombra_contacto(ctx, 440, 1330, 300, 0.6)
+    TC.sprite(ctx, "paquete_cerrado", 440, 1330, 1.15, rot=-0.04)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
 
 # orden de publicación y color del ciclo: (id, color, titular, plano, (fx, fy, zoom), gags, pose, expresión, x de Jager)
 PORT = [
-    ("t4_01_pinguino", "A", ["TIENE MÁS RANGO", "QUE TÚ"], "t4_01_pinguino/01_recinto_vacio", (540, 1050, 1.1), p_pinguino, "senalar_izq", "flipando", 830),
-    ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "senalar_izq", "flipando", 830),
+    ("t4_01_pinguino", "A", ["TIENE MÁS RANGO", "QUE TÚ"], "t4_01_pinguino/01_recinto_vacio", (540, 1050, 1.1), p_pinguino, "saludo", "nervioso", 830),
+    ("t4_04_correo", "B", ["A LA ABUELA", "LE LLEGÓ ESTO"], "t4_escenarios/correos_b", (540, 1060, 1.05), p_correo, "sorpresa", "flipando", 830),
+    ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 
 
@@ -47,7 +53,10 @@ def portada(pid, cl, tit, plano, cam, gags, ps, ex, jx):
     gags(ctx)
     if JAGER:
         SN.sombra_contacto(ctx, jx, 1290, 70)
-        draw_jager(ctx, pose(ps, Pose(x=jx, ground=1290, scale=1.25), expr=ex, look_x=1))
+        draw_jager(ctx, pose(ps, Pose(x=jx, ground=1290, scale=1.25), expr=ex, look_x=-1 if jx > 540 else 1))
+    fr = f"{F3D}/{plano}/frente.png"
+    if os.path.exists(fr) and os.path.exists(f"{F3D}/{plano}/lejos.png"):
+        ctx.set_source_surface(SN._img_capa(fr, True)[0], 0, 0); ctx.paint()
     ctx.restore()
     SN._vineta(ctx)
     p = f"{OUT}/_{pid}.png"; s.write_to_png(p); img = Image.open(p).convert("RGB"); os.remove(p)
@@ -65,6 +74,8 @@ def portada(pid, cl, tit, plano, cam, gags, ps, ex, jx):
 
 
 if __name__ == "__main__":
+    poses = [a[6] for a in PORT]
+    assert len(poses) == len(set(poses)), f"Jager repite pose en portadas: {poses}"   # Christian: nunca la misma pose
     ids = [a for a in sys.argv[1:] if not a.startswith("--")]
     for args in PORT:
         if not ids or args[0] in ids:

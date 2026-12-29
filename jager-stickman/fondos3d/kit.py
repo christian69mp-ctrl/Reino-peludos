@@ -113,12 +113,14 @@ def render_capas(sc, out, cerca=2.5, lejos=25.0):
         if o.type not in ("MESH", "CURVE"):
             continue
         from mathutils import Vector
-        cen = o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8)
-        d = (cen - cam).length
+        pts = [o.matrix_world @ Vector(v) for v in o.bound_box]
+        lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
+        cerc = Vector([min(max(cam[i], lo[i]), hi[i]) for i in range(3)])     # punto de la caja más cercano a la cámara
+        dmin = (cerc - cam).length; d = ((lo + hi) / 2 - cam).length
         r = max(o.dimensions) / 2
         if r > 9:
             banda[o] = "suelo"                              # planos grandes: van con el fondo
-        elif d - r < cerca:
+        elif dmin < cerca:
             banda[o] = "cerca"
         elif d > lejos:
             banda[o] = "lejos"

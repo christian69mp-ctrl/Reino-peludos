@@ -88,10 +88,10 @@ elif ES == "correos":                 # oficina de correos de 1913: a = tras el 
         for j in range(5):
             x = -2.1 + i * 0.6; z = 1.3 + j * 0.42
             K.caja(sc, f"cas{i}{j}", (0.58, 0.4, 0.4), mad, (x, 3.85, z), bisel=0.004)
-            K.caja(sc, f"hue{i}{j}", (0.5, 0.36, 0.33), K.mat("hueco_c", (0.05, 0.03, 0.02), 0.9), (x, 3.7, z))
+            K.caja(sc, f"hue{i}{j}", (0.5, 0.01, 0.33), K.mat("hueco_c", (0.05, 0.03, 0.02), 0.9), (x, 3.647, z), bisel=0.0)
             if random.random() < 0.5:   # cartas y paquetitos en los casilleros
                 K.caja(sc, f"carta{i}{j}", (0.3, 0.2, 0.18 + random.random() * 0.1), K.mat("sobre", (0.85, 0.8, 0.65) if random.random() < 0.6 else (0.5, 0.35, 0.2), 0.8),
-                       (x + random.uniform(-0.08, 0.08), 3.62, z - 0.06), bisel=0.003)
+                       (x + random.uniform(-0.08, 0.08), 3.7, z - 0.06), bisel=0.003)
     K.cilindro(sc, "reloj", 0.32, 0.06, K.mat("reloj", (0.92, 0.9, 0.82), 0.5), (2.6, 4.05, 3.3), (R(90), 0, 0))
     K.cilindro(sc, "aro", 0.35, 0.05, K.mat("laton_r", (0.95, 0.68, 0.32), 0.25, metal=1.0), (2.6, 4.07, 3.3), (R(90), 0, 0))
     for k in range(2):                 # agujas del reloj
@@ -100,10 +100,11 @@ elif ES == "correos":                 # oficina de correos de 1913: a = tras el 
         K.cilindro(sc, f"cable{x}", 0.008, 1.4, K.mat("cable", (0.05, 0.05, 0.05), 0.5), (x, 2.2, 4.3))
         bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.28, radius2=0.06, depth=0.22, location=(x, 2.2, 3.5)); l = bpy.context.object
         l.data.materials.append(K.mat("pantalla", (0.1, 0.25, 0.15), 0.4, metal=0.3))
-        bpy.ops.object.light_add(type="POINT", location=(x, 2.2, 3.35)); pl = bpy.context.object; pl.data.energy = 220; pl.data.color = (1.0, 0.78, 0.5); pl.data.shadow_soft_size = 0.15
-    bpy.ops.object.light_add(type="AREA", location=(-4, 1.0, 3.0)); ar = bpy.context.object; ar.data.energy = 900; ar.data.size = 2.5
+        bpy.ops.object.light_add(type="POINT", location=(x, 2.2, 3.35)); pl = bpy.context.object; pl.data.energy = 380; pl.data.color = (1.0, 0.78, 0.5); pl.data.shadow_soft_size = 0.15
+    bpy.ops.object.light_add(type="AREA", location=(-4, 1.0, 3.0)); ar = bpy.context.object; ar.data.energy = 2600; ar.data.size = 3.0
     ar.rotation_euler = (0, R(-70), 0); ar.data.color = (1.0, 0.92, 0.8)
-    K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.35)
+    K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.9)
+    bpy.ops.object.light_add(type="AREA", location=(0.5, -2.5, 2.6)); rl = bpy.context.object; rl.data.energy = 700; rl.data.size = 3.0; rl.rotation_euler = (R(60), 0, 0); rl.data.color = (1.0, 0.9, 0.78)
     if TOMA == "a":                    # mostrador en primer término (capa frente): Jager queda detrás, de empleado
         K.caja(sc, "mostrador", (6, 0.7, 0.06), mad, (0, 0.55, 1.05), bisel=0.01)
         K.caja(sc, "frontal", (6, 0.06, 1.05), mad_osc, (0, 0.22, 0.52), bisel=0.01)
@@ -116,7 +117,7 @@ elif ES == "correos":                 # oficina de correos de 1913: a = tras el 
         cam((0.3, -2.4, 1.15), (0, 3.0, 1.5), 28, 4.0, niebla=(0.7, 0.6, 0.5), niebla_ini=6.0, niebla_prof=30.0, niebla_fuerza=0.05)
         CERCA = -100.0
 elif ES == "via":                      # campo de EE. UU. con vía de tren y postes de telégrafo (de día, sol bajo)
-    cesped = K.mat("cesped", (0.16, 0.24, 0.07), 0.9)
+    cesped = K.mat("cesped", (0.07, 0.13, 0.03), 0.9)
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 60, 0)); bpy.context.object.data.materials.append(cesped)
     grava = C.pbr("balasto", "gravel_floor_02", escala=0.3, tinte=(0.55, 0.5, 0.45))
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 6.0, 0.02)); b = bpy.context.object; b.scale = (120, 2.2, 1); b.data.materials.append(grava)
@@ -126,25 +127,25 @@ elif ES == "via":                      # campo de EE. UU. con vía de tren y pos
     for i in range(160):
         K.caja(sc, f"trav{i}", (0.22, 2.4, 0.1), traviesa, (-60 + i * 0.75, 6.0, 0.07), bisel=0.0)
     poste = C.pbr("poste", "wood_table_001", escala=2.0, tinte=(0.45, 0.35, 0.25))
-    for i in range(12):
-        x = -30 + i * 6
+    for i in range(24):
+        x = -30 + i * 2.6
         K.cilindro(sc, f"poste{i}", 0.08, 6.0, poste, (x, 8.6, 3.0))
         K.caja(sc, f"cruceta{i}", (0.06, 1.4, 0.08), poste, (x, 8.6, 5.6))
     hierba = espiga_malla()
     for p in hierba.data.materials: pass
-    hierba.data.materials.clear(); hierba.data.materials.append(K.mat("hierba", (0.3, 0.32, 0.1), 0.8))
-    for i in range(5000):
-        y = random.choice((random.uniform(1.0, 4.8), random.uniform(7.4, 40)))
+    hierba.data.materials.clear(); hierba.data.materials.append(K.mat("hierba", (0.06, 0.12, 0.025), 0.8))
+    for i in range(9000):
+        y = random.choice((random.uniform(0.6, 4.8), random.uniform(0.6, 4.8), random.uniform(7.4, 30)))
         x = random.uniform(-0.6, 0.6) * (6 + y * 1.2)
         o = bpy.data.objects.new(f"hb{i}", hierba.data); sc.collection.objects.link(o)
         o.location = (x, y, 0); o.scale = (1, 1, random.uniform(0.35, 0.7)); o.rotation_euler = (R(random.uniform(-15, 15)), R(random.uniform(-15, 15)), random.uniform(0, 6.28))
     hierba.location = (100, 100, -10)
     for i, (x, y, r) in enumerate(((-40, 110, 18), (-10, 130, 26), (30, 120, 20), (60, 140, 28))):
         K.esfera(sc, f"loma{i}", r, K.mat("loma", (0.22, 0.3, 0.14), 0.9), (x, y, -r * 0.6), (2.0, 1, 0.6))
-    for i in range(14):                # árboles lejanos (copas)
-        x = random.uniform(-50, 50); y = random.uniform(40, 80)
-        K.cilindro(sc, f"tronco{i}", 0.25, 3.0, K.mat("tronco_v", (0.15, 0.1, 0.07), 0.8), (x, y, 1.5))
-        K.esfera(sc, f"copa{i}", random.uniform(2.0, 3.2), C.hojas(f"h{i}", (0.1, 0.22, 0.06)), (x, y, 4.2), (1, 1, 0.85))
+    bosque = K.mat("bosque", (0.03, 0.07, 0.02), 0.9)
+    for i in range(90):                # linde de bosque lejano: muchas copas solapadas, oscuras
+        x = random.uniform(-70, 70); y = random.uniform(55, 75); r = random.uniform(2.5, 4.5)
+        K.esfera(sc, f"copa{i}", r, bosque, (x, y, r * 0.8), (1, 1, random.uniform(0.9, 1.4)))
     cielo_atardecer(14.0, 120.0, 0.32)
     cam((0, -1.0, 1.4), (0, 8, 1.9), 28, 4.0, niebla=(0.75, 0.82, 0.9), niebla_ini=20.0, niebla_prof=120.0, niebla_fuerza=0.1)
     CERCA = -100.0
