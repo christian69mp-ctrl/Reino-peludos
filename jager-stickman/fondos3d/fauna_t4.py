@@ -75,7 +75,11 @@ def emu(pose="pie"):
     for sy in (-1, 1):
         K.esfera(sc, f"ojo{sy}", 0.016, K.mat("ojo", (0.35, 0.08, 0.02), 0.1), (cab[0] + 0.03, sy * 0.06, cab[2] + 0.02))
     # patas
-    zancada = {"pie": (0.0, 0.0), "corre1": (0.45, -0.35), "corre2": (-0.35, 0.45), "picotea": (0.05, -0.05)}[pose]
+    if pose.startswith("ciclo"):                          # ciclo de carrera de 6 fotogramas: ciclo0..ciclo5
+        ph = int(pose[5:]) / 6 * 2 * math.pi
+        zancada = (0.48 * math.sin(ph), 0.48 * math.sin(ph + math.pi))
+    else:
+        zancada = {"pie": (0.0, 0.0), "corre1": (0.45, -0.35), "corre2": (-0.35, 0.45), "picotea": (0.05, -0.05)}[pose]
     for k, (sy, za) in enumerate(((-0.1, zancada[0]), (0.1, zancada[1]))):
         hip = (0.0 + sy * 0.6, sy, 0.85); knee = (-0.12 + za * 0.25, sy, 0.48 + abs(za) * 0.1); foot = (za * 0.5 + sy * 0.9, sy, 0.03 + max(0, -za) * 0.15)
         tubo(f"muslo{k}", [hip, ((hip[0] + knee[0]) / 2, sy, (hip[2] + knee[2]) / 2), knee], 0.045, pata, 0.03)

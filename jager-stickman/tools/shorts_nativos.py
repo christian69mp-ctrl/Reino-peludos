@@ -239,7 +239,7 @@ def _img_capa(ruta, gradua=False):
         r, g, b = im.split(); im = Image.merge("RGB", (r.point(lambda v: min(255, int(v * 1.04))), g, b.point(lambda v: int(v * 0.96))))
         im.putalpha(a)
     raw = bytearray(im.tobytes("raw", "BGRA"))
-    if not gradua:                                            # cairo quiere alfa premultiplicado
+    if not gradua or im.getchannel("A").getextrema()[0] < 255:   # cairo quiere alfa premultiplicado
         import numpy as _np
         arr = _np.frombuffer(raw, dtype=_np.uint8).reshape(-1, 4).astype(_np.uint16)
         arr[:, :3] = arr[:, :3] * arr[:, 3:4] // 255; raw = bytearray(arr.astype(_np.uint8).tobytes())
@@ -292,18 +292,30 @@ def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
     pantalla: cam() devuelve (fx, fy, zoom) con el punto al que se acerca la cámara; zoom ≥ 1."""
     ctx = cairo.Context(surf); ctx.set_antialias(cairo.ANTIALIAS_BEST)
     fx, fy, z = sc.cam(lt)[:3]; z = max(1.0, z * punch)
+    if getattr(sc, "deriva", True):                         # cámara «en mano»: nunca queda clavada
+        tt = sc.t0 + lt
+        fx += 9 * math.sin(tt * 0.83) + 5 * math.sin(tt * 1.97 + 1.3); fy += 7 * math.sin(tt * 0.71 + 0.4) + 4 * math.sin(tt * 2.3)
+        z *= 1.035 + 0.008 * math.sin(tt * 0.5)
+    bar = getattr(sc, "barrido", 0)                          # barrido de entrada (whip pan): ±1 = dirección
+    if bar and lt < 0.22:
+        fx += bar * 700 * (1 - ease_out(lt / 0.22)) ** 2
     vw, vh = W / z, H / z
     fx = min(max(fx, vw / 2), W - vw / 2); fy = min(max(fy, vh / 2), H - vh / 2)
 
     def tr(f=1.0):
-        zz = 1 + (z - 1) * f
-        ctx.translate(W / 2 + shake[0], H / 2 + shake[1]); ctx.rotate(shake[2]); ctx.scale(zz, zz); ctx.translate(-fx, -fy)
+        zz = max(0.2, 1 + (z - 1) * f)
+        ctx.translate(W / 2 + shake[0], H / 2 + shake[1]); ctx.rotate(shake[2]); ctx.scale(zz, zz)
+        ctx.translate(-(W / 2 + (fx - W / 2) * f), -(H / 2 + (fy - H / 2) * f))
     if getattr(sc, "video", None):
         if getattr(sc, "_placa", None) is None:
             sc._placa = PlacaVideo(sc.video)
         base = sc._placa.frame(lt)
     else:
         base = _img_capa(f"{sc.capas}/fondo.png", True)[0]
+    lej = f"{sc.capas}/lejos.png" if getattr(sc, "capas", None) else ""
+    if lej and os.path.exists(lej):                          # capa lejana (cielo, colinas): se mueve menos
+        ctx.save(); tr(0.8); ctx.scale(1.06, 1.06); ctx.translate(-W * 0.03, -H * 0.03)
+        ctx.set_source_surface(_img_capa(lej, True)[0], 0, 0); ctx.paint(); ctx.restore()
     ctx.save(); tr(); ctx.set_source_surface(base, 0, 0); ctx.paint()
     sc.bg(ctx, lt)
     sc.mid(ctx, lt, jp)
@@ -314,8 +326,13 @@ def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
     ctx.restore()
     fr = f"{sc.capas}/frente.png" if sc.capas else ""
     if fr and os.path.exists(fr):
-        ctx.save(); tr(1.25); ctx.set_source_surface(_img_capa(fr)[0], 0, 0); ctx.paint(); ctx.restore()
+        ctx.save(); tr(1.3); ctx.set_source_surface(_img_capa(fr, True)[0], 0, 0); ctx.paint(); ctx.restore()
     ctx.save(); tr(); sc.fg(ctx, lt); ctx.restore()
+    if bar and lt < 0.22:                                     # desenfoque de movimiento del barrido
+        k = (1 - lt / 0.22); cp = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c2 = cairo.Context(cp)
+        c2.set_source_surface(surf, 0, 0); c2.paint()
+        for i in range(1, 6):
+            ctx.set_source_surface(cp, bar * i * 34 * k, 0); ctx.paint_with_alpha(0.32 * k)
     _vineta(ctx)
     sc.ui(ctx, lt, jp)
 

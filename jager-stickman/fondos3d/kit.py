@@ -100,3 +100,37 @@ def render(sc, out, frente=()):
         sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"
         sc.render.filepath = f"{out}/frente.png"; bpy.ops.render.render(write_still=True)
     print("OK", out)
+
+
+def render_capas(sc, out, cerca=2.5, lejos=25.0):
+    """Render en tres capas de profundidad para paralaje 2.5D en el compositor:
+    lejos.png (todo, con cielo) · fondo.png (suelo y objetos medios, alfa) · frente.png (lo que está a < `cerca` m, alfa).
+    Los objetos a > `lejos` m solo salen en lejos.png."""
+    os.makedirs(out, exist_ok=True)
+    cam = sc.camera.matrix_world.translation
+    banda = {}
+    for o in sc.objects:
+        if o.type not in ("MESH", "CURVE"):
+            continue
+        d = (o.matrix_world.translation - cam).length
+        r = max(o.dimensions) / 2
+        if r > 30:
+            banda[o] = "suelo"                              # planos grandes: van con el fondo
+        elif d - r < cerca:
+            banda[o] = "cerca"
+        elif d > lejos:
+            banda[o] = "lejos"
+        else:
+            banda[o] = "medio"
+    s = sc.render; s.image_settings.color_mode = "RGBA"; s.image_settings.color_depth = "8"
+    # 1) lejos: todo menos lo cercano
+    for o, b in banda.items(): o.hide_render = (b == "cerca")
+    s.film_transparent = False; s.filepath = f"{out}/lejos.png"; bpy.ops.render.render(write_still=True)
+    # 2) fondo: suelo + medio (lo lejano oculto → transparente, se ve la capa lejana)
+    for o, b in banda.items(): o.hide_render = b in ("lejos", "cerca"); o.is_holdout = False
+    s.film_transparent = True; s.filepath = f"{out}/fondo.png"; bpy.ops.render.render(write_still=True)
+    # 3) frente: solo lo cercano, el resto como recorte
+    if any(b == "cerca" for b in banda.values()):
+        for o, b in banda.items(): o.hide_render = (b == "lejos"); o.is_holdout = (b != "cerca")
+        s.filepath = f"{out}/frente.png"; bpy.ops.render.render(write_still=True)
+    print("OK capas", out, {b: sum(1 for v in banda.values() if v == b) for b in set(banda.values())})

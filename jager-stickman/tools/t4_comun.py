@@ -211,6 +211,32 @@ def sprite(ctx, nombre, x, y, s=1.0, flip=False, sil=0.0, alpha=1.0, rot=0.0, ap
     ctx.restore()
 
 
+for _i in range(6):
+    ANCLA[f"emu_ciclo{_i}"] = (520, 1050)
+
+
 def emu_corre(lt, vel=14):
-    """Fotograma del ciclo de carrera del emú (dos poses renderizadas alternas)."""
+    """Fotograma del ciclo de carrera del emú (6 poses renderizadas en bucle; vel = fotogramas por segundo)."""
+    if os.path.exists(os.path.join(SPR, "emu_ciclo5.png")):
+        return f"emu_ciclo{int(lt * vel) % 6}"
     return "emu_corre1" if int(lt * vel) % 2 == 0 else "emu_corre2"
+
+
+def sprite_mov(ctx, nombre, x, y, s, vx, flip=False, sil=0.0, **kw):
+    """Sprite con estela de movimiento (motion blur) proporcional a su velocidad horizontal vx (px/s)."""
+    n = min(4, int(abs(vx) / 350))
+    for i in range(n, 0, -1):
+        sprite(ctx, nombre, x - vx * 0.012 * i, y, s, flip, sil, alpha=0.18 * (n + 1 - i) / n, **kw)
+    sprite(ctx, nombre, x, y, s, flip, sil, **kw)
+
+
+def polvo_luz(ctx, lt, n=26, col=(1.0, 0.9, 0.65), zona=(0, 200, 1080, 1700)):
+    """Motas de polvo/polen flotando a contraluz (capa de ambiente, siempre en movimiento)."""
+    x0, y0, x1, y1 = zona
+    for k in range(n):
+        fx = (k * 0.6180339 % 1); fy = (k * 0.381966 % 1)
+        x = x0 + (fx * (x1 - x0) + lt * (12 + k % 7 * 5) + 30 * math.sin(lt * 0.7 + k)) % (x1 - x0)
+        y = y0 + (fy * (y1 - y0) - lt * (8 + k % 5 * 4)) % (y1 - y0)
+        r = 2 + (k % 4) * 1.6; a = 0.25 + 0.25 * math.sin(lt * 2 + k)
+        ctx.arc(x, y, r * 3, 0, 7); ctx.set_source_rgba(*col, a * 0.18); ctx.fill()
+        ctx.arc(x, y, r, 0, 7); ctx.set_source_rgba(*col, a); ctx.fill()

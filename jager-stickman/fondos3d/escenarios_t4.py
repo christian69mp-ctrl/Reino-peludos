@@ -63,6 +63,11 @@ if ES == "trigal":                     # trigal de Australia al atardecer (la «
         o = bpy.data.objects.new(f"esp{i}", base.data); sc.collection.objects.link(o)
         h = random.uniform(0.85, 1.15); o.location = (x, y, 0); o.scale = (1, 1, h)
         o.rotation_euler = (R(random.uniform(-8, 8)), R(random.uniform(-8, 8)), random.uniform(0, 6.28)); n += 1
+    for i in range(40):                                   # espigas muy cerca de cámara (capa frente)
+        x = random.uniform(-1.3, 1.3); y = random.uniform(0.6, 1.6)
+        if abs(x) < 0.45: continue
+        o = bpy.data.objects.new(f"cerca{i}", base.data); sc.collection.objects.link(o)
+        o.location = (x, y, 0); o.scale = (1.6, 1.6, random.uniform(0.9, 1.3)); o.rotation_euler = (R(random.uniform(-10, 10)), R(random.uniform(-10, 10)), 0)
     base.location = (100, 100, -10)
     cielo_atardecer(4.0, 160.0, 0.22)
     colina = K.mat("colina", (0.35, 0.18, 0.1), 0.9)
@@ -72,4 +77,4 @@ if ES == "trigal":                     # trigal de Australia al atardecer (la «
         cam((0, 0, 1.05), (0, 8, 2.6), 32, 2.8, niebla=(0.98, 0.72, 0.45), niebla_ini=10.0, niebla_prof=70.0, niebla_fuerza=0.12)
     else:
         cam((0.3, 0, 0.55), (0, 6, 0.8), 24, 3.5, niebla=(0.98, 0.72, 0.45), niebla_ini=10.0, niebla_prof=70.0, niebla_fuerza=0.12)
-K.render(sc, OUT)
+K.render_capas(sc, OUT, cerca=K.arg('--cerca', 3.0), lejos=K.arg('--lejos', 30.0))

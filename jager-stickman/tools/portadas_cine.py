@@ -11,7 +11,7 @@ os.environ.setdefault("NO_CHDIR", "1")
 from jager import Pose, pose, draw_jager, rig  # noqa: E402
 from portadas_t3 import COL, FB, INK, WHITE, YEL  # noqa: E402
 import shorts_nativos as SN  # noqa: E402
-import sn_t4_01_pinguino as PING  # noqa: E402
+import t4_comun as TC  # noqa: E402
 rig.JERSEY_NAME = ""
 W, H = 1080, 1920
 JAGER = "--sin-jager" not in sys.argv
@@ -20,12 +20,18 @@ F3D = f"{R}/fondos3d"
 
 
 def p_pinguino(ctx):
+    import sn_t4_01_pinguino as PING
     PING.general(ctx, "01", 1.0)
+
+
+def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
+    TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
 
 # orden de publicación y color del ciclo: (id, color, titular, plano, (fx, fy, zoom), gags, pose, expresión, x de Jager)
 PORT = [
     ("t4_01_pinguino", "A", ["UN PINGÜINO", "ES GENERAL"], "t4_01_pinguino/01_recinto", (745, 980, 1.65), p_pinguino, "senalar", "flipando", 505),
+    ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "senalar_izq", "flipando", 830),
 ]
 
 
@@ -33,6 +39,8 @@ def portada(pid, cl, tit, plano, cam, gags, ps, ex, jx):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(s)
     fx, fy, z = cam
     ctx.save(); ctx.translate(W / 2, H / 2 + 120); ctx.scale(z, z); ctx.translate(-fx, -fy)
+    if os.path.exists(f"{F3D}/{plano}/lejos.png"):
+        ctx.set_source_surface(SN._img_capa(f"{F3D}/{plano}/lejos.png", True)[0], 0, 0); ctx.paint()
     ctx.set_source_surface(SN._img_capa(f"{F3D}/{plano}/fondo.png", True)[0], 0, 0); ctx.paint()
     gags(ctx)
     if JAGER:
