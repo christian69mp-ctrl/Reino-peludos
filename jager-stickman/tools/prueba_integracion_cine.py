@@ -37,14 +37,23 @@ def sombra(ctx, x, y, rx, ry, a=0.45):
 fondo = Image.open(f"{D}/fondo.png").convert("RGB").resize((W, H))
 frente = Image.open(f"{D}/frente.png").convert("RGBA").resize((W, H))
 img = gradua(fondo)
-sh = capa(lambda c: (sombra(c, 400, 1560, 170, 30), sombra(c, 790, 1535, 130, 24))).filter(ImageFilter.GaussianBlur(6))
+sh = capa(lambda c: (sombra(c, 330, 1600, 175, 30))).filter(ImageFilter.GaussianBlur(6))
 img.paste(sh, (0, 0), sh)
 
 
+def gags_2d(ctx):        # gags dibujados ENCIMA del pingüino real: boina, medallas y rótulo
+    hx, hy = 800, 818                                                           # cabeza del pingüino real (plano 01)
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-0.12)
+    ctx.move_to(-62, 4); ctx.curve_to(-70, -58, 70, -62, 66, 2); ctx.close_path(); P4.relleno(ctx, (0.75, 0.1, 0.12))
+    ctx.arc(-30, -24, 11, 0, 7); P4.relleno(ctx, P4.Y); ctx.restore()
+    for k, c in enumerate([(0.9, 0.2, 0.2), (0.2, 0.4, 0.9), P4.Y]):            # medallas
+        x = 772 + k * 26; ctx.rectangle(x - 9, 975, 18, 24); P4.relleno(ctx, c); ctx.arc(x, 1012, 11, 0, 7); P4.relleno(ctx, P4.Y)
+    P4.etiqueta(ctx, 800, 720, "GENERAL", 70, P4.Y, -0.06)
+
+
 def personajes(ctx):
-    ctx.save(); ctx.translate(790, 1330); ctx.scale(0.62, 0.62); ctx.translate(-840, -1150); P4.o_pinguino(ctx); ctx.restore()   # el pingüino general (2D)
-    draw_jager(ctx, pose("saludo" if "saludo" in __import__("jager.poses", fromlist=["x"]).__dict__.get("POSES", {}) else "jarras",
-                         Pose(x=400, ground=1560, scale=2.05), expr="nervioso"))
+    gags_2d(ctx)
+    draw_jager(ctx, pose("jarras", Pose(x=330, ground=1600, scale=2.1), expr="nervioso", look_x=1))
 
 
 pj = capa(personajes); img.paste(pj, (0, 0), pj)

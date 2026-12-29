@@ -7,6 +7,7 @@ import bpy, bmesh, math, os, random, sys
 from mathutils import Vector
 AQ = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQ)
 import cine3d as C  # noqa: E402
+import fauna  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 arg = lambda k, d: type(d)(argv[argv.index(k) + 1]) if k in argv else d
@@ -45,8 +46,8 @@ def roca(nombre, r, mat, loc, semilla):
 
 
 # ---------- materiales
-M_suelo = C.pbr("grava", "gravel_floor_02", escala=0.28, tinte=(1.0, 0.97, 0.92), bump=1.2)
-M_roca = C.pbr("roca", "rock_boulder_dry", escala=0.6, tinte=(0.85, 0.85, 0.88))
+M_suelo = C.pbr("grava", "gravel_floor_02", escala=0.28, tinte=(0.78, 0.76, 0.72), bump=1.2, rough_mult=0.55)
+M_roca = C.pbr("roca", "rock_boulder_dry", escala=0.6, tinte=(0.55, 0.55, 0.58), rough_mult=0.35)   # roca mojada
 M_muro = C.pbr("muro", "concrete_wall_008", escala=0.7, tinte=(0.72, 0.84, 0.9))
 M_metal = C.metal_cepillado("barandilla", (0.62, 0.64, 0.66), 0.35)
 M_cristal = C.cristal("cristal", (0.92, 0.96, 1.0), 0.02)
@@ -62,23 +63,30 @@ M_tronco.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value =
 
 # ---------- decorado
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 6, 0)); suelo = bpy.context.object; suelo.data.materials.append(M_suelo)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(-1.0, 8.0, 0.02)); agua = bpy.context.object; agua.scale = (9.0, 4.0, 1); agua.data.materials.append(M_agua)
-caja("borde_piscina", (18.2, 0.35, 0.22), M_muro, (-1.0, 5.85, 0.1))                 # bordillo delantero de la piscina
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0.0, 5.6, 0.02)); agua = bpy.context.object; agua.scale = (14.0, 6.4, 1); agua.data.materials.append(M_agua)
+caja("borde_piscina", (16.0, 0.3, 0.12), M_muro, (0.0, 2.45, 0.05))                 # bordillo delantero de la piscina
 caja("muro_fondo", (26, 0.6, 1.5), M_muro, (0, 13.5, 0.75))                            # muro del recinto (pintado de hielo)
 for i, x in enumerate((-9, -5, -1, 3, 7, 11)):                                       # contrafuertes del muro
     caja(f"pilar{i}", (0.5, 0.8, 1.7), M_muro, (x, 13.1, 0.85))
-for i, (x, y, r) in enumerate(((2.8, 6.5, 0.9), (4.2, 8.8, 1.4), (-6.5, 9.5, 1.2), (1.2, 10.5, 0.8), (6.5, 11.2, 1.6), (-0.4, 4.8, 0.35), (3.6, 4.2, 0.28))):
+for i, (x, y, r) in enumerate(((2.4, 8.0, 1.0), (4.0, 9.8, 1.5), (-4.5, 9.5, 1.3), (0.6, 10.6, 0.9), (6.0, 11.2, 1.6), (-1.6, 7.2, 0.6), (3.4, 6.0, 0.5), (-2.8, 6.0, 0.45))):
     roca(f"roca{i}", r, M_roca, (x, y, r * 0.18), i * 3 + 1)
 # un «iceberg» falso de hormigón blanco y la rampa de los pingüinos
-for i, (x, y, r) in enumerate(((-2.3, 0.6, 0.5), (2.6, 0.9, 0.42), (-1.5, 2.6, 0.22), (2.3, 3.6, 0.6), (-3.5, 4.5, 0.75), (1.0, 1.4, 0.12), (-0.6, 2.0, 0.1), (3.2, 2.2, 0.3))):   # rocas en primer término que enmarcan
+for i, (x, y, r) in enumerate(((2.0, 1.6, 0.35), (-1.8, 2.3, 0.3), (2.3, 3.0, 0.45), (0.3, 1.0, 0.08), (-0.8, 1.7, 0.07), (0.9, 2.6, 0.25))):   # rocas en primer término que enmarcan
     roca(f"roca_fr{i}", r, M_roca, (x, y, r * 0.15), 40 + i)
 roca("iceberg", 1.7, C.pbr("hielo", "concrete_wall_008", escala=0.4, tinte=(0.95, 0.98, 1.0)), (-5.2, 10.8, 0.6), 99)
+# pingüinos reales al fondo (grupo) y un cartel informativo sin texto legible
+for i, (x, y, rz, h, m) in enumerate(((-1.2, 7.4, 10, 0.92, 0.2), (-0.6, 7.9, -30, 0.95, -0.3), (1.6, 7.0, 40, 0.88, 0.0), (2.2, 8.6, -60, 0.93, 0.4),
+                                      (-2.6, 5.8, 70, 0.9, -0.2), (3.0, 5.2, -15, 0.9, 0.3), (0.4, 9.6, 5, 0.92, 0.0), (0.85, 2.1, -20, 0.97, -0.35))):
+    fauna.pinguino_rey(sc, (x, y, 0.0 if y < 3 else (0.05 if y < 6.3 else 0.12)), math.radians(rz), h, mirar=m, nombre=f"ping{i}")
+cartel_m = C.pintura("cartel", (0.08, 0.32, 0.45), escamas=False, metal=0.0)
+caja("cartel", (1.1, 0.05, 0.7), cartel_m, (-3.6, 12.6, 1.2)); caja("poste_cartel", (0.06, 0.06, 1.0), M_metal, (-3.6, 12.65, 0.5))
+caja("franja_cartel", (0.9, 0.06, 0.1), C.pintura("franja", (0.95, 0.95, 0.9), escamas=False, metal=0.0), (-3.6, 12.58, 1.4))
 # barandilla con cristal en primer término (capa «frente»)
 frente = []
-for i, x in enumerate((-1.9, -0.9)):
-    frente.append(caja(f"poste{i}", (0.06, 0.06, 1.05), M_metal, (x, 0.6, 0.52)))
-frente.append(caja("pasamanos", (1.6, 0.07, 0.07), M_metal, (-1.6, 0.6, 1.06)))
-frente.append(caja("cristal", (1.5, 0.02, 0.85), M_cristal, (-1.6, 0.63, 0.5)))
+for i, x in enumerate((0.78, 1.5)):
+    frente.append(caja(f"poste{i}", (0.05, 0.05, 1.2), M_metal, (x, -0.6, 0.6)))
+frente.append(caja("pasamanos", (0.9, 0.06, 0.06), M_metal, (1.15, -0.6, 1.2)))
+frente.append(caja("cristal", (0.66, 0.02, 1.0), M_cristal, (1.12, -0.58, 0.6)))
 
 # ---------- luz y cámara
 w = bpy.data.worlds.new("cielo"); sc.world = w; w.use_nodes = True
@@ -88,9 +96,9 @@ w.node_tree.links.new(tcw.outputs["Generated"], mp.inputs["Vector"]); w.node_tre
 w.node_tree.links.new(env.outputs["Color"], w.node_tree.nodes["Background"].inputs["Color"]); w.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.1
 bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), 0, math.radians(-35))); sol = bpy.context.object
 sol.data.energy = 2.6; sol.data.angle = math.radians(12); sol.data.color = (1.0, 0.95, 0.88)        # sol velado y cálido
-cam_d = bpy.data.cameras.new("cam"); cam_d.lens = 30; cam = obj("cam", cam_d, None, (0.2, -2.6, 1.3), (math.radians(83), 0, 0)); sc.camera = cam
-foco = bpy.data.objects.new("foco", None); foco.location = (0.2, 2.0, 0.4); sc.collection.objects.link(foco)
-C.cine(sc, niebla=(0.80, 0.84, 0.88), niebla_ini=12.0, niebla_prof=60.0, niebla_fuerza=0.12, glare=0.3, cam_foco=[(cam, foco, 2.8)], mblur=False, look='AgX - High Contrast', exposicion=-0.35)
+cam_d = bpy.data.cameras.new("cam"); cam_d.lens = 32; cam = obj("cam", cam_d, None, (0.2, -2.2, 0.78), (math.radians(87), 0, 0)); sc.camera = cam
+foco = bpy.data.objects.new("foco", None); foco.location = (0.85, 2.1, 0.6); sc.collection.objects.link(foco)
+C.cine(sc, niebla=(0.80, 0.84, 0.88), niebla_ini=15.0, niebla_prof=80.0, niebla_fuerza=0.05, glare=0.3, cam_foco=[(cam, foco, 2.8)], mblur=False, look='AgX - High Contrast', exposicion=-0.35)
 
 # ---------- render 1: fondo completo, sin la barandilla
 for o in frente: o.hide_render = True
