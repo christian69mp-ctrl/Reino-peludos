@@ -89,6 +89,10 @@ def p_conejos(ctx):                    # la polvareda del «ejército» se le ec
     TC.sprite(ctx, "bicornio_a", 690, 1120, 0.75, rot=-0.45)
 
 
+def p_cleopatra(ctx):                  # la silueta de la reina con su corona delante de las pirámides
+    TC.sprite(ctx, "reina_a", 320, 1860, 1.55, sil=1.0)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -107,6 +111,7 @@ PORT = [
     ("t5_01_eiffel", "B", ["LO VENDIÓ", "DOS VECES"], "t4_escenarios/campo_a", (540, 1200, 1.12), p_eiffel, "contar", "picaro", (800, 1880, 1.9)),
     ("t5_02_tiburon", "C", ["YA EXISTÍA ANTES", "QUE LOS ÁRBOLES"], "t4_escenarios/mar_a", (540, 1150, 1.12), p_tiburon, "pensando", "sorprendido", (790, 1900, 1.9)),
     ("t5_03_conejos", "A", ["NAPOLEÓN HUYÓ", "DE ESTO"], "t4_escenarios/prado_a", (560, 1250, 1.2), p_conejos, "stop", "asustado", (800, 1880, 1.9)),
+    ("t5_04_cleopatra", "B", ["VIVIÓ MÁS CERCA", "DE TI QUE DE ESTO"], "t4_escenarios/desierto_a", (540, 1150, 1.12), p_cleopatra, "senalarse", "picaro", (800, 1880, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

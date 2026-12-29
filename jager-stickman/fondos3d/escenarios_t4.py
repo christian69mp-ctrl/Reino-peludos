@@ -474,6 +474,44 @@ elif ES == "prado":                    # prado de caza de 1807: hierba, tiendas 
     bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(40))); s_ = bpy.context.object; s_.data.energy = 2.8; s_.data.color = (1.0, 0.92, 0.78)
     cam((0.4, -3.0, 1.3), (0, 20, 2.6), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "desierto":                 # Guiza al atardecer: dunas, las tres pirámides al fondo, palmeras; cielo cálido
+    arena = C.pbr("arena_d", "gravel_floor_02", escala=0.3, tinte=(0.95, 0.72, 0.45), bump=0.2)
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 40, 0)); g = bpy.context.object; g.data.materials.append(arena)
+    sub = g.modifiers.new("sub", "SUBSURF"); sub.subdivision_type = "SIMPLE"; sub.levels = 6; sub.render_levels = 6
+    tx = bpy.data.textures.new("dunas", "CLOUDS"); tx.noise_scale = 6.0
+    dp = g.modifiers.new("dunas", "DISPLACE"); dp.texture = tx; dp.strength = 1.2; dp.mid_level = 0.6
+    caliza = C.pbr("caliza", "plastered_wall_04", escala=1.0, tinte=(0.92, 0.78, 0.55))
+    for k, (x, y, h) in enumerate(((-6, 55, 14), (9, 70, 13), (20, 85, 7))):
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=h * 1.1, depth=h, location=(x, y, h / 2 - 0.3), rotation=(0, 0, R(45 + 8 * k)))
+        bpy.context.object.data.materials.append(caliza)
+    tronco = K.mat("palma_t", (0.25, 0.18, 0.1), 0.8); hoja = K.mat("palma_h", (0.1, 0.25, 0.05), 0.7)
+    for k, (x, y) in enumerate(((-4.5, 9), (-6, 14), (5, 12))):
+        K.cilindro(sc, f"palma{k}", 0.12, 4.0, tronco, (x, y, 2.0), (0, R(5), 0))
+        for f in range(8):
+            a_ = f * 0.785; bpy.ops.mesh.primitive_plane_add(size=1, location=(x + math.cos(a_) * 0.8, y + math.sin(a_) * 0.8, 3.85)); o = bpy.context.object
+            o.scale = (1.7, 0.3, 1); o.rotation_euler = (0, R(25), a_); o.data.materials.append(hoja)
+    K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.6)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(75), 0, R(-60))); s_ = bpy.context.object; s_.data.energy = 3.5; s_.data.color = (1.0, 0.7, 0.45)
+    cam((0.3, -3.0, 1.4), (0, 30, 3.2), 24, 8.0, niebla=(0.95, 0.75, 0.55), niebla_ini=20.0, niebla_prof=120.0, niebla_fuerza=0.08)
+    CERCA = -100.0
+elif ES == "luna":                     # superficie lunar: regolito gris, cráteres, cielo negro y la Tierra
+    bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 30, 0)); g = bpy.context.object
+    g.data.materials.append(C.pbr("regolito", "concrete_wall_008", escala=0.3, tinte=(0.6, 0.6, 0.62)))
+    sub = g.modifiers.new("sub", "SUBSURF"); sub.subdivision_type = "SIMPLE"; sub.levels = 6; sub.render_levels = 6
+    tx = bpy.data.textures.new("crat", "VORONOI"); tx.noise_scale = 3.0
+    dp = g.modifiers.new("crat", "DISPLACE"); dp.texture = tx; dp.strength = 0.6
+    for k in range(10):
+        K.esfera(sc, f"roca_l{k}", random.uniform(0.15, 0.6), C.pbr("roca_l", "rock_boulder_dry", escala=1.5, tinte=(0.5, 0.5, 0.5)), (random.uniform(-6, 6), random.uniform(3, 25), 0.1), (1.3, 1, 0.7))
+    w = bpy.data.worlds.new("espacio"); sc.world = w; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0, 0, 0, 1)
+    tm_ = bpy.data.materials.new("tierra"); tm_.use_nodes = True; nt = tm_.node_tree; bs = nt.nodes["Principled BSDF"]
+    vo = nt.nodes.new("ShaderNodeTexNoise"); vo.inputs["Scale"].default_value = 3.0; rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].color = (0.03, 0.12, 0.45, 1); rp.color_ramp.elements[1].position = 0.6; rp.color_ramp.elements[1].color = (0.15, 0.4, 0.1, 1)
+    e3 = rp.color_ramp.elements.new(0.7); e3.color = (0.95, 0.95, 0.95, 1)
+    nt.links.new(vo.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], bs.inputs["Base Color"])
+    K.esfera(sc, "tierra", 6.0, tm_, (-14, 80, 30))
+    bpy.ops.object.light_add(type="SUN", rotation=(R(70), 0, R(60))); s_ = bpy.context.object; s_.data.energy = 4.5
+    cam((0.3, -3.0, 1.4), (0, 30, 3.5), 24, 8.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))

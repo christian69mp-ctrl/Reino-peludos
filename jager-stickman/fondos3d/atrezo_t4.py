@@ -840,6 +840,61 @@ elif SP == "latigo":                   # látigo de cochero
     cu.data.bevel_depth = 0.005; cu.data.materials.append(K.mat("cuero_l", (0.12, 0.07, 0.04), 0.6))
     foto((0.25, -1.6, 0.4), (0.25, 0, 0.35), 50, (360, 360), fuerza=1.2)
     PUNTOS.update(ancla=(0, 0, 0.2), mano=(0, 0, 0.15))
+elif SP == "piramide":                 # la Gran Pirámide de cerca: bloques de caliza escalonados
+    caliza = C.pbr("caliza_p", "plastered_wall_04", escala=3.0, tinte=(0.92, 0.78, 0.55), bump=0.8)
+    for k in range(18):
+        w = 2.0 * (1 - k / 18); K.caja(sc, f"piso{k}", (w, w, 1 / 9), caliza, (0, 0, k / 9 + 1 / 18), (0, 0, R(45)), bisel=0.005)
+    sombra(); foto((0.0, -9.0, 1.2), (0, 0, 1.0), 50, (700, 560), fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, 0), cima=(0, 0, 2.0))
+elif SP == "reina":                    # busto de la reina: melena negra recta, collar ancho de oro y lapislázuli, corona de disco solar con cuernos
+    piel = K.mat("piel_r", (0.72, 0.5, 0.34), 0.45); pelo = K.mat("pelo_r", (0.02, 0.02, 0.025), 0.35, sheen=0.4)
+    oro = K.mat("oro_r", (0.9, 0.68, 0.25), 0.25, metal=1.0); azul = K.mat("lapis", (0.05, 0.15, 0.55), 0.3)
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.2, radius2=0.09, depth=0.3, location=(0, 0, 0.15)); t_ = bpy.context.object
+    t_.scale = (1.0, 0.55, 1.0); t_.data.materials.append(K.mat("lino", (0.95, 0.93, 0.86), 0.7))
+    K.cilindro(sc, "cuello_r", 0.045, 0.12, piel, (0, 0, 0.34))
+    for k, (r, m) in enumerate(((0.17, oro), (0.145, azul), (0.12, oro), (0.095, azul))):
+        K.cilindro(sc, f"collar{k}", r, 0.02, m, (0, -0.005 * k, 0.29 + k * 0.006), v=48); bpy.context.object.scale = (1, 0.62, 1)
+    K.esfera(sc, "cabeza_r", 0.095, piel, (0, 0, 0.47), (0.88, 0.95, 1.12))
+    K.esfera(sc, "craneo_p", 0.108, pelo, (0, 0.03, 0.49), (1.0, 0.9, 1.05))
+    for sx in (-1, 1):
+        K.caja(sc, f"melena{sx}", (0.06, 0.12, 0.2), pelo, (sx * 0.085, 0.01, 0.41), bisel=0.02)
+    K.caja(sc, "flequillo", (0.16, 0.05, 0.035), pelo, (0, -0.06, 0.55), bisel=0.012)
+    K.cilindro(sc, "diadema", 0.105, 0.02, oro, (0, 0.01, 0.575), v=48)
+    K.esfera(sc, "cobra_c", 0.018, oro, (0, -0.105, 0.6), (0.9, 0.6, 1.5))
+    K.cilindro(sc, "disco", 0.09, 0.015, K.mat("disco", (0.85, 0.25, 0.1), 0.3, metal=0.6), (0, 0.02, 0.73), (R(90), 0, 0), v=48)
+    for sx in (-1, 1):
+        bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); cu = bpy.context.object; p_ = cu.data.splines[0].bezier_points
+        p_[0].co = (sx * 0.03, 0.02, 0.6); p_[0].handle_left = (sx * 0.02, 0.02, 0.58); p_[0].handle_right = (sx * 0.14, 0.02, 0.62)
+        p_[1].co = (sx * 0.1, 0.02, 0.82); p_[1].handle_left = (sx * 0.15, 0.02, 0.72); p_[1].handle_right = (sx * 0.08, 0.02, 0.86)
+        cu.data.bevel_depth = 0.012; cu.data.materials.append(oro)
+    for sx in (-1, 1):
+        K.esfera(sc, f"ojo_r{sx}", 0.011, K.mat("ojo_r", (0.02, 0.02, 0.02), 0.1), (sx * 0.033, -0.083, 0.48))
+        K.caja(sc, f"kohl{sx}", (0.038, 0.004, 0.006), K.mat("kohl", (0.01, 0.01, 0.01), 0.3), (sx * 0.043, -0.086, 0.485), (0, R(-12 * sx), 0), bisel=0.0)
+    K.esfera(sc, "labios", 0.013, K.mat("labios", (0.55, 0.15, 0.15), 0.4), (0, -0.088, 0.425), (1.8, 0.5, 0.6))
+    sombra(); foto((0, -1.9, 0.45), (0, 0, 0.44), 50, (420, 620), fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, 0), cabeza=(0, 0, 0.5))
+elif SP == "cohete":                   # cohete lunar blanco y negro de tres fases
+    bl = K.mat("cohete_b", (0.92, 0.92, 0.9), 0.4); ng = K.mat("cohete_n", (0.03, 0.03, 0.03), 0.4)
+    for k, (z, h, m) in enumerate(((0.9, 1.8, bl), (2.15, 0.7, ng), (2.95, 0.9, bl), (3.6, 0.4, ng))):
+        K.cilindro(sc, f"fase{k}", 0.2 if k < 2 else 0.16, h, m, (0, 0, z))
+    bpy.ops.mesh.primitive_cone_add(radius1=0.16, depth=0.5, location=(0, 0, 4.05)); bpy.context.object.data.materials.append(bl)
+    K.cilindro(sc, "torre_e", 0.01, 0.4, ng, (0, 0, 4.5))
+    for a_ in range(4):
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.25, depth=0.03, location=(math.cos(a_ * 1.57) * 0.25, math.sin(a_ * 1.57) * 0.25, 0.25), rotation=(R(90), 0, a_ * 1.57 + 1.57))
+        bpy.context.object.data.materials.append(ng)
+    for k in range(5): K.cilindro(sc, f"tob{k}", 0.05, 0.15, ng, (math.cos(k * 1.26) * 0.1, math.sin(k * 1.26) * 0.1, -0.06))
+    K.caja(sc, "franja", (0.02, 0.41, 0.3), ng, (0, 0, 1.2), bisel=0.0)
+    foto((0, -12, 2.2), (0, 0, 2.2), 50, (300, 1000), fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, -0.12), cola=(0, 0, -0.12))
+elif SP == "columna":                  # columna griega dórica con capitel
+    marmol = K.mat("marmol_c", (0.92, 0.9, 0.86), 0.3)
+    K.caja(sc, "basa", (0.6, 0.6, 0.1), marmol, (0, 0, 0.05), bisel=0.01)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.22, depth=2.6, location=(0, 0, 1.4)); c_ = bpy.context.object; c_.data.materials.append(marmol)
+    for k in range(20):
+        a_ = k * 2 * math.pi / 20; K.cilindro(sc, f"estria{k}", 0.025, 2.6, K.mat("estria", (0.78, 0.76, 0.72), 0.4), (0.215 * math.cos(a_), 0.215 * math.sin(a_), 1.4))
+    K.cilindro(sc, "equino", 0.3, 0.12, marmol, (0, 0, 2.76)); K.caja(sc, "abaco", (0.7, 0.7, 0.12), marmol, (0, 0, 2.88), bisel=0.01)
+    sombra(); foto((0, -8.0, 1.5), (0, 0, 1.5), 50, (360, 1000), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)
