@@ -149,6 +149,101 @@ elif ES == "via":                      # campo de EE. UU. con vía de tren y pos
     cielo_atardecer(14.0, 120.0, 0.32)
     cam((0, -1.0, 1.4), (0, 8, 1.9), 28, 4.0, niebla=(0.75, 0.82, 0.9), niebla_ini=20.0, niebla_prof=120.0, niebla_fuerza=0.1)
     CERCA = -100.0
+elif ES in ("salon30", "aula"):         # salón de los años 30 (toma limpio/sucio, MISMA cámara) · aula de escuela
+    mad = C.pbr("suelo_m", "wood_table_001", escala=0.9, tinte=(0.6, 0.42, 0.28))
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 5, 0)); bpy.context.object.data.materials.append(mad)
+    def papel_pintado(sucio):
+        m = bpy.data.materials.new("papel"); nt = m.node_tree; b_ = nt.nodes["Principled BSDF"]
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        wv = nt.nodes.new("ShaderNodeTexWave"); wv.wave_type = "BANDS"; wv.bands_direction = "X"; wv.inputs["Scale"].default_value = 30.0
+        vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.inputs["Scale"].default_value = 60.0
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+        mx.inputs[6].default_value = (0.72, 0.6, 0.38, 1); mx.inputs[7].default_value = (0.32, 0.42, 0.28, 1)
+        nt.links.new(tc.outputs["Object"], wv.inputs["Vector"]); nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+        nt.links.new(wv.outputs["Fac"], mx.inputs[0])
+        mx2 = nt.nodes.new("ShaderNodeMix"); mx2.data_type = "RGBA"
+        nt.links.new(mx.outputs[2], mx2.inputs[6]); mx2.inputs[7].default_value = (0.7, 0.25, 0.2, 1)
+        lt_ = nt.nodes.new("ShaderNodeMath"); lt_.operation = "LESS_THAN"; lt_.inputs[1].default_value = 0.12
+        nt.links.new(vo.outputs["Distance"], lt_.inputs[0]); nt.links.new(lt_.outputs[0], mx2.inputs[0])
+        col = mx2.outputs[2]
+        if sucio:                      # hollín: oscurece mucho, más arriba que abajo, con manchas
+            sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sep.inputs[0])
+            nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0
+            nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+            ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = 0.3
+            nt.links.new(sep.outputs["Z"], ad.inputs[0]); nt.links.new(nz.outputs["Fac"], ad.inputs[2])
+            ad2 = nt.nodes.new("ShaderNodeMath"); ad2.operation = "ADD"; ad2.inputs[1].default_value = 0.55
+            nt.links.new(ad.outputs[0], ad2.inputs[0]); ad = ad2
+            cl = nt.nodes.new("ShaderNodeClamp"); nt.links.new(ad.outputs[0], cl.inputs[0])
+            mx3 = nt.nodes.new("ShaderNodeMix"); mx3.data_type = "RGBA"; mx3.inputs[7].default_value = (0.05, 0.045, 0.04, 1)
+            nt.links.new(cl.outputs[0], mx3.inputs[0]); nt.links.new(col, mx3.inputs[6]); col = mx3.outputs[2]
+        nt.links.new(col, b_.inputs["Base Color"]); b_.inputs["Roughness"].default_value = 0.8
+        return m
+    if ES == "salon30":
+        pared = K.caja(sc, "pared", (12, 0.15, 3.2), papel_pintado(TOMA == "sucio"), (0, 3.2, 1.6), bisel=0.0)
+        K.caja(sc, "rodapie", (12, 0.2, 0.18), C.pbr("rod", "wood_table_001", escala=1.0, tinte=(0.35, 0.22, 0.14)), (0, 3.08, 0.09))
+        hierro = K.mat("hierro_e", (0.05, 0.05, 0.055), 0.5, metal=0.7)
+        K.cilindro(sc, "estufa", 0.3, 0.8, hierro, (-1.3, 2.6, 0.5)); K.cilindro(sc, "tapa_e", 0.34, 0.06, hierro, (-1.3, 2.6, 0.93))
+        K.cilindro(sc, "tubo_e", 0.07, 2.2, hierro, (-1.3, 2.6, 2.05))
+        K.caja(sc, "boca_e", (0.25, 0.03, 0.2), K.mat("fuego", (1.0, 0.4, 0.05), 0.5), (-1.3, 2.3, 0.45))
+        bpy.ops.object.light_add(type="POINT", location=(-1.3, 2.1, 0.45)); f = bpy.context.object; f.data.energy = 120; f.data.color = (1.0, 0.45, 0.12)
+        K.caja(sc, "cuadro", (0.7, 0.04, 0.5), C.pbr("marco_c", "wood_table_001", escala=2.0, tinte=(0.5, 0.35, 0.15)), (0.9, 3.1, 1.85))
+        K.caja(sc, "lienzo", (0.6, 0.05, 0.4), K.mat("lienzo", (0.3, 0.4, 0.5), 0.7), (0.9, 3.09, 1.85))
+        K.caja(sc, "mesita", (0.6, 0.45, 0.04), C.pbr("mes", "wood_table_001", escala=1.0), (1.4, 2.6, 0.7))
+        for sx in (-1, 1):
+            for sy in (-1, 1): K.cilindro(sc, f"pata{sx}{sy}", 0.02, 0.7, K.mat("pata_m", (0.2, 0.12, 0.07), 0.5), (1.4 + sx * 0.25, 2.6 + sy * 0.18, 0.35))
+        bpy.ops.object.light_add(type="AREA", location=(2.5, 0.0, 2.5)); a_ = bpy.context.object; a_.data.energy = 500; a_.data.size = 2.0
+        a_.rotation_euler = (R(55), 0, R(40)); a_.data.color = (1.0, 0.9, 0.75)
+        K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.35)
+        cam((0.1, -2.0, 1.25), (0, 3.0, 1.45), 28, 5.0, niebla_fuerza=0.0)
+    else:                              # aula: pizarra, pupitres, ventana con luz
+        yeso = C.pbr("yeso_a", "plastered_wall_04", escala=1.2, tinte=(0.85, 0.82, 0.7))
+        K.caja(sc, "pared", (12, 0.15, 3.4), yeso, (0, 3.6, 1.7))
+        K.caja(sc, "pizarra", (2.6, 0.05, 1.2), K.mat("pizarra", (0.06, 0.18, 0.12), 0.85), (0.2, 3.5, 1.65))
+        K.caja(sc, "marco_p", (2.75, 0.04, 1.35), C.pbr("marco_p", "wood_table_001", escala=1.0, tinte=(0.5, 0.33, 0.2)), (0.2, 3.52, 1.65))
+        for k, (x, z, w) in enumerate(((-0.6, 1.9, 0.5), (0.3, 1.75, 0.8), (0.9, 1.45, 0.4))):   # tiza (garabatos)
+            K.caja(sc, f"tiza{k}", (w, 0.02, 0.025), K.mat("tiza", (0.9, 0.9, 0.85), 0.9), (x, 3.47, z), (0, R(-8 + k * 9), 0))
+        mesa = C.pbr("pupitre", "wood_table_001", escala=1.0, tinte=(0.7, 0.5, 0.32))
+        for k, (x, y) in enumerate(((-1.1, 1.6), (0.9, 1.6), (-1.4, 2.6), (1.2, 2.6))):
+            K.caja(sc, f"tablero{k}", (0.8, 0.5, 0.04), mesa, (x, y, 0.62))
+            for sx in (-1, 1): K.caja(sc, f"lado{k}{sx}", (0.04, 0.45, 0.6), K.mat("hierro_p", (0.12, 0.12, 0.12), 0.5, metal=0.6), (x + sx * 0.36, y, 0.31))
+        bpy.ops.object.light_add(type="AREA", location=(-3.5, 1.5, 2.5)); a_ = bpy.context.object; a_.data.energy = 1500; a_.data.size = 2.5
+        a_.rotation_euler = (0, R(-65), 0); a_.data.color = (1.0, 0.95, 0.85)
+        K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.7)
+        cam((0.1, -1.8, 1.3), (0, 3.0, 1.35), 26, 5.0, niebla_fuerza=0.0)
+    CERCA = -100.0
+elif ES == "parque":                   # parque de Seattle (campus), nublado: césped, camino, banco, farola; árboles reales del HDRI
+    cesped = C.pbr("cesped_p", "aerial_rocks_02", escala=0.3, tinte=(0.18, 0.32, 0.1), rough_mult=1.2) if False else K.mat("cesped_p", (0.06, 0.12, 0.03), 0.9)
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 30, 0)); bpy.context.object.data.materials.append(cesped)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0.3, 6, 0.01)); cam_ = bpy.context.object; cam_.scale = (2.2, 40, 1)
+    cam_.data.materials.append(C.pbr("camino", "concrete_wall_008", escala=0.6, tinte=(0.6, 0.6, 0.58)))
+    hb = espiga_malla(); hb.data.materials.clear(); hb.data.materials.append(K.mat("hierba_p", (0.05, 0.11, 0.025), 0.8))
+    for i in range(7000):
+        y = random.uniform(0.6, 25); x = random.uniform(-0.6, 0.6) * (5 + y * 1.2)
+        if abs(x - 0.3) < 1.2: continue
+        o = bpy.data.objects.new(f"hp{i}", hb.data); sc.collection.objects.link(o)
+        o.location = (x, y, 0); o.scale = (0.8, 0.8, random.uniform(0.15, 0.3)); o.rotation_euler = (R(random.uniform(-20, 20)), R(random.uniform(-20, 20)), random.uniform(0, 6.28))
+    hb.location = (100, 100, -10)
+    mad = C.pbr("banco_p", "wood_table_001", escala=1.0, tinte=(0.5, 0.35, 0.22)); hierro = K.mat("hierro_b", (0.04, 0.05, 0.05), 0.4, metal=0.7)
+    for k in range(3): K.caja(sc, f"tabla{k}", (1.6, 0.12, 0.04), mad, (2.6, 4.0 + k * 0.14, 0.45), bisel=0.01)
+    for k in range(2): K.caja(sc, f"resp{k}", (1.6, 0.04, 0.12), mad, (2.6, 4.38, 0.62 + k * 0.17), bisel=0.01)
+    for sx in (-1, 1): K.caja(sc, f"pata_b{sx}", (0.06, 0.45, 0.45), hierro, (2.6 + sx * 0.7, 4.15, 0.22))
+    K.cilindro(sc, "farola", 0.05, 3.4, hierro, (-1.6, 5.0, 1.7)); K.esfera(sc, "farol", 0.16, K.mat("farol", (0.95, 0.9, 0.75), 0.2), (-1.6, 5.0, 3.5))
+    corteza = C.pbr("corteza", "bark_willow", escala=1.0) if False else K.mat("corteza", (0.12, 0.08, 0.05), 0.9)
+    hojas = [K.mat(f"hojas{k}", c, 0.85, sheen=0.4) for k, c in enumerate(((0.05, 0.13, 0.03), (0.08, 0.16, 0.04), (0.04, 0.1, 0.03)))]
+    random.seed(7)
+    for i, (x, y, h) in enumerate(() and ((-3.2, 6, 5.5), (4.6, 8, 6.5), (-5.5, 12, 7), (6.5, 14, 7.5), (-2.8, 18, 6), (2.5, 22, 7), (-7, 20, 8), (8, 24, 8), (-1, 30, 9), (5, 34, 9))):
+        K.cilindro(sc, f"tronco{i}", 0.12 + h * 0.015, h * 0.6, corteza, (x, y, h * 0.3))
+        for k in range(9):
+            r = random.uniform(0.9, 1.4) * h / 5.5
+            K.esfera(sc, f"copa{i}_{k}", r, hojas[k % 3], (x + random.uniform(-1, 1) * h / 6, y + random.uniform(-0.6, 0.6), h * 0.62 + random.uniform(-0.3, 0.9) * h / 5.5),
+                     (1, 1, random.uniform(0.8, 1.1)))
+    K.cielo(sc, "cloudy_vondelpark_4k.hdr", 0.8, 200, (2.0, 40, -35))
+    if TOMA == "a":
+        cam((0.2, -1.2, 1.35), (0.3, 8, 2.2), 26, 4.0, niebla=(0.7, 0.74, 0.78), niebla_ini=20.0, niebla_prof=80.0, niebla_fuerza=0.03)
+    else:                              # contrapicado: mucho cielo para los cuervos
+        cam((0.6, -0.8, 0.5), (0.3, 8, 4.5), 22, 4.0, niebla=(0.7, 0.74, 0.78), niebla_ini=20.0, niebla_prof=80.0, niebla_fuerza=0.03)
+    CERCA = -100.0
 if ES == "trigal":
     CERCA = K.arg('--cerca', 3.0)
 K.render_capas(sc, OUT, cerca=K.arg('--cerca', CERCA), lejos=K.arg('--lejos', 30.0))

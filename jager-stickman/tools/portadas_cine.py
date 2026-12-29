@@ -31,6 +31,12 @@ def p_correo(ctx):                     # el paquete con agujeros para respirar, 
     TC.sprite(ctx, "paquete_cerrado", 440, 1330, 1.15, rot=-0.04)
 
 
+def p_plastilina(ctx):                 # masa gris y bolas de colores: «no se inventó para jugar»
+    TC.sprite(ctx, "masa_a", 300, 1420, 1.6)
+    for k, c in enumerate(("rojo", "azul", "amarillo")):
+        TC.sprite(ctx, f"bola_{c}", 520 + k * 120, 1440 + (k % 2) * 30, 0.9)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -38,6 +44,7 @@ def p_emus(ctx):                       # el «enemigo» a contraluz: la portada 
 # orden de publicación y color del ciclo: (id, color, titular, plano, (fx, fy, zoom), gags, pose, expresión, x de Jager)
 PORT = [
     ("t4_01_pinguino", "A", ["TIENE MÁS RANGO", "QUE TÚ"], "t4_01_pinguino/01_recinto_vacio", (540, 1050, 1.1), p_pinguino, "saludo", "nervioso", 830),
+    ("t4_03_plastilina", "A", ["NO SE INVENTÓ", "PARA JUGAR"], "t4_bodegones/plastilina_a", (540, 1000, 1.05), p_plastilina, "jarras", "picaro", 860),
     ("t4_04_correo", "B", ["A LA ABUELA", "LE LLEGÓ ESTO"], "t4_escenarios/correos_b", (540, 1060, 1.05), p_correo, "sorpresa", "flipando", 830),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]

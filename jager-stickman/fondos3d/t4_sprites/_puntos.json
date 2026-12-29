@@ -156,5 +156,137 @@
    200.0,
    253.5
   ]
+ },
+ "bola_rojo": {
+  "ancla": [
+   200.0,
+   251.1
+  ]
+ },
+ "bola_azul": {
+  "ancla": [
+   200.0,
+   251.1
+  ]
+ },
+ "bola_amarillo": {
+  "ancla": [
+   200.0,
+   251.1
+  ]
+ },
+ "bola_verde": {
+  "ancla": [
+   200.0,
+   251.1
+  ]
+ },
+ "bola_gris": {
+  "ancla": [
+   200.0,
+   251.1
+  ]
+ },
+ "masa_a": {
+  "ancla": [
+   200.0,
+   243.9
+  ]
+ },
+ "bote_gris": {
+  "ancla": [
+   200.0,
+   304.3
+  ]
+ },
+ "bote_color": {
+  "ancla": [
+   200.0,
+   304.3
+  ]
+ },
+ "figura_muneco": {
+  "ancla": [
+   210.0,
+   285.7
+  ]
+ },
+ "figura_caracol": {
+  "ancla": [
+   210.0,
+   285.7
+  ]
+ },
+ "radiador_a": {
+  "ancla": [
+   300.0,
+   456.0
+  ]
+ },
+ "carbon_a": {
+  "ancla": [
+   200.0,
+   228.2
+  ]
+ },
+ "pala_a": {
+  "ancla": [
+   200.0,
+   169.1
+  ],
+  "mano": [
+   200.0,
+   169.1
+  ]
+ },
+ "nino_pie": {
+  "ancla": [
+   350.0,
+   774.6
+  ],
+  "cabeza": [
+   350.0,
+   259.7
+  ]
+ },
+ "nino_brazos": {
+  "ancla": [
+   350.0,
+   774.6
+  ],
+  "cabeza": [
+   350.0,
+   259.7
+  ]
+ },
+ "cuervo_pie": {
+  "ancla": [
+   300.0,
+   452.1
+  ]
+ },
+ "cuervo_grazna": {
+  "ancla": [
+   300.0,
+   452.1
+  ]
+ },
+ "cuervo_vuela1": {
+  "ancla": [
+   300.0,
+   300.0
+  ]
+ },
+ "cuervo_vuela2": {
+  "ancla": [
+   300.0,
+   300.0
+  ]
+ },
+ "mascara_a": {
+  "ancla": [
+   210.0,
+   230.0
+  ]
  }
 }
