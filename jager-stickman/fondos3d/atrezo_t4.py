@@ -895,6 +895,76 @@ elif SP == "columna":                  # columna griega dórica con capitel
     K.cilindro(sc, "equino", 0.3, 0.12, marmol, (0, 0, 2.76)); K.caja(sc, "abaco", (0.7, 0.7, 0.12), marmol, (0, 0, 2.88), bisel=0.01)
     sombra(); foto((0, -8.0, 1.5), (0, 0, 1.5), 50, (360, 1000), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.3)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP in ("aldeana", "aldeano", "musico"):   # gente de Estrasburgo en 1518 (muñecos como la niña), bailando o tocando
+    piel = K.mat("piel_m", (0.85, 0.63, 0.5), 0.5); pelo = K.mat("pelo_m", (0.3, 0.17, 0.08) if SP != "aldeano" else (0.12, 0.07, 0.03), 0.6, sheen=0.4)
+    mujer = SP == "aldeana"
+    ropa = K.mat(f"ropa_{SP}", (0.55, 0.12, 0.1) if mujer else ((0.15, 0.3, 0.12) if SP == "aldeano" else (0.35, 0.15, 0.45)), 0.85, sheen=0.4)
+    delantal = K.mat("delantal", (0.92, 0.9, 0.82), 0.8); calzas = K.mat("calzas", (0.35, 0.25, 0.15), 0.8)
+    cansado = PO == "c"
+    paso = {"a": 1, "b": -1}.get(PO, 0)
+    root = bpy.data.objects.new("raiz", None); sc.collection.objects.link(root)
+    antes = set(sc.objects)
+    for sx in (-1, 1):                 # piernas: una levantada al bailar
+        alza = 0.12 if sx == paso else 0.0
+        K.cilindro(sc, f"pierna{sx}", 0.032, 0.32, calzas, (sx * 0.06 + sx * alza * 0.5, -alza * 0.3, 0.16 + alza), (R(-40 * (alza > 0)), R(sx * 25 * (alza > 0)), 0))
+        K.esfera(sc, f"zap{sx}", 0.045, K.mat("zap_m", (0.2, 0.12, 0.06), 0.5), (sx * 0.06 + sx * alza, -0.02 - alza * 0.6, 0.025 + alza * 1.6), (0.9, 1.4, 0.6))
+    if mujer:
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.24 if paso else 0.2, radius2=0.1, depth=0.5, location=(0, 0, 0.5)); f_ = bpy.context.object
+        f_.data.materials.append(ropa); f_.rotation_euler = (0, R(8 * paso), 0)
+        K.cilindro(sc, "faja", 0.125, 0.035, delantal, (0, 0, 0.62))
+    else:
+        K.cilindro(sc, "tunica", 0.14, 0.4, ropa, (0, 0, 0.5)); K.cilindro(sc, "cinturon", 0.145, 0.03, K.mat("cinto", (0.2, 0.1, 0.04), 0.5), (0, 0, 0.45))
+    for sx in (-1, 1):                 # brazos: arriba al bailar, abajo si toca o está agotado
+        if paso:
+            arr = sx == paso
+            K.cilindro(sc, f"brazo{sx}", 0.03, 0.3, ropa, (sx * 0.2, 0, 0.84 if arr else 0.72), (0, R(sx * (25 if arr else 70)), 0))
+            K.esfera(sc, f"mano{sx}", 0.035, piel, (sx * (0.26 if arr else 0.33), 0, 0.99 if arr else 0.77))
+        elif SP == "musico":
+            K.cilindro(sc, f"brazo{sx}", 0.03, 0.26, ropa, (sx * 0.12, -0.1, 0.68), (R(70), 0, R(sx * -20)))
+            K.esfera(sc, f"mano{sx}", 0.035, piel, (sx * 0.05, -0.22, 0.72 + 0.05 * sx))
+        else:
+            K.cilindro(sc, f"brazo{sx}", 0.03, 0.3, ropa, (sx * 0.17, 0, 0.55), (0, R(sx * -12), 0)); K.esfera(sc, f"mano{sx}", 0.035, piel, (sx * 0.2, 0, 0.4))
+    K.cilindro(sc, "cuello", 0.04, 0.06, piel, (0, 0, 0.73))
+    K.esfera(sc, "cabeza", 0.13, piel, (0, 0, 0.86), (1, 0.95, 1.05))
+    if mujer:
+        K.esfera(sc, "cofia", 0.14, delantal, (0, 0.03, 0.9), (1.05, 1.0, 0.95)); K.esfera(sc, "flequillo", 0.08, pelo, (0, -0.08, 0.95), (1.3, 0.5, 0.35))
+    elif SP == "musico":
+        K.esfera(sc, "gorro_m", 0.14, K.mat("gorro_m", (0.8, 0.6, 0.15), 0.6), (0, 0.02, 0.95), (1.05, 1.05, 0.6))
+        bpy.ops.mesh.primitive_cone_add(radius1=0.05, depth=0.3, location=(0.0, 0.02, 1.08), rotation=(R(-30), 0, 0)); bpy.context.object.data.materials.append(K.mat("gorro_m", (0.8, 0.6, 0.15), 0.6))
+        if PO == "flauta":
+            K.cilindro(sc, "flauta", 0.014, 0.42, K.mat("flauta", (0.55, 0.35, 0.15), 0.4), (0, -0.33, 0.75), (R(70), 0, 0))
+        else:
+            K.cilindro(sc, "tambor", 0.13, 0.16, K.mat("tambor", (0.6, 0.2, 0.1), 0.5), (0, -0.2, 0.5), (R(80), 0, 0))
+            K.cilindro(sc, "parche", 0.125, 0.165, K.mat("parche", (0.92, 0.88, 0.76), 0.7), (0, -0.2, 0.5), (R(80), 0, 0))
+    else:
+        K.esfera(sc, "pelo", 0.135, pelo, (0, 0.03, 0.89), (1.02, 1.0, 0.8)); K.esfera(sc, "capucha", 0.16, ropa, (0, 0.06, 0.8), (1.1, 0.9, 0.7))
+    for sx in (-1, 1):
+        if cansado:
+            K.caja(sc, f"ojo{sx}", (0.035, 0.005, 0.008), K.mat("ojo", (0.02, 0.02, 0.02), 0.1), (sx * 0.045, -0.125, 0.87), bisel=0.0)
+        else:
+            K.esfera(sc, f"ojo{sx}", 0.016, K.mat("ojo", (0.02, 0.02, 0.02), 0.1), (sx * 0.045, -0.12, 0.87))
+        K.esfera(sc, f"mejilla{sx}", 0.025, K.mat("mej", (0.95, 0.5, 0.45), 0.6), (sx * 0.075, -0.11, 0.82), (1, 0.4, 0.7))
+    K.esfera(sc, "boca", 0.022, K.mat("boca", (0.5, 0.1, 0.1), 0.5), (0, -0.125, 0.8), (1.2, 0.4, 0.8 if paso else 0.3))
+    if cansado:                        # tumbado, agotado
+        for o in set(sc.objects) - antes:
+            if o.parent is None: o.parent = root
+        root.rotation_euler = (0, R(-90), 0); root.location = (0.15, 0, 0.13)
+    sombra()
+    if cansado:
+        foto((0.0, -2.8, 0.25), (-0.45, 0, 0.15), 50, (1000, 500), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.2, rot=140)
+    else:
+        foto((0.25, -2.6, 0.62), (0, 0, 0.55), 50, (700, 1000), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.2, rot=140)
+    PUNTOS.update(ancla=(0, 0, 0), cabeza=(0, 0, 1.0))
+elif SP == "cronica":                  # crónica de 1518: libro abierto, pergamino con letra gótica y capitular roja
+    perg = K.mat("perg", (0.88, 0.8, 0.62), 0.8); tapa = K.mat("tapa_c", (0.35, 0.12, 0.06), 0.6)
+    for sx in (-1, 1):
+        K.caja(sc, f"tapa{sx}", (0.3, 0.42, 0.02), tapa, (sx * 0.155, 0, 0.01), (0, R(sx * -6), 0), bisel=0.005)
+        K.caja(sc, f"hoja{sx}", (0.28, 0.4, 0.03), perg, (sx * 0.145, 0, 0.035), (0, R(sx * -6), 0), bisel=0.01)
+        for k in range(11):
+            K.caja(sc, f"linea{sx}{k}", (0.22 - 0.04 * (k % 3 == 2), 0.008, 0.002), K.mat("tinta", (0.08, 0.06, 0.05), 0.6), (sx * 0.145, -0.16 + k * 0.03, 0.06 + 0.012 * (sx > 0) * 0), (0, R(sx * -6), 0), bisel=0.0)
+    K.caja(sc, "capitular", (0.05, 0.05, 0.003), K.mat("capit", (0.7, 0.08, 0.06), 0.5), (-0.23, 0.13, 0.055), (0, R(6), 0), bisel=0.0)
+    sombra(); foto((0, -0.7, 0.75), (0, 0.02, 0.03), 50, (600, 460), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

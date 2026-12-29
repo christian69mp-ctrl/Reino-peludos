@@ -512,6 +512,38 @@ elif ES == "luna":                     # superficie lunar: regolito gris, cráte
     bpy.ops.object.light_add(type="SUN", rotation=(R(70), 0, R(60))); s_ = bpy.context.object; s_.data.energy = 4.5
     cam((0.3, -3.0, 1.4), (0, 30, 3.5), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "estrasburgo":              # plaza de Estrasburgo en 1518: casas de entramado, adoquines, la aguja de la catedral (toma b: con escenario y banderines)
+    bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 10, 0)); bpy.context.object.data.materials.append(C.pbr("adoq_e", "cobblestone_floor_08", escala=0.35, tinte=(0.62, 0.58, 0.52)))
+    yeso = C.pbr("yeso_e", "plastered_wall_04", escala=1.0, tinte=(0.95, 0.9, 0.8)); viga = K.mat("viga_e", (0.15, 0.08, 0.04), 0.6)
+    teja = K.mat("teja_e", (0.5, 0.18, 0.1), 0.7)
+    for k, (x, y, ancho, alto, rz) in enumerate(((-6.6, 9.5, 3.4, 5.0, 14), (-3.3, 11.6, 3.3, 5.6, 6), (0.2, 12.4, 3.6, 5.2, 0), (3.7, 11.6, 3.3, 5.8, -6), (6.9, 9.5, 3.4, 4.8, -14))):
+        cas = bpy.data.objects.new(f"casa{k}", None); sc.collection.objects.link(cas); antes = set(sc.objects)
+        K.caja(sc, f"muro{k}", (ancho, 2.0, alto), yeso, (0, 0, alto / 2), bisel=0.0)
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=ancho * 0.78, depth=2.4, location=(0, 0, alto + 1.2), rotation=(0, 0, R(45))); t_ = bpy.context.object; t_.scale = (1, 0.9, 1); t_.data.materials.append(teja)
+        for z in (0.1, alto * 0.35, alto * 0.68, alto - 0.1): K.caja(sc, f"vh{k}{z:.1f}", (ancho + 0.04, 0.06, 0.14), viga, (0, -1.0, z), bisel=0.0)
+        for xx in (-ancho / 2, -ancho / 6, ancho / 6, ancho / 2): K.caja(sc, f"vv{k}{xx:.1f}", (0.13, 0.06, alto), viga, (xx, -1.0, alto / 2), bisel=0.0)
+        for xx in (-ancho / 3, ancho / 3):
+            K.caja(sc, f"cruz{k}{xx:.1f}", (0.1, 0.05, alto * 0.36), viga, (xx * 0.9, -1.0, alto * 0.52), (0, R(28 if xx > 0 else -28), 0), bisel=0.0)
+            for z in (alto * 0.5, alto * 0.83): K.caja(sc, f"ven{k}{xx:.1f}{z:.1f}", (0.45, 0.07, 0.6), K.mat("ven_e", (0.08, 0.1, 0.12), 0.1), (xx * 0.5, -1.02, z), bisel=0.0)
+        K.caja(sc, f"puerta_e{k}", (0.8, 0.07, 1.6), K.mat("puerta_e", (0.25, 0.12, 0.05), 0.5), (0, -1.02, 0.8), bisel=0.0)
+        for o in set(sc.objects) - antes:
+            if o.parent is None: o.parent = cas
+        cas.location = (x, y, 0); cas.rotation_euler = (0, 0, R(rz))
+    piedra = K.mat("arenisca", (0.6, 0.3, 0.25), 0.7)
+    K.caja(sc, "torre_cat", (2.2, 2.2, 22), piedra, (1.5, 40, 11), bisel=0.0)
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=1.3, depth=12, location=(1.5, 40, 28)); bpy.context.object.data.materials.append(piedra)
+    if TOMA == "b":                    # escenario de madera con banderines
+        mad = C.pbr("mad_es", "wood_table_001", escala=0.8, tinte=(0.7, 0.5, 0.32))
+        K.caja(sc, "tablado", (5.0, 2.6, 0.8), mad, (0.3, 6.5, 0.4), bisel=0.02)
+        for x in (-2.0, 2.6):
+            K.cilindro(sc, f"poste{x}", 0.08, 3.5, mad, (x, 5.4, 1.75))
+        for k in range(12):
+            bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.16, depth=0.01, location=(-1.8 + k * 0.38, 5.4, 3.25 - 0.25 * math.sin(math.pi * k / 11)), rotation=(R(90), R(180), 0))
+            bpy.context.object.data.materials.append(K.mat(f"band_e{k % 3}", ((0.75, 0.1, 0.1), (0.95, 0.8, 0.2), (0.1, 0.3, 0.7))[k % 3], 0.6))
+    K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.85)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(55), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 3.0; s_.data.color = (1.0, 0.92, 0.8)
+    cam((0.3, -3.0, 1.4), (0.3, 12, 3.4), 24, 8.0, niebla=(0.8, 0.8, 0.82), niebla_ini=15.0, niebla_prof=60.0, niebla_fuerza=0.04)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))
