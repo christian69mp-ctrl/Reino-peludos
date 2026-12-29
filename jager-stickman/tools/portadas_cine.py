@@ -70,6 +70,12 @@ def p_burbujas(ctx):                   # la lámina misteriosa colgada en la par
     TC.sprite(ctx, "lamina_a", 400, 1560, 1.8, False, 1.0)
 
 
+def p_eiffel(ctx):                     # algo gigantesco tapado con la lona, y los fajos del timo
+    TC.sprite(ctx, "lona_a", 520, 1120, 1.3)
+    TC.sprite(ctx, "fajo_a", 360, 1860, 1.7, rot=-0.1)
+    TC.sprite(ctx, "contrato_a", 190, 1580, 0.8, rot=-0.2)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -85,6 +91,7 @@ PORT = [
     ("t4_06_ketchup", "B", ["TE LO RECETABA", "EL MÉDICO"], "t4_escenarios/botica_a", (520, 1080, 1.15), p_ketchup, "explicar_uno", "picaro", 850),
     ("t4_08_guisantes", "C", ["ASÍ TE", "DESPERTABAN"], "t4_escenarios/londres_noche", (560, 1250, 1.25), p_guisantes, "chulo", "picaro", (790, 1800, 1.9)),
     ("t4_09_burbujas", "A", ["SE INVENTÓ PARA", "LA PARED"], "t4_escenarios/salon30_limpio", (520, 1250, 1.25), p_burbujas, "presentar", "picaro", (800, 1830, 1.9)),
+    ("t5_01_eiffel", "B", ["LO VENDIÓ", "DOS VECES"], "t4_escenarios/campo_a", (540, 1200, 1.12), p_eiffel, "contar", "picaro", (800, 1880, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

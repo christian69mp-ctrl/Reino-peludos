@@ -397,6 +397,58 @@ elif ES == "londres":                  # calle obrera de Londres hacia 1900, de 
         K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.9)
     cam((0.3, -2.6, 1.4), (0.2, 3.2, 2.6), 24, 5.0, niebla=(0.08, 0.1, 0.14) if noche else (0.7, 0.72, 0.75), niebla_ini=3.0, niebla_prof=20.0, niebla_fuerza=0.05)
     CERCA = -100.0
+elif ES == "hotel":                    # salón de un hotel de lujo de París (1925): mármol, molduras doradas, araña, mesa de reunión
+    crema = C.pbr("pared_h", "plastered_wall_04", escala=1.2, tinte=(0.95, 0.9, 0.78))
+    oro = K.mat("oro_h", (0.9, 0.68, 0.28), 0.25, metal=1.0)
+    marmol = K.mat("marmol_h", (0.88, 0.86, 0.82), 0.12)
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 5, 0)); bpy.context.object.data.materials.append(marmol)
+    for i in range(-6, 7):
+        for j in range(0, 8):
+            if (i + j) % 2: K.caja(sc, f"losa{i}_{j}", (0.6, 0.6, 0.004), K.mat("marmol_n", (0.15, 0.13, 0.12), 0.12), (i * 0.6, j * 0.6, 0.002), bisel=0.0)
+    K.caja(sc, "pared_h", (14, 0.15, 4.5), crema, (0, 4.0, 2.25))
+    for k, x in enumerate((-3.6, -1.2, 1.2, 3.6)):
+        K.caja(sc, f"marco_m{k}", (1.6, 0.03, 2.4), oro, (x, 3.91, 2.0)); K.caja(sc, f"panel_m{k}", (1.5, 0.035, 2.3), crema, (x, 3.9, 2.0))
+    K.caja(sc, "ventana", (1.4, 0.05, 2.8), K.mat("noche_v", (0.01, 0.015, 0.04), 0.1), (0, 3.9, 2.0))
+    for k in range(3): K.caja(sc, f"parteluz{k}", (0.04, 0.06, 2.8), oro, (-0.47 + k * 0.47, 3.87, 2.0))
+    for k in range(4): K.caja(sc, f"travesano{k}", (1.4, 0.06, 0.04), oro, (0, 3.87, 0.9 + k * 0.73))
+    K.caja(sc, "techo_h", (14, 6, 0.1), K.mat("techo_h", (0.85, 0.8, 0.68), 0.6), (0, 2.0, 4.45))
+    K.cilindro(sc, "cortina_i", 0.16, 3.4, K.mat("terciopelo", (0.12, 0.01, 0.02), 0.8), (-0.88, 3.75, 2.0), v=12)
+    K.cilindro(sc, "cortina_d", 0.16, 3.4, K.mat("terciopelo", (0.12, 0.01, 0.02), 0.8), (0.88, 3.75, 2.0), v=12)
+    K.caja(sc, "zocalo_h", (14, 0.05, 0.2), oro, (0, 3.9, 0.1)); K.caja(sc, "cornisa_h", (14, 0.2, 0.2), oro, (0, 3.85, 4.3))
+    mad = C.pbr("mad_h", "wood_table_001", escala=1.0, tinte=(0.35, 0.18, 0.1))
+    K.caja(sc, "mesa_h", (3.0, 1.1, 0.06), K.mat("pano", (0.02, 0.1, 0.04), 0.85), (0, 1.8, 0.78))
+    for sx in (-1, 1):
+        for sy in (-1, 1): K.cilindro(sc, f"pata_h{sx}{sy}", 0.04, 0.76, mad, (sx * 1.35, 1.8 + sy * 0.45, 0.38))
+    for k in range(4):
+        x = -1.1 + k * 0.73
+        K.caja(sc, f"respaldo{k}", (0.42, 0.05, 0.45), mad, (x, 2.55, 0.95)); K.caja(sc, f"tapiz{k}", (0.32, 0.06, 0.32), K.mat("tapiz", (0.18, 0.02, 0.03), 0.7), (x, 2.53, 0.95)); K.caja(sc, f"asiento{k}", (0.45, 0.45, 0.06), mad, (x, 2.35, 0.48))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.6, minor_radius=0.025, location=(0, 1.8, 3.2)); bpy.context.object.data.materials.append(oro)
+    for k in range(10):
+        a_ = k * math.pi / 5
+        m = K.mat(f"vela_h{k}", (1, 0.85, 0.55), 0.3); m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, 0.8, 0.5, 1)
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 8.0
+        K.esfera(sc, f"bombilla{k}", 0.04, m, (0.6 * math.cos(a_), 1.8 + 0.6 * math.sin(a_), 3.27))
+        K.esfera(sc, f"cristal{k}", 0.02, K.mat("cristal_h", (0.95, 0.95, 1.0), 0.05), (0.62 * math.cos(a_), 1.8 + 0.62 * math.sin(a_), 3.1))
+    K.cilindro(sc, "cadena", 0.01, 1.2, oro, (0, 1.8, 3.8))
+    bpy.ops.object.light_add(type="POINT", location=(0, 1.8, 3.0)); l_ = bpy.context.object; l_.data.energy = 900; l_.data.color = (1.0, 0.8, 0.55)
+    bpy.ops.object.light_add(type="AREA", location=(-3, -1, 3)); a2 = bpy.context.object; a2.data.energy = 220; a2.data.size = 3; a2.rotation_euler = (R(55), 0, R(-40))
+    K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.25)
+    cam((0.2, -2.6, 1.5), (0, 3.5, 1.9), 24, 4.0, niebla_fuerza=0.0)
+    CERCA = -100.0
+elif ES == "campo":                    # Campo de Marte al atardecer: césped, paseo de grava, farolas, árboles del HDRI (la torre va de sprite)
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); bpy.context.object.data.materials.append(K.mat("cesped_c", (0.07, 0.16, 0.04), 0.85))
+    K.caja(sc, "paseo", (3.0, 60, 0.02), C.pbr("grava_c", "gravel_floor_02", escala=0.5, tinte=(0.75, 0.68, 0.55)), (0, 25, 0.01), bisel=0.0)
+    hierro = K.mat("farola_c", (0.02, 0.025, 0.02), 0.5, metal=0.3)
+    for k in range(6):
+        for sx in (-1, 1):
+            y = 2 + k * 5; K.cilindro(sc, f"far{k}{sx}", 0.05, 3.0, hierro, (sx * 2.0, y, 1.5))
+            m = K.mat(f"farol_c{k}", (1, 0.85, 0.5), 0.2); m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, 0.75, 0.4, 1)
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 5.0
+            K.esfera(sc, f"globo_c{k}{sx}", 0.14, m, (sx * 2.0, y, 3.1))
+    K.cielo(sc, "cloudy_vondelpark_4k.hdr", 0.8, 200)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(78), 0, R(150))); s_ = bpy.context.object; s_.data.energy = 2.5; s_.data.color = (1.0, 0.65, 0.4)
+    cam((0.4, -3.0, 1.3), (0, 20, 3.5), 24, 8.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 if ES == "trigal":
     CERCA = K.arg('--cerca', 3.0)
 K.render_capas(sc, OUT, cerca=K.arg('--cerca', CERCA), lejos=K.arg('--lejos', 30.0))

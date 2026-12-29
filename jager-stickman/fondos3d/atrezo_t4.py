@@ -621,6 +621,111 @@ elif SP == "ordenador":                # ordenador de 1960: armario con bobinas 
     sombra(); foto((0.5, -3.0, 0.9), (0, 0, 0.75), 50, (500, 800), fuerza=1.1)
     PUNTOS["ancla"] = (0, 0, 0)
 
+elif SP == "torre":                    # torre de hierro de 1889 (perfil exponencial, celosía triangulada, plataformas)
+    import bmesh
+    hierro = K.mat("hierro_t", (0.2, 0.12, 0.07), 0.45, metal=0.5)
+    H = 3.0; w = lambda z: 0.58 * math.exp(-1.0 * z) + 0.02
+    def cara(nombre, z0, z1, n, u0=-1.0, u1=1.0):
+        me = bpy.data.meshes.new(nombre); bm = bmesh.new()
+        for lado in range(4):
+            ang = lado * math.pi / 2
+            fil = []
+            for i in range(n + 1):
+                z = z0 + (z1 - z0) * i / n; ww = w(z); fila = []
+                for u in (u0, u0 + (u1 - u0) / 3, u0 + 2 * (u1 - u0) / 3, u1):
+                    x, y = u * ww, -ww
+                    fila.append(bm.verts.new((x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang), z)))
+                fil.append(fila)
+            for i in range(n):
+                for j in range(3):
+                    bm.faces.new((fil[i][j], fil[i][j + 1], fil[i + 1][j + 1], fil[i + 1][j]))
+        bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(nombre, me); sc.collection.objects.link(o)
+        o.modifiers.new("tri", "TRIANGULATE"); wf = o.modifiers.new("wf", "WIREFRAME"); wf.thickness = 0.013; wf.use_replace = True
+        o.data.materials.append(hierro); return o
+    for sx in (-1, 1):                 # las 4 patas (dos bandas por cara, separadas por el arco)
+        cara(f"pata{sx}", 0.0, 0.53, 6, u0=sx * 1.0, u1=sx * 0.55)
+    cara("tramo1", 0.53, 1.07, 8); cara("tramo2", 1.07, 2.55, 22)
+    for lado in range(4):              # arcos decorativos entre patas
+        ang = lado * math.pi / 2
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.36, minor_radius=0.012, location=(math.sin(ang) * -0.42, -math.cos(ang) * 0.42, 0.14), rotation=(R(90), 0, ang))
+        bpy.context.object.data.materials.append(hierro)
+    for z, ww in ((0.53, w(0.53) + 0.06), (1.07, w(1.07) + 0.04)):
+        K.caja(sc, f"plat{z}", (2 * ww, 2 * ww, 0.05), hierro, (0, 0, z))
+    K.caja(sc, "cabina", (0.1, 0.1, 0.12), hierro, (0, 0, 2.6)); K.cilindro(sc, "antena", 0.01, 0.4, hierro, (0, 0, 2.85))
+    sombra(); foto((2.2, -6.0, 1.5), (0, 0, 1.45), 50, (520, 1300), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, 0), cima=(0, 0, 3.05))
+elif SP == "lona":                     # algo gigantesco tapado con una lona roja (perfil alto y estrecho, pliegues)
+    import bmesh
+    tela = K.mat("lona_r", (0.25, 0.015, 0.02), 0.7)
+    me = bpy.data.meshes.new("lona"); bm = bmesh.new(); n, m = 40, 48; H = 3.0
+    w = lambda z: 0.62 * math.exp(-1.05 * z) + 0.05
+    filas = []
+    for i in range(n + 1):
+        z = H * i / n; fila = []
+        for j in range(m):
+            a_ = 2 * math.pi * j / m
+            r = w(z) * (1 + 0.06 * math.sin(a_ * 9 + z * 2) * (1 - z / H)) + (0.08 * (1 - z / 0.5) if z < 0.5 else 0)
+            fila.append(bm.verts.new((r * math.cos(a_), r * math.sin(a_), z)))
+        filas.append(fila)
+    for i in range(n):
+        for j in range(m):
+            bm.faces.new((filas[i][j], filas[i][(j + 1) % m], filas[i + 1][(j + 1) % m], filas[i + 1][j]))
+    top = bm.verts.new((0, 0, H + 0.08))
+    for j in range(m): bm.faces.new((filas[n][j], filas[n][(j + 1) % m], top))
+    bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("lona", me); sc.collection.objects.link(o); o.data.materials.append(tela)
+    for pol in me.polygons: pol.use_smooth = True
+    o.modifiers.new("sub", "SUBSURF").levels = 1
+    for k in range(4):                 # cuerdas que la atan
+        bpy.ops.mesh.primitive_torus_add(major_radius=w(0.4 + k * 0.6) + 0.01, minor_radius=0.012, location=(0, 0, 0.4 + k * 0.6))
+        bpy.context.object.data.materials.append(K.mat("cuerda", (0.6, 0.48, 0.3), 0.9))
+    sombra(); foto((2.2, -6.0, 1.5), (0, 0, 1.45), 50, (520, 1300), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, 0), cima=(0, 0, 3.05))
+elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
+    hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)
+    bpy.ops.object.transform_apply(scale=True)
+    o.modifiers.new("sub", "SUBSURF").levels = 0
+    bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.subdivide(number_cuts=7); bpy.ops.object.mode_set(mode="OBJECT")
+    o.modifiers.new("tri", "TRIANGULATE"); wf = o.modifiers.new("wf", "WIREFRAME"); wf.thickness = 0.02
+    o.data.materials.append(hierro); o.rotation_euler = (0, R(-8), R(15))
+    sombra(); foto((0.3, -2.4, 0.6), (0, 0, 0.15), 50, (700, 300), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "contrato":                 # contrato de venta con sello de lacre y cinta
+    papel = K.mat("papel_c", (0.93, 0.89, 0.78), 0.8)
+    K.caja(sc, "hoja", (0.42, 0.003, 0.58), papel, (0, 0, 0.29), bisel=0.0)
+    tinta = K.mat("tinta", (0.08, 0.06, 0.05), 0.6)
+    texto("CONTRAT DE VENTE", 0.04, tinta, (0, -0.003, 0.52))
+    for k in range(9): K.caja(sc, f"linea{k}", (0.32 - (k % 3) * 0.04, 0.001, 0.006), tinta, (-(k % 3) * 0.02, -0.003, 0.45 - k * 0.035))
+    K.cilindro(sc, "lacre", 0.045, 0.012, K.mat("lacre", (0.6, 0.05, 0.05), 0.35), (0.12, -0.008, 0.08), (R(90), 0, 0), v=32)
+    K.caja(sc, "cinta", (0.02, 0.002, 0.12), K.mat("cinta_c", (0.15, 0.25, 0.6), 0.5), (0.12, -0.012, 0.03), (0, R(15), 0))
+    K.caja(sc, "firma", (0.12, 0.001, 0.004), tinta, (-0.1, -0.004, 0.09), (0, R(8), 0))
+    foto((0, -1.2, 0.3), (0, 0, 0.3), 50, (420, 560), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0), mano=(0, 0, 0.05))
+elif SP == "fajo":                     # fajo de billetes antiguos con faja
+    bill = K.mat("billete", (0.78, 0.72, 0.55), 0.7)
+    for k in range(3): K.caja(sc, f"fajo{k}", (0.18, 0.09, 0.03), bill, (k * 0.02 - 0.02, k * 0.01, 0.015 + k * 0.03), (0, 0, R(k * 7 - 7)), bisel=0.002)
+    for k in range(3): K.caja(sc, f"faja{k}", (0.03, 0.092, 0.032), K.mat("faja", (0.6, 0.15, 0.1), 0.5), (k * 0.02 - 0.02, k * 0.01, 0.015 + k * 0.03), (0, 0, R(k * 7 - 7)))
+    sombra(); foto((0.2, -0.7, 0.35), (0, 0, 0.04), 50, (400, 300), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0), mano=(0, 0, 0.05))
+elif SP == "chistera":                 # sombrero de copa (disfraz de funcionario)
+    neg = K.mat("fieltro_n", (0.03, 0.03, 0.035), 0.5, sheen=0.4)
+    K.cilindro(sc, "copa", 0.1, 0.18, neg, (0, 0, 0.1), v=48); K.cilindro(sc, "ala", 0.17, 0.012, neg, (0, 0, 0.006), v=48)
+    K.cilindro(sc, "cinta_s", 0.101, 0.035, K.mat("cinta_s", (0.25, 0.05, 0.05), 0.5), (0, 0, 0.03), v=48)
+    foto((0, -1.0, 0.25), (0, 0, 0.09), 50, (300, 260), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0))
+elif SP == "chatarrero":               # chatarrero de 1925 (busto con bombín y bigote): a = escucha · b = paga (sonrisa)
+    piel = K.mat("piel_ch", (0.82, 0.6, 0.48) if PO == "a" else (0.75, 0.55, 0.42), 0.5)
+    traje = K.mat("traje_ch", (0.22, 0.2, 0.18) if PO == "a" else (0.3, 0.26, 0.2), 0.8)
+    K.cilindro(sc, "tronco", 0.2, 0.34, traje, (0, 0, 0.17)); K.esfera(sc, "cabeza", 0.13, piel, (0, 0, 0.46), (1, 0.95, 1.05))
+    K.caja(sc, "cuello_c", (0.12, 0.02, 0.06), K.mat("camisa", (0.95, 0.95, 0.92), 0.6), (0, -0.19, 0.33))
+    K.esfera(sc, "bombin", 0.12, K.mat("bombin", (0.05, 0.05, 0.05), 0.4), (0, 0, 0.56), (1, 1, 0.75)); K.cilindro(sc, "ala_b", 0.16, 0.01, K.mat("bombin", (0.05, 0.05, 0.05), 0.4), (0, 0, 0.535))
+    for sx in (-1, 1):
+        K.esfera(sc, f"ojo{sx}", 0.014, K.mat("ojo_c", (0.02, 0.02, 0.02), 0.1), (sx * 0.045, -0.12, 0.48))
+        K.esfera(sc, f"bigote{sx}", 0.03, K.mat("bigote", (0.25, 0.15, 0.08), 0.8), (sx * 0.03, -0.125, 0.425), (1.4, 0.5, 0.5))
+    if PO == "b": K.esfera(sc, "sonrisa", 0.03, K.mat("boca_c", (0.4, 0.08, 0.08), 0.5), (0, -0.125, 0.39), (1.4, 0.4, 0.35))
+    foto((0.25, -2.0, 0.42), (0, 0, 0.36), 50, (400, 400), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+
 sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
 nombre = f"{SP}_{PO}"
 sc.render.filepath = f"{OUT}/{nombre}.png"; bpy.ops.render.render(write_still=True)
