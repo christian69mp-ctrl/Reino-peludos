@@ -777,6 +777,69 @@ elif SP == "arbol":                    # el primer árbol (tipo Archaeopteris): 
         K.cilindro(sc, f"rama_a{k}", 0.015, lg, corteza, (math.cos(a_) * lg / 2, math.sin(a_) * lg / 2, z + 0.08), (0, R(70), a_))
     sombra(); foto((0, -9.5, 1.8), (0, 0, 1.7), 50, (700, 1100), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.2)
     PUNTOS.update(ancla=(0, 0, 0))
+elif SP == "conejo":                   # conejo de granja (a: sentado · b: salto · c: de frente, mira)
+    pelo = K.mat("pelo_cj", (0.38, 0.24, 0.13) if PO != "c" else (0.85, 0.83, 0.8), 0.9, sheen=0.5)
+    claro = K.mat("pelo_cl", (0.92, 0.88, 0.82), 0.9, sheen=0.6)
+    if PO == "b":
+        K.esfera(sc, "cuerpo_cj", 0.16, pelo, (0, 0, 0.2), (1.5, 0.85, 0.75)); K.esfera(sc, "cab_cj", 0.09, pelo, (0.22, 0, 0.28), (1.15, 0.9, 0.95))
+        K.esfera(sc, "pataT", 0.06, pelo, (-0.24, 0, 0.12), (2.2, 0.6, 0.5)); K.esfera(sc, "pataD", 0.03, pelo, (0.2, 0, 0.1), (2.0, 0.6, 0.6))
+        K.esfera(sc, "cola_cj", 0.045, claro, (-0.24, 0, 0.26)); hx, hz, rot = 0.22, 0.28, -50
+    else:
+        K.esfera(sc, "cuerpo_cj", 0.16, pelo, (0, 0, 0.15), (1.15, 0.9, 1.0)); K.esfera(sc, "cab_cj", 0.095, pelo, (0.12, 0, 0.32), (1.1, 0.95, 1.0))
+        K.esfera(sc, "pata_cj", 0.05, pelo, (-0.08, 0, 0.04), (2.0, 1.6, 0.6)); K.esfera(sc, "cola_cj", 0.045, claro, (-0.17, 0, 0.12)); hx, hz, rot = 0.12, 0.32, -10
+        K.esfera(sc, "pecho_cj", 0.07, claro, (0.12, -0.05, 0.18), (0.8, 0.8, 1.2))
+    for sy in (-1, 1):
+        K.esfera(sc, f"oreja{sy}", 0.03, pelo, (hx - 0.03, sy * 0.035, hz + 0.13), (0.8, 0.5, 3.0))
+        K.esfera(sc, f"oreja_in{sy}", 0.02, K.mat("oreja_in", (0.85, 0.55, 0.55), 0.6), (hx - 0.02, sy * 0.035 - 0.012 * (1 if PO == "c" else 0), hz + 0.13), (0.6, 0.35, 2.6))
+        K.esfera(sc, f"ojo_cj{sy}", 0.016, K.mat("ojo_cj", (0.02, 0.01, 0.01), 0.05), (hx + 0.06, sy * 0.055, hz + 0.02))
+    K.esfera(sc, "nariz_cj", 0.012, K.mat("nariz_cj", (0.8, 0.45, 0.5), 0.4), (hx + 0.1, 0, hz - 0.01))
+    sombra()
+    if PO == "c":
+        foto((0.9, -0.05, 0.3), (0, 0, 0.22), 50, (320, 360), fuerza=1.2)
+    else:
+        foto((0, -1.5, 0.3), (0.02, 0, 0.22), 50, (360, 320), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "bicornio":                 # sombrero bicornio de Napoleón, con escarapela
+    neg = K.mat("fieltro_b", (0.03, 0.03, 0.035), 0.5, sheen=0.4)
+    K.esfera(sc, "copa_bi", 0.1, neg, (0, 0, 0.1), (1.0, 0.95, 0.6))
+    K.esfera(sc, "ala_bi", 0.12, neg, (0, 0, 0.1), (2.2, 0.35, 0.9))
+    K.cilindro(sc, "escarapela", 0.04, 0.01, K.mat("escar", (0.08, 0.15, 0.6), 0.5), (0.0, -0.045, 0.16), (R(90), 0, 0))
+    K.cilindro(sc, "escar2", 0.026, 0.012, K.mat("escar2", (0.9, 0.9, 0.9), 0.5), (0.0, -0.048, 0.16), (R(90), 0, 0))
+    K.cilindro(sc, "escar3", 0.013, 0.014, K.mat("escar3", (0.7, 0.05, 0.05), 0.5), (0.0, -0.051, 0.16), (R(90), 0, 0))
+    lat = K.mat("galon", (0.85, 0.65, 0.25), 0.3, metal=1.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.12, minor_radius=0.006, location=(0, 0, 0.12)); t_ = bpy.context.object; t_.scale = (2.2, 0.36, 1.0); t_.data.materials.append(lat)
+    foto((0, -1.1, 0.14), (0, 0, 0.1), 50, (420, 240), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0))
+elif SP == "carruaje":                 # carruaje imperial verde oscuro con ruedas doradas
+    caja_m = K.mat("caja_car", (0.04, 0.12, 0.07), 0.35); oro = K.mat("oro_car", (0.85, 0.62, 0.22), 0.3, metal=1.0)
+    K.caja(sc, "caja_car", (1.4, 0.9, 0.9), caja_m, (0, 0, 1.05), bisel=0.08)
+    K.caja(sc, "techo_car", (1.5, 0.95, 0.08), K.mat("techo_car", (0.03, 0.03, 0.03), 0.4), (0, 0, 1.53), bisel=0.03)
+    K.caja(sc, "ventana_car", (0.45, 0.92, 0.35), K.mat("vent_car", (0.08, 0.1, 0.12), 0.05), (0.2, 0, 1.15), bisel=0.02)
+    K.caja(sc, "puerta_car", (0.5, 0.91, 0.75), caja_m, (-0.35, 0, 1.0), bisel=0.02)
+    K.cilindro(sc, "escudo_car", 0.08, 0.01, oro, (-0.35, -0.46, 1.05), (R(90), 0, 0))
+    K.caja(sc, "pescante", (0.5, 0.8, 0.12), caja_m, (0.95, 0, 1.0), bisel=0.02)
+    for x in (-0.55, 0.6):
+        for y in (-0.5, 0.5):
+            r = 0.42 if x < 0 else 0.32
+            bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.03, location=(x, y, r), rotation=(R(90), 0, 0)); bpy.context.object.data.materials.append(oro)
+            for g in range(6): K.cilindro(sc, f"radio{x}{y}{g}", 0.012, r * 2, oro, (x, y, r), (R(90), R(g * 30), 0))
+    sombra(); foto((0.4, -5.5, 1.0), (0, 0, 0.85), 50, (700, 520), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "jaula":                    # cajón de madera con rejilla (de aquí salen los conejos)
+    mad = C.pbr("mad_j", "wood_table_001", escala=1.0, tinte=(0.7, 0.55, 0.4))
+    K.caja(sc, "base_j", (0.7, 0.45, 0.06), mad, (0, 0, 0.03)); K.caja(sc, "techo_j", (0.7, 0.45, 0.04), mad, (0, 0, 0.42))
+    for x in (-0.33, 0.33): K.caja(sc, f"lado_j{x}", (0.04, 0.45, 0.4), mad, (x, 0, 0.22))
+    K.caja(sc, "fondo_j", (0.7, 0.03, 0.4), mad, (0, 0.21, 0.22))
+    for k in range(8): K.cilindro(sc, f"barra_j{k}", 0.006, 0.38, K.mat("barra", (0.3, 0.3, 0.3), 0.3, metal=1.0), (-0.28 + k * 0.08, -0.22, 0.22))
+    sombra(); foto((0.3, -2.0, 0.6), (0, 0, 0.22), 50, (420, 340), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "latigo":                   # látigo de cochero
+    K.cilindro(sc, "mango_l", 0.015, 0.4, K.mat("mango_l", (0.25, 0.12, 0.05), 0.5), (0, 0, 0.2))
+    bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); cu = bpy.context.object; p_ = cu.data.splines[0].bezier_points
+    p_[0].co = (0, 0, 0.4); p_[0].handle_right = (0.1, 0, 0.7); p_[0].handle_left = (0, 0, 0.3); p_[1].co = (0.5, 0, 0.5); p_[1].handle_left = (0.35, 0, 0.8); p_[1].handle_right = (0.6, 0, 0.4)
+    cu.data.bevel_depth = 0.005; cu.data.materials.append(K.mat("cuero_l", (0.12, 0.07, 0.04), 0.6))
+    foto((0.25, -1.6, 0.4), (0.25, 0, 0.35), 50, (360, 360), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0.2), mano=(0, 0, 0.15))
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

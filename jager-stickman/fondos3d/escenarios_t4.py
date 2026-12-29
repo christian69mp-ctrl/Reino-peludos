@@ -449,6 +449,31 @@ elif ES == "campo":                    # Campo de Marte al atardecer: césped, p
     bpy.ops.object.light_add(type="SUN", rotation=(R(78), 0, R(150))); s_ = bpy.context.object; s_.data.energy = 2.5; s_.data.color = (1.0, 0.65, 0.4)
     cam((0.4, -3.0, 1.3), (0, 20, 3.5), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "prado":                    # prado de caza de 1807: hierba, tiendas de campaña a rayas, banderines, árboles reales del HDRI
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); bpy.context.object.data.materials.append(K.mat("hierba_p", (0.09, 0.2, 0.04), 0.85))
+    K.caja(sc, "camino_p", (2.4, 60, 0.02), C.pbr("tierra_p", "gravel_floor_02", escala=0.5, tinte=(0.55, 0.45, 0.32)), (0.6, 25, 0.01), bisel=0.0)
+    def rayas(nombre, c1, c2):
+        m = bpy.data.materials.new(nombre); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
+        tc = nt.nodes.new("ShaderNodeTexCoord"); gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = "RADIAL"
+        mu = nt.nodes.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; mu.inputs[1].default_value = 10.0
+        fr = nt.nodes.new("ShaderNodeMath"); fr.operation = "FRACT"; gt = nt.nodes.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.5
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = (*c1, 1); mx.inputs[7].default_value = (*c2, 1)
+        nt.links.new(tc.outputs["Object"], gr.inputs["Vector"]); nt.links.new(gr.outputs["Fac"], mu.inputs[0]); nt.links.new(mu.outputs[0], fr.inputs[0])
+        nt.links.new(fr.outputs[0], gt.inputs[0]); nt.links.new(gt.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[2], bs.inputs["Base Color"])
+        bs.inputs["Roughness"].default_value = 0.8
+        return m
+    lona_r = rayas("rayas_r", (0.85, 0.82, 0.74), (0.5, 0.05, 0.06)); lona_az = rayas("rayas_az", (0.85, 0.82, 0.74), (0.06, 0.12, 0.4))
+    for k, (x, y, col) in enumerate(((-3.2, 9, lona_r), (-1.4, 14, lona_az), (3.6, 11, lona_r), (5.5, 17, lona_az))):
+        bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=1.3, depth=1.8, location=(x, y, 0.9)); bpy.context.object.data.materials.append(col)
+        K.cilindro(sc, f"mastil_p{k}", 0.02, 0.8, K.mat("mastil", (0.3, 0.2, 0.1), 0.6), (x, y, 2.1))
+        bpy.ops.mesh.primitive_plane_add(size=0.35, location=(x + 0.2, y, 2.35)); f = bpy.context.object; f.rotation_euler = (R(90), 0, 0); f.scale = (1.2, 0.6, 1)
+        f.data.materials.append(K.mat(f"band{k}", (0.85, 0.7, 0.15) if k % 2 else (0.85, 0.85, 0.85), 0.6))
+    for k in range(5):                 # setos bajos
+        K.esfera(sc, f"seto{k}", 0.6, K.mat("seto", (0.05, 0.13, 0.03), 0.9), (-6 + k * 3.2, 22, 0.3), (2.0, 0.8, 0.6))
+    K.cielo(sc, "cloudy_vondelpark_4k.hdr", 0.95, 60)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(40))); s_ = bpy.context.object; s_.data.energy = 2.8; s_.data.color = (1.0, 0.92, 0.78)
+    cam((0.4, -3.0, 1.3), (0, 20, 2.6), 24, 8.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))
