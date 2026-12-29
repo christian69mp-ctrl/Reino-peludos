@@ -360,6 +360,43 @@ elif ES == "botica":                   # botica de 1830: mostrador de madera, es
     K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.3)
     cam((0.1, -1.6, 1.35), (0, 3.0, 1.45), 28, 4.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "londres":                  # calle obrera de Londres hacia 1900, de madrugada (toma noche) o de día (toma dia), misma cámara
+    noche = TOMA != "dia"
+    ladrillo = C.pbr("ladrillo", "castle_brick_07", escala=1.6, tinte=(0.8, 0.5, 0.4))
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 8, 0)); bpy.context.object.data.materials.append(C.pbr("adoquin", "cobblestone_floor_08", escala=0.4, tinte=(0.6, 0.58, 0.55)))
+    K.caja(sc, "acera", (20, 1.2, 0.15), C.pbr("acera", "concrete_wall_008", escala=0.8, tinte=(0.5, 0.5, 0.48)), (0, 2.6, 0.075))
+    K.caja(sc, "fachada", (20, 0.3, 7.0), ladrillo, (0, 3.4, 3.5))
+    marco = K.mat("marco_v", (0.9, 0.88, 0.82), 0.5)
+    for i, x in enumerate((-4.2, -2.1, 0.0, 2.1, 4.2)):
+        K.caja(sc, f"puerta{i}", (0.95, 0.08, 2.1), K.mat(f"puerta{i}", ((0.1, 0.2, 0.15), (0.35, 0.08, 0.06), (0.08, 0.1, 0.25))[i % 3], 0.4), (x - 0.5, 3.23, 1.2))
+        K.caja(sc, f"escalon{i}", (1.2, 0.35, 0.15), C.pbr("piedra", "concrete_wall_008", escala=1.0), (x - 0.5, 3.05, 0.22))
+        for f, z in enumerate((1.5, 4.3)):   # ventana de guillotina: planta baja y primer piso
+            wx = x + 0.55 if f == 0 else x
+            K.caja(sc, f"marco{i}{f}", (0.95, 0.1, 1.35), marco, (wx, 3.22, z))
+            luz = noche and (i + f) % 3 == 1
+            vm = K.mat(f"vidrio{i}{f}", (0.06, 0.07, 0.09) if not luz else (1.0, 0.75, 0.4), 0.1)
+            if luz:
+                vm.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.7, 0.35, 1)
+                vm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.0
+            for g, gz in enumerate((-0.31, 0.31)):
+                K.caja(sc, f"vid{i}{f}{g}", (0.8, 0.11, 0.55), vm, (wx, 3.2, z + gz))
+            K.caja(sc, f"alfeizar{i}{f}", (1.1, 0.2, 0.06), marco, (wx, 3.12, z - 0.7))
+    K.caja(sc, "cornisa", (20, 0.4, 0.15), marco, (0, 3.2, 6.0))
+    for k in range(4): K.cilindro(sc, f"chimenea{k}", 0.25, 1.0, ladrillo, (-5 + k * 3.3, 3.5, 7.4))
+    hierro = K.mat("farola_h", (0.05, 0.06, 0.05), 0.4, metal=0.6)
+    K.cilindro(sc, "farola", 0.06, 3.2, hierro, (1.4, 2.2, 1.6))
+    K.caja(sc, "farol", (0.3, 0.3, 0.45), K.mat("farol_l", (1.0, 0.85, 0.5) if noche else (0.7, 0.7, 0.65), 0.2), (1.4, 2.2, 3.35))
+    if noche:
+        sc.objects["farol"].active_material.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.75, 0.4, 1)
+        sc.objects["farol"].active_material.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0
+        bpy.ops.object.light_add(type="POINT", location=(1.4, 2.0, 3.3)); l_ = bpy.context.object; l_.data.energy = 500; l_.data.color = (1.0, 0.7, 0.35)
+        bpy.ops.object.light_add(type="SUN", rotation=(R(55), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 0.25; s_.data.color = (0.45, 0.55, 0.9)
+        K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.04)
+    else:
+        bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(-35))); s_ = bpy.context.object; s_.data.energy = 3.0; s_.data.color = (1.0, 0.95, 0.85)
+        K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.9)
+    cam((0.3, -2.6, 1.4), (0.2, 3.2, 2.6), 24, 5.0, niebla=(0.08, 0.1, 0.14) if noche else (0.7, 0.72, 0.75), niebla_ini=3.0, niebla_prof=20.0, niebla_fuerza=0.05)
+    CERCA = -100.0
 if ES == "trigal":
     CERCA = K.arg('--cerca', 3.0)
 K.render_capas(sc, OUT, cerca=K.arg('--cerca', CERCA), lejos=K.arg('--lejos', 30.0))

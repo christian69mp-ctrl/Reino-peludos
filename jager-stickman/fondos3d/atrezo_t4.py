@@ -512,6 +512,58 @@ elif SP == "botella":                  # botella de kétchup de cristal (sin mar
     sombra(); foto((0.1, -1.0, 0.3), (0, 0, 0.18), 50, (360, 560), fuerza=1.1)
     PUNTOS.update(ancla=(0, 0, 0), boca=(0, 0, 0.36))
 
+elif SP == "despertador":              # despertador de campanas (a: quieto · b: sonando, campanas inclinadas)
+    lat = K.mat("lat_d", (0.85, 0.15, 0.1), 0.3, metal=0.6); cromo = K.mat("cromo_d", (0.9, 0.9, 0.92), 0.15, metal=1.0)
+    K.cilindro(sc, "caja_d", 0.1, 0.05, lat, (0, 0, 0.13), (R(90), 0, 0), v=48)
+    K.cilindro(sc, "esfera_d", 0.085, 0.052, K.mat("esfera_d", (0.95, 0.93, 0.85), 0.4), (0, -0.001, 0.13), (R(90), 0, 0), v=48)
+    for k in range(12):
+        a_ = k * math.pi / 6
+        K.caja(sc, f"marca{k}", (0.004, 0.003, 0.014), K.mat("marca", (0.05, 0.05, 0.05), 0.5), (math.sin(a_) * 0.07, -0.028, 0.13 + math.cos(a_) * 0.07), (0, a_, 0))
+    K.caja(sc, "aguja_h", (0.006, 0.003, 0.045), K.mat("aguja", (0.05, 0.05, 0.05), 0.5), (0.012, -0.03, 0.15), (0, R(30), 0))
+    K.caja(sc, "aguja_m", (0.004, 0.003, 0.065), K.mat("aguja", (0.05, 0.05, 0.05), 0.5), (-0.01, -0.031, 0.16), (0, R(-20), 0))
+    inc = 25 if PO == "b" else 0
+    for sx in (-1, 1):
+        K.esfera(sc, f"campana{sx}", 0.045, cromo, (sx * 0.065, 0, 0.235), (1, 1, 0.75))
+        sc.objects[f"campana{sx}"].rotation_euler = (0, R(sx * (30 + inc)), 0)
+        K.cilindro(sc, f"pata{sx}", 0.008, 0.06, cromo, (sx * 0.06, 0, 0.03), (0, R(sx * 20), 0))
+    K.cilindro(sc, "martillo", 0.004, 0.06, cromo, (0.02 if PO == "b" else 0, 0, 0.25))
+    sombra(); foto((0.1, -0.9, 0.25), (0, 0, 0.14), 50, (400, 400), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "cerbatana":                # cerbatana de hojalata (larga, en horizontal: boquilla a la izquierda)
+    hoj = K.mat("hojalata", (0.55, 0.55, 0.58), 0.3, metal=0.9)
+    K.cilindro(sc, "tubo", 0.012, 0.6, hoj, (0, 0, 0), (0, R(90), 0))
+    K.cilindro(sc, "boquilla", 0.016, 0.04, K.mat("boquilla", (0.3, 0.2, 0.1), 0.6), (-0.31, 0, 0), (0, R(90), 0))
+    K.cilindro(sc, "anillo", 0.015, 0.02, K.mat("anillo", (0.7, 0.55, 0.2), 0.3, metal=1.0), (0.29, 0, 0), (0, R(90), 0))
+    foto((0, -1.5, 0.1), (0, 0, 0), 50, (700, 200), fuerza=1.1)
+    PUNTOS.update(ancla=(-0.25, 0, 0), boca=(-0.33, 0, 0), punta=(0.31, 0, 0))
+elif SP == "palo":                     # pértiga larga con punta de alambre (vertical; se sujeta abajo)
+    mad = K.mat("pertiga", (0.45, 0.3, 0.16), 0.7)
+    K.cilindro(sc, "pertiga", 0.015, 2.2, mad, (0, 0, 1.1))
+    for k in range(3): K.cilindro(sc, f"alambre{k}", 0.003, 0.08, K.mat("alambre", (0.6, 0.6, 0.6), 0.3, metal=1.0), ((k - 1) * 0.015, 0, 2.24), (0, R((k - 1) * 20), 0))
+    foto((0, -6.5, 1.15), (0, 0, 1.15), 50, (200, 1400), fuerza=1.1)
+    PUNTOS.update(ancla=(0, 0, 0.3), mano=(0, 0, 0.3), punta=(0, 0, 2.28))
+elif SP == "guisante":                 # guisante seco (verde apagado, algo arrugado)
+    m = K.mat("guis_s", (0.35, 0.45, 0.12), 0.6)
+    nt = m.node_tree; b_ = nt.nodes["Principled BSDF"]; nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 60.0
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.5; nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b_.inputs["Normal"])
+    K.esfera(sc, "guisante", 0.02, m, (0, 0, 0.02))
+    foto((0, -0.3, 0.05), (0, 0, 0.02), 50, (160, 160), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0.02)
+elif SP == "vecino":                   # vecino en camisón y gorro de dormir asomado (busto, para la ventana)
+    piel = K.mat("piel_v", (0.85, 0.62, 0.5), 0.5); camison = K.mat("camison", (0.92, 0.9, 0.85), 0.8, sheen=0.5)
+    K.cilindro(sc, "tronco", 0.17, 0.3, camison, (0, 0, 0.15)); K.esfera(sc, "cabeza", 0.13, piel, (0, 0, 0.42), (1, 0.95, 1.05))
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.13, radius2=0.01, depth=0.3, location=(0.05, 0, 0.6)); g = bpy.context.object
+    g.rotation_euler = (0, R(-35), 0); g.data.materials.append(K.mat("gorro", (0.75, 0.15, 0.12), 0.8, sheen=0.5))
+    K.esfera(sc, "borla", 0.03, K.mat("borla", (0.95, 0.95, 0.9), 0.9), (0.2, 0, 0.7))
+    for sx in (-1, 1):
+        K.esfera(sc, f"ojo{sx}", 0.015, K.mat("ojo_v", (0.02, 0.02, 0.02), 0.1), (sx * 0.045, -0.12, 0.44))
+        K.caja(sc, f"ceja{sx}", (0.05, 0.01, 0.012), K.mat("ceja_v", (0.3, 0.2, 0.1), 0.8), (sx * 0.045, -0.125, 0.475), (0, R(sx * -18 if PO == "enfadado" else 0), 0))
+    K.esfera(sc, "boca_v", 0.025, K.mat("boca_v", (0.4, 0.08, 0.08), 0.5), (0, -0.125, 0.38), (1.2, 0.4, 0.6 if PO == "enfadado" else 0.3))
+    if PO == "enfadado":
+        for sx in (-1, 1): K.cilindro(sc, f"brazo{sx}", 0.04, 0.3, camison, (sx * 0.22, 0, 0.35), (0, R(sx * 30), 0)); K.esfera(sc, f"puno{sx}", 0.045, piel, (sx * 0.3, 0, 0.48))
+    foto((0, -2.0, 0.4), (0, 0, 0.38), 50, (400, 400), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+
 sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
 nombre = f"{SP}_{PO}"
 sc.render.filepath = f"{OUT}/{nombre}.png"; bpy.ops.render.render(write_still=True)

@@ -60,6 +60,12 @@ def p_ketchup(ctx):                    # el frasco misterioso de botica a contra
         TC.sprite(ctx, "pastilla_a", 560 + k * 45, 1245 - (k % 2) * 8, 1.6)
 
 
+def p_guisantes(ctx):                  # ráfaga de «algo» contra la ventana y el despertador apartado
+    for k in range(4):
+        TC.sprite(ctx, "guisante_a", 600 + k * 40, 720 + k * 110, 2.2, False, 1.0)
+    TC.sprite(ctx, "despertador_b", 330, 1800, 2.2, rot=-0.3)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -73,6 +79,7 @@ PORT = [
     ("t4_05_ratas", "C", ["SE RÍE CON", "COSQUILLAS"], "t4_escenarios/lab_a", (500, 1080, 1.2), p_ratas, "shh", "picaro", 840),
     ("t4_07_rayos", "A", ["LE PASÓ 7 VECES", "A TI, NUNCA"], "t4_escenarios/bosque_a", (540, 1000, 1.06), p_rayos, "senalar_arriba", "asustado", 760),
     ("t4_06_ketchup", "B", ["TE LO RECETABA", "EL MÉDICO"], "t4_escenarios/botica_a", (520, 1080, 1.15), p_ketchup, "explicar_uno", "picaro", 850),
+    ("t4_08_guisantes", "C", ["ASÍ TE", "DESPERTABAN"], "t4_escenarios/londres_noche", (560, 1250, 1.25), p_guisantes, "chulo", "picaro", (790, 1800, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 
@@ -85,9 +92,10 @@ def portada(pid, cl, tit, plano, cam, gags, ps, ex, jx):
         ctx.set_source_surface(SN._img_capa(f"{F3D}/{plano}/lejos.png", True)[0], 0, 0); ctx.paint()
     ctx.set_source_surface(SN._img_capa(f"{F3D}/{plano}/fondo.png", True)[0], 0, 0); ctx.paint()
     gags(ctx)
+    jx, jg, js = jx if isinstance(jx, tuple) else (jx, 1290, 1.25)   # (x, suelo, escala) si el plano lo pide
     if JAGER:
-        SN.sombra_contacto(ctx, jx, 1290, 70)
-        draw_jager(ctx, pose(ps, Pose(x=jx, ground=1290, scale=1.25), expr=ex, look_x=-1 if jx > 540 else 1))
+        SN.sombra_contacto(ctx, jx, jg, 70 * js / 1.25)
+        draw_jager(ctx, pose(ps, Pose(x=jx, ground=jg, scale=js), expr=ex, look_x=-1 if jx > 540 else 1))
     fr = f"{F3D}/{plano}/frente.png"
     if os.path.exists(fr) and os.path.exists(f"{F3D}/{plano}/lejos.png"):
         ctx.set_source_surface(SN._img_capa(fr, True)[0], 0, 0); ctx.paint()
