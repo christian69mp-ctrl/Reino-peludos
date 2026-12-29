@@ -107,6 +107,11 @@ def p_wombat(ctx):                     # la roca con los cubitos misteriosos
     TC.sprite(ctx, "cubos_a", 370, 1830, 2.0)
 
 
+def p_pulpo(ctx):                      # tres corazones azules latiendo en la penumbra
+    for x, y in ((300, 1330), (560, 1270), (430, 1560)):
+        TC.sprite(ctx, "corazon_a", x, y, 1.7)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -129,6 +134,7 @@ PORT = [
     ("t5_05_baile", "C", ["NO PODÍAN", "PARAR"], "t4_escenarios/estrasburgo_a", (540, 1180, 1.1), p_baile, "mareado", "mareado", (800, 1880, 1.9)),
     ("t5_06_jinete", "A", ["GANÓ LA CARRERA", "Y NO SE ENTERÓ"], "t4_escenarios/hipodromo_a", (540, 1250, 1.15), p_jinete, "victoria", "feliz", (820, 1880, 1.8)),
     ("t5_07_wombat", "B", ["LO HACE", "EN CUBOS"], "t4_escenarios/bush_a", (540, 1250, 1.15), p_wombat, "agachado", "sorprendido", (800, 1900, 1.9)),
+    ("t5_08_pulpo", "C", ["TRES CORAZONES", "Y SANGRE AZUL"], "t4_escenarios/mar_a", (540, 1150, 1.12), p_pulpo, "flipando", "flipando", (810, 1900, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

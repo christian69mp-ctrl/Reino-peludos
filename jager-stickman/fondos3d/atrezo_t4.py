@@ -1106,6 +1106,65 @@ elif SP == "intestino":                # tramo de intestino (tubo rosado en zigz
     cu.data.bevel_depth = 0.09; cu.data.bevel_resolution = 6; cu.data.materials.append(tubo)
     sombra(); foto((0.05, -3.5, 0.4), (0.05, 0, 0.4), 50, (700, 400), fuerza=1.3)
     PUNTOS.update(ancla=(0, 0, 0), salida=(0.75, 0, 0.3))
+elif SP == "pulpo":                    # pulpo (a/b: brazos ondulando · c: pálido, otro color · d: un solo brazo que toca)
+    col = {"c": (0.85, 0.78, 0.7), "d": (0.7, 0.18, 0.1)}.get(PO, (0.7, 0.18, 0.1))
+    piel = K.mat(f"piel_p{PO}", col, 0.35, sheen=0.3)
+    vent = K.mat("ventosa", (0.95, 0.85, 0.75), 0.5)
+    fase = 0.0 if PO in ("a", "c") else 1.2
+    def brazo(n, ang, largo=1.1, ondas=1.0, z0=0.25):
+        bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); cu = bpy.context.object; spl = cu.data.splines[0]
+        spl.bezier_points.add(3); dx, dy = math.cos(ang), math.sin(ang)
+        for k in range(5):
+            u = k / 4; r = 0.15 + u * largo
+            w = 0.18 * math.sin(u * 3.2 * ondas + fase + ang * 2)
+            pt = spl.bezier_points[k]; pt.co = (dx * r - dy * w, dy * r + dx * w, z0 * (1 - u) + 0.05 * math.sin(u * 5 + fase) + 0.04)
+            pt.handle_left_type = pt.handle_right_type = "AUTO"
+        cu.data.bevel_depth = 0.07; cu.data.bevel_resolution = 4; cu.data.materials.append(piel)
+        cu.data.splines[0].bezier_points[4].radius = 0.15; cu.data.splines[0].bezier_points[0].radius = 1.0
+        for k in range(1, 5): cu.data.splines[0].bezier_points[k].radius = 1.0 - k * 0.2
+        cu.name = n
+    if PO == "d":
+        brazo("brazo_solo", R(10), 1.6, 1.4, 0.1)
+        foto((0.8, -3.2, 0.6), (0.8, 0, 0.1), 50, (800, 400), fuerza=1.3)
+    else:
+        for k in range(8): brazo(f"brazo{k}", R(-90 + (k - 3.5) * 24), 1.0 + 0.1 * (k % 2))
+        K.esfera(sc, "manto", 0.38, piel, (0, 0.05, 0.75), (0.9, 0.95, 1.25))
+        K.esfera(sc, "cabeza_p", 0.27, piel, (0, -0.05, 0.38), (1.15, 1.0, 0.85))
+        for sx in (-1, 1):
+            K.esfera(sc, f"ojo_p{sx}", 0.07, K.mat("ojo_pb", (0.95, 0.9, 0.7), 0.3), (sx * 0.16, -0.25, 0.48))
+            K.caja(sc, f"pupila{sx}", (0.07, 0.02, 0.025), K.mat("pupila", (0.02, 0.02, 0.02), 0.1), (sx * 0.16, -0.315, 0.48), bisel=0.008)
+        for k in range(10):
+            K.esfera(sc, f"mota{k}", 0.03, K.mat(f"mota{PO}", tuple(c * 0.7 for c in col), 0.4), (random.uniform(-0.25, 0.25), -0.28 + random.uniform(0, 0.1), random.uniform(0.6, 1.1)))
+        foto((0, -4.2, 0.9), (0, 0, 0.55), 50, (700, 700), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "corazon":                  # corazón (de dibujo, con volumen) azulado
+    m = K.mat(f"corazon{PO}", (0.15, 0.3, 0.75) if PO != "r" else (0.75, 0.1, 0.12), 0.3, sheen=0.3)
+    for sx in (-1, 1): K.esfera(sc, f"lobulo{sx}", 0.165, m, (sx * 0.14, 0, 0.46), (1, 0.62, 1))
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.3, depth=0.5, location=(0, 0, 0.22), rotation=(R(180), 0, 0)); c_ = bpy.context.object
+    c_.scale = (1.0, 0.6, 1); c_.data.materials.append(m)
+    for pol in c_.data.polygons: pol.use_smooth = True
+    bpy.ops.object.select_all(action="SELECT"); bpy.context.view_layer.objects.active = c_
+    foto((0, -2.6, 0.32), (0, 0, 0.3), 50, (360, 340), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "gota":                     # gota de sangre azul
+    m = K.mat("gota_a", (0.05, 0.25, 0.85), 0.05); m.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.3
+    K.esfera(sc, "gota", 0.2, m, (0, 0, 0.2))
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.17, depth=0.3, location=(0, 0, 0.42)); bpy.context.object.data.materials.append(m)
+    foto((0, -2.0, 0.3), (0, 0, 0.3), 50, (300, 380), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP in ("cobre", "hierro"):        # lingote de cobre / de hierro
+    m = K.mat(SP, (0.85, 0.45, 0.25) if SP == "cobre" else (0.45, 0.45, 0.48), 0.25, metal=1.0)
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.35, radius2=0.25, depth=0.16, location=(0, 0, 0.08), rotation=(0, 0, R(45))); o = bpy.context.object
+    o.scale = (1.6, 0.8, 1); o.data.materials.append(m)
+    sombra(); foto((0.4, -2.2, 0.8), (0, 0, 0.05), 50, (460, 300), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "cerebro":                  # cerebrito rosa (pequeño)
+    m = K.mat("cerebro", (0.9, 0.55, 0.6), 0.4)
+    for k in range(16):
+        a_ = k * 0.39; K.esfera(sc, f"giro{k}", 0.08, m, (0.18 * math.cos(a_), 0.1 * math.sin(a_), 0.15 + 0.05 * math.sin(a_ * 2)))
+    K.esfera(sc, "nucleo", 0.17, m, (0, 0, 0.15), (1.2, 0.8, 0.8))
+    foto((0, -1.6, 0.2), (0, 0, 0.15), 50, (360, 280), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)
