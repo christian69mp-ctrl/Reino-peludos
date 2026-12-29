@@ -12,7 +12,7 @@ import fauna  # noqa: E402
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 arg = lambda k, d: type(d)(argv[argv.index(k) + 1]) if k in argv else d
 MUESTRAS, ESCALA, ROT_HDRI = arg("--muestras", 48), arg("--escala", 100), arg("--rot", 240.0)
-OUT = f"{AQ}/t4_01_pinguino/01_recinto"; os.makedirs(OUT, exist_ok=True)
+OUT = f"{AQ}/t4_01_pinguino/01_recinto" + ("_vacio" if "--vacio" in sys.argv else ""); os.makedirs(OUT, exist_ok=True)
 random.seed(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -77,7 +77,7 @@ roca("iceberg", 1.7, C.pbr("hielo", "concrete_wall_008", escala=0.4, tinte=(0.95
 # pingüinos reales al fondo (grupo) y un cartel informativo sin texto legible
 for i, (x, y, rz, h, m) in enumerate(((-1.2, 7.4, 10, 0.92, 0.2), (-0.6, 7.9, -30, 0.95, -0.3), (1.6, 7.0, 40, 0.88, 0.0), (2.2, 8.6, -60, 0.93, 0.4),
                                       (-2.6, 5.8, 70, 0.9, -0.2), (3.0, 5.2, -15, 0.9, 0.3), (0.4, 9.6, 5, 0.92, 0.0), (0.85, 2.1, -20, 0.97, -0.35))):
-    fauna.pinguino_rey(sc, (x, y, 0.0 if y < 3 else (0.05 if y < 6.3 else 0.12)), math.radians(rz), h, mirar=m, nombre=f"ping{i}")
+    if "--vacio" not in sys.argv: fauna.pinguino_rey(sc, (x, y, 0.0 if y < 3 else (0.05 if y < 6.3 else 0.12)), math.radians(rz), h, mirar=m, nombre=f"ping{i}")
 cartel_m = C.pintura("cartel", (0.08, 0.32, 0.45), escamas=False, metal=0.0)
 caja("cartel", (1.1, 0.05, 0.7), cartel_m, (-3.6, 12.6, 1.2)); caja("poste_cartel", (0.06, 0.06, 1.0), M_metal, (-3.6, 12.65, 0.5))
 caja("franja_cartel", (0.9, 0.06, 0.1), C.pintura("franja", (0.95, 0.95, 0.9), escamas=False, metal=0.0), (-3.6, 12.58, 1.4))

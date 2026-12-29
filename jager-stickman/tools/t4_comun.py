@@ -186,10 +186,39 @@ def _spr(nombre):
     return _SC[nombre]
 
 
+_CAJA = {}
+
+
+def caja_spr(nombre):
+    """Caja de lo opaco del sprite (sin la sombra semitransparente): (x0, y0, x1, y1) en píxeles del PNG."""
+    if nombre not in _CAJA:
+        from PIL import Image
+        a = Image.open(os.path.join(SPR, nombre + ".png")).getchannel("A").point(lambda v: 255 if v > 225 else 0)
+        _CAJA[nombre] = a.getbbox()
+    return _CAJA[nombre]
+
+
+def ancla(nombre):
+    """Punto de apoyo: el dado en ANCLA o, si no, el centro de los pies (base de lo opaco)."""
+    if nombre in ANCLA:
+        return ANCLA[nombre]
+    x0, y0, x1, y1 = caja_spr(nombre)
+    return ((x0 + x1) / 2, y1)
+
+
+def cima(nombre, x, y, s=1.0, flip=False):
+    """Coordenadas de pantalla de lo alto del sprite (para ponerle un sombrero) dibujado en (x, y) a escala s."""
+    from PIL import Image
+    x0, y0, x1, y1 = caja_spr(nombre); ax, ay = ancla(nombre)
+    a = Image.open(os.path.join(SPR, nombre + ".png")).getchannel("A").crop((x0, y0, x1, y0 + 30)).point(lambda v: 255 if v > 225 else 0)
+    bx = a.getbbox(); cx = x0 + ((bx[0] + bx[2]) / 2 if bx else (x1 - x0) / 2)
+    return (x + (cx - ax) * s * (-1 if flip else 1), y + (y0 - ay) * s)
+
+
 def sprite(ctx, nombre, x, y, s=1.0, flip=False, sil=0.0, alpha=1.0, rot=0.0, aplasta=0.0, borde=(1.0, 0.75, 0.4)):
     """Dibuja el sprite con su punto de apoyo en (x, y). sil 0..1 = silueta a contraluz (negro con borde cálido);
     aplasta = squash/stretch al chocar o botar (Jager lo empuja, cae, salta)."""
-    im = _spr(nombre); ax, ay = ANCLA.get(nombre, (im.get_width() / 2, im.get_height()))
+    im = _spr(nombre); ax, ay = ancla(nombre)
     sx = s * (1 + aplasta * 0.25) * (-1 if flip else 1); sy = s * (1 - aplasta * 0.25)
     ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sx, sy); ctx.translate(-ax, -ay)
     if sil <= 0.001:

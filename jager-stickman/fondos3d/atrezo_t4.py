@@ -1,0 +1,189 @@
+"""Atrezo y personajes 3D (que no son Jager) de los reels T4, como sprites con alfa para el compositor 2D.
+Cada render guarda además sus puntos clave en píxeles (apoyo, pivote, extremos…) en t4_sprites/_puntos.json, para
+que el compositor gire un brazo de balanza por su eje o ponga algo en una mano sin medir a ojo.
+Uso: blender -b --python fondos3d/atrezo_t4.py -- --sprite paquete --pose cerrado [--muestras 24]"""
+import bpy, json, math, os, random, sys
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit as K, cine3d as C  # noqa: E402
+
+SP = K.arg("--sprite", "paquete"); PO = K.arg("--pose", "a")
+OUT = f"{K.AQ}/t4_sprites"; os.makedirs(OUT, exist_ok=True)
+sc = K.escena(); random.seed(7)
+R = math.radians
+PUNTOS = {}
+
+
+def foto(loc, mira, lens=50, res=(800, 800), hdr="brown_photostudio_02_2k.hdr", fuerza=1.0, rot=0.0):
+    sc.render.resolution_x, sc.render.resolution_y = res
+    dx, dy, dz = (mira[i] - loc[i] for i in range(3))
+    yaw = math.degrees(math.atan2(dy, dx)) - 90; pitch = 90 + math.degrees(math.atan2(dz, math.hypot(dx, dy)))
+    K.cielo(sc, hdr, fuerza, rot)
+    sc.render.film_transparent = True
+    return K.camara(sc, loc, (pitch, 0, yaw), lens, mira, 16.0, niebla_fuerza=0.0)
+
+
+def sombra(z=0.0, size=20):
+    bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z)); p = bpy.context.object
+    p.data.materials.append(K.mat("suelo", (0.5, 0.4, 0.3), 0.9)); p.is_shadow_catcher = True
+
+
+def texto(t, tam, mat_, loc, rot=(90, 0, 0), grueso=0.004):
+    bpy.ops.object.text_add(location=loc, rotation=tuple(R(a) for a in rot)); o = bpy.context.object
+    o.data.body = t; o.data.size = tam; o.data.extrude = grueso; o.data.align_x = "CENTER"; o.data.align_y = "CENTER"
+    o.data.materials.append(mat_)
+    return o
+
+
+CARTON = lambda: C.pbr("carton", "wood_table_001", escala=3.0, tinte=(0.62, 0.45, 0.28), rough_mult=1.6, bump=0.2)
+
+if SP == "paquete":                    # paquete de 1913: caja de cartón con cordel, etiqueta y agujeros para respirar
+    cart = K.mat("carton", (0.48, 0.33, 0.18), 0.85); cordel = K.mat("cordel", (0.72, 0.62, 0.45), 0.9, sheen=0.5)
+    W_, D_, H_ = 0.62, 0.42, 0.44
+    abierto = PO == "abierto"
+    K.caja(sc, "caja", (W_, D_, H_), cart, (0, 0, H_ / 2), bisel=0.006)
+    if abierto:                        # solapas abiertas hacia fuera, interior oscuro
+        K.caja(sc, "hueco", (W_ - 0.03, D_ - 0.03, 0.02), K.mat("dentro", (0.08, 0.05, 0.03), 0.9), (0, 0, H_ + 0.001))
+        for sx in (-1, 1):
+            K.caja(sc, f"solx{sx}", (0.005, D_, 0.2), cart, (sx * (W_ / 2 + 0.06), 0, H_ + 0.07), (0, R(sx * 35), 0))
+            K.caja(sc, f"soly{sx}", (W_, 0.005, 0.2), cart, (0, sx * (D_ / 2 + 0.06), H_ + 0.07), (R(-sx * 35), 0, 0))
+    else:
+        K.caja(sc, "cordel_x", (W_ + 0.004, 0.012, H_ + 0.004), cordel, (0, 0, H_ / 2), bisel=0.002)
+        K.caja(sc, "cordel_y", (0.012, D_ + 0.004, H_ + 0.004), cordel, (0, 0, H_ / 2), bisel=0.002)
+        K.esfera(sc, "nudo", 0.022, cordel, (0, 0, H_ + 0.01), (1.3, 1.3, 0.6))
+    K.caja(sc, "etiqueta", (0.2, 0.004, 0.12), K.mat("papel", (0.88, 0.84, 0.72), 0.8), (-0.16, -D_ / 2 - 0.002, 0.25))
+    for k in range(3):
+        K.caja(sc, f"linea{k}", (0.15 - k * 0.03, 0.002, 0.008), K.mat("tinta", (0.1, 0.1, 0.15), 0.6), (-0.17, -D_ / 2 - 0.005, 0.28 - k * 0.03))
+    for k, (x, z) in enumerate(((0.12, 0.33), (0.2, 0.33), (0.16, 0.27), (0.24, 0.27))):   # agujeros para respirar
+        K.cilindro(sc, f"agujero{k}", 0.012, 0.01, K.mat("negro", (0.01, 0.01, 0.01), 0.9), (x, -D_ / 2, z), (R(90), 0, 0), v=16)
+    for o in bpy.data.objects:
+        if o.type in ("MESH", "FONT") and not o.name.startswith("Plane"): o.rotation_euler.z += R(-20)
+    sombra()
+    foto((0.55, -1.55, 0.85), (0, 0, 0.24), 50, (800, 800))
+    PUNTOS["ancla"] = (0, 0, 0); PUNTOS["tapa"] = (0, 0, H_)
+elif SP == "sello":                    # sello de correos de 1913 (dentado), de frente
+    papel = K.mat("papel_s", (0.92, 0.9, 0.84), 0.7); tinta = K.mat("tinta_s", (0.65, 0.08, 0.1) if PO != "verde" else (0.1, 0.45, 0.2), 0.6)
+    K.caja(sc, "papel", (0.30, 0.004, 0.36), papel, (0, 0, 0.18), bisel=0.0)
+    for k in range(9):                 # dientes
+        for x, z in (((k - 4) * 0.034, 0.0), ((k - 4) * 0.034, 0.36)):
+            K.cilindro(sc, f"d{k}{z}", 0.01, 0.01, K.mat("hueco", (0, 0, 0), 1.0), (x, 0, z), (R(90), 0, 0), v=12)
+    K.caja(sc, "marco", (0.24, 0.005, 0.30), tinta, (0, -0.001, 0.18))
+    K.esfera(sc, "busto", 0.07, papel, (0, -0.004, 0.2), (0.8, 0.1, 1.0))
+    texto("2c" if PO != "verde" else "1c", 0.05, papel, (0, -0.005, 0.07))
+    foto((0, -1.2, 0.18), (0, 0, 0.18), 50, (400, 460), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0.18)
+elif SP == "billete":                  # billete de tren de cartón
+    K.caja(sc, "carton", (0.34, 0.006, 0.16), K.mat("carton_b", (0.85, 0.72, 0.42), 0.7), (0, 0, 0.08))
+    texto("TICKET", 0.05, K.mat("tinta_b", (0.12, 0.1, 0.1), 0.6), (0, -0.005, 0.1))
+    texto("$ 2.80", 0.035, K.mat("tinta_r", (0.6, 0.08, 0.08), 0.6), (0, -0.005, 0.045))
+    for o in bpy.data.objects:
+        if o.type in ("MESH", "FONT"): o.rotation_euler.y += R(-8)
+    foto((0, -1.0, 0.08), (0, 0, 0.08), 50, (500, 300), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0.08)
+elif SP == "balanza":                  # balanza de latón: base · brazo · platillo (mismo encuadre: se montan en 2D)
+    laton = K.mat("laton", (0.95, 0.68, 0.32), 0.25, metal=1.0); madera = C.pbr("mad_b", "wood_table_001", escala=2.0)
+    if PO == "base":
+        K.caja(sc, "zocalo", (0.5, 0.25, 0.06), madera, (0, 0, 0.03), bisel=0.01)
+        K.cilindro(sc, "columna", 0.022, 0.62, laton, (0, 0, 0.37))
+        K.esfera(sc, "pivote", 0.04, laton, (0, 0, 0.7))
+    elif PO == "brazo":
+        K.caja(sc, "barra", (0.9, 0.025, 0.03), laton, (0, 0, 0.7), bisel=0.008)
+        for sx in (-1, 1): K.esfera(sc, f"pomo{sx}", 0.025, laton, (sx * 0.45, 0, 0.7))
+        K.cilindro(sc, "aguja", 0.008, 0.18, laton, (0, 0, 0.79))
+    else:                              # platillo con varillas, colgando de su gancho (gancho en z=0.7)
+        for a in range(3):
+            ang = a * 2 * math.pi / 3
+            p0 = Vector((0, 0, 0.7)); p1 = Vector((0.14 * math.cos(ang), 0.14 * math.sin(ang) * 0.3, 0.42))
+            mid = (p0 + p1) / 2; d = p1 - p0
+            K.cilindro(sc, f"var{a}", 0.004, d.length, laton, mid, d.to_track_quat("Z", "Y").to_euler())
+        K.cilindro(sc, "plato", 0.16, 0.02, laton, (0, 0, 0.41), v=48)
+    foto((0, -2.2, 0.55), (0, 0, 0.45), 50, (900, 900))
+    PUNTOS.update(ancla=(0, 0, 0), pivote=(0, 0, 0.7), izq=(-0.45, 0, 0.7), der=(0.45, 0, 0.7), gancho=(0, 0, 0.7), plato=(0, 0, 0.42))
+elif SP == "gorra":                    # gorra de cartero (azul, visera negra, chapa)
+    azul = K.mat("pano", (0.05, 0.08, 0.2), 0.8, sheen=0.4)
+    K.cilindro(sc, "copa", 0.15, 0.09, azul, (0, 0, 0.045), v=48)
+    K.cilindro(sc, "plato", 0.17, 0.025, azul, (0, 0, 0.1), v=48)
+    K.cilindro(sc, "banda", 0.152, 0.03, K.mat("banda", (0.02, 0.02, 0.03), 0.4), (0, 0, 0.02), v=48)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.12, depth=0.008, location=(0, -0.13, 0.005)); v = bpy.context.object
+    v.scale = (1, 0.55, 1); v.data.materials.append(K.mat("visera", (0.01, 0.01, 0.01), 0.15))
+    K.caja(sc, "chapa", (0.05, 0.01, 0.035), K.mat("oro_g", (1.0, 0.75, 0.3), 0.2, metal=1.0), (0, -0.152, 0.05))
+    for o in bpy.data.objects:
+        if o.type == "MESH": o.rotation_euler.x += R(-8)
+    foto((0.3, -0.9, 0.3), (0, 0, 0.05), 50, (500, 400), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0.0)
+elif SP == "vagon":                    # vagón postal de 1913, de lado (U.S. MAIL), con la puerta abierta y sacas
+    verde = K.mat("verde_v", (0.08, 0.2, 0.12), 0.45, sheen=0.2); negro = K.mat("hierro", (0.04, 0.04, 0.045), 0.5, metal=0.6)
+    oro = K.mat("oro_v", (1.0, 0.75, 0.3), 0.25, metal=1.0)
+    K.caja(sc, "caja", (5.2, 1.0, 1.35), verde, (0, 0, 1.25), bisel=0.03)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=1.0, depth=5.3, location=(0, 0, 1.6), rotation=(0, R(90), 0)); t = bpy.context.object
+    t.scale = (0.22, 0.55, 1); t.data.materials.append(K.mat("techo", (0.06, 0.05, 0.05), 0.6))
+    K.caja(sc, "puerta", (1.1, 0.04, 1.05), K.mat("hueco_v", (0.03, 0.02, 0.015), 0.9), (0.9, -0.5, 1.22))
+    for k in range(3):
+        K.esfera(sc, f"saca{k}", 0.24, K.mat("saca", (0.62, 0.55, 0.4), 0.9, sheen=0.4), (0.6 + k * 0.3, -0.42, 0.85 + (k % 2) * 0.2), (1, 0.8, 1.2))
+    for k, x in enumerate((-2.2, -1.4, 2.0)):
+        K.caja(sc, f"vent{k}", (0.45, 0.04, 0.4), C.cristal(f"cv{k}", (0.5, 0.45, 0.3), 0.1), (x, -0.5, 1.5))
+    texto("U.S. MAIL", 0.38, oro, (-1.0, -0.53, 0.95))
+    K.caja(sc, "bastidor", (5.0, 0.9, 0.12), negro, (0, 0, 0.52))
+    for x in (-1.9, -1.3, 1.3, 1.9):
+        for y in (-0.48, 0.48):
+            K.cilindro(sc, f"rueda{x}{y}", 0.33, 0.08, negro, (x, y, 0.33), (R(90), 0, 0), v=40)
+            K.cilindro(sc, f"buje{x}{y}", 0.08, 0.1, oro, (x, y * 1.04, 0.33), (R(90), 0, 0), v=20)
+    sombra()
+    foto((0, -9.5, 1.1), (0, 0, 1.0), 50, (1600, 800), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.1)
+    PUNTOS.update(ancla=(0, 0, 0), puerta=(0.9, -0.5, 0.75))
+elif SP == "nina":                     # niña de 1914 (muñeca estilizada, como la Guardia del reel 1): abrigo, lazo y sellos
+    piel = K.mat("piel_n", (0.85, 0.62, 0.5), 0.5); pelo = K.mat("pelo_n", (0.25, 0.14, 0.07), 0.6, sheen=0.5)
+    abrigo = K.mat("abrigo", (0.55, 0.12, 0.12), 0.8, sheen=0.4); medias = K.mat("medias", (0.9, 0.9, 0.88), 0.7)
+    zap = K.mat("zap", (0.05, 0.03, 0.02), 0.3)
+    brazos = PO == "brazos"
+    for sx in (-1, 1):
+        K.cilindro(sc, f"pierna{sx}", 0.032, 0.32, medias, (sx * 0.06, 0, 0.16))
+        K.esfera(sc, f"zap{sx}", 0.045, zap, (sx * 0.06, -0.02, 0.025), (0.9, 1.4, 0.6))
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.2, radius2=0.1, depth=0.42, location=(0, 0, 0.5)); a = bpy.context.object
+    a.data.materials.append(abrigo); C.bisel(a, 0.02, 2)
+    for k in range(3):                 # botones
+        K.esfera(sc, f"boton{k}", 0.014, K.mat("boton", (0.9, 0.85, 0.7), 0.4), (0, -0.14 + k * 0.012, 0.62 - k * 0.09))
+    for k, (x, z, c) in enumerate(((-0.07, 0.56, (0.75, 0.1, 0.12)), (0.08, 0.5, (0.1, 0.45, 0.2)), (-0.05, 0.42, (0.75, 0.1, 0.12)))):
+        K.caja(sc, f"sello{k}", (0.05, 0.004, 0.06), K.mat(f"sc{k}", c, 0.6), (x, -0.165 + abs(x) * 0.2, z), (R(-10), 0, R(-15 + k * 12)))
+    K.caja(sc, "etiq", (0.07, 0.004, 0.045), K.mat("etq", (0.92, 0.88, 0.76), 0.7), (0.07, -0.16, 0.62), (R(-10), 0, R(10)))
+    for sx in (-1, 1):                 # brazos: abajo o arriba («¡sorpresa!»)
+        if brazos:
+            K.cilindro(sc, f"brazo{sx}", 0.03, 0.3, abrigo, (sx * 0.2, 0, 0.82), (0, R(sx * 25), 0))
+            K.esfera(sc, f"mano{sx}", 0.035, piel, (sx * 0.26, 0, 0.97))
+        else:
+            K.cilindro(sc, f"brazo{sx}", 0.03, 0.3, abrigo, (sx * 0.17, 0, 0.55), (0, R(sx * -12), 0))
+            K.esfera(sc, f"mano{sx}", 0.035, piel, (sx * 0.2, 0, 0.4))
+    K.cilindro(sc, "cuello", 0.04, 0.06, piel, (0, 0, 0.73))
+    K.esfera(sc, "cabeza", 0.13, piel, (0, 0, 0.86), (1, 0.95, 1.05))
+    K.esfera(sc, "pelo", 0.138, pelo, (0, 0.02, 0.89), (1.02, 1.0, 1.0))
+    K.esfera(sc, "flequillo", 0.1, pelo, (0, -0.06, 0.95), (1.2, 0.6, 0.45))
+    for sx in (-1, 1):
+        K.esfera(sc, f"coleta{sx}", 0.05, pelo, (sx * 0.15, 0.02, 0.8), (0.8, 0.8, 1.5))
+        K.esfera(sc, f"lazo{sx}", 0.035, K.mat("lazo", (0.95, 0.95, 0.95), 0.5, sheen=0.6), (sx * 0.14, 0, 0.9), (1.4, 0.5, 0.8))
+        K.esfera(sc, f"ojo{sx}", 0.016, K.mat("ojo", (0.02, 0.02, 0.02), 0.1), (sx * 0.045, -0.12, 0.87))
+        K.esfera(sc, f"mejilla{sx}", 0.025, K.mat("mej", (0.95, 0.5, 0.45), 0.6), (sx * 0.075, -0.11, 0.82), (1, 0.4, 0.7))
+    K.esfera(sc, "boca", 0.022, K.mat("boca", (0.5, 0.1, 0.1), 0.5), (0, -0.125, 0.8), (1.2, 0.4, 0.7 if brazos else 0.3))
+    sombra()
+    foto((0.25, -2.6, 0.62), (0, 0, 0.55), 50, (700, 1000), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.2, rot=140)
+    PUNTOS.update(ancla=(0, 0, 0), cabeza=(0, 0, 1.0))
+elif SP == "tampon":                   # sello de caucho de oficina (mango de madera)
+    mad = C.pbr("mad_t", "wood_table_001", escala=2.0, tinte=(0.6, 0.35, 0.18))
+    K.caja(sc, "base", (0.16, 0.1, 0.04), mad, (0, 0, 0.03), bisel=0.008)
+    K.caja(sc, "goma", (0.15, 0.09, 0.012), K.mat("goma", (0.5, 0.05, 0.05), 0.8), (0, 0, 0.006))
+    K.cilindro(sc, "cuello", 0.02, 0.08, mad, (0, 0, 0.09))
+    K.esfera(sc, "pomo", 0.045, mad, (0, 0, 0.16), (1, 1, 0.9))
+    foto((0.2, -0.8, 0.12), (0, 0, 0.08), 50, (400, 400), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0.0)
+
+sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
+nombre = f"{SP}_{PO}"
+sc.render.filepath = f"{OUT}/{nombre}.png"; bpy.ops.render.render(write_still=True)
+bpy.context.view_layer.update()
+pj = f"{OUT}/_puntos.json"
+datos = json.load(open(pj)) if os.path.exists(pj) else {}
+rx, ry = sc.render.resolution_x, sc.render.resolution_y
+datos[nombre] = {k: (round(world_to_camera_view(sc, sc.camera, Vector(v)).x * rx, 1),
+                     round((1 - world_to_camera_view(sc, sc.camera, Vector(v)).y) * ry, 1)) for k, v in PUNTOS.items()}
+json.dump(datos, open(pj, "w"), indent=1)
+print("OK", sc.render.filepath, datos[nombre])

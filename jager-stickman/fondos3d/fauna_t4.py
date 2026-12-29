@@ -136,5 +136,45 @@ elif SP == "sombrero":                # sombrero de soldado australiano (ala anc
     K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 1.0, 120, (4.5, 30, -150))
     sc.render.film_transparent = True
     K.camara(sc, (0, -2.2, 0.5), (78, 0, 0), 50, (0, 0, 0.08), 11.0, niebla_fuerza=0.0)
+elif SP == "pinguino":                 # pingüino rey (Sir Nils Olav): pie (3/4) · frente · aletea (aletas arriba) · bronce (estatua)
+    import fauna
+    rz = {"pie": -55, "frente": -12, "aletea": -12, "bronce": -40}.get(PO, -55)
+    fauna.pinguino_rey(sc, (0, 0, 0), math.radians(rz), 1.0, mirar=0.15 if PO == "pie" else 0.0, nombre="nils")
+    bpy.context.view_layer.update()
+    for o in list(bpy.data.objects):
+        if o.type != "MESH" or not o.data.materials:
+            continue
+        if PO == "aletea" and o.data.materials[0].name.startswith("aleta_pinguino"):
+            sx = 1 if o.location.x > 0 else -1
+            o.rotation_euler = (0.05, sx * 1.15, 0); o.location = (sx * 0.30, 0.01, 0.55)
+        if PO == "bronce":
+            o.data.materials.clear(); o.data.materials.append(K.mat("bronce", (0.45, 0.3, 0.15), 0.3, metal=1.0))
+    sombra_suelo()
+    K.cielo(sc, "cloudy_vondelpark_4k.hdr", 1.0, 240, (2.6, 40, -35))
+    sc.render.film_transparent = True
+    K.camara(sc, (0.0, -2.5, 0.55), (89, 0, 0), 50, (0, 0, 0.5), 11.0, niebla_fuerza=0.0)
+elif SP in ("boina", "medalla", "pluma"):     # atrezo pequeño del reel del pingüino
+    if SP == "boina":                  # boina roja de general con insignia dorada
+        K.esfera(sc, "boina", 0.2, K.mat("fieltro_r", (0.55, 0.03, 0.04), 0.8, sheen=0.6), (0, 0, 0.05), (1.0, 0.95, 0.32))
+        K.cilindro(sc, "banda", 0.17, 0.035, K.mat("cuero_n", (0.03, 0.02, 0.02), 0.5), (0, 0, 0.0), v=64)
+        K.esfera(sc, "insignia", 0.045, K.mat("oro", (1.0, 0.75, 0.3), 0.2, metal=1.0), (-0.08, -0.15, 0.07), (1, 0.35, 1))
+        for o in bpy.data.objects:
+            if o.type == "MESH": o.rotation_euler = (math.radians(-10), math.radians(-10), 0)
+        cam = ((0, -1.6, 0.45), (74, 0, 0), 50, (0, 0, 0.03))
+    elif SP == "medalla":              # tres medallas con cinta
+        for k, c in enumerate(((0.75, 0.08, 0.1), (0.1, 0.25, 0.7), (0.9, 0.7, 0.1))):
+            x = (k - 1) * 0.07
+            K.caja(sc, f"cinta{k}", (0.05, 0.01, 0.08), K.mat(f"c{k}", c, 0.6, sheen=0.5), (x, 0, 0.1))
+            K.cilindro(sc, f"disco{k}", 0.026, 0.008, K.mat("oro_m", (1.0, 0.75, 0.3), 0.2, metal=1.0), (x, -0.005, 0.035), (math.radians(90), 0, 0), v=48)
+        cam = ((0, -0.9, 0.08), (88, 0, 0), 50, (0, 0, 0.07))
+    else:                              # pluma suelta (plumón gris)
+        bpy.ops.mesh.primitive_plane_add(size=1); o = bpy.context.object; o.scale = (0.03, 0.09, 1)
+        o.modifiers.new("d", "SUBSURF").levels = 2; o.rotation_euler = (math.radians(80), math.radians(20), 0)
+        o.data.materials.append(K.mat("plumon", (0.75, 0.75, 0.78), 0.9, sheen=1.0))
+        cam = ((0, -0.5, 0.0), (90, 0, 0), 50, (0, 0, 0))
+    sc.render.resolution_x, sc.render.resolution_y = 600, 600
+    K.cielo(sc, "brown_photostudio_02_2k.hdr", 1.1)
+    sc.render.film_transparent = True
+    K.camara(sc, *cam, 11.0, niebla_fuerza=0.0)
 sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
 sc.render.filepath = f"{OUT}/{SP}_{PO}.png"; bpy.ops.render.render(write_still=True); print("OK", sc.render.filepath)

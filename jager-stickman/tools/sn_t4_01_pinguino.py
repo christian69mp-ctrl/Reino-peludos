@@ -1,163 +1,167 @@
-"""Reel T4-01 · «Este pingüino tiene más rango que tú» (Sir Nils Olav). D-087: fondos y contenido realistas (Blender,
-fondos3d/t4_01_pinguino/<plano>/fondo.png + frente.png) y Jager 2D tal cual. Los gags (boina, medallas, rótulos) se
-dibujan en 2D ENCIMA del pingüino real. Aquí las coordenadas son de pantalla (1080×1920): pies de Jager en y≈1560-1620,
-subtítulos en 1150-1350 libres, rótulos arriba (250-500)."""
+"""Reel T4-01 · «Hay alguien en un zoo con más rango que tú» (Sir Nils Olav). Formato publicado (karaoke, rótulos,
+remate con golpe, bucle) + estilo nuevo: Jager 2D animado y TODO lo demás 3D (Blender): recinto, Guardia Real, espada,
+pasillo, pedestal y garita son renders; el pingüino, su estatua, la boina, las medallas y las plumas son sprites 3D con
+alfa con los que Jager interactúa. Sin stock y sin «?»: el pingüino va a contraluz (silueta) hasta «Es un pingüino.»"""
 import math
 import os
 
 from jager import Pose, pose
-from jager import audio as S
 from jager import audio as A_
 from jager.fx import back, ease, ease_out, lerp, win
-from shorts_nativos import RED, VScene, YEL, comment_card, sticker
+from shorts_nativos import RED, YEL, comment_card
+from t4_comun import (F3D, JL, JR, WHITE, cima, escena_factory, flash, hop, polvo_luz, portada_st, sprite, st)
 
 T3 = True
 FORMATO = "palabra"
 VARIADO = True
-PILL = None                       # tanda nueva: no hay «parte 1»
+PILL = None
 MUSIC = "marcha_romana"
-CLAVES = ["pingüino", "rango", "nils", "olav", "edimburgo", "general", "noruega", "caballero", "espada", "guardia",
-          "revista", "tropas", "firme", "estatua", "bronce", "tú", "no"]
-WHITE = (1, 1, 1)
-INK = (0.06, 0.06, 0.07)
-R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fondos3d", "t4_01_pinguino")
-PL = {k: f"{R}/{k}" for k in ("02", "03", "04", "05", "06", "07")}
-PL["01"] = f"{R}/01_recinto"
-PL["fijo"] = f"{R}/real_fijo"; PL["borroso"] = f"{R}/real_borroso"
-PLACAS = os.path.join(os.path.dirname(R), "..", "placas")
-
-# cabeza del pingüino protagonista en cada plano (x, y, escala del gag), medida sobre los renders
-CAB = {"01": (800, 818, 1.0), "02": (585, 470, 2.4), "05": (540, 1000, 0.55), "fijo": (690, 500, 1.8)}
+CLAVES = ["pingüino", "rango", "nils", "olav", "general", "noruega", "caballero", "espada", "guardia",
+          "revista", "firmes", "estatua", "bronce", "plumas", "tú", "humano"]
+P = os.path.join(F3D, "t4_01_pinguino")
+REC, ESPADA, GUARDIA, PASILLO, PEDESTAL, GARITA = (f"{P}/01_recinto_vacio", f"{P}/04", f"{P}/03", f"{P}/05v", f"{P}/06v", f"{P}/07")
 
 
-def hop(lt, t0, h=40, d=0.3):
+def pingu(ctx, lt, x, y, s, sil=0.0, anda=False, flip=False, nombre="pinguino_pie", alpha=1.0):
+    """El pingüino: andares de pingüino (balanceo lateral y saltito) o respirando quieto."""
+    if anda:
+        w = math.sin(lt * 10)
+        sprite(ctx, nombre, x, y - abs(w) * 10 * s, s, flip, sil, alpha, rot=0.11 * w)
+    else:
+        b = math.sin(lt * 2.4)
+        sprite(ctx, nombre, x, y, s, flip, sil, alpha, aplasta=0.03 * b)
+
+
+def boina(ctx, nombre, x, y, s, flip, u, aplasta=0.0):
+    """La boina 3D cae sobre la cabeza del sprite (u 0→1) con rebote."""
+    if u <= 0:
+        return
+    hx, hy = cima(nombre, x, y, s, flip)
+    sprite(ctx, "boina_a", hx + 6 * s, hy + 52 * s - 420 * s * (1 - back(min(1.0, u))), 0.62 * s / 0.6, flip, aplasta=aplasta)
+
+
+def medallas(ctx, nombre, x, y, s, flip, u):
+    if u <= 0:
+        return
+    hx, hy = cima(nombre, x, y, s, flip)
+    k = back(min(1.0, u))
+    sprite(ctx, "medalla_a", hx + (55 if not flip else -55) * s, hy + 470 * s, 0.45 * s * k / 0.6)
+
+
+def plumas(ctx, lt, x, y, n=7):
+    """Plumón que se suelta y cae girando."""
+    for k in range(n):
+        f = (lt * 0.7 + k / n) % 1
+        px = x + 160 * math.sin(k * 2.1 + f * 3) + (k - n / 2) * 30; py = y - 120 + f * 520
+        sprite(ctx, "pluma_a", px, py, 0.9, k % 2 == 0, alpha=1 - f, rot=math.sin(lt * 3 + k) * 1.2)
+
+
+def brillo_espada(ctx, lt, t0=0.3, d=0.8):
+    """Destello que recorre la hoja de la espada."""
     u = win(lt, t0, t0 + d)
-    return h * math.sin(math.pi * u) if 0 < u < 1 else 0.0
-
-
-def _rell(ctx, col, lw=5):
-    ctx.set_source_rgb(*col); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(lw); ctx.stroke()
-
-
-def boina(ctx, x, y, s, u=1.0):
-    """Boina roja de general, dibujada en 2D sobre la cabeza real; cae desde arriba con rebote."""
-    k = back(min(1.0, max(0.0, u)))
-    ctx.save(); ctx.translate(x, y - 260 * s * (1 - k)); ctx.scale(s, s); ctx.rotate(-0.12)
-    ctx.move_to(-62, 4); ctx.curve_to(-70, -58, 70, -62, 66, 2); ctx.close_path(); _rell(ctx, (0.75, 0.1, 0.12))
-    ctx.arc(-30, -24, 11, 0, 7); _rell(ctx, YEL, 4)
+    if not 0 < u < 1:
+        return
+    x = lerp(300, 1150, u); y = lerp(1330, 930, u)
+    import cairo
+    g = cairo.RadialGradient(x, y, 0, x, y, 160)
+    g.add_color_stop_rgba(0, 1, 1, 0.95, 0.9 * math.sin(math.pi * u)); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+    ctx.set_source(g); ctx.arc(x, y, 160, 0, 7); ctx.fill()
+    ctx.save(); ctx.translate(x, y); ctx.set_source_rgba(1, 1, 1, 0.9 * math.sin(math.pi * u))
+    for a in (0, math.pi / 2):
+        ctx.save(); ctx.rotate(a + lt); ctx.scale(1, 0.08); ctx.arc(0, 0, 90, 0, 7); ctx.fill(); ctx.restore()
     ctx.restore()
 
 
-def medallas(ctx, x, y, s, u=1.0):
-    for k, c in enumerate([(0.9, 0.2, 0.2), (0.2, 0.4, 0.9), YEL]):
-        uu = back(min(1.0, max(0.0, u * 3 - k)))
-        if uu <= 0:
-            continue
-        ctx.save(); ctx.translate(x + (k - 1) * 26 * s, y); ctx.scale(s * uu, s * uu)
-        ctx.rectangle(-9, 0, 18, 24); _rell(ctx, c, 3); ctx.arc(0, 37, 11, 0, 7); _rell(ctx, YEL, 3); ctx.restore()
-
-
-def general(ctx, plano, u=1.0, med=True):
-    x, y, s = CAB[plano]
-    boina(ctx, x, y, s, u)
-    if plano == "fijo":                    # placa real congelada: medallas sobre el pecho del pingüino
-        if med:
-            medallas(ctx, 540, 860, 1.7, u - 0.3)
-        return
-    if med:
-        medallas(ctx, x - 28 * s, y + 157 * s, s, u - 0.3)
-
-
-def anda_pinguino(lt, x, ground, scale):
-    """Jager imitando el andar del pingüino: tieso, aletas pegadas y balanceo lateral."""
-    w = math.sin(lt * 9)
+def anda_jager(lt, x, ground, scale):
+    """Jager imitando el andar del pingüino: tieso, brazos pegados y balanceo lateral."""
+    w = math.sin(lt * 10)
     return Pose(x=x + 8 * w, ground=ground, scale=scale, torso=13 * w, head=-6 * w, arm_l_up=-22, arm_l_lo=-6, arm_r_up=22,
                 arm_r_lo=6, leg_l_up=-3 + 5 * max(0, w), leg_r_up=3 - 5 * max(0, -w), expr="picaro", hip_lift=6 * abs(w))
 
 
-TAPAS = {"borroso": (590, 1050, 440, 640), "01": (795, 990, 230, 440), "05": (540, 1000, 150, 320), "06": (495, 640, 240, 360)}
-
-
-def tapa(ctx, plano, lt, quita=None):
-    """«?» que tapa al protagonista hasta la revelación (guion v4: se desvela al final). quita = segundo en que salta."""
-    x, y, w, h = TAPAS[plano]
-    k = 1.0 if quita is None else 1 - back(min(1.0, max(0.0, (lt - quita) / 0.25)))
-    if k <= 0.01:
-        return
-    ctx.save(); ctx.translate(x, y + (1 - k) * -80); ctx.rotate(0.04 * math.sin(lt * 5)); ctx.scale(k, k)
-    from jager.fx import rounded
-    rounded(ctx, -w / 2, -h / 2, w, h, 28); ctx.set_source_rgb(*INK); ctx.fill_preserve(); ctx.set_source_rgb(*YEL); ctx.set_line_width(8); ctx.stroke()
-    ctx.select_font_face("Inter Display", 0, 1); ctx.set_font_size(min(w, h) * 0.85)
-    e = ctx.text_extents("?"); ctx.move_to(-e.width / 2 - e.x_bearing, -e.height / 2 - e.y_bearing); ctx.set_source_rgb(*YEL); ctx.show_text("?")
-    ctx.restore()
+# posición del pingüino protagonista en el recinto (pies), escala del sprite
+PX, PY, PS = 430, 1640, 1.0
 
 
 def escenas(tm):
-    T = tm.at
-
-    def S_(a, b, capas, **kw):
-        class E(VScene):
-            t0, t1 = (T(a) if isinstance(a, str) else a), (T(b) if isinstance(b, str) else b)
-        E.capas = PL[capas]
-        for k, v in kw.items():
-            setattr(E, k, v)
-        return E()
-
-    J = lambda **k: Pose(**{**dict(x=330, ground=1600, scale=2.1), **k})
-    rev = T("Es un")
-    V = lambda f, t=0.0, **k: dict(src=os.path.join(PLACAS, f), t=t, **k)
-    JR = lambda **k: Pose(**{**dict(x=840, ground=1800, scale=2.0), **k})          # en las placas reales: Jager abajo a la derecha
+    S = escena_factory(tm)
     return [
-        # 0 · «Hay alguien en un zoo con más rango que tú. Y no es humano.» — placa real congelada y DESENFOCADA + «?»
-        S_(0.0, "Lo nombraron", "borroso",
-           cam=lambda self, lt: (560, 1000, 1.08 + 0.03 * lt),
-           jager=lambda self, lt: (pose("pensando", JR(x=850), expr="pensativo", look_x=-1), ()),
-           mid=lambda self, ctx, lt, jp: tapa(ctx, "borroso", lt)),
-        # 1 · «Lo nombraron caballero, con una espada de verdad.» (Blender: la espada aguanta el primer plano)
-        S_("Lo nombraron", "Cuando la", "04",
-           cam=lambda self, lt: (540, 960, 1.0 + 0.06 * lt),
-           jager=lambda self, lt: (pose("sorpresa", J(x=lerp(-120, 120, ease_out(win(lt, 0.0, 0.5))), ground=2350, scale=3.4), expr="flipando", look_x=1, look_y=0.3), ())),
-        # 2 · «Cuando la Guardia Real noruega lo visita, los soldados se ponen firmes…»
-        S_("Cuando la", "y él les", "03",
-           cam=lambda self, lt: (lerp(480, 600, ease(lt / 2)), 860, 1.3),
-           jager=lambda self, lt: (pose("saludo", J(x=700, ground=1500, scale=1.9), expr="neutral", look_x=-0.3), ())),
-        # 3 · «… y él les pasa revista.» — pasillo, protagonista tapado; Jager imita su andar (pista)
-        S_("y él les", "Tiene hasta", "05",
-           cam=lambda self, lt: (540, 920, 1.3),
-           jager=lambda self, lt: (anda_pinguino(lt, 330 + 50 * lt, 1500, 1.9), ()),
-           mid=lambda self, ctx, lt, jp: tapa(ctx, "05", lt)),
-        # 4 · «Tiene hasta una estatua de bronce.»
-        S_("Tiene hasta", "Se llama", "06",
-           cam=lambda self, lt: (600, 880 - 50 * ease(lt / 2.5), 1.25),
-           jager=lambda self, lt: (pose("mirar_lejos", J(x=330, ground=1470), expr="flipando", look_x=1, look_y=-0.7), ()),
-           mid=lambda self, ctx, lt, jp: tapa(ctx, "06", lt)),
-        # 5 · «Se llama Sir Nils Olav y es general del ejército de Noruega.»
-        S_("Se llama", "y es general", "07",
-           cam=lambda self, lt: (560, 950, 1.25),
-           jager=lambda self, lt: (pose("saludo", J(x=340, ground=1480, scale=2.2), expr="nervioso", look_x=0.4), ())),
-        # 5b · «y es general del ejército de Noruega.» — la silueta desenfocada con la «?»… y la boina le cae encima
-        S_("y es general", "Y tiene", "borroso",
-           cam=lambda self, lt: (580, 900, 1.15 + 0.04 * lt),
-           jager=lambda self, lt: (pose("saludo", JR(x=860), expr="nervioso", look_x=-1), ()),
-           mid=lambda self, ctx, lt, jp: (tapa(ctx, "borroso", lt), boina(ctx, 600, 735, 2.2, win(lt, 0.1, 0.45)))),
-        # 6 · (pausa) «Y tiene plumas.» — vídeo real: una cría de pingüino rey, toda pelusa, aleteando (gag)
-        S_("Y tiene", "Es un", "borroso", video=V("pinguino_px115177.mp4", 1.0),
-           cam=lambda self, lt: (540, 1050, 1.1),
-           jager=lambda self, lt: (pose("sorpresa", JR(x=870), expr="sorprendido", look_x=-1), ())),
-        # 7 · REVELACIÓN «Es un pingüino.» — placa real congelada y NÍTIDA: le cae la boina y le salen las medallas
-        S_("Es un", "Comenta.", "fijo",
-           cam=lambda self, lt: (600, 900, 1.0 + 0.04 * lt),
-           jager=lambda self, lt: (pose("flipando", JR(), expr="flipando", look_x=-1, look_y=-0.5).copy(hip_lift=hop(lt, 0.0, 50)), ()),
-           mid=lambda self, ctx, lt, jp: general(ctx, "fijo", win(lt, 0.05, 0.4))),
-        # 8 · «Comenta.» — vídeo real de la colonia
-        S_("Comenta.", "Así que", "borroso", video=V("pinguino_px114415.mp4", 2.0),
-           cam=lambda self, lt: (540, 1000, 1.05),
-           jager=lambda self, lt: (pose("senalar", JR(x=860), expr="feliz", look_x=-1), ())),
-        # 9 · bucle «Así que la próxima vez que vayas al zoo, recuerda:» → vuelve el desenfoque y la «?»
-        S_("Así que", tm.end + 1, "borroso",
-           cam=lambda self, lt: (560, 1000, 1.08),
-           jager=lambda self, lt: (pose("pensando", JR(x=850), expr="pensativo", look_x=-1), ()),
-           mid=lambda self, ctx, lt, jp: tapa(ctx, "borroso", lt)),
+        # 0 · «Hay alguien en un zoo con más rango que tú. Y no es humano.» — llega andando, a contraluz
+        S(0.0, "Lo nombraron", REC,
+          cam=lambda self, lt: (lerp(620, 500, ease(lt / 4)), 1000, 1.04 + 0.08 * ease(lt / 4)),
+          jager=lambda self, lt: (pose("senalar_izq" if lt > 2.6 else "pensando", JR(x=860), expr="nervioso" if lt > 2.6 else "pensativo", look_x=-1), ()),
+          mid=lambda self, ctx, lt, jp: pingu(ctx, lt, lerp(-120, PX, ease_out(min(1, lt / 2.6))), PY, PS, 1.0, anda=lt < 2.6),
+          fg=lambda self, ctx, lt: polvo_luz(ctx, lt, 22, (1, 1, 1))),
+        # 1 · «Lo nombraron caballero, con una espada de verdad.» — Jager toca la espada y brilla
+        S("Lo nombraron", "Cuando la", ESPADA,
+          barrido=1,
+          cam=lambda self, lt: (lerp(470, 620, ease(lt / 3)), lerp(1050, 950, ease(lt / 3)), 1.08 + 0.04 * lt),
+          jager=lambda self, lt: (pose("senalar" if lt < 1.6 else "flipando", JL(x=360, ground=1800, scale=2.1), expr="flipando", look_x=1)
+                                  .copy(hip_lift=hop(lt, 1.55, 40)), ()),
+          fg=lambda self, ctx, lt: brillo_espada(ctx, lt, 1.5, 0.9)),
+        # 2 · «Cuando la Guardia Real noruega lo visita, los soldados se ponen firmes…» — Jager se cuadra con ellos
+        S("Cuando la", "y él les", GUARDIA,
+          barrido=-1,
+          cam=lambda self, lt: (lerp(420, 640, ease(lt / 4.4)), 920, 1.22 + 0.04 * ease(lt / 4.4)),
+          jager=lambda self, lt: (pose("saludo" if lt > 3.4 else "reposo", JR(x=800, ground=1820, scale=2.0),
+                                       expr="serio" if lt > 3.4 else "neutral", look_x=-0.4).copy(hip_lift=hop(lt, 3.3, 45, 0.25)), ())),
+        # 3 · «… y él les pasa revista.» — por el pasillo viene la silueta andando; Jager le imita el andar
+        S("y él les", "Tiene hasta", PASILLO,
+          cam=lambda self, lt: (540, lerp(900, 980, ease(lt / 2)), 1.18 + 0.06 * lt),
+          jager=lambda self, lt: (anda_jager(lt, lerp(760, 820, lt / 2), 1790, 1.9), ()),
+          mid=lambda self, ctx, lt, jp: pingu(ctx, lt, 520, lerp(1330, 1520, lt / 2), lerp(0.42, 0.7, lt / 2), 1.0, anda=True)),
+        # 4 · «Tiene hasta una estatua de bronce.» — la estatua, también a contraluz; la cámara sube por el pedestal
+        S("Tiene hasta", "Se llama", PEDESTAL,
+          barrido=1,
+          cam=lambda self, lt: (560, lerp(1200, 960, ease(lt / 2)), lerp(1.25, 1.02, ease(lt / 2))),
+          jager=lambda self, lt: (pose("mirar_lejos", JL(x=300, ground=1800, scale=2.0), expr="flipando", look_x=1, look_y=-0.7), ()),
+          mid=lambda self, ctx, lt, jp: sprite(ctx, "pinguino_bronce", self.ped[0], self.ped[1], self.ped[2], False, 0.92),
+          ped=(512, 800, 0.6)),
+        # 5 · «Se llama Sir Nils Olav» — Jager, de centinela ante la garita, se cuadra
+        S("Se llama", "y es general", GARITA,
+          cam=lambda self, lt: (lerp(520, 600, ease(lt / 2)), 1000, lerp(1.04, 1.16, ease(lt / 2))),
+          jager=lambda self, lt: (pose("saludo", JL(x=330, ground=1720, scale=2.0), expr="serio", look_x=0.4).copy(hip_lift=hop(lt, 0.05, 50, 0.25)), ())),
+        # 6 · «y es general del ejército de Noruega.» — la silueta de cerca… y le cae la boina 3D y las medallas
+        S("y es general", "Y tiene", REC,
+          barrido=-1,
+          cam=lambda self, lt: (lerp(480, 440, ease(lt / 2.4)), 1000, 1.2 + 0.05 * lt),
+          jager=lambda self, lt: (pose("saludo", JR(x=860), expr="nervioso", look_x=-1), ()),
+          mid=lambda self, ctx, lt, jp: (pingu(ctx, lt, PX, PY + 120, 1.25, 1.0),
+                                         boina(ctx, "pinguino_pie", PX, PY + 120, 1.25, False, win(lt, 0.15, 0.5),
+                                               0.6 * math.sin(math.pi * win(lt, 0.5, 0.7))),
+                                         medallas(ctx, "pinguino_pie", PX, PY + 120, 1.25, False, win(lt, 0.9, 1.3)))),
+        # 7 · «Y tiene plumas.» — se sacude y suelta plumón; Jager da un respingo
+        S("Y tiene", "Es un", REC,
+          cam=lambda self, lt: (440 + 10 * math.sin(lt * 40) * win(lt, 0.3, 0.6) * (1 - win(lt, 0.8, 1.0)), 960, 1.32),
+          jager=lambda self, lt: (pose("sorpresa" if lt < 0.7 else "encogerse", JR(x=880), expr="sorprendido", look_x=-1).copy(hip_lift=hop(lt, 0.7, 30)), ()),
+          mid=lambda self, ctx, lt, jp: (sprite(ctx, "pinguino_pie", PX, PY + 160, 1.4, False, 1.0, rot=0.08 * math.sin(lt * 38) * win(lt, 0.2, 0.4)),
+                                         boina(ctx, "pinguino_pie", PX, PY + 160, 1.4, False, 1.0),
+                                         medallas(ctx, "pinguino_pie", PX, PY + 160, 1.4, False, 1.0)),
+          fg=lambda self, ctx, lt: plumas(ctx, lt, PX, 900)),
+        # 8 · REVELACIÓN «Es un pingüino.» — se ilumina, aletea y lleva boina y medallas
+        S("Es un", "¿Qué rango", REC,
+          cam=lambda self, lt: (lerp(440, 520, ease_out(min(1, lt / 1.3))), 980, lerp(1.4, 1.08, ease_out(min(1, lt / 1.3)))),
+          jager=lambda self, lt: (pose("flipando", JR(x=870), expr="flipando", look_x=-1, look_y=-0.4).copy(hip_lift=hop(lt, 0.0, 55)), ()),
+          mid=lambda self, ctx, lt, jp: (
+              (lambda nm: (pingu(ctx, lt, PX, PY + 100, 1.2, 1 - ease(win(lt, 0.0, 0.3)), nombre=nm),
+                           boina(ctx, nm, PX, PY + 100, 1.2, False, 1.0),
+                           medallas(ctx, nm, PX, PY + 100, 1.2, False, 1.0)))
+              ("pinguino_aletea" if 0.35 < lt and int(lt * 7) % 2 == 0 else "pinguino_frente")),
+          fg=lambda self, ctx, lt: flash(ctx, lt, 0.0)),
+        # 9 · «¿Qué rango le darías a tu mascota? Comenta.» — el general le pasa revista a Jager, que se cuadra
+        S("¿Qué rango", "Así que", REC,
+          cam=lambda self, lt: (lerp(500, 600, ease(lt / 2.8)), 1000, 1.12),
+          jager=lambda self, lt: (pose("saludo", JR(x=840), expr="serio" if lt < 1.8 else "feliz", look_x=-1).copy(hip_lift=hop(lt, 0.2, 40, 0.25)), ()),
+          mid=lambda self, ctx, lt, jp: (lambda x: (pingu(ctx, lt, x, PY + 60, 1.0, 0.0, anda=lt < 2.2),
+                                                    boina(ctx, "pinguino_pie", x, PY + 60, 1.0, False, 1.0),
+                                                    medallas(ctx, "pinguino_pie", x, PY + 60, 1.0, False, 1.0)))(lerp(300, 600, ease(min(1, lt / 2.2))))),
+        # 10 · bucle «Así que la próxima vez que vayas al zoo, recuerda:» → vuelve la silueta
+        S("Así que", tm.end + 1, REC,
+          barrido=1,
+          cam=lambda self, lt: (lerp(560, 620, ease(lt / 3)), 1000, 1.04 + 0.03 * lt),
+          jager=lambda self, lt: (pose("pensando", JR(x=860), expr="pensativo", look_x=-1), ()),
+          mid=lambda self, ctx, lt, jp: pingu(ctx, lt, lerp(PX, -150, ease(win(lt, 1.6, 3.4))), PY, PS, ease(win(lt, 0.0, 0.5)), anda=lt > 1.6, flip=True),
+          fg=lambda self, ctx, lt: polvo_luz(ctx, lt, 22, (1, 1, 1))),
     ]
 
 
@@ -168,28 +172,31 @@ def golpes(tm):
 def overlays(tm):
     T = tm.at
     end = tm.end + 1
-    st = lambda s, x, y, size=110, col=YEL, rot=-4, bg=None: (lambda ctx, u: sticker(ctx, s, x, y, u, size, col, rot, bg))
     return [
-        (0.0, T("Lo nombraron"), lambda ctx, u: sticker(ctx, "MÁS RANGO", 540, 300, u + 1, 150, WHITE, -3, RED)),   # fotograma 1 = portada
-        (0.0, T("Lo nombraron"), lambda ctx, u: sticker(ctx, "QUE TÚ", 540, 470, u + 1, 150, YEL, 3)),
-        (T("Lo nombraron"), T("Cuando la"), st("CABALLERO", 540, 320, 150, YEL, -3)),
-        (T("Cuando la"), T("y él les"), st("GUARDIA REAL", 540, 320, 120, WHITE, 3, (0.15, 0.35, 0.75))),
-        (T("y él les"), T("Tiene hasta"), st("PASA REVISTA", 540, 320, 130, YEL, -3)),
-        (T("Tiene hasta"), T("Se llama"), st("SU ESTATUA", 540, 320, 140, WHITE, 3, RED)),
-        (T("Se llama"), T("Y tiene"), st("GENERAL", 540, 320, 170, YEL, -3)),
-        (T("Y tiene"), T("Es un"), st("¿PLUMAS?", 540, 320, 160, WHITE, 3, RED)),
-        (T("Es un"), T("Comenta."), st("¡ES UN PINGÜINO!", 540, 320, 104, YEL, -3)),
-        (T("Comenta."), T("Así que"), lambda ctx, u: comment_card(ctx, ["¿QUÉ RANGO LE DARÍAS", "A TU MASCOTA?"], u)),
-        (T("Así que"), end, st("MÁS RANGO QUE TÚ", 540, 320, 104, WHITE, -3, RED)),
+        (0.0, T("Lo nombraron"), portada_st("MÁS RANGO", 300, 150)),
+        (0.0, T("Lo nombraron"), portada_st("QUE TÚ", 470, 150, YEL, 3, None)),
+        (T("Lo nombraron"), T("Cuando la"), st("CABALLERO", size=150)),
+        (T("Cuando la"), T("y él les"), st("GUARDIA REAL", size=120, col=WHITE, rot=3, bg=(0.15, 0.35, 0.75))),
+        (T("y él les"), T("Tiene hasta"), st("PASA REVISTA", size=130)),
+        (T("Tiene hasta"), T("Se llama"), st("SU ESTATUA", y=1480, size=140, col=WHITE, rot=3, bg=RED)),
+        (T("Se llama"), T("Y tiene"), st("GENERAL", size=170)),
+        (T("Y tiene"), T("Es un"), st("¿PLUMAS?", size=160, col=WHITE, rot=3, bg=RED)),
+        (T("Es un"), T("¿Qué rango"), st("¡ES UN PINGÜINO!", size=104)),
+        (T("¿Qué rango"), T("Así que"), lambda ctx, u: comment_card(ctx, ["¿QUÉ RANGO LE DARÍAS", "A TU MASCOTA?"], u)),
+        (T("Así que"), end, st("MÁS RANGO QUE TÚ", size=104, col=WHITE, bg=RED)),
     ]
 
 
-def sfx(tm):                       # cada efecto distinto y ligado a lo que pasa en pantalla
+def sfx(tm):
     T = tm.at
     r = T("Es un")
-    return ([(T("Lo nombraron") + 0.2, A_.clink(3200, 0.5), 0.45),                                    # brillo de la espada
-             (T("Cuando la") + 0.1, A_.boom(0.5), 0.35)]                                              # la Guardia
-            + [(T("y él les") + 0.15 + k * 0.34, A_.tick(), 0.3) for k in range(4)]                  # pasitos
-            + [(T("Y tiene") - 0.5, A_.riser(0.5), 0.3),                                             # tensión antes de desvelar
-               (r + 0.05, A_.pop(500, 1400, 0.1), 0.55), (r + 0.25, A_.coins(3, 0.08), 0.3),         # salta la «?»
-               (T("Así que") + 0.6, A_.whoosh(0.25, False), 0.3)])
+    g = T("y es general")
+    return ([(T("Lo nombraron") + 1.55, A_.clink(3200, 0.5), 0.45),                                  # Jager toca la espada
+             (T("Cuando la") + 3.3, A_.boom(0.4), 0.35)]                                             # taconazo de firmes
+            + [(T("y él les") + 0.1 + k * 0.32, A_.tick(), 0.3) for k in range(6)]                  # pasitos
+            + [(g + 0.5, A_.pop(220, 140, 0.12), 0.45), (g + 0.95, A_.coins(3, 0.08), 0.3),          # boina / medallas
+               (T("Y tiene") + 0.25, A_.whoosh(0.3), 0.3),                                           # sacudida
+               (r - 0.45, A_.riser(0.45), 0.3),
+               (r + 0.03, A_.pop(500, 1400, 0.1), 0.55),
+               (T("¿Qué rango") + 0.2, A_.boom(0.3), 0.25),
+               (T("Así que") + 0.1, A_.whoosh(0.25, False), 0.3)])

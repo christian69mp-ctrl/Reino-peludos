@@ -19,9 +19,11 @@ OUT = f"{R}/salida/reels_t3/portadas_cine"; os.makedirs(OUT, exist_ok=True)
 F3D = f"{R}/fondos3d"
 
 
-def p_pinguino(ctx):
+def p_pinguino(ctx):                   # silueta del «general» con su boina 3D: no desvela, engancha
     import sn_t4_01_pinguino as PING
-    PING.general(ctx, "01", 1.0)
+    TC.sprite(ctx, "pinguino_pie", 470, 1330, 0.95, False, 1.0)
+    PING.boina(ctx, "pinguino_pie", 470, 1330, 0.95, False, 1.0)
+    PING.medallas(ctx, "pinguino_pie", 470, 1330, 0.95, False, 1.0)
 
 
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
@@ -30,7 +32,7 @@ def p_emus(ctx):                       # el «enemigo» a contraluz: la portada 
 
 # orden de publicación y color del ciclo: (id, color, titular, plano, (fx, fy, zoom), gags, pose, expresión, x de Jager)
 PORT = [
-    ("t4_01_pinguino", "A", ["UN PINGÜINO", "ES GENERAL"], "t4_01_pinguino/01_recinto", (745, 980, 1.65), p_pinguino, "senalar", "flipando", 505),
+    ("t4_01_pinguino", "A", ["TIENE MÁS RANGO", "QUE TÚ"], "t4_01_pinguino/01_recinto_vacio", (540, 1050, 1.1), p_pinguino, "senalar_izq", "flipando", 830),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "senalar_izq", "flipando", 830),
 ]
 

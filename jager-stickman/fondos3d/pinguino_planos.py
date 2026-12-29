@@ -6,7 +6,7 @@ Uso: blender -b --python fondos3d/pinguino_planos.py -- --plano 02 [--muestras 3
 import bpy, math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit as K, fauna, cine3d as C  # noqa: E402
-P = K.arg("--plano", "02"); OUT = f"{K.AQ}/t4_01_pinguino/{P}"
+P = K.arg("--plano", "02"); VACIO = "--vacio" in sys.argv; OUT = f"{K.AQ}/t4_01_pinguino/{P}" + ("v" if VACIO else "")
 sc = K.escena(); random.seed(3)
 frente = []
 
@@ -64,7 +64,7 @@ elif P in ("03", "05"):     # Guardia Real en fila; en el 05 el pingüino pasa r
     if P == "03":
         K.camara(sc, (-2.6, -1.0, 1.1), (88, 0, -28), 35, (-1.6, 0.8, 1.0), 1.0)
     else:
-        fauna.pinguino_rey(sc, (0.0, 4.2, 0), math.radians(0), 0.95, mirar=0.25, nombre="general")
+        if not VACIO: fauna.pinguino_rey(sc, (0.0, 4.2, 0), math.radians(0), 0.95, mirar=0.25, nombre="general")
         K.camara(sc, (0.0, -1.2, 0.8), (88, 0, 0), 30, (0.0, 4.2, 0.6), 1.2)
 elif P == "04":     # espada ceremonial sobre cojín de terciopelo rojo
     bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0)); bpy.context.object.data.materials.append(C.pbr("mesa", "wood_table_001", escala=1.2))
@@ -85,7 +85,7 @@ elif P == "06":     # estatua de bronce del pingüino sobre pedestal de piedra, 
     recinto_basico()
     K.caja(sc, "pedestal", (0.7, 0.7, 0.9), C.pbr("piedra_ped", "castle_brick_07", escala=4.0, tinte=(0.7, 0.68, 0.65)), (0.4, 2.0, 0.45), bisel=0.03)
     K.caja(sc, "placa_ped", (0.4, 0.02, 0.14), K.mat("placa", (0.7, 0.5, 0.25), 0.3, metal=1.0), (0.4, 1.64, 0.6))
-    est = fauna.pinguino_rey(sc, (0.4, 2.0, 0.9), math.radians(-15), 0.95, mirar=0.2, nombre="estatua")
+    if not VACIO: fauna.pinguino_rey(sc, (0.4, 2.0, 0.9), math.radians(-15), 0.95, mirar=0.2, nombre="estatua")
     bronce = K.mat("bronce", (0.42, 0.28, 0.14), 0.35, metal=1.0)
     for o in bpy.data.objects:
         if o.name.startswith("estatua") and o.type == "MESH": o.data.materials.clear(); o.data.materials.append(bronce)
@@ -99,4 +99,7 @@ elif P == "07":     # garita de la guardia junto al patio
     K.caja(sc, "franja", (1.18, 0.07, 0.25), K.mat("franja_r", (0.7, 0.08, 0.1), 0.5), (0.6, 2.47, 2.1))
     soldado("centinela", 2.6, 6.5)
     K.camara(sc, (-0.4, -1.4, 1.0), (87, 0, -8), 32, (0.6, 3.0, 1.2), 3.2)
-K.render(sc, OUT, frente)
+if VACIO:
+    K.render_capas(sc, OUT, cerca=K.arg("--cerca", 2.6), lejos=K.arg("--lejos", 40.0))
+else:
+    K.render(sc, OUT, frente)

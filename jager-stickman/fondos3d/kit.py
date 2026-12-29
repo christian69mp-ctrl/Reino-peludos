@@ -112,9 +112,11 @@ def render_capas(sc, out, cerca=2.5, lejos=25.0):
     for o in sc.objects:
         if o.type not in ("MESH", "CURVE"):
             continue
-        d = (o.matrix_world.translation - cam).length
+        from mathutils import Vector
+        cen = o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8)
+        d = (cen - cam).length
         r = max(o.dimensions) / 2
-        if r > 30:
+        if r > 9:
             banda[o] = "suelo"                              # planos grandes: van con el fondo
         elif d - r < cerca:
             banda[o] = "cerca"
