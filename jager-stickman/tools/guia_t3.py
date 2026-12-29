@@ -12,7 +12,7 @@ import sys
 if "--t4" in sys.argv:          # tanda de temas nuevos (guiones/REELS_T3_guiones_nuevos.md)
     IDS = {1: "t4_01_pinguino", 2: "t4_02_emus", 3: "t4_03_plastilina", 4: "t4_04_correo", 5: "t4_05_ratas",
            6: "t4_06_ketchup", 7: "t4_07_rayos", 8: "t4_08_guisantes", 9: "t4_09_burbujas", 10: "t4_10_cuervos"}
-    md = open("guiones/REELS_T3_guiones_nuevos.md").read()
+    md = open("guiones/REELS_T4_guiones_desvelar.md" if os.path.exists("guiones/REELS_T4_guiones_desvelar.md") else "guiones/REELS_T3_guiones_nuevos.md").read()
 else:
     md = open("guiones/REELS_T3_propuesta.md").read()
 secs = re.split(r"\n## (\d+) · ", md)
