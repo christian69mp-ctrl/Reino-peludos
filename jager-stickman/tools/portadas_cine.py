@@ -103,6 +103,10 @@ def p_jinete(ctx):                     # el caballo cruzando la meta y la copa
     TC.sprite(ctx, "copa_a", 250, 1860, 0.9)
 
 
+def p_wombat(ctx):                     # la roca con los cubitos misteriosos
+    TC.sprite(ctx, "cubos_a", 370, 1830, 2.0)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -124,6 +128,7 @@ PORT = [
     ("t5_04_cleopatra", "B", ["VIVIÓ MÁS CERCA", "DE TI QUE DE ESTO"], "t4_escenarios/desierto_a", (540, 1150, 1.12), p_cleopatra, "senalarse", "picaro", (800, 1880, 1.9)),
     ("t5_05_baile", "C", ["NO PODÍAN", "PARAR"], "t4_escenarios/estrasburgo_a", (540, 1180, 1.1), p_baile, "mareado", "mareado", (800, 1880, 1.9)),
     ("t5_06_jinete", "A", ["GANÓ LA CARRERA", "Y NO SE ENTERÓ"], "t4_escenarios/hipodromo_a", (540, 1250, 1.15), p_jinete, "victoria", "feliz", (820, 1880, 1.8)),
+    ("t5_07_wombat", "B", ["LO HACE", "EN CUBOS"], "t4_escenarios/bush_a", (540, 1250, 1.15), p_wombat, "agachado", "sorprendido", (800, 1900, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

@@ -1044,6 +1044,68 @@ elif SP == "aureola":                  # aureola dorada brillante
     bpy.ops.mesh.primitive_torus_add(major_radius=0.12, minor_radius=0.015, location=(0, 0, 0), rotation=(R(70), 0, 0)); bpy.context.object.data.materials.append(m)
     foto((0, -1.0, 0.05), (0, 0, 0), 50, (300, 200), fuerza=1.0)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "wombat":                   # wómbat de perfil (a/b: anda · c: de frente, sentado, mira)
+    pelo = K.mat("pelo_w", (0.2, 0.14, 0.09), 0.95, sheen=0.35)
+    nariz = K.mat("nariz_w", (0.08, 0.06, 0.06), 0.3)
+    if PO == "c":
+        K.esfera(sc, "cuerpo_w", 0.32, pelo, (0, 0, 0.3), (1.0, 0.9, 0.95))
+        K.esfera(sc, "cabeza_w", 0.2, pelo, (0, -0.2, 0.55), (1.15, 0.95, 0.9))
+        K.esfera(sc, "nariz_w", 0.07, nariz, (0, -0.37, 0.52), (1.3, 0.7, 0.8))
+        for sx in (-1, 1):
+            K.esfera(sc, f"oreja_w{sx}", 0.06, pelo, (sx * 0.14, -0.15, 0.72), (0.8, 0.5, 1.0))
+            K.esfera(sc, f"ojo_w{sx}", 0.025, K.mat("ojo_w", (0.02, 0.02, 0.02), 0.1), (sx * 0.09, -0.35, 0.6))
+            K.esfera(sc, f"pata_w{sx}", 0.08, pelo, (sx * 0.16, -0.25, 0.06), (1, 1.4, 0.6))
+        sombra(); foto((0, -2.6, 0.45), (0, 0, 0.38), 50, (520, 520), fuerza=1.3)
+    else:
+        K.esfera(sc, "cuerpo_w", 0.32, pelo, (0, 0, 0.3), (1.4, 0.85, 0.85))
+        K.esfera(sc, "cabeza_w", 0.2, pelo, (0.45, 0, 0.36), (1.1, 0.95, 0.9))
+        K.esfera(sc, "nariz_w", 0.075, nariz, (0.63, 0, 0.34), (0.8, 1.2, 0.9))
+        K.esfera(sc, "oreja_w", 0.06, pelo, (0.4, 0, 0.55), (0.8, 0.5, 1.0))
+        K.esfera(sc, "ojo_w", 0.024, K.mat("ojo_w", (0.02, 0.02, 0.02), 0.1), (0.56, -0.13, 0.42))
+        paso = 0.08 if PO == "a" else -0.08
+        for k, (x, y) in enumerate(((0.3, -0.15), (0.3, 0.15), (-0.3, -0.15), (-0.3, 0.15))):
+            sw = paso * (1 if k in (0, 3) else -1)
+            K.esfera(sc, f"pata_w{k}", 0.075, pelo, (x + sw, y, 0.07), (1.1, 1, 1.2))
+        sombra(); foto((0.1, -3.0, 0.35), (0.1, 0, 0.3), 50, (640, 420), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "cubos":                    # caquitas cúbicas (a: montoncito sobre una roca · b: una sola · c: sobre un tronco)
+    caca = C.pbr("caca_w", "rock_boulder_dry", escala=6.0, tinte=(0.3, 0.2, 0.12), bump=0.4)
+    def cubo(n, x, y, z, r=0.0):
+        K.caja(sc, n, (0.075, 0.075, 0.068), caca, (x, y, z + 0.034), (0, 0, R(r)), bisel=0.012)
+    if PO == "a":
+        K.esfera(sc, "roca_w", 0.2, C.pbr("roca_w", "rock_boulder_dry", escala=1.5, tinte=(0.6, 0.45, 0.35)), (0, 0, 0.1), (1.3, 1.0, 0.65))
+        for k, (x, y, z, r) in enumerate(((0, 0, 0.225, 10), (0.085, 0.01, 0.22, -15), (-0.085, -0.01, 0.22, 25), (0.03, 0.0, 0.29, -5), (0.0, 0.08, 0.22, 40))):
+            cubo(f"c{k}", x, y, z, r)
+        sombra(); foto((0, -1.3, 0.4), (0, 0, 0.2), 50, (520, 360), fuerza=1.3)
+    elif PO == "c":
+        mad = C.pbr("tronco_w", "rock_boulder_dry", escala=3.0, tinte=(0.55, 0.45, 0.35), bump=0.8)
+        K.cilindro(sc, "tronco_w", 0.14, 1.1, mad, (0, 0, 0.14), (0, R(90), 0))
+        for k, (x, r) in enumerate(((0, 10), (0.09, -20), (-0.09, 30))): cubo(f"c{k}", x, 0, 0.275, r)
+        sombra(); foto((0, -1.8, 0.4), (0, 0, 0.18), 50, (640, 300), fuerza=1.3)
+    else:
+        cubo("c0", 0, 0, 0, 15)
+        sombra(); foto((0.12, -0.35, 0.12), (0, 0, 0.022), 50, (300, 260), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "fabrica":                  # fábrica de ladrillo con chimenea (para el «no, no es una fábrica»)
+    lad = C.pbr("lad_f", "castle_brick_07", escala=1.0, tinte=(0.8, 0.45, 0.35))
+    K.caja(sc, "nave", (1.6, 0.8, 0.8), lad, (0, 0, 0.4), bisel=0.01)
+    for k in range(3):
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.3, depth=0.8, location=(-0.53 + k * 0.53, 0, 0.88), rotation=(R(90), 0, R(90)))
+        bpy.context.object.scale = (1, 1, 1); bpy.context.object.data.materials.append(K.mat("tejado_f", (0.25, 0.25, 0.28), 0.5))
+    K.cilindro(sc, "chimenea_f", 0.1, 1.4, lad, (0.6, 0.2, 1.1))
+    for k in range(4): K.caja(sc, f"vent_f{k}", (0.22, 0.02, 0.25), K.mat("vent_f", (0.1, 0.12, 0.15), 0.1), (-0.6 + k * 0.4, -0.4, 0.4), bisel=0.0)
+    sombra(); foto((0.6, -5.0, 1.1), (0, 0, 0.8), 50, (640, 560), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "intestino":                # tramo de intestino (tubo rosado en zigzag) con un cubo saliendo
+    tubo = K.mat("intest", (0.85, 0.45, 0.45), 0.35, sheen=0.3)
+    bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); cu = bpy.context.object; sp_ = cu.data.splines[0]
+    sp_.bezier_points.add(3)
+    for k, (x, z) in enumerate(((-0.6, 0.6), (-0.2, 0.2), (0.2, 0.6), (0.6, 0.2), (0.9, 0.35))[:4]):
+        pt = sp_.bezier_points[k]; pt.co = (x, 0, z); pt.handle_left_type = pt.handle_right_type = "AUTO"
+    sp_.bezier_points[3].co = (0.75, 0, 0.3)
+    cu.data.bevel_depth = 0.09; cu.data.bevel_resolution = 6; cu.data.materials.append(tubo)
+    sombra(); foto((0.05, -3.5, 0.4), (0.05, 0, 0.4), 50, (700, 400), fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, 0), salida=(0.75, 0, 0.3))
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

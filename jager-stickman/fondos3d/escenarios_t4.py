@@ -566,6 +566,23 @@ elif ES == "hipodromo":                # Belmont Park, 1923: pista de tierra, ba
     bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 3.0; s_.data.color = (1.0, 0.93, 0.8)
     cam((0.3, -3.2, 1.4), (0.3, 12, 2.6), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "bush":                     # monte australiano: tierra roja, eucaliptos de tronco blanco, rocas y la boca de una madriguera
+    bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 30, 0)); bpy.context.object.data.materials.append(C.pbr("tierra_r", "gravel_floor_02", escala=0.4, tinte=(0.75, 0.38, 0.2)))
+    blanco = K.mat("euca_t", (0.85, 0.82, 0.75), 0.6); hoja = K.mat("euca_h", (0.25, 0.35, 0.2), 0.8)
+    for k, (x, y) in enumerate(((-4.5, 10), (-2.0, 16), (3.8, 12), (6.0, 20), (-7, 22), (1.5, 26))):
+        h = random.uniform(5, 8); K.cilindro(sc, f"euca{k}", 0.15, h, blanco, (x, y, h / 2), (R(random.uniform(-6, 6)), R(random.uniform(-6, 6)), 0))
+        for c in range(14): K.esfera(sc, f"copa{k}{c}", random.uniform(0.35, 0.6), hoja, (x + random.uniform(-1.4, 1.4), y + random.uniform(-0.8, 0.8), h + random.uniform(-1.4, 0.8)), (1.4, 1.2, 0.6))
+        for r_ in range(3): K.cilindro(sc, f"rama{k}{r_}", 0.05, 1.4, blanco, (x + (r_ - 1) * 0.5, y, h - 0.6), (0, R((r_ - 1) * 40), 0))
+    for k in range(10):
+        K.esfera(sc, f"roca_b{k}", random.uniform(0.3, 0.9), C.pbr("roca_b", "rock_boulder_dry", escala=1.5, tinte=(0.7, 0.5, 0.38)), (random.uniform(-7, 7), random.uniform(4, 24), 0), (1.4, 1, 0.7))
+    for k in range(40):
+        K.esfera(sc, f"mata{k}", random.uniform(0.15, 0.35), K.mat("mata_b", (0.45, 0.42, 0.2), 0.9), (random.uniform(-6, 6), random.uniform(2, 20), 0.05), (1.4, 1.4, 0.8))
+    K.esfera(sc, "monticulo", 1.0, C.pbr("tierra_m", "gravel_floor_02", escala=0.5, tinte=(0.7, 0.35, 0.18)), (-1.6, 6.5, 0), (1.6, 1.2, 0.5))
+    K.esfera(sc, "agujero", 0.42, K.mat("agujero", (0.02, 0.01, 0.01), 0.9), (-1.6, 5.6, 0.25), (1.2, 0.3, 0.8))
+    K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.9)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(45), 0, R(-35))); s_ = bpy.context.object; s_.data.energy = 4.0; s_.data.color = (1.0, 0.88, 0.7)
+    cam((0.3, -3.0, 1.4), (0, 20, 2.6), 24, 8.0, niebla=(0.9, 0.8, 0.7), niebla_ini=12.0, niebla_prof=80.0, niebla_fuerza=0.04)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))
