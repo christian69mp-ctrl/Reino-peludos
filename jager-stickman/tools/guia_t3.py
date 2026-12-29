@@ -3,12 +3,18 @@ escribe guiones/shorts_nativos/<sid>.txt (solo lo que se dice) y unos tiempos po
 _tiempos.json (marcados "guia": true), calibrados con la voz real del canal (≈0,0457 s por carácter + 0,08 s de hueco;
 «[pausa]» = 0,6 s de silencio cómico). También crea un MP3 de silencio de la misma duración en salida/voz_shorts/,
 para que el montaje funcione. Cuando llegue la voz real, se sustituyen el MP3 y los tiempos (los de ElevenLabs).
-Uso: python3 tools/guia_t3.py"""
+Uso: python3 tools/guia_t3.py [--t4]"""
 import json, os, re, subprocess
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 IDS = {1: "t3_01_trex", 2: "t3_02_tabla", 3: "t3_03_radio", 4: "t3_04_llave", 5: "t3_05_tesoro",
        6: "t3_06_arbol", 7: "t3_07_vikingos", 8: "t3_08_rayosx", 9: "t3_09_barril", 10: "t3_10_gryla"}
-md = open("guiones/REELS_T3_propuesta.md").read()
+import sys
+if "--t4" in sys.argv:          # tanda de temas nuevos (guiones/REELS_T3_guiones_nuevos.md)
+    IDS = {1: "t4_01_pinguino", 2: "t4_02_emus", 3: "t4_03_plastilina", 4: "t4_04_correo", 5: "t4_05_ratas",
+           6: "t4_06_ketchup", 7: "t4_07_rayos", 8: "t4_08_guisantes", 9: "t4_09_burbujas", 10: "t4_10_cuervos"}
+    md = open("guiones/REELS_T3_guiones_nuevos.md").read()
+else:
+    md = open("guiones/REELS_T3_propuesta.md").read()
 secs = re.split(r"\n## (\d+) · ", md)
 guiones = {}
 for i in range(1, len(secs) - 1, 2):
