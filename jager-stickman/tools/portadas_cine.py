@@ -189,6 +189,17 @@ def p_einstein(ctx):                   # la silueta del peinado famoso con halo 
     TC.sprite(ctx, "cerebro_a", 600, 1260, 1.7)
 
 
+def p_oxford(ctx):                     # el edificio a oscuras bajo las estrellas y el templo azteca en pequeño, con «1096» frente a «1325»
+    import cairo as _c
+    g = _c.LinearGradient(0, 0, 0, 1920); g.add_color_stop_rgba(0, 0.03, 0.04, 0.12, 0.6); g.add_color_stop_rgba(0.6, 0.01, 0.01, 0.04, 0.8); g.add_color_stop_rgba(1, 0.01, 0.01, 0.03, 0.75)
+    ctx.save(); ctx.set_source(g); ctx.paint(); ctx.set_source_rgba(1, 1, 0.95, 0.9)
+    for k in range(40): ctx.arc((k * 197) % 1080, (k * 83) % 600 + 40, 2 + k % 3, 0, 7); ctx.fill()
+    ctx.restore()
+    TC.sprite(ctx, "piramide_a", 280, 1760, 0.9)
+    TC.st("1325", 280, 1400, 100, (0.4, 0.9, 0.6), -4)(ctx, 1.0)
+    TC.st("1096", 560, 1180, 130, TC.WHITE, 4, (0.85, 0.1, 0.1))(ctx, 1.0)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -220,6 +231,7 @@ PORT = [
     ("t6_06_mantis", "C", ["EL PUÑETAZO", "MÁS RÁPIDO"], "t4_escenarios/mar_b", (540, 1300, 1.15), p_mantis, "dab", "flipando", (850, 1920, 1.9)),
     ("t6_07_tardigrado", "A", ["SOBREVIVIÓ", "AL ESPACIO"], "t4_escenarios/orbita_a", (520, 1250, 1.12), p_tardigrado, "celebrar", "flipando", (830, 1920, 1.9)),
     ("t6_08_einstein", "B", ["SE LLEVÓ", "SU CEREBRO"], "t4_escenarios/hospital_a", (520, 1300, 1.12), p_einstein, "llamar", "sorprendido", (850, 1920, 1.9)),
+    ("t6_09_oxford", "C", ["MÁS ANTIGUA", "QUE LOS AZTECAS"], "t4_escenarios/oxford_a", (540, 1150, 1.12), p_oxford, "reverencia", "picaro", (740, 1880, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

@@ -552,6 +552,58 @@ elif ES == "hospital":                 # sala de autopsias de 1955: azulejo verd
     K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.5)
     cam((0.3, -3.2, 1.6), (0.3, 8, 2.2), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "tenochtitlan":             # Tenochtitlan: plaza de piedra junto al lago, el Templo Mayor escalonado con dos santuarios, volcanes al fondo
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 4, 0)); bpy.context.object.data.materials.append(C.pbr("plaza_t", "cobblestone_floor_08", escala=0.5, tinte=(0.85, 0.78, 0.68)))
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 150, -0.2)); bpy.context.object.data.materials.append(K.mat("lago_t", (0.08, 0.3, 0.32), 0.08))
+    piedra = C.pbr("piedra_t", "castle_brick_07", escala=1.2, tinte=(0.92, 0.85, 0.72)); estuco = K.mat("estuco_t", (0.92, 0.88, 0.8), 0.7)
+    tx, ty = 0.5, 30.0
+    for k in range(5): K.caja(sc, f"grada{k}", (14 - k * 2.4, 12 - k * 2.0, 2.0), piedra, (tx, ty, 1.0 + k * 2.0), bisel=0.05)
+    for k in range(5): K.caja(sc, f"escalera_t{k}", (3.2, 1.0, 2.0), K.mat("escalera_t", (0.75, 0.68, 0.58), 0.8), (tx, ty - (6 - k * 1.0) - 0.45, 1.0 + k * 2.0), bisel=0.02)
+    for sx, col in ((-1, (0.7, 0.12, 0.1)), (1, (0.15, 0.3, 0.7))):
+        K.caja(sc, f"santuario{sx}", (1.8, 1.8, 1.8), estuco, (tx + sx * 1.3, ty, 11.0), bisel=0.03)
+        K.caja(sc, f"techo_s{sx}", (2.0, 2.0, 0.9), K.mat(f"techo_s{sx}", col, 0.6), (tx + sx * 1.3, ty, 12.3), bisel=0.05)
+    for k in range(4):
+        x = (-1) ** k * (13 + k * 3)
+        K.caja(sc, f"casa_t{k}", (4, 3, 2.2), estuco, (x, 30 + k * 4, 1.1), bisel=0.05)
+    for k, (x, h) in enumerate(((-40, 14), (35, 18))):
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=h * 1.6, radius2=1.5, depth=h, location=(x, 200, h / 2 - 0.2)); bpy.context.object.data.materials.append(K.mat("volcan", (0.35, 0.38, 0.45), 0.8))
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=h * 0.45, radius2=1.4, depth=h * 0.28, location=(x, 200, h - h * 0.14 - 0.2)); bpy.context.object.data.materials.append(K.mat("nieve", (0.95, 0.95, 0.97), 0.5))
+    for k in range(3):
+        K.caja(sc, f"canoa{k}", (2.5, 0.6, 0.3), K.mat("canoa", (0.45, 0.3, 0.15), 0.7), (-10 + k * 8, 45 + k * 6, 0.0), bisel=0.1)
+    K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 1.1)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(45), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 3.5; s_.data.color = (1.0, 0.92, 0.8)
+    cam((0.3, -3.2, 1.6), (0.3, 20, 5.0), 24, 8.0, niebla=(0.8, 0.85, 0.9), niebla_ini=25.0, niebla_prof=200.0, niebla_fuerza=0.06)
+    CERCA = -100.0
+elif ES == "oxford":                   # Oxford: patio con césped y edificio gótico de piedra con torre; toma a: anochecer con ventanas apagadas · b: ventanas encendidas
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 4, 0)); bpy.context.object.data.materials.append(C.pbr("cesped_o", "gravel_floor_02", escala=0.6, tinte=(0.35, 0.55, 0.25)))
+    K.caja(sc, "senda_o", (2.2, 30, 0.02), C.pbr("senda_o", "gravel_floor_02", escala=0.8, tinte=(0.75, 0.72, 0.68)), (0.3, 6, 0.01), bisel=0.0)
+    pied = C.pbr("piedra_o", "concrete_wall_008", escala=1.2, tinte=(0.95, 0.82, 0.58))
+    luz = TOMA == "b"
+    vent = K.mat("vent_o_" + TOMA, (0.08, 0.08, 0.1), 0.2)
+    if luz:
+        v = vent.node_tree.nodes["Principled BSDF"]; v.inputs["Base Color"].default_value = (1.0, 0.75, 0.35, 1); v.inputs["Emission Color"].default_value = (1.0, 0.7, 0.3, 1); v.inputs["Emission Strength"].default_value = 6.0
+    K.caja(sc, "ala_o", (22, 4, 7), pied, (0, 22, 3.5), bisel=0.05)
+    for k in range(11):
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.5, depth=1.6, location=(-10 + k * 2, 20.2, 7.8), rotation=(0, 0, R(45))); bpy.context.object.data.materials.append(pied)
+        for f in range(2):
+            K.caja(sc, f"v_o{k}{f}", (0.9, 0.1, 1.8), vent, (-10 + k * 2, 19.95, 1.8 + f * 3.0), bisel=0.0)
+            bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.52, depth=0.1, location=(-10 + k * 2, 19.95, 2.95 + f * 3.0), rotation=(R(90), 0, 0)); bpy.context.object.data.materials.append(vent)
+    K.caja(sc, "torre_o", (4.5, 4.5, 16), pied, (0.3, 19.5, 8.0), bisel=0.05)
+    K.caja(sc, "puerta_o", (2.0, 0.1, 3.6), K.mat("puerta_o", (0.25, 0.12, 0.05), 0.6), (0.3, 17.2, 1.8), bisel=0.0)
+    for f in range(3): K.caja(sc, f"vt_o{f}", (1.2, 0.1, 2.2), vent, (0.3, 17.2, 6.0 + f * 3.4), bisel=0.0)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.45, depth=3.0, location=(0.3 + sx * 2.0, 19.5 + sy * 2.0, 17.5)); bpy.context.object.data.materials.append(pied)
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=2.2, depth=6.0, location=(0.3, 19.5, 19.0)); bpy.context.object.data.materials.append(K.mat("aguja_o", (0.35, 0.38, 0.4), 0.6))
+    cielo_atardecer(elev=2.0 if luz else 6.0, rot=210.0, fuerza=0.25 if luz else 0.4)
+    if not luz:
+        bpy.ops.object.light_add(type="SUN", rotation=(R(80), 0, R(30))); s_ = bpy.context.object; s_.data.energy = 1.5; s_.data.color = (1.0, 0.7, 0.5)
+    else:
+        bpy.ops.object.light_add(type="SUN", rotation=(R(80), 0, R(30))); s_ = bpy.context.object; s_.data.energy = 0.8; s_.data.color = (0.7, 0.75, 1.0)
+        for k in range(4):
+            bpy.ops.object.light_add(type="POINT", location=(-8 + k * 5.5, 18.5, 3.0)); l_ = bpy.context.object; l_.data.energy = 300; l_.data.color = (1.0, 0.75, 0.4)
+    cam((0.3, -3.2, 1.6), (0.3, 20, 5.6), 24, 8.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 elif ES == "estrasburgo":              # plaza de Estrasburgo en 1518: casas de entramado, adoquines, la aguja de la catedral (toma b: con escenario y banderines)
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 10, 0)); bpy.context.object.data.materials.append(C.pbr("adoq_e", "cobblestone_floor_08", escala=0.35, tinte=(0.62, 0.58, 0.52)))
     yeso = C.pbr("yeso_e", "plastered_wall_04", escala=1.0, tinte=(0.95, 0.9, 0.8)); viga = K.mat("viga_e", (0.15, 0.08, 0.04), 0.6)
