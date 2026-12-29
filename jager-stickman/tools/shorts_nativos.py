@@ -385,15 +385,26 @@ def montar(mod, sid, frames=None, out=None):
     pill = getattr(mod, "PILL", "PARTE 1 EN EL PERFIL ↑")
     if t3 and pill:
         overlays.append((total - 1.0, total + 1, lambda ctx, u: cta_pill(ctx, u, pill, 46)))
+    variado = getattr(mod, "VARIADO", False)                 # Christian 29-12: «no repitas tantos sonidos y efectos, alterna más»
     events = [(0.0, A.boom(0.8), 0.7)]
-    for sc in scenes[1:]:
-        events.append((sc.t0 - 0.1, A.whoosh(0.3), 0.55))
+    CORTES = [lambda: (A.whoosh(0.3), 0.5), lambda: None, lambda: (A.pop(300, 700, 0.07), 0.35), lambda: (A.whoosh(0.5, False), 0.3),
+              lambda: None, lambda: (A.tick(), 0.4), lambda: (A.whoosh(0.22), 0.4)]
+    for k, sc in enumerate(scenes[1:]):
+        if variado:
+            c = CORTES[k % len(CORTES)]()
+            if c:
+                events.append((sc.t0 - 0.08, c[0], c[1]))
+        else:
+            events.append((sc.t0 - 0.1, A.whoosh(0.3), 0.55))
     for sc in scenes:
         for t, s, g in sc.sfx():
             events.append((sc.t0 + t, s, g))
     events += mod.sfx(tm)
-    for g in golpes:
-        events.append((g, A.stamp_hit(), 0.65))
+    for k, g in enumerate(golpes):
+        if variado and k % 2:
+            events += [(g, A.boom(0.6), 0.6), (g + 0.05, A.clink(1800, 0.3), 0.35)]
+        else:
+            events.append((g, A.stamp_hit(), 0.65))
     out = out or f"salida/shorts/{sid}.mp4"
     os.makedirs("salida/shorts", exist_ok=True)
     wav = out[:-4] + "_mezcla.wav"
@@ -429,11 +440,11 @@ def montar(mod, sid, frames=None, out=None):
                 a = 6 * (1 - lg / 0.35); sh = (sh[0] + a * math.sin(lg * 90), sh[1] + a * math.cos(lg * 77), sh[2])
         render_v(sc, lt, jp, surf, punch, sh)
         ctx = cairo.Context(surf)
-        if lb is not None and lb < 0.07:
+        if lb is not None and lb < 0.07 and (not variado or k % 3 == 0):
             ctx.set_source_rgba(1, 1, 1, 0.3 * (1 - lb / 0.07)); ctx.paint()
         if golpes and any(0 <= t - g < 0.06 for g in golpes):
             ctx.set_source_rgba(1, 1, 1, 0.45); ctx.paint()
-        if i > 0 and lt < 0.09:                                   # destello del corte
+        if i > 0 and lt < 0.09 and (not variado or i % 3 == 1):   # destello del corte (con VARIADO, uno de cada tres)
             ctx.set_source_rgba(1, 1, 1, 0.5 * (1 - lt / 0.09)); ctx.paint()
         for (a, b, fn) in overlays:
             if a <= t < b:

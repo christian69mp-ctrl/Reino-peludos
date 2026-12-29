@@ -7,11 +7,13 @@ import os
 
 from jager import Pose, pose
 from jager import audio as S
+from jager import audio as A_
 from jager.fx import back, ease, ease_out, lerp, win
 from shorts_nativos import RED, VScene, YEL, comment_card, sticker
 
 T3 = True
 FORMATO = "palabra"
+VARIADO = True
 PILL = None                       # tanda nueva: no hay «parte 1»
 MUSIC = "marcha_romana"
 CLAVES = ["pingüino", "rango", "nils", "olav", "edimburgo", "general", "noruega", "caballero", "espada", "guardia",
@@ -152,7 +154,12 @@ def overlays(tm):
     ]
 
 
-def sfx(tm):
+def sfx(tm):                       # cada efecto distinto y ligado a lo que pasa en pantalla
     T = tm.at
-    return [(T("y es general"), S.whoosh(0.3), 0.5), (T("Lo nombraron"), S.stamp_hit(), 0.5), (T("y cada vez"), S.boom(0.5), 0.4),
-            (T("La Guardia Real, firme") + 0.6, S.pop(), 0.5), (T("Y en el zoo") - 0.4, S.riser(0.4), 0.3)]
+    g = T("La Guardia Real, firme")
+    return ([(T("y es general") + 0.3, A_.whoosh(0.35, False), 0.35), (T("y es general") + 0.55, A_.pop(900, 400, 0.12), 0.5),   # cae la boina
+             (T("y es general") + 0.9, A_.coins(3, 0.09), 0.35),                                                              # medallas
+             (T("Lo nombraron") + 0.2, A_.clink(3200, 0.5), 0.45),                                                            # brillo de la espada
+             (T("y cada vez") + 0.1, A_.boom(0.5), 0.35)]                                                                     # la Guardia
+            + [(g + 0.3 + k * 0.34, A_.tick(), 0.3) for k in range(5)]                                                     # pasitos de pingüino
+            + [(T("Y en el zoo") - 0.4, A_.riser(0.4), 0.25)])
