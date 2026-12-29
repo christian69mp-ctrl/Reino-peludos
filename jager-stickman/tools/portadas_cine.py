@@ -37,6 +37,12 @@ def p_plastilina(ctx):                 # masa gris y bolas de colores: «no se i
         TC.sprite(ctx, f"bola_{c}", 520 + k * 120, 1440 + (k % 2) * 30, 0.9)
 
 
+def p_cuervos(ctx):                    # bandada a contraluz sobre el parque: no desvela, engancha
+    for k, (x, y, sc) in enumerate(((300, 830, 0.6), (560, 700, 0.45), (160, 640, 0.38), (760, 600, 0.32), (430, 560, 0.3))):
+        TC.sprite(ctx, "cuervo_vuela1" if k % 2 else "cuervo_vuela2", x, y, sc, k % 2 == 1, 1.0)
+    TC.sprite(ctx, "cuervo_pie", 420, 1330, 0.8, False, 1.0)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -46,6 +52,7 @@ PORT = [
     ("t4_01_pinguino", "A", ["TIENE MÁS RANGO", "QUE TÚ"], "t4_01_pinguino/01_recinto_vacio", (540, 1050, 1.1), p_pinguino, "saludo", "nervioso", 830),
     ("t4_03_plastilina", "A", ["NO SE INVENTÓ", "PARA JUGAR"], "t4_bodegones/plastilina_a", (540, 1000, 1.05), p_plastilina, "jarras", "picaro", 860),
     ("t4_04_correo", "B", ["A LA ABUELA", "LE LLEGÓ ESTO"], "t4_escenarios/correos_b", (540, 1060, 1.05), p_correo, "sorpresa", "flipando", 830),
+    ("t4_10_cuervos", "B", ["SI LO MOLESTAS", "TE RECUERDA AÑOS"], "t4_escenarios/parque_a", (540, 1000, 1.06), p_cuervos, "encogerse", "asustado", 820),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

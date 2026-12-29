@@ -23,7 +23,7 @@ CLAVES = ["animal", "molestas", "años", "seattle", "científicos", "máscara", 
           "soltarlos", "chillidos", "persecuciones", "atrapados", "visto", "contado", "cuervo", "tú"]
 ES = os.path.join(F3D, "t4_escenarios")
 PARQUE, CIELO = f"{ES}/parque_a", f"{ES}/parque_b"
-BANCO = (900, 1540)              # asiento del banco en pantalla (parque_a)
+BANCO = (1090, 1330)              # asiento del banco en pantalla (parque_a)
 
 
 def vuelo(lt, k=0, vel=7):
@@ -78,17 +78,17 @@ def escenas(tm):
                                   .copy(hip_lift=hop(lt, 2.55, 25)), ()),
           front=lambda self, ctx, lt, jp: mascara(ctx, jp, back(win(lt, 2.2, 2.6)))),
         # 2 · «para atrapar a unos cuantos, anillarlos y soltarlos sin hacerles daño.» — caja-trampa que se agita y se suelta
-        S("para atrapar", "Durante años,", PARQUE,
+        S("para atrapar", ("Durante años", 1), PARQUE,
           cam=lambda self, lt: (lerp(620, 720, ease(lt / 4.5)), 1180, 1.3),
-          jager=lambda self, lt: (pose("agachado" if lt < 2.6 else "celebrar", JL(x=420, ground=1820, scale=2.0), expr="picaro" if lt < 2.6 else "feliz",
+          jager=lambda self, lt: (pose("agachado" if lt < 2.6 else "celebrar", JL(x=400, ground=1760, scale=2.0), expr="picaro" if lt < 2.6 else "feliz",
                                        look_x=1).copy(hip_lift=hop(lt, 2.6, 30)), ()),
           front=lambda self, ctx, lt, jp: (mascara(ctx, jp),
-                                           sprite(ctx, "paquete_cerrado" if lt < 2.6 else "paquete_abierto", 820, 1820, 0.9,
+                                           sprite(ctx, "paquete_cerrado" if lt < 2.6 else "paquete_abierto", 760, 1700, 0.8,
                                                   rot=0.06 * math.sin(lt * 30) * (0.6 < lt < 2.6), aplasta=0.08 * math.sin(lt * 25) * (0.6 < lt < 2.6)),
-                                           sprite_mov(ctx, vuelo(lt), 820 + (lt - 2.6) * 500, 1700 - (lt - 2.6) * 900, 0.9, 900, False, 1.0) if lt > 2.6 else None),
+                                           sprite_mov(ctx, vuelo(lt), 760 + (lt - 2.6) * 500, 1600 - (lt - 2.6) * 900, 0.9, 900, False, 1.0) if lt > 2.6 else None),
           fg=lambda self, ctx, lt: flash(ctx, lt, 2.6, 0.12, 0.4)),
         # 3 · «Durante años, quien saliera con esa máscara se llevaba chillidos y persecuciones.» — Jager huye, le caen en picado
-        S("Durante años,", "Y no solo", PARQUE,
+        S(("Durante años", 1), "Y no solo", PARQUE,
           barrido=-1,
           cam=lambda self, lt: (lerp(500, 580, ease(lt / 4.9)), 1080, 1.18 + 0.03 * math.sin(lt * 9)),
           jager=lambda self, lt: (run(pose("reposo", JR(x=lerp(300, 780, (lt / 1.6) % 1), ground=1840, scale=2.0)), lt * 2.6, 1).copy(expr="gritando"), ()),
@@ -105,25 +105,25 @@ def escenas(tm):
         # 5 · «Se lo habían contado entre ellos.» — dos siluetas en el respaldo del banco, cuchicheando
         S("Se lo habían", "¿El animal?", PARQUE,
           barrido=1,
-          cam=lambda self, lt: (lerp(780, 820, ease(lt / 2.1)), 1300, 1.5),
-          jager=lambda self, lt: (pose("pensando", JL(x=520, ground=1840, scale=2.0), expr="pensativo", look_x=1), ()),
-          mid=lambda self, ctx, lt, jp: (sprite(ctx, "cuervo_grazna" if int(lt * 5) % 2 else "cuervo_pie", BANCO[0] - 70, BANCO[1] - 120, 0.55, sil=1.0),
-                                         sprite(ctx, "cuervo_grazna" if int(lt * 5 + 1) % 2 else "cuervo_pie", BANCO[0] + 80, BANCO[1] - 120, 0.55, True, sil=1.0)),
+          cam=lambda self, lt: (lerp(880, 920, ease(lt / 2.1)), 1300, 1.5),
+          jager=lambda self, lt: (pose("pensando", JL(x=640, ground=1840, scale=2.0), expr="pensativo", look_x=1), ()),
+          mid=lambda self, ctx, lt, jp: (sprite(ctx, "cuervo_grazna" if int(lt * 5) % 2 else "cuervo_pie", BANCO[0] - 130, BANCO[1] - 105, 0.42, sil=1.0),
+                                         sprite(ctx, "cuervo_grazna" if int(lt * 5 + 1) % 2 else "cuervo_pie", BANCO[0] - 40, BANCO[1] - 105, 0.42, True, sil=1.0)),
           front=lambda self, ctx, lt, jp: en_mano(ctx, jp, "mascara_a", 0.6, lado="l")),
         # 6 · REVELACIÓN «¿El animal? El cuervo.» — se posa en el banco y se ilumina
         S("¿El animal?", "¿Tú has", PARQUE,
-          cam=lambda self, lt: (lerp(820, 760, ease_out(min(1, lt / 1.5))), lerp(1350, 1250, ease_out(min(1, lt / 1.5))), lerp(1.8, 1.45, ease_out(min(1, lt / 1.5)))),
-          jager=lambda self, lt: (pose("flipando" if lt > 1.3 else "mirar_lejos", JL(x=480, ground=1840, scale=2.0), expr="flipando", look_x=1)
+          cam=lambda self, lt: (lerp(680, 600, ease_out(min(1, lt / 1.5))), lerp(1450, 1350, ease_out(min(1, lt / 1.5))), lerp(1.9, 1.5, ease_out(min(1, lt / 1.5)))),
+          jager=lambda self, lt: (pose("flipando" if lt > 1.3 else "mirar_lejos", JL(x=400, ground=1900, scale=2.0), expr="flipando", look_x=1)
                                   .copy(hip_lift=hop(lt, 1.3, 50)), ()),
           mid=lambda self, ctx, lt, jp: sprite(ctx, ("cuervo_grazna" if int(lt * 4) % 2 else "cuervo_pie") if lt > 0.9 else vuelo(lt, 0, 9),
-                                               lerp(1300, BANCO[0], ease_out(min(1, lt / 0.9))), lerp(800, BANCO[1] - 20, ease_out(min(1, lt / 0.9))), 1.0, True,
+                                               lerp(1300, 640, ease_out(min(1, lt / 0.9))), lerp(900, 1880, ease_out(min(1, lt / 0.9))), 1.3, False,
                                                sil=1 - ease(win(lt, 1.25, 1.6))),
           fg=lambda self, ctx, lt: flash(ctx, lt, 1.3)),
         # 7 · «¿Tú has molestado a alguno? Comenta.» — el cuervo se le posa en la cabeza
         S("¿Tú has", "Por si", PARQUE,
           cam=lambda self, lt: (lerp(560, 600, ease(lt / 2.4)), 1050, 1.15),
           jager=lambda self, lt: (pose("encogerse", JR(x=640, ground=1840, scale=2.0), expr="nervioso", look_x=0), ()),
-          front=lambda self, ctx, lt, jp: en_cabeza(ctx, jp, "cuervo_grazna" if int(lt * 4) % 2 else "cuervo_pie", 0.6, dy=-40 + lerp(-600, 0, ease_out(min(1, lt / 0.5))))),
+          front=lambda self, ctx, lt, jp: en_cabeza(ctx, jp, "cuervo_grazna" if int(lt * 4) % 2 else "cuervo_pie", 0.95, dy=-30 + lerp(-600, 0, ease_out(min(1, lt / 0.5))))),
         # 8 · bucle «Por si acaso, recuerda:» — vuelta al plano de arranque, con los ojos en la copa
         S("Por si", tm.end + 1, PARQUE,
           cam=lambda self, lt: (lerp(600, 560, ease(lt / 1.6)), 1000, 1.12),
@@ -144,7 +144,7 @@ def overlays(tm):
         (0.0, T("En Seattle,"), portada_st("TE RECUERDA AÑOS", 450, 120, YEL, 3, None)),
         (T("En Seattle,"), T("para atrapar"), st("SEATTLE", size=170)),
         (T("cavernícola"), T("para atrapar"), st("MÁSCARA", size=130, col=WHITE, rot=3, bg=RED, y=520)),
-        (T("anillarlos"), T("Durante años,"), st("SIN DAÑO", size=150, col=WHITE, rot=-3, bg=(0.15, 0.55, 0.3))),
+        (T("anillarlos"), T("Durante años", 1), st("SIN DAÑO", size=150, col=WHITE, rot=-3, bg=(0.15, 0.55, 0.3))),
         (T("chillidos"), T("Y no solo"), st("¡PERSECUCIONES!", size=104)),
         (T("también"), T("Se lo habían"), st("NI LO HABÍAN VISTO", size=96, col=WHITE, rot=3, bg=RED)),
         (T("Se lo habían"), T("¿El animal?"), st("SE LO CONTARON", size=110)),
@@ -159,7 +159,7 @@ def sfx(tm):
     return ([(1.2, A_.whoosh(0.4), 0.35), (1.6, A_.pop(300, 180, 0.1), 0.3),
              (T("En Seattle,") + 2.2, A_.whoosh(0.25, False), 0.3), (T("En Seattle,") + 2.55, A_.pop(260, 160, 0.12), 0.4),
              (T("para atrapar") + 2.6, A_.whoosh(0.35), 0.4)]
-            + [(T("Durante años,") + k * 0.8, A_.whoosh(0.3, k % 2 == 0), 0.3) for k in range(5)]
+            + [(T("Durante años", 1) + k * 0.8, A_.whoosh(0.3, k % 2 == 0), 0.3) for k in range(5)]
             + [(T("Y no solo") + 0.3, A_.riser(2.5), 0.2),
                (T("cuervo.") - 0.1, A_.boom(0.3), 0.35),
                (T("¿Tú has") + 0.4, A_.pop(500, 1200, 0.08), 0.4),

@@ -264,22 +264,25 @@ elif SP == "nino":                     # niño (muñeco como la niña): jersey a
     PUNTOS.update(ancla=(0, 0, 0), cabeza=(0, 0, 0.97))
 
 elif SP == "cuervo":                   # cuervo: pie · grazna (pico abierto) · vuela1 (alas arriba) · vuela2 (alas abajo)
-    pluma = K.mat("pluma_c", (0.004, 0.004, 0.006), 0.45, metal=0.0, sheen=0.3)
+    pluma = K.mat("pluma_c", (0.012, 0.013, 0.022), 0.28, metal=0.35, sheen=0.5)
     pico_m = K.mat("pico_c", (0.04, 0.04, 0.045), 0.3)
     vuela = PO.startswith("vuela")
-    K.esfera(sc, "cuerpo", 0.16, pluma, (0, 0, 0.3 if not vuela else 0.45), (1.0, 0.62, 0.62))
+    K.esfera(sc, "cuerpo", 0.16, pluma, (0, 0, 0.3 if not vuela else 0.45), (0.9, 0.62, 0.66))
     cz = 0.3 if not vuela else 0.45
     K.esfera(sc, "pecho", 0.11, pluma, (-0.08, 0, cz + 0.02), (1, 0.8, 0.9))
-    K.esfera(sc, "cabeza", 0.075, pluma, (-0.2, 0, cz + 0.12 - (0.08 if vuela else 0)))
+    for k in range(6):                 # plumas erizadas del cuello (gorguera) y lomo
+        K.esfera(sc, f"gorguera{k}", 0.05, pluma, (-0.16 + 0.015 * k, (k % 3 - 1) * 0.03, cz + 0.03 - 0.012 * k), (1.3, 0.8, 0.5))
+    K.esfera(sc, "cabeza", 0.088, pluma, (-0.2, 0, cz + 0.12 - (0.08 if vuela else 0)))
     hz = cz + 0.12 - (0.08 if vuela else 0)
     for k, ang in enumerate((0, -25 if PO == "grazna" else 0)):
-        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.032, radius2=0.002, depth=0.13, location=(-0.3, 0, hz - 0.01 - k * 0.012))
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.04, radius2=0.003, depth=0.16, location=(-0.3, 0, hz - 0.01 - k * 0.012))
         pc = bpy.context.object; pc.rotation_euler = (0, R(-90 - ang * (1 if k else 0) + (8 if k else 0)), 0); pc.scale = (1, 0.8, 1 if k == 0 else 0.6)
         pc.data.materials.append(pico_m)
     for sy in (-1, 1):
         K.esfera(sc, f"ojo{sy}", 0.012, K.mat("ojo_c", (0.05, 0.03, 0.02), 0.05), (-0.25, sy * 0.05, hz + 0.02))
+        K.esfera(sc, f"brillo{sy}", 0.004, K.mat("brillo_c", (1, 1, 1), 0.1), (-0.258, sy * 0.058, hz + 0.026))
     for k in range(5):                 # cola en abanico: 5 plumas
-        K.esfera(sc, f"cola{k}", 0.13, pluma, (0.24, (k - 2) * 0.025, cz - 0.03 - (0 if vuela else 0.03)), (1.0, 0.18, 0.05))
+        K.esfera(sc, f"cola{k}", 0.13, pluma, (0.24, (k - 2) * 0.025, cz - 0.03 - (0 if vuela else 0.03)), (1.0, 0.22, 0.12))
         sc.objects[f"cola{k}"].rotation_euler = (0, R(12 if not vuela else 0), R((k - 2) * 8))
     for sy in (-1, 1):
         if vuela:
@@ -291,10 +294,10 @@ elif SP == "cuervo":                   # cuervo: pie · grazna (pico abierto) ·
                 ob.rotation_euler = (R(sy * -up), 0, R(sy * (k * 9)))
         else:
             K.esfera(sc, f"ala{sy}", 0.17, pluma, (0.04, sy * 0.085, cz + 0.02), (1.15, 0.25, 0.55))
-            K.cilindro(sc, f"pata{sy}", 0.008, 0.14, pico_m, (0, sy * 0.04, 0.08))
+            K.cilindro(sc, f"pata{sy}", 0.013, 0.14, pico_m, (0, sy * 0.04, 0.08))
             K.caja(sc, f"dedos{sy}", (0.07, 0.015, 0.008), pico_m, (-0.02, sy * 0.04, 0.005), bisel=0.0)
     for o in bpy.data.objects:
-        if o.type == "MESH": o.rotation_euler.z += R(-15 if not vuela else -30)
+        if o.type == "MESH": o.rotation_euler.z += R(-38 if not vuela else -30)
     if not vuela: sombra()
     foto((0.25, -1.6, 0.4) if not vuela else (0.1, -1.4, 1.1), (0, 0, 0.3 if not vuela else 0.45), 50, (600, 600), hdr="cloudy_vondelpark_4k.hdr", fuerza=1.1)
     PUNTOS["ancla"] = (0, 0, 0) if not vuela else (0, 0, 0.45)
