@@ -48,6 +48,18 @@ def p_ratas(ctx):                      # silueta boca arriba con el guante haci�
     TC.sprite(ctx, "dedo_a", 640, 1200, 1.3, rot=-1.1)
 
 
+def p_rayos(ctx):                      # nubarrón cargado justo encima de él (el rayo no se ve: engancha)
+    TC.sprite(ctx, "nube_a", 520, 860, 1.7)
+    TC.sprite(ctx, "nube_b", 760, 800, 1.2)
+    TC.sprite(ctx, "zapato_a", 420, 1300, 1.3, rot=-0.2)
+
+
+def p_ketchup(ctx):                    # el frasco misterioso de botica a contraluz, con sus píldoras
+    TC.sprite(ctx, "frasco_ambar", 400, 1240, 2.2, False, 1.0)
+    for k in range(5):
+        TC.sprite(ctx, "pastilla_a", 560 + k * 45, 1245 - (k % 2) * 8, 1.6)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -59,6 +71,8 @@ PORT = [
     ("t4_04_correo", "B", ["A LA ABUELA", "LE LLEGÓ ESTO"], "t4_escenarios/correos_b", (540, 1060, 1.05), p_correo, "sorpresa", "flipando", 830),
     ("t4_10_cuervos", "B", ["SI LO MOLESTAS", "TE RECUERDA AÑOS"], "t4_escenarios/parque_a", (540, 1000, 1.06), p_cuervos, "encogerse", "asustado", 820),
     ("t4_05_ratas", "C", ["SE RÍE CON", "COSQUILLAS"], "t4_escenarios/lab_a", (500, 1080, 1.2), p_ratas, "shh", "picaro", 840),
+    ("t4_07_rayos", "A", ["LE PASÓ 7 VECES", "A TI, NUNCA"], "t4_escenarios/bosque_a", (540, 1000, 1.06), p_rayos, "senalar_arriba", "asustado", 760),
+    ("t4_06_ketchup", "B", ["TE LO RECETABA", "EL MÉDICO"], "t4_escenarios/botica_a", (520, 1080, 1.15), p_ketchup, "explicar_uno", "picaro", 850),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

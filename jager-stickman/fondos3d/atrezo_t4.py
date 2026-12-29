@@ -378,6 +378,140 @@ elif SP == "dedo":                     # dedo índice de goma (guante de laborat
     foto((0, -1.0, 0.1), (0, 0, 0.1), 50, (300, 500), fuerza=1.1)
     PUNTOS.update(ancla=(0.02, 0, -0.03), yema=(0, 0, 0.245))
 
+elif SP == "nube":                     # nubarrón de tormenta: racimo de esferas grises con bump
+    gris = K.mat("nube", (0.18, 0.19, 0.22), 0.95, sheen=0.6)
+    nt = gris.node_tree; b_ = nt.nodes["Principled BSDF"]
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 4.0
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.6
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], b_.inputs["Normal"])
+    random.seed(11 if PO == "a" else 23)
+    for k in range(26):
+        x = random.uniform(-1.0, 1.0); z = random.uniform(0, 0.35) * (1 - abs(x)) + (0.15 if abs(x) < 0.5 else 0)
+        K.esfera(sc, f"bola{k}", random.uniform(0.25, 0.42) * (1.2 - abs(x) * 0.5), gris, (x, random.uniform(-0.2, 0.2), z), (1.2, 1, 0.8))
+    bpy.ops.object.light_add(type="POINT", location=(0.1, -0.2, -0.2)); l_ = bpy.context.object; l_.data.energy = 80 if PO == "b" else 0
+    l_.data.color = (0.7, 0.8, 1.0)
+    foto((0, -6.0, -0.3), (0, 0, 0.1), 50, (800, 420), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=0.6)
+    PUNTOS["ancla"] = (0, 0, -0.25)
+elif SP == "rayo":                     # rayo: tubo emisivo en zigzag con ramas (a, b: dos formas)
+    em = bpy.data.materials.new("rayo"); nt = em.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+    e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (0.75, 0.85, 1.0, 1); e.inputs[1].default_value = 30.0
+    nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0])
+    random.seed(5 if PO == "a" else 9)
+    def rama(x, z, n, paso, grosor):
+        for k in range(n):
+            nx = x + random.uniform(-0.25, 0.25); nz = z - paso
+            m = ((x + nx) / 2, 0, (z + nz) / 2); L = math.hypot(nx - x, nz - z)
+            c = K.cilindro(sc, f"r{x:.2f}{z:.2f}{k}", grosor, L, em, m, v=8)
+            c.rotation_euler = (0, math.atan2(nx - x, nz - z) + math.pi, 0)
+            if random.random() < 0.18 and grosor > 0.012:
+                rama(nx, nz, max(2, n // 3), paso * 0.8, grosor * 0.5)
+            x, z = nx, nz
+    rama(0, 4.0, 18, 0.22, 0.03)
+    sc.render.film_transparent = True
+    foto((0, -9, 2.0), (0, 0, 2.0), 50, (500, 1200), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=0.0)
+    sc.view_settings.look = "AgX - High Contrast" if hasattr(sc.view_settings, "look") else sc.view_settings.look
+    PUNTOS.update(ancla=(0, 0, 0.0), cima=(0, 0, 4.0))
+elif SP == "llama":                    # llama de fuego (pelo ardiendo): lenguas retorcidas con degradado emisivo, a/b para parpadeo
+    random.seed(3 if PO == "a" else 4)
+    em = bpy.data.materials.new("fuego"); nt = em.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); cr = ramp.color_ramp
+    cr.elements[0].position = 0.0; cr.elements[0].color = (1.0, 0.95, 0.6, 1)
+    cr.elements[1].position = 1.0; cr.elements[1].color = (0.9, 0.08, 0.0, 1)
+    mid = cr.elements.new(0.45); mid.color = (1.0, 0.5, 0.05, 1)
+    nt.links.new(sep.outputs["Z"], ramp.inputs[0])
+    e = nt.nodes.new("ShaderNodeEmission"); e.inputs[1].default_value = 1.1; nt.links.new(ramp.outputs[0], e.inputs[0])
+    nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0])
+    for j_ in range(5):
+        h = random.uniform(0.25, 0.45) * (1.2 if j_ == 2 else 1)
+        bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=random.uniform(0.05, 0.08), radius2=0.0, depth=h,
+                                        location=((j_ - 2) * 0.045, random.uniform(-0.02, 0.02), h / 2))
+        o = bpy.context.object; o.data.materials.append(em)
+        bpy.ops.object.modifier_add(type="SUBSURF"); o.modifiers[-1].levels = 2
+        tw = o.modifiers.new("tw", "SIMPLE_DEFORM"); tw.deform_method = "TWIST"; tw.angle = random.uniform(-1.5, 1.5)
+        bd = o.modifiers.new("bd", "SIMPLE_DEFORM"); bd.deform_method = "BEND"; bd.angle = random.uniform(-0.6, 0.6); bd.deform_axis = "Y"
+        for p_ in o.data.polygons: p_.use_smooth = True
+    foto((0, -2.2, 0.22), (0, 0, 0.22), 50, (300, 400), fuerza=0.0)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "zapato":                   # bota de guardabosques con agujero chamuscado en la suela
+    cuero = C.pbr("cuero", "wood_table_001", escala=4.0, tinte=(0.35, 0.2, 0.1), rough_mult=0.8) if False else K.mat("cuero", (0.28, 0.15, 0.07), 0.45)
+    K.esfera(sc, "puntera", 0.06, cuero, (-0.07, 0, 0.05), (1.6, 1.0, 0.75))
+    K.cilindro(sc, "cana", 0.055, 0.16, cuero, (0.05, 0, 0.11))
+    K.caja(sc, "suela", (0.3, 0.11, 0.025), K.mat("suela", (0.05, 0.04, 0.03), 0.8), (-0.02, 0, 0.0125))
+    K.cilindro(sc, "agujero", 0.025, 0.2, K.mat("quemado", (0.0, 0.0, 0.0), 1.0), (-0.07, 0, 0.05), (0, R(-60), 0))
+    K.esfera(sc, "brasa", 0.03, K.mat("brasa", (1.0, 0.3, 0.05), 0.5), (-0.13, -0.02, 0.09), (1, 0.3, 1))
+    for k in range(5): K.cilindro(sc, f"cordon{k}", 0.004, 0.11, K.mat("cordon", (0.8, 0.7, 0.5), 0.8), (0.0 + k * 0.02, -0.0, 0.1 + k * 0.025), (R(90), 0, 0))
+    sombra(); foto((0.1, -0.9, 0.3), (0, 0, 0.08), 50, (400, 320), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "sombrero":                 # sombrero de guardabosques (ala ancha, copa con pellizcos)
+    fieltro = K.mat("fieltro", (0.2, 0.13, 0.06), 0.85, sheen=0.4)
+    K.cilindro(sc, "ala", 0.3, 0.012, fieltro, (0, 0, 0.0), v=64)
+    K.cilindro(sc, "copa", 0.15, 0.16, fieltro, (0, 0, 0.08), v=48)
+    for k in range(4):
+        a_ = k * math.pi / 2 + math.pi / 4
+        K.esfera(sc, f"pellizco{k}", 0.05, K.mat("sombra_s", (0.3, 0.22, 0.12), 0.9), (math.cos(a_) * 0.09, math.sin(a_) * 0.09, 0.17), (1, 1, 0.5))
+    K.cilindro(sc, "cinta", 0.152, 0.025, K.mat("cinta", (0.15, 0.1, 0.05), 0.6), (0, 0, 0.02), v=48)
+    foto((0, -1.3, 0.35), (0, 0, 0.07), 50, (500, 300), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "copa":                     # copa de trofeo dorada sobre peana de madera
+    oro = K.mat("oro", (1.0, 0.72, 0.25), 0.18, metal=1.0)
+    K.caja(sc, "peana", (0.16, 0.16, 0.06), C.pbr("peana", "wood_table_001", escala=2.0, tinte=(0.4, 0.25, 0.15)), (0, 0, 0.03))
+    K.cilindro(sc, "pie", 0.02, 0.1, oro, (0, 0, 0.11)); K.cilindro(sc, "base_c", 0.05, 0.015, oro, (0, 0, 0.065))
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.04, radius2=0.11, depth=0.15, location=(0, 0, 0.235)); c = bpy.context.object
+    c.data.materials.append(oro); [setattr(p_, "use_smooth", True) for p_ in c.data.polygons]
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.045, minor_radius=0.009, location=(sx * 0.11, 0, 0.24), rotation=(R(90), 0, 0))
+        bpy.context.object.data.materials.append(oro)
+    sombra(); foto((0.2, -1.1, 0.3), (0, 0, 0.16), 50, (400, 500), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0), mano=(0, 0, 0.1))
+
+elif SP == "tomate":                   # tomate maduro con pedúnculo y sépalos
+    piel = K.mat("tomate", (0.75, 0.05, 0.02), 0.25)
+    K.esfera(sc, "fruto", 0.1, piel, (0, 0, 0.085), (1.08, 1.08, 0.85))
+    for k in range(6):
+        a_ = k * math.pi / 3
+        o = K.esfera(sc, f"sepalo{k}", 0.03, K.mat("sepalo", (0.12, 0.35, 0.06), 0.6), (math.cos(a_) * 0.025, math.sin(a_) * 0.025, 0.17), (1.6, 0.4, 0.2))
+        o.rotation_euler = (0, 0, a_)
+    K.cilindro(sc, "rabito", 0.006, 0.03, K.mat("rabito", (0.15, 0.3, 0.06), 0.6), (0, 0, 0.185))
+    sombra(); foto((0.1, -0.8, 0.3), (0, 0, 0.09), 50, (400, 400), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "frasco":                   # frasco de botica de 1830 (ámbar: el bueno · gris: imitación), corcho y etiqueta en blanco
+    ambar = PO == "ambar"
+    vid = K.mat("vid_f", (0.55, 0.28, 0.05) if ambar else (0.4, 0.42, 0.42), 0.08)
+    vid.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.5
+    K.cilindro(sc, "cuerpo", 0.07, 0.17, vid, (0, 0, 0.085), v=48)
+    K.esfera(sc, "hombro", 0.07, vid, (0, 0, 0.17), (1, 1, 0.45))
+    K.cilindro(sc, "cuello", 0.03, 0.05, vid, (0, 0, 0.21), v=32)
+    K.cilindro(sc, "corcho", 0.028, 0.035, K.mat("corcho", (0.6, 0.45, 0.28), 0.9), (0, 0, 0.245), v=32)
+    K.cilindro(sc, "etiq", 0.0705, 0.07, K.mat("etiq_f", (0.9, 0.85, 0.7) if ambar else (0.7, 0.7, 0.68), 0.8), (0, 0, 0.09), v=48)
+    K.cilindro(sc, "dentro", 0.055, 0.12, K.mat("pildoras", (0.55, 0.06, 0.04) if ambar else (0.3, 0.3, 0.3), 0.5), (0, 0, 0.07), v=32)
+    sombra(); foto((0.1, -0.9, 0.25), (0, 0, 0.13), 50, (400, 520), fuerza=1.1)
+    PUNTOS.update(ancla=(0, 0, 0), boca=(0, 0, 0.26))
+elif SP == "pastilla":                 # píldora roja de tomate
+    K.esfera(sc, "pildora", 0.02, K.mat("pild", (0.6, 0.06, 0.04), 0.35), (0, 0, 0.012), (1, 1, 0.6))
+    sombra(); foto((0, -0.25, 0.1), (0, 0, 0.01), 50, (200, 160), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "patatas":                  # cucurucho de patatas fritas
+    papel = K.mat("cucurucho", (0.9, 0.88, 0.82), 0.7)
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.02, radius2=0.08, depth=0.2, location=(0, 0, 0.1)); c = bpy.context.object; c.data.materials.append(papel)
+    for k in range(4): K.cilindro(sc, f"raya{k}", 0.0805 - 0.012 * (3 - k) * 0.0, 0.008, K.mat("raya_c", (0.75, 0.08, 0.06), 0.6), (0, 0, 0.13 + k * 0.02), v=32)
+    frita = K.mat("frita", (0.95, 0.7, 0.25), 0.55)
+    random.seed(4)
+    for k in range(18):
+        a_ = random.uniform(0, 6.28); r_ = random.uniform(0, 0.05)
+        K.caja(sc, f"frita{k}", (0.012, 0.012, random.uniform(0.1, 0.16)), frita, (math.cos(a_) * r_, math.sin(a_) * r_, 0.22), (R(random.uniform(-15, 15)), R(random.uniform(-15, 15)), 0), bisel=0.003)
+    sombra(); foto((0.1, -0.9, 0.3), (0, 0, 0.15), 50, (400, 520), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "botella":                  # botella de kétchup de cristal (sin marca)
+    vid = K.mat("vid_k", (0.6, 0.03, 0.02), 0.08); vid.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.3
+    K.cilindro(sc, "cuerpo", 0.06, 0.2, vid, (0, 0, 0.1), v=48)
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.06, radius2=0.022, depth=0.12, location=(0, 0, 0.26)); c = bpy.context.object; c.data.materials.append(vid)
+    [setattr(p_, "use_smooth", True) for p_ in c.data.polygons]
+    K.cilindro(sc, "tapon", 0.024, 0.04, K.mat("tapon_k", (0.9, 0.9, 0.88), 0.4), (0, 0, 0.34), v=32)
+    K.cilindro(sc, "etiq_k", 0.0605, 0.08, K.mat("etiq_k", (0.95, 0.92, 0.85), 0.7), (0, 0, 0.11), v=48)
+    sombra(); foto((0.1, -1.0, 0.3), (0, 0, 0.18), 50, (360, 560), fuerza=1.1)
+    PUNTOS.update(ancla=(0, 0, 0), boca=(0, 0, 0.36))
+
 sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
 nombre = f"{SP}_{PO}"
 sc.render.filepath = f"{OUT}/{nombre}.png"; bpy.ops.render.render(write_still=True)
