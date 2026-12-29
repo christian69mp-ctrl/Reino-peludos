@@ -564,6 +564,63 @@ elif SP == "vecino":                   # vecino en camisón y gorro de dormir as
     foto((0, -2.0, 0.4), (0, 0, 0.38), 50, (400, 400), fuerza=1.1)
     PUNTOS["ancla"] = (0, 0, 0)
 
+elif SP == "lamina":                   # lámina de plástico de burbujas (a: plana de frente · rollo: enrollada)
+    plast = K.mat("plastico", (0.85, 0.92, 0.95), 0.05)
+    pb = plast.node_tree.nodes["Principled BSDF"]; pb.inputs["Transmission Weight"].default_value = 0.85; pb.inputs["IOR"].default_value = 1.3
+    cara = K.mat("cara_l", (0.8, 0.88, 0.9), 0.15); cb = cara.node_tree.nodes["Principled BSDF"]; cb.inputs["Alpha"].default_value = 0.35
+    W_, H_ = (0.8, 1.0) if PO == "a" else (0.6, 0.6)
+    K.caja(sc, "base_l", (W_, 0.004, H_), cara, (0, 0, H_ / 2), bisel=0.0)
+    paso = 0.045
+    for i in range(int(W_ / paso)):
+        for j in range(int(H_ / paso)):
+            x = -W_ / 2 + paso / 2 + i * paso + (paso / 2 if j % 2 else 0)
+            if abs(x) > W_ / 2 - 0.01: continue
+            K.esfera(sc, f"b{i}_{j}", 0.017, plast, (x, -0.004, paso / 2 + j * paso), (1, 0.6, 1))
+    if PO == "rollo":
+        bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.join(); o = bpy.context.object
+        o.rotation_euler = (0, 0, 0); m = o.modifiers.new("curva", "SIMPLE_DEFORM"); m.deform_method = "BEND"; m.angle = R(300); m.deform_axis = "Z"
+    foto((0.25, -2.6, H_ / 2), (0, 0, H_ / 2), 50, (600, 700), hdr="brown_photostudio_02_2k.hdr", fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, 0), centro=(0, 0, H_ / 2))
+elif SP == "cortina":                  # cortina de ducha de plástico con anillas (a: azul · b: rosa)
+    col = (0.3, 0.6, 0.85) if PO == "a" else (0.95, 0.55, 0.65)
+    tela = K.mat("cortina", col, 0.3); tela.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.85
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.5)); c = bpy.context.object; c.scale = (0.5, 1, 1); c.rotation_euler = (R(90), 0, 0)
+    bpy.ops.object.transform_apply(scale=True, rotation=True)
+    bpy.ops.object.modifier_add(type="SUBSURF"); c.modifiers[-1].levels = 4; c.modifiers[-1].subdivision_type = "SIMPLE"
+    wv = c.modifiers.new("ondas", "WAVE"); wv.use_normal = False; wv.use_y = True; wv.use_x = False; wv.height = 0.03; wv.width = 0.06; wv.narrowness = 1.0
+    c.data.materials.append(tela)
+    for k in range(8): bpy.ops.mesh.primitive_torus_add(major_radius=0.02, minor_radius=0.004, location=(-0.44 + k * 0.125, 0, 1.0), rotation=(R(90), 0, 0)); bpy.context.object.data.materials.append(K.mat("anilla", (0.9, 0.9, 0.92), 0.2, metal=1.0))
+    foto((0.2, -2.6, 0.5), (0, 0, 0.5), 50, (500, 600), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0), mano=(0, 0, 1.0))
+elif SP == "invernadero":              # invernadero pequeño de cristal con macetas
+    vid = K.mat("vid_i", (0.85, 0.95, 0.9), 0.05); vid.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.8
+    marco = K.mat("marco_i", (0.9, 0.9, 0.88), 0.4)
+    K.caja(sc, "cuerpo_i", (1.2, 0.8, 0.8), vid, (0, 0, 0.4), bisel=0.0)
+    for sy in (-1, 1):
+        K.caja(sc, f"tejado{sy}", (1.22, 0.47, 0.01), vid, (0, sy * 0.2, 0.95), (R(sy * -35), 0, 0), bisel=0.0)
+    for x in (-0.6, -0.3, 0, 0.3, 0.6):
+        K.caja(sc, f"mont{x}", (0.03, 0.82, 0.03), marco, (x, 0, 0.8)); K.caja(sc, f"pil{x}", (0.03, 0.03, 0.8), marco, (x, -0.4, 0.4))
+    K.caja(sc, "cumbrera", (1.24, 0.04, 0.04), marco, (0, 0, 1.08))
+    for k in range(4):
+        K.cilindro(sc, f"maceta{k}", 0.07, 0.12, K.mat("barro", (0.65, 0.3, 0.15), 0.8), (-0.42 + k * 0.28, 0, 0.06))
+        K.esfera(sc, f"planta{k}", 0.1, K.mat("planta", (0.15, 0.45, 0.1), 0.7), (-0.42 + k * 0.28, 0, 0.2), (1, 1, 1.3))
+    sombra(); foto((0.6, -3.2, 0.9), (0, 0, 0.5), 50, (700, 600), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.1)
+    PUNTOS.update(ancla=(0, 0, 0), techo=(0, 0, 1.1))
+elif SP == "ordenador":                # ordenador de 1960: armario con bobinas de cinta y panel de luces (sin marca)
+    gris = K.mat("gris_o", (0.55, 0.58, 0.6), 0.4); negro = K.mat("negro_o", (0.06, 0.06, 0.07), 0.5)
+    K.caja(sc, "armario", (0.7, 0.5, 1.5), gris, (0, 0, 0.75), bisel=0.01)
+    for k, z in enumerate((1.15, 0.75)):
+        K.cilindro(sc, f"bobina{k}", 0.13, 0.03, negro, (-0.15 + k * 0.3, -0.26, 1.1), (R(90), 0, 0), v=48)
+        K.cilindro(sc, f"buje{k}", 0.04, 0.035, K.mat("buje", (0.8, 0.8, 0.82), 0.2, metal=1.0), (-0.15 + k * 0.3, -0.27, 1.1), (R(90), 0, 0))
+    K.caja(sc, "panel", (0.55, 0.02, 0.3), negro, (0, -0.255, 0.55))
+    for k in range(12):
+        m = K.mat(f"luz{k}", ((1, 0.2, 0.1), (1, 0.8, 0.1), (0.2, 1, 0.3))[k % 3], 0.3)
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (*((1, 0.2, 0.1), (1, 0.8, 0.1), (0.2, 1, 0.3))[k % 3], 1)
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0 if (k * 7) % 5 < 3 else 0.0
+        K.esfera(sc, f"led{k}", 0.012, m, (-0.2 + (k % 6) * 0.08, -0.27, 0.6 - (k // 6) * 0.1))
+    sombra(); foto((0.5, -3.0, 0.9), (0, 0, 0.75), 50, (500, 800), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
+
 sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
 nombre = f"{SP}_{PO}"
 sc.render.filepath = f"{OUT}/{nombre}.png"; bpy.ops.render.render(write_still=True)
