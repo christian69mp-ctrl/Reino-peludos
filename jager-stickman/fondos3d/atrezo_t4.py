@@ -1274,6 +1274,49 @@ elif SP == "camarera":                 # camarera/enfermera de 1911: vestido neg
     K.esfera(sc, "boca_cm", 0.01, K.mat("boca_cm", (0.7, 0.3, 0.3), 0.4), (0, -0.098, 0.88), (2, 1, 0.6))
     sombra(); foto((0, -2.4, 0.6), (0, 0, 0.55), 50, (300, 460), fuerza=1.2)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "medusa":                   # medusa inmortal: campana translúcida con el centro rojo (a: abierta · b: contraída · c: encogida, vieja)
+    gel = K.mat(f"gel{PO}", (0.85, 0.3, 0.55), 0.2); g = gel.node_tree.nodes["Principled BSDF"]
+    g.inputs["Alpha"].default_value = 0.5; g.inputs["Emission Color"].default_value = (1.0, 0.35, 0.65, 1); g.inputs["Emission Strength"].default_value = 0.25
+    nuc = K.mat("nucleo_m", (0.85, 0.1, 0.12), 0.3); n_ = nuc.node_tree.nodes["Principled BSDF"]; n_.inputs["Emission Color"].default_value = (1, 0.2, 0.2, 1); n_.inputs["Emission Strength"].default_value = 0.8
+    ab = {"a": 1.0, "b": 0.8, "c": 0.55}[PO]
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=(0, 0, 0.9)); b = bpy.context.object; b.scale = (1.15 * ab, 1.15 * ab, 0.8 / ab ** 0.3)
+    b.scale = (1.15 * ab, 1.15 * ab, 0.55 / ab ** 0.3); b.data.materials.clear(); b.data.materials.append(gel); b.active_material = gel
+    for pol in b.data.polygons: pol.use_smooth = True
+    K.esfera(sc, "estomago", 0.09 * ab, nuc, (0, 0, 0.95), (1, 1, 1.3))
+    for k in range(4): K.esfera(sc, f"gonada{k}", 0.05 * ab, nuc, (0.12 * ab * math.cos(k * 1.57), 0.12 * ab * math.sin(k * 1.57), 0.92), (1.3, 0.6, 1.0))
+    n = 24
+    for k in range(n):
+        a_ = k / n * 2 * math.pi; r = 0.33 * ab
+        bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); cu = bpy.context.object; sp = cu.data.splines[0]; sp.bezier_points.add(2)
+        for i in range(4):
+            u = i / 3; pt = sp.bezier_points[i]
+            pt.co = (math.cos(a_) * r * (1 - 0.2 * u) + 0.04 * math.sin(u * 6 + k), math.sin(a_) * r * (1 - 0.2 * u), 0.86 - u * (0.65 if PO != "c" else 0.35))
+            pt.handle_left_type = pt.handle_right_type = "AUTO"
+        cu.data.bevel_depth = 0.006; cu.data.materials.append(gel)
+    foto((0, -3.0, 0.75), (0, 0, 0.65), 50, (440, 520), fuerza=1.0)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "polipo":                   # colonia de pólipos (la medusa «bebé») sobre una piedra
+    K.esfera(sc, "piedra_p", 0.4, C.pbr("piedra_p", "rock_boulder_dry", escala=1.5, tinte=(0.45, 0.45, 0.42)), (0, 0, 0), (1.4, 1, 0.5))
+    gel = K.mat("gel_p", (0.95, 0.75, 0.85), 0.2); g = gel.node_tree.nodes["Principled BSDF"]; g.inputs["Emission Color"].default_value = (1.0, 0.6, 0.8, 1); g.inputs["Emission Strength"].default_value = 0.5
+    for k in range(7):
+        x = -0.35 + k * 0.12; h = random.uniform(0.18, 0.32)
+        K.cilindro(sc, f"tallo{k}", 0.012, h, gel, (x, 0, 0.18 + h / 2), (0, R(random.uniform(-12, 12)), 0))
+        K.esfera(sc, f"cabeza_pp{k}", 0.035, gel, (x, 0, 0.2 + h), (1, 1, 1.2))
+        for t in range(6):
+            K.cilindro(sc, f"tent{k}{t}", 0.004, 0.06, gel, (x + 0.035 * math.cos(t), 0.035 * math.sin(t), 0.24 + h), (R(40) * math.sin(t), R(40) * math.cos(t), 0))
+    foto((0, -2.0, 0.4), (0, 0, 0.25), 50, (480, 320), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "reloj_arena":              # reloj de arena de madera y cristal
+    mad = K.mat("mad_r", (0.45, 0.28, 0.12), 0.5); vid = K.mat("vid_r", (0.9, 0.95, 1.0), 0.05); vid.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.8
+    for z in (0.02, 0.62): K.cilindro(sc, f"tapa{z}", 0.2, 0.04, mad, (0, 0, z))
+    for k in range(3): K.cilindro(sc, f"vara{k}", 0.012, 0.6, mad, (0.17 * math.cos(k * 2.09), 0.17 * math.sin(k * 2.09), 0.32))
+    for z, sg in ((0.17, 1), (0.47, -1)):
+        bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.13, radius2=0.015, depth=0.28, location=(0, 0, z), rotation=(0 if sg > 0 else R(180), 0, 0)); bpy.context.object.data.materials.append(vid)
+    arena = K.mat("arena_r", (0.9, 0.75, 0.45), 0.8)
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.11, radius2=0.0, depth=0.12, location=(0, 0, 0.1)); bpy.context.object.data.materials.append(arena)
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.05, radius2=0.0, depth=0.06, location=(0, 0, 0.36), rotation=(R(180), 0, 0)); bpy.context.object.data.materials.append(arena)
+    sombra(); foto((0, -2.2, 0.4), (0, 0, 0.32), 50, (300, 420), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

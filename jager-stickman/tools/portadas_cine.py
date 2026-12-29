@@ -123,6 +123,14 @@ def p_violet(ctx):                     # el transatlántico hundiéndose y ella 
     TC.sprite(ctx, "lancha_a", 330, 1620, 1.0)
 
 
+def p_medusa(ctx):                     # silueta de la medusa con halo rosa y el reloj de arena
+    import cairo as _c
+    g = _c.RadialGradient(400, 1250, 0, 400, 1250, 520); g.add_color_stop_rgba(0, 1.0, 0.55, 0.8, 0.6); g.add_color_stop_rgba(1, 1.0, 0.55, 0.8, 0)
+    ctx.save(); ctx.set_source(g); ctx.arc(400, 1250, 520, 0, 6.3); ctx.fill(); ctx.restore()
+    TC.sprite(ctx, "medusa_a", 400, 1560, 1.7, sil=1)
+    TC.sprite(ctx, "reloj_arena_a", 640, 1880, 0.85)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -148,6 +156,7 @@ PORT = [
     ("t5_08_pulpo", "C", ["TRES CORAZONES", "Y SANGRE AZUL"], "t4_escenarios/mar_a", (540, 1150, 1.12), p_pulpo, "flipando", "flipando", (810, 1900, 1.9)),
     ("t6_01_pollo", "A", ["VIVIÓ 18 MESES", "SIN CABEZA"], "t4_escenarios/granja_a", (540, 1300, 1.2), p_pollo, "senalar", "asustado", (820, 1900, 1.9)),
     ("t6_02_violet", "B", ["SOBREVIVIÓ", "A LOS TRES"], "t4_escenarios/oceano_a", (540, 1250, 1.1), p_violet, "biceps", "picaro", (820, 1900, 1.9)),
+    ("t6_03_medusa", "C", ["NO PUEDE MORIR", "DE VIEJA"], "t4_escenarios/mar_b", (540, 1250, 1.15), p_medusa, "rascarse", "confundido", (820, 1900, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 
