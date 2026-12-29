@@ -1528,6 +1528,71 @@ elif SP == "lupa":                     # lupa con mango de madera
     K.cilindro(sc, "mango_l", 0.06, 0.6, K.mat("mango_l", (0.45, 0.25, 0.1), 0.6), (0.45, 0, 0.45), (0, R(-31), 0))
     foto((0, -3.0, 0.8), (0.1, 0, 0.8), 50, (420, 560), fuerza=1.2)
     PUNTOS["ancla"] = (0, 0, 1.0)
+elif SP == "medico":                   # patólogo de 1955: bata blanca, gafas, pelo engominado (a: de pie · b: cargando una caja)
+    piel = K.mat("piel_md", (0.95, 0.78, 0.65), 0.5); bata = K.mat("bata", (0.96, 0.96, 0.94), 0.7); pant = K.mat("pant_md", (0.25, 0.25, 0.3), 0.7)
+    for sx in (-1, 1):
+        K.cilindro(sc, f"pierna_md{sx}", 0.045, 0.4, pant, (sx * 0.07, 0, 0.2)); K.esfera(sc, f"zap_md{sx}", 0.055, K.mat("zap_md", (0.08, 0.06, 0.05), 0.3), (sx * 0.075, -0.02, 0.03), (0.9, 1.4, 0.6))
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=0.19, radius2=0.14, depth=0.6, location=(0, 0, 0.62)); bpy.context.object.data.materials.append(bata)
+    K.caja(sc, "corbata", (0.04, 0.01, 0.2), K.mat("corbata", (0.5, 0.1, 0.12), 0.5), (0, -0.145, 0.78), bisel=0.005)
+    for sx in (-1, 1):
+        if PO == "b":
+            K.cilindro(sc, f"brazo_md{sx}", 0.035, 0.28, bata, (sx * 0.15, -0.12, 0.72), (R(70), 0, 0)); K.esfera(sc, f"mano_md{sx}", 0.04, piel, (sx * 0.15, -0.26, 0.7))
+        else:
+            K.cilindro(sc, f"brazo_md{sx}", 0.035, 0.32, bata, (sx * 0.18, 0, 0.66), (0, R(sx * -8), 0)); K.esfera(sc, f"mano_md{sx}", 0.04, piel, (sx * 0.2, 0, 0.48))
+    K.esfera(sc, "cabeza_md", 0.13, piel, (0, 0, 1.06), (1, 0.95, 1.05)); K.esfera(sc, "pelo_md", 0.135, K.mat("pelo_md", (0.15, 0.1, 0.06), 0.25), (0, 0.025, 1.11), (1.02, 1.0, 0.75))
+    for sx in (-1, 1):
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.035, minor_radius=0.007, location=(sx * 0.05, -0.125, 1.08), rotation=(R(90), 0, 0)); bpy.context.object.data.materials.append(K.mat("gafas", (0.05, 0.05, 0.05), 0.3))
+        K.esfera(sc, f"ojo_md{sx}", 0.012, K.mat("ojo_md", (0.02, 0.02, 0.02), 0.1), (sx * 0.05, -0.12, 1.08))
+    K.esfera(sc, "boca_md", 0.02, K.mat("boca_md", (0.5, 0.15, 0.12), 0.5), (0, -0.125, 0.99), (1.3, 0.4, 0.3))
+    sombra(); foto((0.25, -2.6, 0.7), (0, 0, 0.62), 50, (700, 1000), hdr="brown_photostudio_02_2k.hdr", fuerza=1.0)
+    PUNTOS.update(ancla=(0, 0, 0), manos=(0, -0.26, 0.7))
+elif SP == "tarro":                    # tarro de cristal con trocitos rosados en formol
+    vid = K.mat("vid_t", (0.85, 0.95, 0.9), 0.05); g = vid.node_tree.nodes["Principled BSDF"]; g.inputs["Alpha"].default_value = 0.3
+    liq = K.mat("formol", (0.9, 0.85, 0.55), 0.1); l = liq.node_tree.nodes["Principled BSDF"]; l.inputs["Alpha"].default_value = 0.45
+    K.cilindro(sc, "tarro", 0.25, 0.55, vid, (0, 0, 0.28), v=48); K.cilindro(sc, "liq_t", 0.23, 0.45, liq, (0, 0, 0.24), v=48)
+    K.cilindro(sc, "tapa_t", 0.26, 0.08, K.mat("tapa_t", (0.7, 0.7, 0.72), 0.3, metal=1.0), (0, 0, 0.59), v=48)
+    for k in range(9): K.caja(sc, f"trozo{k}", (0.07, 0.07, 0.03), K.mat("trozo", (0.92, 0.6, 0.62), 0.6), (random.uniform(-0.12, 0.12), random.uniform(-0.12, 0.12), 0.05 + k * 0.045), (random.random(), random.random(), 0), bisel=0.01)
+    K.caja(sc, "etiqueta_t", (0.24, 0.01, 0.12), K.mat("etiq_t", (0.95, 0.92, 0.8), 0.8), (0, -0.25, 0.32), bisel=0.0)
+    sombra(); foto((0, -3.0, 0.6), (0, 0, 0.32), 50, (300, 420), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "caja_sidra":               # caja de sidra de madera con letrero rojo
+    mad = C.pbr("caja_s", "wood_table_001", escala=1.0, tinte=(0.85, 0.7, 0.5))
+    for k in range(3): K.caja(sc, f"listón{k}", (0.8, 0.5, 0.13), mad, (0, 0, 0.08 + k * 0.15), bisel=0.01)
+    K.caja(sc, "letrero_s", (0.42, 0.01, 0.16), K.mat("letrero_s", (0.75, 0.12, 0.1), 0.6), (0, -0.255, 0.24), bisel=0.0)
+    K.esfera(sc, "manzana_s", 0.05, K.mat("manzana", (0.85, 0.15, 0.1), 0.4), (-0.14, -0.262, 0.24), (1, 0.4, 1))
+    sombra(); foto((0.6, -3.0, 1.2), (0, 0, 0.2), 50, (460, 360), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "coche50":                  # coche americano de los 50, de perfil, verde menta
+    c = K.mat("coche50", (0.45, 0.75, 0.65), 0.25, metal=0.4); cromo = K.mat("cromo50", (0.85, 0.85, 0.88), 0.1, metal=1.0); neg = K.mat("rueda50", (0.05, 0.05, 0.05), 0.6)
+    K.caja(sc, "chasis50", (2.6, 0.9, 0.45), c, (0, 0, 0.5), bisel=0.18); K.caja(sc, "cabina50", (1.4, 0.82, 0.45), c, (-0.1, 0, 0.92), bisel=0.18)
+    for sx in (-1, 1): K.caja(sc, f"ventana50{sx}", (0.55, 0.84, 0.3), K.mat("cristal50", (0.2, 0.25, 0.3), 0.05), (-0.1 + sx * 0.34, 0, 0.95), bisel=0.08)
+    K.caja(sc, "paragolpes50", (2.75, 0.92, 0.08), cromo, (0, 0, 0.32), bisel=0.03)
+    for x in (-0.85, 0.85): K.cilindro(sc, f"rueda50{x}", 0.24, 0.2, neg, (x, -0.42, 0.24), (R(90), 0, 0)); K.cilindro(sc, f"tapacubos{x}", 0.12, 0.21, cromo, (x, -0.42, 0.24), (R(90), 0, 0))
+    K.esfera(sc, "faro50", 0.08, K.mat("faro50", (1, 1, 0.85), 0.1), (1.32, -0.25, 0.55))
+    sombra(); foto((0, -6.0, 0.7), (0, 0, 0.55), 50, (760, 380), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "maquina":                  # máquina de escribir negra
+    neg = K.mat("maq", (0.06, 0.06, 0.07), 0.3, metal=0.3); tecla = K.mat("tecla", (0.92, 0.9, 0.85), 0.4)
+    K.caja(sc, "cuerpo_mq", (0.8, 0.6, 0.25), neg, (0, 0, 0.13), bisel=0.05); K.cilindro(sc, "rodillo", 0.07, 0.95, neg, (0, 0.25, 0.32), (0, R(90), 0))
+    K.caja(sc, "papel_mq", (0.55, 0.01, 0.5), K.mat("papel_mq", (0.97, 0.96, 0.92), 0.8), (0, 0.27, 0.6), (R(-10), 0, 0), bisel=0.0)
+    for f in range(3):
+        for c in range(8): K.cilindro(sc, f"tecla{f}{c}", 0.025, 0.04, tecla, (-0.28 + c * 0.08 + f * 0.03, -0.2 + f * 0.09, 0.27 + f * 0.02))
+    sombra(); foto((0, -2.6, 1.3), (0, 0, 0.3), 50, (460, 420), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "genio":                    # busto con el famoso peinado alborotado blanco y bigote (para silueta y desvelo)
+    piel = K.mat("piel_gn", (0.95, 0.78, 0.66), 0.5); pelo = K.mat("pelo_gn", (0.95, 0.95, 0.93), 0.8); jersey = K.mat("jersey_gn", (0.18, 0.18, 0.22), 0.85, sheen=0.4)
+    K.esfera(sc, "hombros_gn", 0.35, jersey, (0, 0, 0.3), (1.3, 0.6, 0.75)); K.cilindro(sc, "cuello_gn", 0.07, 0.12, piel, (0, 0, 0.55))
+    K.esfera(sc, "cabeza_gn", 0.17, piel, (0, 0, 0.72), (0.95, 0.95, 1.08))
+    for k in range(40):
+        a_ = random.uniform(-2.0, 2.0); r_ = random.uniform(0.17, 0.3)
+        K.esfera(sc, f"mecha{k}", random.uniform(0.04, 0.08), pelo, (r_ * math.sin(a_), random.uniform(0.0, 0.12), 0.74 + r_ * math.cos(a_) * 0.8), (1.6, 0.9, 0.7))
+        bpy.context.object.rotation_euler = (0, -a_ + random.uniform(-0.4, 0.4), 0)
+    K.esfera(sc, "bigote_gn", 0.06, pelo, (0, -0.16, 0.66), (1.5, 0.5, 0.45))
+    for sx in (-1, 1):
+        K.esfera(sc, f"ojo_gn{sx}", 0.015, K.mat("ojo_gn", (0.02, 0.02, 0.02), 0.1), (sx * 0.055, -0.155, 0.75))
+        K.esfera(sc, f"ceja_gn{sx}", 0.025, pelo, (sx * 0.055, -0.155, 0.8), (1.4, 0.4, 0.4))
+    sombra(); foto((0, -2.6, 0.7), (0, 0, 0.55), 50, (600, 700), hdr="brown_photostudio_02_2k.hdr", fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

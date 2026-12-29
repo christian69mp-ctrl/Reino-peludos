@@ -178,6 +178,17 @@ def p_tardigrado(ctx):                 # la cápsula en órbita con el tardígra
     TC.sprite(ctx, "tardigrado_a", tx, ty + 30, 0.2, sil=1)
 
 
+def p_einstein(ctx):                   # la silueta del peinado famoso con halo y el cerebro brillando junto a un tarro
+    import cairo as _c
+    x, y = 360, 1880
+    g = _c.RadialGradient(x, y - 360, 0, x, y - 360, 420); g.add_color_stop_rgba(0, 1.0, 0.85, 0.5, 0.65); g.add_color_stop_rgba(1, 1.0, 0.85, 0.5, 0)
+    ctx.save(); ctx.set_source(g); ctx.arc(x, y - 360, 420, 0, 7); ctx.fill(); ctx.restore()
+    TC.sprite(ctx, "genio_a", x, y + 80, 1.35, sil=1)
+    g = _c.RadialGradient(600, 1180, 0, 600, 1180, 300); g.add_color_stop_rgba(0, 1.0, 0.6, 0.7, 0.7); g.add_color_stop_rgba(1, 1.0, 0.6, 0.7, 0)
+    ctx.save(); ctx.set_source(g); ctx.arc(600, 1180, 300, 0, 7); ctx.fill(); ctx.restore()
+    TC.sprite(ctx, "cerebro_a", 600, 1260, 1.7)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -208,6 +219,7 @@ PORT = [
     ("t6_05_hipo", "B", ["68 AÑOS", "SIN PARAR"], "t4_escenarios/granja_a", (540, 1250, 1.15), p_hipo, "brazos_cruzados", "picaro", (840, 1910, 1.9)),
     ("t6_06_mantis", "C", ["EL PUÑETAZO", "MÁS RÁPIDO"], "t4_escenarios/mar_b", (540, 1300, 1.15), p_mantis, "dab", "flipando", (850, 1920, 1.9)),
     ("t6_07_tardigrado", "A", ["SOBREVIVIÓ", "AL ESPACIO"], "t4_escenarios/orbita_a", (520, 1250, 1.12), p_tardigrado, "celebrar", "flipando", (830, 1920, 1.9)),
+    ("t6_08_einstein", "B", ["SE LLEVÓ", "SU CEREBRO"], "t4_escenarios/hospital_a", (520, 1300, 1.12), p_einstein, "llamar", "sorprendido", (850, 1920, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

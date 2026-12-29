@@ -530,6 +530,28 @@ elif ES == "orbita":                   # órbita baja: cielo negro con estrellas
     bpy.ops.object.light_add(type="SUN", rotation=(R(60), 0, R(120))); s_ = bpy.context.object; s_.data.energy = 4.0
     cam((0.0, -3.0, 1.4), (0, 30, 5.0), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "hospital":                 # sala de autopsias de 1955: azulejo verde, suelo de baldosa, mesa con sábana (sin cuerpo visible) y lámpara
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 8, 0)); bpy.context.object.data.materials.append(C.pbr("suelo_h", "concrete_wall_008", escala=0.5, tinte=(0.85, 0.85, 0.8)))
+    azul = C.pbr("azulejo_h", "plastered_wall_04", escala=1.5, tinte=(0.55, 0.75, 0.62))
+    K.caja(sc, "pared_f", (16, 0.3, 7), azul, (0, 9, 3.5), bisel=0.0)
+    for sx in (-1, 1): K.caja(sc, f"pared_l{sx}", (0.3, 18, 7), azul, (sx * 7, 2, 3.5), bisel=0.0)
+    K.caja(sc, "techo_h", (16, 20, 0.2), K.mat("techo_h", (0.9, 0.9, 0.86), 0.7), (0, 2, 7.0), bisel=0.0)
+    K.caja(sc, "zocalo_h", (16, 0.32, 1.2), K.mat("zocalo_h", (0.2, 0.35, 0.28), 0.4), (0, 8.95, 0.6), bisel=0.0)
+    for k in range(17): K.caja(sc, f"junta_h{k}", (0.02, 0.32, 7), K.mat("junta", (0.85, 0.88, 0.85), 0.5), (-8 + k, 8.94, 3.5), bisel=0.0)
+    acero = K.mat("acero_h", (0.75, 0.75, 0.77), 0.25, metal=1.0); sab = K.mat("sabana_h", (0.95, 0.95, 0.93), 0.8)
+    K.caja(sc, "mesa_h", (2.4, 1.0, 0.1), acero, (-1.0, 5.5, 1.0), bisel=0.02); K.cilindro(sc, "pie_h", 0.12, 1.0, acero, (-1.0, 5.5, 0.5))
+    K.esfera(sc, "sabana_h", 1.0, sab, (-1.0, 5.5, 1.1), (1.25, 0.55, 0.22))
+    K.cilindro(sc, "cable_l", 0.02, 2.0, K.mat("cable", (0.1, 0.1, 0.1), 0.5), (-1.0, 5.5, 5.0))
+    bpy.ops.mesh.primitive_cone_add(radius1=0.6, radius2=0.15, depth=0.45, location=(-1.0, 5.5, 3.9)); bpy.context.object.data.materials.append(K.mat("pantalla_l", (0.15, 0.3, 0.25), 0.4))
+    bpy.ops.object.light_add(type="SPOT", location=(-1.0, 5.5, 3.7)); l_ = bpy.context.object; l_.data.energy = 900; l_.data.spot_size = R(70); l_.data.color = (1, 0.95, 0.85)
+    K.caja(sc, "armario_h", (1.6, 0.6, 2.4), K.mat("armario_h", (0.9, 0.9, 0.88), 0.4), (4.5, 8.4, 1.2), bisel=0.03)
+    for f in range(3):
+        for c in range(4): K.cilindro(sc, f"tarro_h{f}{c}", 0.12, 0.25, K.mat("tarro_h", (0.85, 0.75, 0.5), 0.2), (3.95 + c * 0.36, 8.05, 0.55 + f * 0.7))
+    K.caja(sc, "ventana_h", (2.0, 0.1, 1.6), K.mat("vent_h", (0.85, 0.9, 0.95), 0.2), (-4, 8.85, 4.2), bisel=0.0)
+    bpy.ops.object.light_add(type="AREA", location=(0, 2, 6.5), rotation=(0, 0, 0)); a_ = bpy.context.object; a_.data.energy = 600; a_.data.size = 6
+    K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.5)
+    cam((0.3, -3.2, 1.6), (0.3, 8, 2.2), 24, 8.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 elif ES == "estrasburgo":              # plaza de Estrasburgo en 1518: casas de entramado, adoquines, la aguja de la catedral (toma b: con escenario y banderines)
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 10, 0)); bpy.context.object.data.materials.append(C.pbr("adoq_e", "cobblestone_floor_08", escala=0.35, tinte=(0.62, 0.58, 0.52)))
     yeso = C.pbr("yeso_e", "plastered_wall_04", escala=1.0, tinte=(0.95, 0.9, 0.8)); viga = K.mat("viga_e", (0.15, 0.08, 0.04), 0.6)
