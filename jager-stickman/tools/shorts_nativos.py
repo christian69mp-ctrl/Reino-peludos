@@ -223,7 +223,72 @@ def _capa(ctx, cx, cy, z, f, shake):
     ctx.scale(K * pz, K * pz); ctx.translate(-pcx, -pcy)
 
 
+_CAPAS = {}
+
+
+def _img_capa(ruta, gradua=False):
+    """PNG de Blender → superficie cairo (en caché). El fondo se gradúa como en la prueba D-087: contraste, color,
+    calidez y viñeta suave, para que el 2D de Jager y la foto compartan paleta."""
+    if ruta in _CAPAS:
+        return _CAPAS[ruta]
+    from PIL import Image, ImageEnhance
+    im = Image.open(ruta).convert("RGBA").resize((W, H), Image.LANCZOS)
+    if gradua:
+        a = im.getchannel("A"); im = im.convert("RGB")
+        im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.22)).enhance(1.12)
+        r, g, b = im.split(); im = Image.merge("RGB", (r.point(lambda v: min(255, int(v * 1.04))), g, b.point(lambda v: int(v * 0.96))))
+        im.putalpha(a)
+    raw = bytearray(im.tobytes("raw", "BGRA"))
+    if not gradua:                                            # cairo quiere alfa premultiplicado
+        import numpy as _np
+        arr = _np.frombuffer(raw, dtype=_np.uint8).reshape(-1, 4).astype(_np.uint16)
+        arr[:, :3] = arr[:, :3] * arr[:, 3:4] // 255; raw = bytearray(arr.astype(_np.uint8).tobytes())
+    srf = cairo.ImageSurface.create_for_data(raw, cairo.FORMAT_ARGB32, W, H, W * 4)
+    _CAPAS[ruta] = (srf, raw)
+    return _CAPAS[ruta]
+
+
+def _vineta(ctx):
+    g = cairo.RadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1250)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.42); ctx.set_source(g); ctx.paint()
+
+
+def sombra_contacto(ctx, x, y, rx, a=0.42):
+    ctx.save(); ctx.translate(x, y); ctx.scale(rx, rx * 0.17); g = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
+    g.add_color_stop_rgba(0, 0, 0, 0, a); g.add_color_stop_rgba(0.6, 0, 0, 0, a * 0.5); g.add_color_stop_rgba(1, 0, 0, 0, 0)
+    ctx.set_source(g); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.fill(); ctx.restore()
+
+
+def render_cine(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
+    """D-087: fondo realista de Blender (capas fondo/frente en pantalla 1080×1920) + Jager 2D. Aquí el «mundo» es la
+    pantalla: cam() devuelve (fx, fy, zoom) con el punto al que se acerca la cámara; zoom ≥ 1."""
+    ctx = cairo.Context(surf); ctx.set_antialias(cairo.ANTIALIAS_BEST)
+    fx, fy, z = sc.cam(lt)[:3]; z = max(1.0, z * punch)
+    vw, vh = W / z, H / z
+    fx = min(max(fx, vw / 2), W - vw / 2); fy = min(max(fy, vh / 2), H - vh / 2)
+
+    def tr(f=1.0):
+        zz = 1 + (z - 1) * f
+        ctx.translate(W / 2 + shake[0], H / 2 + shake[1]); ctx.rotate(shake[2]); ctx.scale(zz, zz); ctx.translate(-fx, -fy)
+    ctx.save(); tr(); ctx.set_source_surface(_img_capa(f"{sc.capas}/fondo.png", True)[0], 0, 0); ctx.paint()
+    sc.bg(ctx, lt)
+    sc.mid(ctx, lt, jp)
+    if sc.show_jager:
+        sombra_contacto(ctx, world_joints(jp)["hip"][0], jp.ground + 6, 95 * jp.scale / 1.9 / (1 + jp.hip_lift / 150))
+        draw_jager(ctx, jp)
+    sc.front(ctx, lt, jp)
+    ctx.restore()
+    fr = f"{sc.capas}/frente.png"
+    if os.path.exists(fr):
+        ctx.save(); tr(1.25); ctx.set_source_surface(_img_capa(fr)[0], 0, 0); ctx.paint(); ctx.restore()
+    ctx.save(); tr(); sc.fg(ctx, lt); ctx.restore()
+    _vineta(ctx)
+    sc.ui(ctx, lt, jp)
+
+
 def render_v(sc, lt, jp, surf, punch=1.0, shake=(0.0, 0.0, 0.0)):
+    if getattr(sc, "capas", None):
+        return render_cine(sc, lt, jp, surf, punch, shake)
     ctx = cairo.Context(surf)
     ctx.set_antialias(cairo.ANTIALIAS_BEST)
     ctx.set_source_rgb(0.05, 0.05, 0.08); ctx.paint()
@@ -283,8 +348,9 @@ def montar(mod, sid, frames=None, out=None):
     bts = beats(spans) if RITMO else []
     overlays = mod.overlays(tm)              # [(t0, t1, fn(ctx, u))]
     golpes = sorted(mod.golpes(tm)) if hasattr(mod, "golpes") else []      # remates: punch-in sostenido + destello
-    if t3:
-        overlays.append((total - 1.0, total + 1, lambda ctx, u: cta_pill(ctx, u, "PARTE 1 EN EL PERFIL ↑", 46)))
+    pill = getattr(mod, "PILL", "PARTE 1 EN EL PERFIL ↑")
+    if t3 and pill:
+        overlays.append((total - 1.0, total + 1, lambda ctx, u: cta_pill(ctx, u, pill, 46)))
     events = [(0.0, A.boom(0.8), 0.7)]
     for sc in scenes[1:]:
         events.append((sc.t0 - 0.1, A.whoosh(0.3), 0.55))
