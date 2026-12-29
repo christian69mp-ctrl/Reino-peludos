@@ -131,6 +131,24 @@ def p_medusa(ctx):                     # silueta de la medusa con halo rosa y el
     TC.sprite(ctx, "reloj_arena_a", 640, 1880, 0.85)
 
 
+def p_zanzibar(ctx):                   # el gran reloj marcando 9:40 y la flota humeando detrás
+    import math as _m
+    import cairo as _c
+    for k, (x, y, sc) in enumerate(((620, 1180, 0.4), (200, 1200, 0.5), (900, 1215, 0.55))):
+        TC.sprite(ctx, "acorazado_a", x, y, sc)
+    ctx.save()
+    for k in range(7):
+        ctx.set_source_rgba(0.22, 0.2, 0.2, 0.5); ctx.arc(330 + 40 * _m.sin(k * 2.1) + k * 15, 1000 - k * 70, 70 + k * 18, 0, 6.3); ctx.fill()
+    ctx.restore()
+    x, y, s = 400, 1400, 1.7
+    TC.sprite(ctx, "reloj_pared_a", x, y, s)
+    R_ = 170 * s
+    ctx.save(); ctx.set_line_cap(1); ctx.set_source_rgb(0.08, 0.08, 0.08)
+    for ang, L, w in ((9 + 40 / 60) / 12 * 2 * _m.pi, 0.5, 14), (40 / 60 * 2 * _m.pi, 0.78, 9):
+        ctx.set_line_width(w * s); ctx.move_to(x, y); ctx.line_to(x + _m.sin(ang) * R_ * L, y - _m.cos(ang) * R_ * L); ctx.stroke()
+    ctx.set_source_rgb(0.75, 0.1, 0.1); ctx.arc(x, y, 9 * s, 0, 6.3); ctx.fill(); ctx.restore()
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -157,6 +175,7 @@ PORT = [
     ("t6_01_pollo", "A", ["VIVIÓ 18 MESES", "SIN CABEZA"], "t4_escenarios/granja_a", (540, 1300, 1.2), p_pollo, "senalar", "asustado", (820, 1900, 1.9)),
     ("t6_02_violet", "B", ["SOBREVIVIÓ", "A LOS TRES"], "t4_escenarios/oceano_a", (540, 1250, 1.1), p_violet, "biceps", "picaro", (820, 1900, 1.9)),
     ("t6_03_medusa", "C", ["NO PUEDE MORIR", "DE VIEJA"], "t4_escenarios/mar_b", (540, 1250, 1.15), p_medusa, "rascarse", "confundido", (820, 1900, 1.9)),
+    ("t6_04_zanzibar", "A", ["DURÓ 38", "MINUTOS"], "t4_escenarios/zanzibar_a", (540, 1250, 1.12), p_zanzibar, "mirar_lejos", "sorprendido", (830, 1900, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

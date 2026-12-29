@@ -641,6 +641,35 @@ elif ES == "oceano":                   # alta mar (toma a: noche helada con estr
         bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(30))); s_ = bpy.context.object; s_.data.energy = 2.0; s_.data.color = (0.95, 0.95, 1.0)
         cam((0.0, -3.0, 1.6), (0, 30, 2.6), 24, 8.0, niebla=(0.6, 0.65, 0.7), niebla_ini=20.0, niebla_prof=160.0, niebla_fuerza=0.25)
     CERCA = -100.0
+elif ES == "zanzibar":                 # Zanzíbar, 1896: muelle de piedra, bahía, palacio blanco con torre del reloj y palmeras
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 1, 0)); bpy.context.object.data.materials.append(C.pbr("muelle_z", "cobblestone_floor_08", escala=0.6, tinte=(0.85, 0.78, 0.65)))
+    bpy.ops.mesh.primitive_plane_add(size=300, location=(0, 120, -0.3)); bpy.context.object.data.materials.append(K.mat("bahia", (0.05, 0.22, 0.28), 0.1))
+    K.caja(sc, "borde_muelle", (30, 0.4, 0.35), C.pbr("borde_z", "concrete_wall_008", escala=1.0, tinte=(0.8, 0.75, 0.65)), (0, 16, -0.1), bisel=0.02)
+    bl = C.pbr("palacio", "plastered_wall_04", escala=1.0, tinte=(0.98, 0.95, 0.88)); verde = K.mat("persiana", (0.15, 0.35, 0.25), 0.6)
+    px, py = -5.5, 24.0
+    K.caja(sc, "palacio", (12, 6, 7), bl, (px, py, 3.5), bisel=0.05)
+    for f in range(3):
+        for c in range(7):
+            K.caja(sc, f"vent{f}{c}", (0.8, 0.1, 1.2), verde, (px - 4.8 + c * 1.6, py - 3.02, 1.4 + f * 2.1), bisel=0.02)
+    for c in range(8): K.cilindro(sc, f"col_p{c}", 0.18, 7, bl, (px - 5.6 + c * 1.6, py - 3.6, 3.5))
+    K.caja(sc, "balcon", (12.6, 1.2, 0.2), bl, (px, py - 3.4, 3.6), bisel=0.02)
+    K.caja(sc, "torre", (2.6, 2.6, 6), bl, (px + 3, py, 10), bisel=0.05)
+    K.cilindro(sc, "esfera_reloj", 0.9, 0.12, K.mat("esfera_z", (0.95, 0.93, 0.85), 0.4), (px + 3, py - 1.36, 11), (R(90), 0, 0))
+    K.caja(sc, "cupula", (2.8, 2.8, 0.4), K.mat("techo_z", (0.55, 0.15, 0.1), 0.5), (px + 3, py, 13.2), bisel=0.08)
+    K.cilindro(sc, "mastil_z", 0.06, 4, K.mat("mastil_z", (0.3, 0.3, 0.3), 0.4), (px + 3, py, 15.2))
+    K.caja(sc, "bandera_z", (1.6, 0.03, 1.0), K.mat("bandera_r", (0.75, 0.05, 0.05), 0.7), (px + 3.85, py, 16.6), bisel=0.0)
+    for k in range(5):
+        K.caja(sc, f"casa{k}", (random.uniform(3, 5), 4, random.uniform(3, 5)), C.pbr("casas_z", "plastered_wall_04", escala=1.0, tinte=(0.9, 0.82, 0.68)), (2 + k * 5, 40 + random.uniform(-2, 2), 2), bisel=0.05)
+    tronco = K.mat("palma_t", (0.45, 0.35, 0.22), 0.8); hoja = K.mat("palma_h", (0.15, 0.38, 0.1), 0.7)
+    for k, (x, y) in enumerate(((-3.2, 20), (5, 24), (-14.5, 26), (9, 34))):
+        h = random.uniform(5, 7)
+        for i in range(8): K.cilindro(sc, f"palma{k}_{i}", 0.17 - i * 0.01, h / 8 + 0.05, tronco, (x + 0.06 * i * i / 8, y, h / 16 + i * h / 8))
+        for f in range(8):
+            a_ = f * 0.785; K.caja(sc, f"hoja{k}{f}", (2.4, 0.5, 0.06), hoja, (x + 0.5 + math.cos(a_) * 1.1, y + math.sin(a_) * 1.1, h - 0.45), (math.sin(a_) * R(30), -math.cos(a_) * R(30), a_), bisel=0.02)
+    K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 1.1)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(40), 0, R(-40))); s_ = bpy.context.object; s_.data.energy = 4.0; s_.data.color = (1.0, 0.9, 0.75)
+    cam((0.3, -3.2, 1.6), (0.3, 20, 4.6), 24, 8.0, niebla=(0.85, 0.85, 0.82), niebla_ini=20.0, niebla_prof=120.0, niebla_fuerza=0.05)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))
