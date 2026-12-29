@@ -23,9 +23,11 @@ INK = (0.06, 0.06, 0.07)
 R = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fondos3d", "t4_01_pinguino")
 PL = {k: f"{R}/{k}" for k in ("02", "03", "04", "05", "06", "07")}
 PL["01"] = f"{R}/01_recinto"
+PL["fijo"] = f"{R}/real_fijo"; PL["borroso"] = f"{R}/real_borroso"
+PLACAS = os.path.join(os.path.dirname(R), "..", "placas")
 
 # cabeza del pingüino protagonista en cada plano (x, y, escala del gag), medida sobre los renders
-CAB = {"01": (800, 818, 1.0), "02": (585, 470, 2.4), "05": (540, 1000, 0.55)}
+CAB = {"01": (800, 818, 1.0), "02": (585, 470, 2.4), "05": (540, 1000, 0.55), "fijo": (690, 500, 1.8)}
 
 
 def hop(lt, t0, h=40, d=0.3):
@@ -58,6 +60,10 @@ def medallas(ctx, x, y, s, u=1.0):
 def general(ctx, plano, u=1.0, med=True):
     x, y, s = CAB[plano]
     boina(ctx, x, y, s, u)
+    if plano == "fijo":                    # placa real congelada: medallas sobre el pecho del pingüino
+        if med:
+            medallas(ctx, 540, 860, 1.7, u - 0.3)
+        return
     if med:
         medallas(ctx, x - 28 * s, y + 157 * s, s, u - 0.3)
 
@@ -69,7 +75,7 @@ def anda_pinguino(lt, x, ground, scale):
                 arm_r_lo=6, leg_l_up=-3 + 5 * max(0, w), leg_r_up=3 - 5 * max(0, -w), expr="picaro", hip_lift=6 * abs(w))
 
 
-TAPAS = {"01": (795, 990, 230, 440), "05": (540, 1000, 150, 320), "06": (495, 640, 240, 360)}
+TAPAS = {"borroso": (590, 1050, 440, 640), "01": (795, 990, 230, 440), "05": (540, 1000, 150, 320), "06": (495, 640, 240, 360)}
 
 
 def tapa(ctx, plano, lt, quita=None):
@@ -99,13 +105,15 @@ def escenas(tm):
 
     J = lambda **k: Pose(**{**dict(x=330, ground=1600, scale=2.1), **k})
     rev = T("Es un")
+    V = lambda f, t=0.0, **k: dict(src=os.path.join(PLACAS, f), t=t, **k)
+    JR = lambda **k: Pose(**{**dict(x=840, ground=1800, scale=2.0), **k})          # en las placas reales: Jager abajo a la derecha
     return [
-        # 0 · «Hay alguien en un zoo con más rango que tú.» — el recinto con el protagonista TAPADO por una «?»
-        S_(0.0, "Lo nombraron", "01",
-           cam=lambda self, lt: (700, 800, 1.3 + 0.02 * lt),
-           jager=lambda self, lt: (pose("pensando", J(x=430, ground=1450), expr="pensativo", look_x=1), ()),
-           mid=lambda self, ctx, lt, jp: tapa(ctx, "01", lt)),
-        # 1 · «Lo nombraron caballero, con una espada de verdad.»
+        # 0 · «Hay alguien en un zoo con más rango que tú. Y no es humano.» — placa real congelada y DESENFOCADA + «?»
+        S_(0.0, "Lo nombraron", "borroso",
+           cam=lambda self, lt: (560, 1000, 1.08 + 0.03 * lt),
+           jager=lambda self, lt: (pose("pensando", JR(x=850), expr="pensativo", look_x=-1), ()),
+           mid=lambda self, ctx, lt, jp: tapa(ctx, "borroso", lt)),
+        # 1 · «Lo nombraron caballero, con una espada de verdad.» (Blender: la espada aguanta el primer plano)
         S_("Lo nombraron", "Cuando la", "04",
            cam=lambda self, lt: (540, 960, 1.0 + 0.06 * lt),
            jager=lambda self, lt: (pose("sorpresa", J(x=lerp(-120, 120, ease_out(win(lt, 0.0, 0.5))), ground=2350, scale=3.4), expr="flipando", look_x=1, look_y=0.3), ())),
@@ -113,40 +121,43 @@ def escenas(tm):
         S_("Cuando la", "y él les", "03",
            cam=lambda self, lt: (lerp(480, 600, ease(lt / 2)), 860, 1.3),
            jager=lambda self, lt: (pose("saludo", J(x=700, ground=1500, scale=1.9), expr="neutral", look_x=-0.3), ())),
-        # 3 · «… y él les pasa revista.» — el pasillo, con el protagonista tapado; Jager imita su andar (pista)
+        # 3 · «… y él les pasa revista.» — pasillo, protagonista tapado; Jager imita su andar (pista)
         S_("y él les", "Tiene hasta", "05",
            cam=lambda self, lt: (540, 920, 1.3),
            jager=lambda self, lt: (anda_pinguino(lt, 330 + 50 * lt, 1500, 1.9), ()),
            mid=lambda self, ctx, lt, jp: tapa(ctx, "05", lt)),
-        # 4 · «Tiene hasta una estatua de bronce.» — la estatua, tapada
+        # 4 · «Tiene hasta una estatua de bronce.»
         S_("Tiene hasta", "Se llama", "06",
            cam=lambda self, lt: (600, 880 - 50 * ease(lt / 2.5), 1.25),
            jager=lambda self, lt: (pose("mirar_lejos", J(x=330, ground=1470), expr="flipando", look_x=1, look_y=-0.7), ()),
            mid=lambda self, ctx, lt, jp: tapa(ctx, "06", lt)),
-        # 5 · «Se llama Sir Nils Olav y es general del ejército de Noruega.» — Jager se cuadra delante de la garita
-        S_("Se llama", "Y tiene", "07",
+        # 5 · «Se llama Sir Nils Olav y es general del ejército de Noruega.»
+        S_("Se llama", "y es general", "07",
            cam=lambda self, lt: (560, 950, 1.25),
            jager=lambda self, lt: (pose("saludo", J(x=340, ground=1480, scale=2.2), expr="nervioso", look_x=0.4), ())),
-        # 6 · (pausa) «Y tiene plumas.» — vuelve el recinto: la «?» tiembla
-        S_("Y tiene", "Es un", "01",
-           cam=lambda self, lt: (760, 900, 1.45 + 0.05 * lt),
-           jager=lambda self, lt: (pose("sorpresa", J(x=520, ground=1440), expr="sorprendido", look_x=1), ()),
-           mid=lambda self, ctx, lt, jp: tapa(ctx, "01", lt * 3)),
-        # 7 · REVELACIÓN «Es un pingüino.» — salta la «?»: contrapicado del pingüino real gigante, boina y medallas
-        S_("Es un", "Comenta.", "02",
-           cam=lambda self, lt: (540, 900, 1.0 + 0.05 * lt),
-           jager=lambda self, lt: (pose("flipando", J(x=200, ground=1700, scale=1.6), expr="flipando", look_x=1, look_y=-0.6).copy(hip_lift=hop(lt, 0.0, 50)), ()),
-           mid=lambda self, ctx, lt, jp: general(ctx, "02", win(lt, 0.05, 0.4), med=False)),
-        # 8 · «¿Qué rango le darías a tu mascota? Comenta.» — el general en su recinto, con todo puesto
-        S_("Comenta.", "Así que", "01",
-           cam=lambda self, lt: (720, 820, 1.4),
-           jager=lambda self, lt: (pose("senalar", J(x=520, ground=1440), expr="feliz", look_x=1), ()),
-           mid=lambda self, ctx, lt, jp: general(ctx, "01", 1.0)),
-        # 9 · bucle «Así que la próxima vez que vayas al zoo, recuerda:» → vuelve la «?» y el gancho
-        S_("Así que", tm.end + 1, "01",
-           cam=lambda self, lt: (700, 800, 1.3),
-           jager=lambda self, lt: (pose("pensando", J(x=430, ground=1450), expr="pensativo", look_x=1), ()),
-           mid=lambda self, ctx, lt, jp: tapa(ctx, "01", lt, None) if lt > 0.6 else general(ctx, "01", 1.0)),
+        # 5b · «y es general del ejército de Noruega.» — la silueta desenfocada con la «?»… y la boina le cae encima
+        S_("y es general", "Y tiene", "borroso",
+           cam=lambda self, lt: (580, 900, 1.15 + 0.04 * lt),
+           jager=lambda self, lt: (pose("saludo", JR(x=860), expr="nervioso", look_x=-1), ()),
+           mid=lambda self, ctx, lt, jp: (tapa(ctx, "borroso", lt), boina(ctx, 600, 735, 2.2, win(lt, 0.1, 0.45)))),
+        # 6 · (pausa) «Y tiene plumas.» — vídeo real: una cría de pingüino rey, toda pelusa, aleteando (gag)
+        S_("Y tiene", "Es un", "borroso", video=V("pinguino_px115177.mp4", 1.0),
+           cam=lambda self, lt: (540, 1050, 1.1),
+           jager=lambda self, lt: (pose("sorpresa", JR(x=870), expr="sorprendido", look_x=-1), ())),
+        # 7 · REVELACIÓN «Es un pingüino.» — placa real congelada y NÍTIDA: le cae la boina y le salen las medallas
+        S_("Es un", "Comenta.", "fijo",
+           cam=lambda self, lt: (600, 900, 1.0 + 0.04 * lt),
+           jager=lambda self, lt: (pose("flipando", JR(), expr="flipando", look_x=-1, look_y=-0.5).copy(hip_lift=hop(lt, 0.0, 50)), ()),
+           mid=lambda self, ctx, lt, jp: general(ctx, "fijo", win(lt, 0.05, 0.4))),
+        # 8 · «Comenta.» — vídeo real de la colonia
+        S_("Comenta.", "Así que", "borroso", video=V("pinguino_px114415.mp4", 2.0),
+           cam=lambda self, lt: (540, 1000, 1.05),
+           jager=lambda self, lt: (pose("senalar", JR(x=860), expr="feliz", look_x=-1), ())),
+        # 9 · bucle «Así que la próxima vez que vayas al zoo, recuerda:» → vuelve el desenfoque y la «?»
+        S_("Así que", tm.end + 1, "borroso",
+           cam=lambda self, lt: (560, 1000, 1.08),
+           jager=lambda self, lt: (pose("pensando", JR(x=850), expr="pensativo", look_x=-1), ()),
+           mid=lambda self, ctx, lt, jp: tapa(ctx, "borroso", lt)),
     ]
 
 
@@ -167,8 +178,8 @@ def overlays(tm):
         (T("Tiene hasta"), T("Se llama"), st("SU ESTATUA", 540, 320, 140, WHITE, 3, RED)),
         (T("Se llama"), T("Y tiene"), st("GENERAL", 540, 320, 170, YEL, -3)),
         (T("Y tiene"), T("Es un"), st("¿PLUMAS?", 540, 320, 160, WHITE, 3, RED)),
-        (T("Es un"), T("¿Qué rango"), st("¡ES UN PINGÜINO!", 540, 320, 104, YEL, -3)),
-        (T("¿Qué rango"), T("Así que"), lambda ctx, u: comment_card(ctx, ["¿QUÉ RANGO LE DARÍAS", "A TU MASCOTA?"], u)),
+        (T("Es un"), T("Comenta."), st("¡ES UN PINGÜINO!", 540, 320, 104, YEL, -3)),
+        (T("Comenta."), T("Así que"), lambda ctx, u: comment_card(ctx, ["¿QUÉ RANGO LE DARÍAS", "A TU MASCOTA?"], u)),
         (T("Así que"), end, st("MÁS RANGO QUE TÚ", 540, 320, 104, WHITE, -3, RED)),
     ]
 

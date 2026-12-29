@@ -15,7 +15,7 @@ publicados que están gustando, pero mejorarlo para obtener más likes y vistas�
 4. **Los datos son los mismos de la v3 verificada por Muse**, con las mismas fuentes y las mismas correcciones, y sin marcas.
 
 ## 1 · El general con plumas
-- **Guion:** Hay alguien en un zoo con más rango que tú. Lo nombraron caballero, con una espada de verdad. Cuando la Guardia Real noruega lo visita, los soldados se ponen firmes… y él les pasa revista. Tiene hasta una estatua de bronce. Se llama Sir Nils Olav y es general del ejército de Noruega. [pausa] Y tiene plumas. Es un pingüino. ¿Qué rango le darías a tu mascota? Comenta. Así que la próxima vez que vayas al zoo, recuerda: [bucle]
+- **Guion:** Hay alguien en un zoo con más rango que tú. Y no es humano. Lo nombraron caballero, con una espada de verdad. Cuando la Guardia Real noruega lo visita, los soldados se ponen firmes… y él les pasa revista. Tiene hasta una estatua de bronce. Se llama Sir Nils Olav y es general del ejército de Noruega. [pausa] Y tiene plumas. Es un pingüino. ¿Qué rango le darías a tu mascota? Comenta. Así que la próxima vez que vayas al zoo, recuerda: [bucle]
 
 ## 2 · La guerra que se perdió
 - **Guion:** Australia perdió una guerra. Y no contra otro país. En 1932 mandó al ejército, con ametralladoras, contra veinte mil enemigos que arrasaban sus cosechas. El enemigo se separaba en grupos, corría a cincuenta por hora y esquivaba casi todas las balas. Montaron una ametralladora en un camión: el camión no los alcanzaba. Al mes, el ejército se retiró. [pausa] ¿El enemigo? Emús. Pájaros que ni siquiera vuelan. ¿Contra cuántos emús ganarías tú? Comenta. Porque sí, aunque suene a chiste: [bucle]
