@@ -156,6 +156,18 @@ def p_hipo(ctx):                       # el granjero en silueta dando un resping
     TC.st("1990", 650, 1310, 105, TC.WHITE, 4, (0.1, 0.1, 0.12))(ctx, 1.0)
 
 
+def p_mantis(ctx):                     # galera mantis en silueta con halo verde, golpe con destello y estallido
+    import cairo as _c
+    x, y, sc = 560, 1700, 0.85
+    g = _c.RadialGradient(x, y - 120, 0, x, y - 120, 460); g.add_color_stop_rgba(0, 0.3, 1.0, 0.6, 0.5); g.add_color_stop_rgba(1, 0.3, 1.0, 0.6, 0)
+    ctx.save(); ctx.set_source(g); ctx.arc(x, y - 120, 460, 0, 7); ctx.fill(); ctx.restore()
+    px, py = x - 480 * sc, y - 110 * sc
+    g = _c.RadialGradient(px, py, 0, px, py, 240); g.add_color_stop_rgba(0, 1, 1, 0.9, 1); g.add_color_stop_rgba(0.35, 1, 0.7, 0.2, 0.8); g.add_color_stop_rgba(1, 1, 0.4, 0.1, 0)
+    ctx.save(); ctx.set_source(g); ctx.arc(px, py, 240, 0, 7); ctx.fill(); ctx.restore()
+    TC.sprite(ctx, "mantis_b", x, y, sc, sil=1)
+    TC.burbuja_pop(ctx, px, py, 1.3, 0.2, 0.0)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -184,6 +196,7 @@ PORT = [
     ("t6_03_medusa", "C", ["NO PUEDE MORIR", "DE VIEJA"], "t4_escenarios/mar_b", (540, 1250, 1.15), p_medusa, "rascarse", "confundido", (820, 1900, 1.9)),
     ("t6_04_zanzibar", "A", ["DURÓ 38", "MINUTOS"], "t4_escenarios/zanzibar_a", (540, 1250, 1.12), p_zanzibar, "mirar_lejos", "sorprendido", (830, 1900, 1.9)),
     ("t6_05_hipo", "B", ["68 AÑOS", "SIN PARAR"], "t4_escenarios/granja_a", (540, 1250, 1.15), p_hipo, "brazos_cruzados", "picaro", (840, 1910, 1.9)),
+    ("t6_06_mantis", "C", ["EL PUÑETAZO", "MÁS RÁPIDO"], "t4_escenarios/mar_b", (540, 1300, 1.15), p_mantis, "dab", "flipando", (850, 1920, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

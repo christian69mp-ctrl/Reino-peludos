@@ -1441,6 +1441,60 @@ elif SP == "tarta":                    # tarta de boda de tres pisos
         K.esfera(sc, f"cab_n{sx}", 0.035, K.mat("piel_n", (0.95, 0.75, 0.62), 0.5), (sx * 0.06, 0, 0.98))
     sombra(); foto((0, -3.2, 0.7), (0, 0, 0.48), 50, (500, 560), fuerza=1.2)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "mantis":                   # galera mantis (Odontodactylus): cuerpo segmentado multicolor, ojos en pedúnculo, mazas (a: plegadas · b: golpe extendido)
+    cols = [(0.05, 0.6, 0.2), (0.08, 0.65, 0.25), (0.12, 0.7, 0.3), (0.15, 0.7, 0.35), (0.2, 0.65, 0.4), (0.25, 0.6, 0.5), (0.95, 0.45, 0.05), (1.0, 0.35, 0.05)]
+    for k, c in enumerate(cols):
+        x = -0.6 + k * 0.17; z = 0.26 + 0.06 * math.sin(k / 7 * math.pi)
+        K.esfera(sc, f"seg{k}", 0.2, K.mat(f"seg{k}", c, 0.25, sheen=0.3), (x, 0, z), (0.55, 0.95, 0.62 - abs(k - 3) * 0.03))
+        K.esfera(sc, f"anillo{k}", 0.2, K.mat("anillo_m", (0.05, 0.25, 0.1), 0.4), (x + 0.07, 0, z - 0.005), (0.12, 0.97, 0.6 - abs(k - 3) * 0.03))
+    for k in range(3):
+        K.esfera(sc, f"cola{k}", 0.2, K.mat("cola_m", (0.15, 0.3, 0.95) if k != 1 else (0.95, 0.5, 0.1), 0.3), (0.9, (k - 1) * 0.16, 0.22), (1.1, 0.5, 0.15)); bpy.context.object.rotation_euler = (0, R(-10), R((k - 1) * 30))
+    naranja = K.mat("maza", (0.95, 0.35, 0.3), 0.35); piel_m = K.mat("cabeza_m", (0.1, 0.5, 0.25), 0.35)
+    K.esfera(sc, "cabeza_m", 0.14, piel_m, (-0.78, 0, 0.3), (1.0, 0.9, 0.8))
+    for sy in (-1, 1):
+        K.cilindro(sc, f"ped{sy}", 0.025, 0.2, piel_m, (-0.88, sy * 0.06, 0.46), (R(sy * 15), 0, 0))
+        K.esfera(sc, f"ojo_m{sy}", 0.06, K.mat("ojo_m", (0.35, 0.15, 0.55), 0.2, metal=0.3), (-0.88, sy * 0.09, 0.58), (1.0, 0.8, 1.2))
+        K.caja(sc, f"banda{sy}", (0.11, 0.01, 0.02), K.mat("banda_m", (0.9, 0.85, 0.3), 0.3), (-0.88, sy * 0.09 - sy * 0.06 * 0, 0.58), bisel=0.002)
+        for k in range(2): K.cilindro(sc, f"antena{sy}{k}", 0.008, 0.45, K.mat("antena", (0.9, 0.5, 0.2), 0.4), (-1.05, sy * (0.04 + 0.06 * k), 0.42 + 0.08 * k), (0, R(-60 - 10 * k), R(sy * 15)))
+        if PO == "b":
+            K.cilindro(sc, f"brazo_m{sy}", 0.045, 0.35, naranja, (-1.05, sy * 0.1, 0.25), (0, R(90), 0)); K.esfera(sc, f"maza{sy}", 0.075, naranja, (-1.28, sy * 0.1, 0.25), (1.3, 0.9, 0.9))
+        else:
+            K.cilindro(sc, f"brazo_m{sy}", 0.045, 0.25, naranja, (-0.86, sy * 0.13, 0.15), (R(sy * 10), R(30), 0)); K.esfera(sc, f"maza{sy}", 0.07, naranja, (-0.95, sy * 0.15, 0.06), (1.1, 0.9, 1.2))
+    for k in range(6):
+        K.cilindro(sc, f"pata_m{k}", 0.015, 0.15, K.mat("pata_m", (0.95, 0.4, 0.3), 0.4), (-0.4 + k * 0.15, -0.12, 0.06), (R(25), 0, 0))
+    sombra(); foto((-1.6, -3.6, 1.7), (-0.2, 0, 0.25), 50, (1000, 560), fuerza=1.0)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "concha":                   # caparazón de caracol en espiral (a: entero · b: roto en trozos)
+    m = K.mat("concha", (0.85, 0.65, 0.4), 0.4, sheen=0.2); r_ = K.mat("concha_r", (0.55, 0.3, 0.15), 0.5)
+    if PO == "a":
+        for k in range(60):
+            t = k / 59; ang = t * 3.2 * 2 * math.pi; rad = 0.3 * (1 - t) + 0.02
+            K.esfera(sc, f"esp{k}", 0.2 * (1 - t) + 0.03, m if (k // 4) % 2 else r_, (rad * math.cos(ang), rad * math.sin(ang), 0.18 + t * 0.55))
+    else:
+        for k in range(9):
+            x, z = random.uniform(-0.5, 0.5), random.uniform(0.0, 0.1)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(0.06, 0.12), location=(x, random.uniform(-0.2, 0.2), z + 0.05)); o = bpy.context.object
+            o.scale = (1.2, 1.0, 0.5); o.rotation_euler = (random.random(), random.random(), random.random()); o.data.materials.append(m if k % 2 else r_)
+    sombra(); foto((0, -3.0, 0.5), (0, 0, 0.3), 50, (420, 380), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "cangrejo":                 # cangrejo rojo con pinzas
+    m = K.mat("cangrejo", (0.85, 0.2, 0.1), 0.4)
+    K.esfera(sc, "capa_c", 0.3, m, (0, 0, 0.22), (1.3, 0.9, 0.5))
+    for sx in (-1, 1):
+        for k in range(3): K.cilindro(sc, f"pata_cg{sx}{k}", 0.025, 0.35, m, (sx * 0.42, -0.1 + k * 0.12, 0.1), (0, R(sx * 60), 0))
+        K.cilindro(sc, f"brazo_cg{sx}", 0.04, 0.25, m, (sx * 0.38, -0.25, 0.22), (R(60), R(sx * -30), 0)); K.esfera(sc, f"pinza{sx}", 0.1, m, (sx * 0.45, -0.4, 0.3), (1.0, 0.7, 1.3))
+        K.cilindro(sc, f"ped_cg{sx}", 0.015, 0.12, m, (sx * 0.08, -0.22, 0.38)); K.esfera(sc, f"ojo_cg{sx}", 0.035, K.mat("ojo_cg", (0.02, 0.02, 0.02), 0.1), (sx * 0.08, -0.22, 0.45))
+    sombra(); foto((0, -3.0, 1.2), (0, 0, 0.2), 50, (520, 380), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "pecera":                   # pecera rectangular de acuario con arena y planta (vista frontal)
+    vid = K.mat("vidrio_p", (0.8, 0.95, 1.0), 0.05); g = vid.node_tree.nodes["Principled BSDF"]; g.inputs["Alpha"].default_value = 0.18
+    agua = K.mat("agua_p", (0.3, 0.65, 0.85), 0.1); a = agua.node_tree.nodes["Principled BSDF"]; a.inputs["Alpha"].default_value = 0.35
+    K.caja(sc, "cristal", (1.6, 0.6, 1.0), vid, (0, 0, 0.5), bisel=0.01); K.caja(sc, "agua_p", (1.56, 0.56, 0.85), agua, (0, 0, 0.45), bisel=0.0)
+    K.caja(sc, "arena_p", (1.56, 0.56, 0.12), K.mat("arena_p", (0.85, 0.75, 0.55), 0.9), (0, 0, 0.07), bisel=0.0)
+    K.caja(sc, "marco_t", (1.64, 0.64, 0.05), K.mat("marco_p", (0.1, 0.1, 0.1), 0.5), (0, 0, 1.0), bisel=0.005); K.caja(sc, "marco_b", (1.64, 0.64, 0.05), K.mat("marco_p", (0.1, 0.1, 0.1), 0.5), (0, 0, 0.0), bisel=0.005)
+    for k in range(4): K.esfera(sc, f"alga{k}", 0.08, K.mat("alga", (0.15, 0.55, 0.2), 0.6), (0.55, 0.1, 0.18 + k * 0.13), (0.6, 0.6, 1.4))
+    foto((0, -4.0, 0.6), (0, 0, 0.5), 50, (700, 480), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)
