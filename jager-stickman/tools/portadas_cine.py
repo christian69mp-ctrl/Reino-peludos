@@ -43,6 +43,11 @@ def p_cuervos(ctx):                    # bandada a contraluz sobre el parque: no
     TC.sprite(ctx, "cuervo_pie", 420, 1330, 0.8, False, 1.0)
 
 
+def p_ratas(ctx):                      # silueta boca arriba con el guante haciéndole cosquillas
+    TC.sprite(ctx, "rata_salta", 380, 1230, 1.5, True, 1.0)
+    TC.sprite(ctx, "dedo_a", 640, 1200, 1.3, rot=-1.1)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -53,6 +58,7 @@ PORT = [
     ("t4_03_plastilina", "A", ["NO SE INVENTÓ", "PARA JUGAR"], "t4_bodegones/plastilina_a", (540, 1000, 1.05), p_plastilina, "jarras", "picaro", 860),
     ("t4_04_correo", "B", ["A LA ABUELA", "LE LLEGÓ ESTO"], "t4_escenarios/correos_b", (540, 1060, 1.05), p_correo, "sorpresa", "flipando", 830),
     ("t4_10_cuervos", "B", ["SI LO MOLESTAS", "TE RECUERDA AÑOS"], "t4_escenarios/parque_a", (540, 1000, 1.06), p_cuervos, "encogerse", "asustado", 820),
+    ("t4_05_ratas", "C", ["SE RÍE CON", "COSQUILLAS"], "t4_escenarios/lab_a", (500, 1080, 1.2), p_ratas, "shh", "picaro", 840),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

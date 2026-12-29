@@ -317,6 +317,67 @@ elif SP == "mascara":                  # máscara de goma de cavernícola (cejas
     foto((0, -1.1, 0.16), (0, 0, 0.15), 50, (420, 460), fuerza=1.1)
     PUNTOS["ancla"] = (0, 0, 0.15)
 
+elif SP == "rata":                     # rata de laboratorio blanca: pie · salta · panza (boca arriba) · miedo (encogida)
+    pelo = K.mat("pelo_r", (0.85, 0.83, 0.8), 0.75, sheen=1.0); rosa = K.mat("rosa_r", (0.95, 0.55, 0.55), 0.45)
+    ojo = K.mat("ojo_r", (0.35, 0.02, 0.04), 0.05)
+    bpy.ops.object.empty_add(location=(0, 0, 0)); raiz = bpy.context.object
+    def pieza(o):
+        o.parent = raiz; return o
+    miedo = PO == "miedo"; salta = PO == "salta"
+    lz = 0.07 if not miedo else 0.06
+    pieza(K.esfera(sc, "cuerpo", 0.08, pelo, (0.02, 0, lz), (1.55 if not miedo else 1.15, 0.85, 0.75 if not miedo else 0.95)))
+    pieza(K.esfera(sc, "anca", 0.07, pelo, (0.08, 0, lz - 0.005), (1.1, 1.0, 0.85)))
+    hx = -0.11 if not miedo else -0.075
+    pieza(K.esfera(sc, "cabeza", 0.05, pelo, (hx, 0, lz + 0.02), (1.25, 0.85, 0.85)))
+    pieza(K.esfera(sc, "hocico", 0.025, pelo, (hx - 0.05, 0, lz + 0.012), (1.3, 0.8, 0.75)))
+    pieza(K.esfera(sc, "nariz", 0.009, rosa, (hx - 0.08, 0, lz + 0.015)))
+    for sy in (-1, 1):
+        o = pieza(K.esfera(sc, f"oreja{sy}", 0.028, rosa, (hx + 0.02, sy * 0.032, lz + 0.065 - (0.02 if miedo else 0)), (0.5, 1.0, 1.0)))
+        o.rotation_euler = (R(sy * 20), R(-20 if not miedo else 40), 0)
+        pieza(K.esfera(sc, f"ojo{sy}", 0.009, ojo, (hx - 0.03, sy * 0.03, lz + 0.035)))
+        pieza(K.esfera(sc, f"brillo{sy}", 0.003, K.mat("brillo_r", (1, 1, 1), 0.1), (hx - 0.037, sy * 0.034, lz + 0.04)))
+        for k in range(3):             # bigotes
+            b_ = pieza(K.cilindro(sc, f"bigote{sy}{k}", 0.0008, 0.07, K.mat("bigote", (0.95, 0.95, 0.95), 0.4), (hx - 0.07, sy * 0.035, lz + 0.01 + k * 0.006), v=6))
+            b_.rotation_euler = (0, R(90 + (k - 1) * 10), R(sy * 70))
+        for fx, nm in ((-0.07, "mano"), (0.09, "pata")):
+            pieza(K.esfera(sc, f"{nm}{sy}", 0.016, rosa, (fx, sy * 0.045, 0.012 if not salta else 0.0), (1.4, 0.8, 0.6)))
+    if PO == "panza":                  # boca arriba, patitas al aire (cosquillas)
+        for sy in (-1, 1):
+            for fx in (-0.07, 0.09):
+                pieza(K.esfera(sc, f"patarriba{sy}{fx}", 0.017, rosa, (fx, sy * 0.04, lz + 0.09), (0.8, 0.8, 1.3)))
+        pieza(K.esfera(sc, "barriga", 0.07, K.mat("barriga", (0.97, 0.9, 0.88), 0.8, sheen=1.0), (0.02, 0, lz + 0.04), (1.4, 0.8, 0.45)))
+    # cola: cadena de cilindros que se curva
+    px, pz, ang = 0.15, lz - 0.02, 0.0
+    for k in range(14):
+        ang += R(8 if not miedo else 16)
+        nx, nz = px + math.cos(ang) * 0.022, pz - math.sin(ang - R(40)) * 0.012
+        c = pieza(K.cilindro(sc, f"cola{k}", 0.008 - k * 0.0004, 0.026, rosa, ((px + nx) / 2, math.sin(k * 0.5) * 0.01 * (k / 14), max(0.006, (pz + nz) / 2)), v=10))
+        c.rotation_euler = (0, R(90) - math.atan2(nz - pz, nx - px), 0)
+        px, pz = nx, nz
+    if PO == "panza":
+        raiz.rotation_euler = (R(180), 0, 0); raiz.location.z = 0.14
+    if salta:
+        raiz.location.z = 0.06; raiz.rotation_euler = (0, R(-14), 0)
+    raiz.rotation_euler.z += R(-25)
+    sombra()
+    foto((0.05, -0.75, 0.22), (0, 0, 0.07), 50, (500, 400), fuerza=1.15)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "microfono":                # micrófono de ultrasonidos en pie de laboratorio
+    metal = K.mat("metal_m", (0.75, 0.76, 0.78), 0.2, metal=1.0); negro = K.mat("negro_m", (0.03, 0.03, 0.035), 0.4)
+    K.cilindro(sc, "base", 0.08, 0.02, negro, (0, 0, 0.01)); K.cilindro(sc, "barra", 0.008, 0.5, metal, (0, 0, 0.26))
+    K.cilindro(sc, "brazo", 0.006, 0.22, metal, (-0.09, 0, 0.5), (0, R(90), 0))
+    K.cilindro(sc, "capsula", 0.022, 0.12, negro, (-0.22, 0, 0.47), (0, R(-30), 0))
+    K.esfera(sc, "rejilla", 0.024, K.mat("rejilla", (0.5, 0.5, 0.52), 0.35, metal=0.8), (-0.255, 0, 0.415))
+    K.esfera(sc, "led", 0.006, K.mat("led", (0.1, 1.0, 0.3), 0.2), (-0.2, -0.02, 0.5))
+    sombra(); foto((0.1, -1.4, 0.35), (-0.1, 0, 0.27), 50, (400, 600), fuerza=1.1)
+    PUNTOS.update(ancla=(0, 0, 0), punta=(-0.26, 0, 0.41))
+elif SP == "dedo":                     # dedo índice de goma (guante de laboratorio azul) para hacer cosquillas
+    guante = K.mat("guante", (0.25, 0.45, 0.85), 0.35, sheen=0.3)
+    K.cilindro(sc, "dedo", 0.025, 0.22, guante, (0, 0, 0.11)); K.esfera(sc, "yema", 0.025, guante, (0, 0, 0.22))
+    K.cilindro(sc, "puno", 0.06, 0.1, guante, (0.02, 0, -0.03), (0, R(20), 0))
+    foto((0, -1.0, 0.1), (0, 0, 0.1), 50, (300, 500), fuerza=1.1)
+    PUNTOS.update(ancla=(0.02, 0, -0.03), yema=(0, 0, 0.245))
+
 sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.color_depth = "8"
 nombre = f"{SP}_{PO}"
 sc.render.filepath = f"{OUT}/{nombre}.png"; bpy.ops.render.render(write_still=True)

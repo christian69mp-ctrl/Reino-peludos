@@ -244,6 +244,41 @@ elif ES == "parque":                   # parque de Seattle (campus), nublado: c√
     else:                              # contrapicado: mucho cielo para los cuervos
         cam((0.6, -0.8, 0.5), (0.3, 8, 4.5), 22, 4.0, niebla=(0.7, 0.74, 0.78), niebla_ini=20.0, niebla_prof=80.0, niebla_fuerza=0.03)
     CERCA = -100.0
+elif ES == "lab":                      # laboratorio: mesa de acero, osciloscopio con ondas verdes, estantes con frascos
+    azulejo = C.pbr("azulejo", "plastered_wall_04", escala=1.0, tinte=(0.32, 0.52, 0.52))
+    K.caja(sc, "pared", (12, 0.15, 3.4), azulejo, (0, 3.0, 1.7))
+    K.caja(sc, "techo", (12, 8, 0.1), K.mat("techo_l", (0.6, 0.62, 0.62), 0.8), (0, 0, 3.4))
+    bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 5, 0)); bpy.context.object.data.materials.append(K.mat("suelo_l", (0.18, 0.2, 0.2), 0.4))
+    acero = K.mat("acero", (0.7, 0.72, 0.74), 0.25, metal=1.0)
+    K.caja(sc, "mesa", (3.2, 0.9, 0.05), acero, (0, 1.4, 0.92), bisel=0.01)
+    K.caja(sc, "mueble", (3.1, 0.8, 0.88), K.mat("mueble_l", (0.6, 0.64, 0.64), 0.4), (0, 1.45, 0.45))
+    for k in range(4): K.caja(sc, f"cajon{k}", (0.7, 0.01, 0.35), K.mat("cajon_l", (0.78, 0.82, 0.82), 0.4), (-1.15 + k * 0.77, 1.04, 0.62))
+    # osciloscopio: caja + pantalla emisiva con ondas
+    K.caja(sc, "osc", (0.7, 0.5, 0.45), K.mat("osc", (0.2, 0.22, 0.24), 0.4), (0.9, 1.6, 1.17))
+    pm = bpy.data.materials.new("pantalla"); nt = pm.node_tree; nt.nodes.remove(nt.nodes["Principled BSDF"])
+    em = nt.nodes.new("ShaderNodeEmission"); wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 3.0
+    wv.inputs["Distortion"].default_value = 6.0; wv.inputs["Detail"].default_value = 3.0
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.9; ramp.color_ramp.elements[0].color = (0, 0.04, 0.02, 1)
+    ramp.color_ramp.elements[1].color = (0.2, 1.0, 0.4, 1)
+    nt.links.new(wv.outputs["Fac"], ramp.inputs[0]); nt.links.new(ramp.outputs[0], em.inputs[0]); em.inputs[1].default_value = 3.0
+    nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs[0])
+    K.caja(sc, "pant", (0.5, 0.01, 0.3), pm, (0.85, 1.345, 1.2), bisel=0.0)
+    for k in range(3): K.cilindro(sc, f"boton{k}", 0.02, 0.02, K.mat("boton", (0.8, 0.2, 0.1), 0.4), (1.17, 1.345, 1.3 - k * 0.09), (R(90), 0, 0))
+    vidrio = K.mat("vidrio", (0.8, 0.95, 0.95), 0.05); vidrio.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.6
+    liq = [K.mat(f"liq{k}", c, 0.1) for k, c in enumerate(((0.1, 0.6, 0.9), (0.9, 0.3, 0.6), (0.3, 0.85, 0.3)))]
+    for k in range(9):                 # estantes con frascos y matraces
+        z = 1.75 + (k // 3) * 0.45; x = -1.4 + (k % 3) * 0.35 + (k // 3) * 0.05
+        K.cilindro(sc, f"fr{k}", 0.06, 0.2, vidrio, (x, 2.85, z + 0.1)); K.cilindro(sc, f"lq{k}", 0.055, 0.12, liq[k % 3], (x, 2.85, z + 0.06))
+    for z in (1.75, 2.2, 2.65): K.caja(sc, f"estante{z}", (1.3, 0.3, 0.03), acero, (-1.05, 2.85, z))
+    K.cilindro(sc, "matraz", 0.09, 0.14, vidrio, (-0.9, 1.5, 1.02)); K.cilindro(sc, "matraz_l", 0.085, 0.08, liq[0], (-0.9, 1.5, 0.99))
+    K.caja(sc, "jaula", (0.55, 0.35, 0.3), K.mat("jaula", (0.75, 0.75, 0.78), 0.3, metal=0.9), (-0.3, 1.65, 1.1), bisel=0.005)
+    for k in range(10): K.cilindro(sc, f"barrote{k}", 0.004, 0.3, acero, (-0.55 + k * 0.055, 1.47, 1.1))
+    for k in range(3):                 # fluorescentes del techo
+        bpy.ops.object.light_add(type="AREA", location=(-1.2 + k * 1.2, 0.8, 3.0)); l_ = bpy.context.object; l_.data.energy = 160
+        l_.data.shape = "RECTANGLE"; l_.data.size = 1.2; l_.data.size_y = 0.2; l_.data.color = (0.9, 1.0, 1.0)
+    K.cielo(sc, "brown_photostudio_02_2k.hdr", 0.25)
+    cam((0.1, -1.4, 1.35), (0, 2.5, 1.15), 28, 4.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 if ES == "trigal":
     CERCA = K.arg('--cerca', 3.0)
 K.render_capas(sc, OUT, cerca=K.arg('--cerca', CERCA), lejos=K.arg('--lejos', 30.0))
