@@ -76,6 +76,12 @@ def p_eiffel(ctx):                     # algo gigantesco tapado con la lona, y l
     TC.sprite(ctx, "contrato_a", 190, 1580, 0.8, rot=-0.2)
 
 
+def p_tiburon(ctx):                    # una sombra enorme en la penumbra y el primer árbol
+    for _ in range(3):
+        TC.sprite(ctx, "tiburon_sombra", 520, 1300, 0.85, flip=True)
+    TC.sprite(ctx, "arbol_a", 300, 1880, 0.9)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -92,6 +98,7 @@ PORT = [
     ("t4_08_guisantes", "C", ["ASÍ TE", "DESPERTABAN"], "t4_escenarios/londres_noche", (560, 1250, 1.25), p_guisantes, "chulo", "picaro", (790, 1800, 1.9)),
     ("t4_09_burbujas", "A", ["SE INVENTÓ PARA", "LA PARED"], "t4_escenarios/salon30_limpio", (520, 1250, 1.25), p_burbujas, "presentar", "picaro", (800, 1830, 1.9)),
     ("t5_01_eiffel", "B", ["LO VENDIÓ", "DOS VECES"], "t4_escenarios/campo_a", (540, 1200, 1.12), p_eiffel, "contar", "picaro", (800, 1880, 1.9)),
+    ("t5_02_tiburon", "C", ["YA EXISTÍA ANTES", "QUE LOS ÁRBOLES"], "t4_escenarios/mar_a", (540, 1150, 1.12), p_tiburon, "pensando", "sorprendido", (790, 1900, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

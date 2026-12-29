@@ -680,6 +680,103 @@ elif SP == "lona":                     # algo gigantesco tapado con una lona roj
         bpy.context.object.data.materials.append(K.mat("cuerda", (0.6, 0.48, 0.3), 0.9))
     sombra(); foto((2.2, -6.0, 1.5), (0, 0, 1.45), 50, (520, 1300), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.3)
     PUNTOS.update(ancla=(0, 0, 0), cima=(0, 0, 3.05))
+elif SP == "tiburon":                  # tiburón de perfil (a: nada, cola a un lado · b: cola al otro, boca entreabierta)
+    import bmesh
+    m = bpy.data.materials.new("piel_tib"); m.use_nodes = True; nt = m.node_tree; bs = nt.nodes["Principled BSDF"]
+    geo = nt.nodes.new("ShaderNodeNewGeometry"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); rmp = nt.nodes.new("ShaderNodeValToRGB")
+    nt.links.new(geo.outputs["Position"], sep.inputs["Vector"]); nt.links.new(sep.outputs["Z"], rmp.inputs["Fac"])
+    rmp.color_ramp.elements[0].position = 0.43; rmp.color_ramp.elements[0].color = (0.85, 0.86, 0.85, 1)
+    rmp.color_ramp.elements[1].position = 0.5; rmp.color_ramp.elements[1].color = (0.2, 0.25, 0.3, 1)
+    nt.links.new(rmp.outputs["Color"], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.35
+    me = bpy.data.meshes.new("tib"); bm = bmesh.new(); n, k = 40, 24; L = 2.0
+    cola = 0.25 if PO == "a" else -0.25
+    filas = []
+    for i in range(n + 1):
+        u = i / n; x = L * (0.5 - u)
+        r = 0.23 * (math.sin(math.pi * min(1, u * 1.15)) ** 0.8) * (1 - 0.6 * max(0, u - 0.6)) + 0.01
+        yoff = cola * max(0, u - 0.55) ** 2 * 2
+        fila = []
+        for j in range(k):
+            a_ = 2 * math.pi * j / k
+            fila.append(bm.verts.new((x, r * math.cos(a_) * 0.8 + yoff, 0.5 + r * math.sin(a_) * (1.0 if math.sin(a_) > 0 else 0.85))))
+        filas.append(fila)
+    for i in range(n):
+        for j in range(k):
+            bm.faces.new((filas[i][j], filas[i][(j + 1) % k], filas[i + 1][(j + 1) % k], filas[i + 1][j]))
+    bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("tib", me); sc.collection.objects.link(o); o.data.materials.append(m)
+    for pol in me.polygons: pol.use_smooth = True
+    def aleta(nombre, pts, grosor=0.02):
+        me2 = bpy.data.meshes.new(nombre); bm2 = bmesh.new(); vs = [bm2.verts.new(p) for p in pts]; f = bm2.faces.new(vs)
+        bmesh.ops.extrude_face_region(bm2, geom=[f]); bm2.to_mesh(me2); bm2.free()
+        ob = bpy.data.objects.new(nombre, me2); sc.collection.objects.link(ob); ob.data.materials.append(m)
+        sol = ob.modifiers.new("sol", "SOLIDIFY"); sol.thickness = grosor
+        return ob
+    aleta("dorsal", [(0.3, 0, 0.66), (-0.2, 0, 0.66), (-0.12, 0, 0.72), (-0.02, 0, 1.1)])
+    yc = cola * 0.45 ** 2 * 2
+    aleta("caudal", [(-0.92, yc, 0.52), (-1.3, yc, 1.0), (-1.12, yc, 0.52), (-1.25, yc, 0.18), (-0.92, yc, 0.46)])
+    aleta("pectoral", [(0.38, -0.2, 0.4), (0.12, -0.2, 0.38), (-0.1, -0.22, 0.08)])
+    aleta("anal", [(-0.55, 0, 0.36), (-0.7, 0, 0.36), (-0.68, 0, 0.25)])
+    for g in range(5): K.caja(sc, f"agalla{g}", (0.008, 0.01, 0.09), K.mat("agalla", (0.1, 0.12, 0.14), 0.5), (0.48 - g * 0.045, -0.17, 0.5), (0, R(10), 0))
+    K.esfera(sc, "ojo_t", 0.022, K.mat("ojo_t", (0.01, 0.01, 0.01), 0.05), (0.72, -0.12, 0.56))
+    if PO == "b":
+        K.esfera(sc, "boca_t", 0.06, K.mat("boca_t", (0.25, 0.05, 0.06), 0.5), (0.8, -0.08, 0.41), (1.4, 0.8, 0.4))
+        for d in range(6): bpy.ops.mesh.primitive_cone_add(radius1=0.012, depth=0.03, location=(0.72 + d * 0.025, -0.11, 0.43), rotation=(R(180), 0, 0)); bpy.context.object.data.materials.append(K.mat("diente", (0.95, 0.95, 0.9), 0.3))
+    foto((0, -4.2, 0.55), (0, 0, 0.55), 50, (1000, 560), fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0.5), boca=(0.85, 0, 0.45))
+elif SP == "musgo":                    # mata de musgo primitivo (unos centímetros) sobre una piedra
+    K.esfera(sc, "piedra_m", 0.08, C.pbr("roca_m", "rock_boulder_dry", escala=3.0), (0, 0, 0.02), (1.4, 1, 0.5))
+    verde = K.mat("musgo", (0.15, 0.3, 0.05), 0.8)
+    for k in range(40):
+        a_ = random.uniform(0, 2 * math.pi); r = random.uniform(0, 0.1)
+        K.cilindro(sc, f"tallo{k}", 0.003, random.uniform(0.02, 0.05), verde, (r * math.cos(a_) * 1.3, r * math.sin(a_), 0.06), (random.uniform(-0.3, 0.3), random.uniform(-0.3, 0.3), 0))
+        K.esfera(sc, f"capsula{k}", 0.006, K.mat("capsula", (0.45, 0.3, 0.08), 0.6), (r * math.cos(a_) * 1.3, r * math.sin(a_), 0.09))
+    sombra(); foto((0, -0.6, 0.18), (0, 0, 0.05), 50, (400, 260), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "meteorito":                # roca ardiente con estela
+    K.esfera(sc, "roca_me", 0.25, C.pbr("roca_me", "rock_boulder_dry", escala=2.0, tinte=(0.35, 0.3, 0.28)), (0, 0, 0), (1.1, 1, 0.9))
+    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.3, radius2=0.02, depth=1.6, location=(0.9, 0, 0.6), rotation=(0, R(-56), 0)); e = bpy.context.object
+    e.hide_render = True                # la estela se dibuja en 2D (brillo aditivo)
+    em = K.mat("estela", (1, 0.4, 0.05), 0.5); em.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, 0.35, 0.05, 1)
+    em.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0
+    e.data.materials.append(em)
+    foto((0, -4.0, 0.3), (0.4, 0, 0.3), 50, (700, 600), fuerza=1.0)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "dino":                     # saurópodo (a: anda · b: otro paso)
+    piel = C.pbr("piel_d", "rock_boulder_dry", escala=4.0, tinte=(0.45, 0.5, 0.3), bump=0.3)
+    K.esfera(sc, "cuerpo_d", 0.6, piel, (0, 0, 1.3), (1.5, 0.75, 0.8))
+    bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); cu = bpy.context.object
+    pts = cu.data.splines[0].bezier_points; pts[0].co = (0.8, 0, 1.5); pts[0].handle_right = (1.3, 0, 2.2); pts[1].co = (1.6, 0, 3.0); pts[1].handle_left = (1.3, 0, 2.9)
+    pts[0].handle_left = (0.3, 0, 0.8); pts[1].handle_right = (1.9, 0, 3.1); cu.data.bevel_depth = 0.16; cu.data.materials.append(piel)
+    K.esfera(sc, "cabeza_d", 0.17, piel, (1.72, 0, 3.05), (1.5, 0.9, 0.8))
+    bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); co = bpy.context.object
+    p2 = co.data.splines[0].bezier_points; p2[0].co = (-0.8, 0, 1.3); p2[0].handle_right = (-1.6, 0, 1.3); p2[1].co = (-2.8, 0, 0.6); p2[1].handle_left = (-2.2, 0, 0.7)
+    p2[0].handle_left = (-0.3, 0, 1.3); p2[1].handle_right = (-3.2, 0, 0.5); co.data.bevel_depth = 0.14; co.data.materials.append(piel)
+    paso = 0.12 if PO == "a" else -0.12
+    for k, (x, y) in enumerate(((0.55, -0.3), (0.55, 0.3), (-0.55, -0.3), (-0.55, 0.3))):
+        sw = paso * (1 if k in (0, 3) else -1)
+        K.cilindro(sc, f"pata_d{k}", 0.16, 1.1, piel, (x + sw * 0.5, y, 0.55), (0, sw, 0))
+    sombra(); foto((0.3, -9.0, 1.6), (-0.4, 0, 1.6), 50, (900, 700), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "fosil":                    # losa de piedra con escamas fósiles diminutas y una lupa
+    K.caja(sc, "losa_f", (0.5, 0.35, 0.06), C.pbr("losa_f", "concrete_wall_008", escala=2.0, tinte=(0.75, 0.68, 0.55)), (0, 0, 0.03), bisel=0.01)
+    for k in range(14):
+        K.esfera(sc, f"escama{k}", 0.012, K.mat("escama_f", (0.25, 0.2, 0.15), 0.4), (random.uniform(-0.15, 0.15), random.uniform(-0.1, 0.1), 0.062), (1.3, 1, 0.4))
+    lat = K.mat("laton_f", (0.85, 0.65, 0.3), 0.25, metal=1.0)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.08, minor_radius=0.008, location=(0.08, -0.05, 0.12), rotation=(R(60), 0, 0)); bpy.context.object.data.materials.append(lat)
+    K.cilindro(sc, "mango_f", 0.012, 0.15, K.mat("mango_f", (0.2, 0.1, 0.05), 0.5), (0.2, -0.13, 0.08), (R(60), R(50), 0))
+    sombra(); foto((0, -0.9, 0.55), (0, 0, 0.05), 50, (600, 420), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "arbol":                    # el primer árbol (tipo Archaeopteris): tronco alto y ramas con frondas de helecho
+    corteza = C.pbr("corteza", "rock_boulder_dry", escala=5.0, tinte=(0.35, 0.25, 0.15))
+    K.cilindro(sc, "tronco_a", 0.12, 3.0, corteza, (0, 0, 1.5)); K.cilindro(sc, "base_a", 0.22, 0.4, corteza, (0, 0, 0.2))
+    hoja = K.mat("fronda", (0.12, 0.32, 0.08), 0.7)
+    for k in range(18):
+        z = 1.6 + k * 0.08; a_ = k * 2.4; lg = 0.9 - k * 0.035
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(math.cos(a_) * lg / 2, math.sin(a_) * lg / 2, z + 0.1)); f = bpy.context.object
+        f.scale = (lg, 0.18, 1); f.rotation_euler = (0, R(-20), a_); f.data.materials.append(hoja)
+        K.cilindro(sc, f"rama_a{k}", 0.015, lg, corteza, (math.cos(a_) * lg / 2, math.sin(a_) * lg / 2, z + 0.08), (0, R(70), a_))
+    sombra(); foto((0, -9.5, 1.8), (0, 0, 1.7), 50, (700, 1100), hdr="kloofendal_overcast_puresky_2k.hdr", fuerza=1.2)
+    PUNTOS.update(ancla=(0, 0, 0))
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

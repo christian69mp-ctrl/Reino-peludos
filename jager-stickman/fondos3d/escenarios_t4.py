@@ -449,6 +449,37 @@ elif ES == "campo":                    # Campo de Marte al atardecer: césped, p
     bpy.ops.object.light_add(type="SUN", rotation=(R(78), 0, R(150))); s_ = bpy.context.object; s_.data.energy = 2.5; s_.data.color = (1.0, 0.65, 0.4)
     cam((0.4, -3.0, 1.3), (0, 20, 3.5), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
+    g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 70, -0.05)); bpy.context.object.data.materials.append(K.mat("mar_c", (0.03, 0.1, 0.12), 0.05))
+    for k in range(14):
+        x = random.uniform(-6, 6); y = random.uniform(2, 25)
+        K.esfera(sc, f"roca{k}", random.uniform(0.3, 1.2), C.pbr("bol_c", "rock_boulder_dry", escala=1.5, tinte=(0.45, 0.42, 0.4)), (x, y, 0), (1.3, 1, 0.6))
+    for k in range(30):
+        K.esfera(sc, f"musgo{k}", random.uniform(0.08, 0.25), K.mat("musgo_c", (0.06, 0.1, 0.03), 0.9), (random.uniform(-4, 4), random.uniform(1.5, 14), 0), (1.5, 1, 0.25))
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=14, radius2=2, depth=9, location=(-18, 90, 4.0)); bpy.context.object.data.materials.append(K.mat("volcan", (0.18, 0.15, 0.14), 0.9))
+    K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.75)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(55), 0, R(30))); s_ = bpy.context.object; s_.data.energy = 2.0; s_.data.color = (1.0, 0.9, 0.78)
+    cam((0.3, -3.0, 1.4), (0, 20, 2.0), 24, 8.0, niebla=(0.7, 0.72, 0.75), niebla_ini=15.0, niebla_prof=90.0, niebla_fuerza=0.04)
+    CERCA = -100.0
+elif ES == "mar":                      # fondo marino: arena, rocas, rayos de luz, azul profundo (toma a: luz · b: oscuro)
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); bpy.context.object.data.materials.append(C.pbr("arena_m", "gravel_floor_02", escala=0.4, tinte=(0.75, 0.7, 0.55)))
+    for k in range(16):
+        K.esfera(sc, f"roca_m{k}", random.uniform(0.3, 1.4), C.pbr("roca_mm", "rock_boulder_dry", escala=1.5, tinte=(0.35, 0.4, 0.38)), (random.uniform(-7, 7), random.uniform(3, 25), 0), (1.4, 1, 0.7))
+    for k in range(12):
+        x = random.uniform(-4, 4); y = random.uniform(2, 12)
+        for h in range(5): K.cilindro(sc, f"alga{k}_{h}", 0.03, 0.4, K.mat("alga", (0.1, 0.3, 0.12), 0.6), (x + 0.05 * math.sin(h), y, 0.2 + h * 0.38), (R(8 * math.sin(h + k)), 0, 0))
+    claro = TOMA != "b"
+    for k in range(0):                 # (rayos de luz: se dibujan en 2D, suaves)
+        rm = K.mat(f"rayo_m{k}", (0.6, 0.85, 1.0), 0.5); b_ = rm.node_tree.nodes["Principled BSDF"]
+        b_.inputs["Emission Color"].default_value = (0.5, 0.8, 1.0, 1); b_.inputs["Emission Strength"].default_value = 0.6 if claro else 0.15; b_.inputs["Alpha"].default_value = 0.12
+        K.caja(sc, f"rayo{k}", (0.5, 0.02, 16), rm, (-5 + k * 1.7, 10 + k * 1.5, 7), (0, R(12), 0), bisel=0.0)
+    w = bpy.data.worlds.new("agua"); sc.world = w; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0.01, 0.06, 0.12, 1) if claro else (0.0, 0.015, 0.04, 1)
+    w.node_tree.nodes["Background"].inputs["Strength"].default_value = 1.0
+    bpy.ops.object.light_add(type="SUN", rotation=(R(15), 0, 0)); s_ = bpy.context.object; s_.data.energy = 2.5 if claro else 0.6; s_.data.color = (0.6, 0.85, 1.0)
+    cam((0.0, -3.0, 1.5), (0, 20, 2.5), 24, 8.0, niebla=(0.02, 0.12, 0.2) if claro else (0.0, 0.03, 0.07), niebla_ini=2.0, niebla_prof=22.0, niebla_fuerza=0.5)
+    CERCA = -100.0
 if ES == "trigal":
     CERCA = K.arg('--cerca', 3.0)
 K.render_capas(sc, OUT, cerca=K.arg('--cerca', CERCA), lejos=K.arg('--lejos', 30.0))
