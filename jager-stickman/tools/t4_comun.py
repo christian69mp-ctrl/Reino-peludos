@@ -198,10 +198,31 @@ def caja_spr(nombre):
     return _CAJA[nombre]
 
 
+_PUNTOS = {}
+
+
+def puntos(nombre):
+    """Puntos clave que guardó Blender para el sprite (t4_sprites/_puntos.json): ancla, pivote, extremos…"""
+    if not _PUNTOS:
+        import json
+        pj = os.path.join(SPR, "_puntos.json")
+        if os.path.exists(pj):
+            _PUNTOS.update(json.load(open(pj)))
+    return _PUNTOS.get(nombre, {})
+
+
+def punto(nombre, clave, x, y, s=1.0, flip=False):
+    """Coordenadas de pantalla del punto `clave` del sprite dibujado con su ancla en (x, y) a escala s."""
+    ax, ay = ancla(nombre); px, py = puntos(nombre)[clave]
+    return (x + (px - ax) * s * (-1 if flip else 1), y + (py - ay) * s)
+
+
 def ancla(nombre):
-    """Punto de apoyo: el dado en ANCLA o, si no, el centro de los pies (base de lo opaco)."""
+    """Punto de apoyo: el dado en ANCLA, el «ancla» de Blender o, si no, el centro de los pies (base de lo opaco)."""
     if nombre in ANCLA:
         return ANCLA[nombre]
+    if "ancla" in puntos(nombre):
+        return tuple(puntos(nombre)["ancla"])
     x0, y0, x1, y1 = caja_spr(nombre)
     return ((x0 + x1) / 2, y1)
 
@@ -269,3 +290,17 @@ def polvo_luz(ctx, lt, n=26, col=(1.0, 0.9, 0.65), zona=(0, 200, 1080, 1700)):
         r = 2 + (k % 4) * 1.6; a = 0.25 + 0.25 * math.sin(lt * 2 + k)
         ctx.arc(x, y, r * 3, 0, 7); ctx.set_source_rgba(*col, a * 0.18); ctx.fill()
         ctx.arc(x, y, r, 0, 7); ctx.set_source_rgba(*col, a); ctx.fill()
+
+
+def en_cabeza(ctx, jp, nombre, s=1.0, dy=0.0, rot=0.0):
+    """Pone un sprite 3D (gorra, sombrero…) sobre la cabeza de Jager, siguiéndola."""
+    from jager.rig import HEAD_R, world_joints
+    hx, hy = world_joints(jp)["head"]
+    sprite(ctx, nombre, hx, hy - HEAD_R * jp.scale * 0.62 + dy, s * jp.scale / 2.0, rot=rot)
+
+
+def en_mano(ctx, jp, nombre, s=1.0, lado="r", dx=0.0, dy=0.0, rot=0.0, flip=False):
+    """Sprite 3D sujeto en la mano de Jager (su ancla va a la mano)."""
+    from jager.rig import world_joints
+    hx, hy = world_joints(jp)[f"hand_{lado}"]
+    sprite(ctx, nombre, hx + dx, hy + dy, s * jp.scale / 2.0, flip, rot=rot)
