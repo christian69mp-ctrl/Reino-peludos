@@ -1199,6 +1199,81 @@ elif SP == "cuentagotas":              # cuentagotas de cristal con perilla roja
     K.cilindro(sc, "punta_cg", 0.01, 0.08, vid, (0, 0, 0.02)); K.cilindro(sc, "liquido", 0.02, 0.15, K.mat("liq_cg", (0.85, 0.75, 0.45), 0.2), (0, 0, 0.12))
     foto((0, -1.2, 0.2), (0, 0, 0.2), 50, (200, 420), fuerza=1.2)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "transatlantico":           # transatlántico de cuatro chimeneas (a: navegando · b: hundiéndose de proa · c: luces de noche)
+    casco = K.mat("casco_t", (0.03, 0.03, 0.035), 0.4); rojo = K.mat("fondo_t", (0.45, 0.06, 0.04), 0.5)
+    blanco = K.mat("super_t", (0.92, 0.9, 0.85), 0.5); ocre = K.mat("chim_t", (0.85, 0.6, 0.25), 0.5); neg = K.mat("chim_n", (0.02, 0.02, 0.02), 0.5)
+    root = bpy.data.objects.new("raiz_t", None); sc.collection.objects.link(root); antes = set(sc.objects)
+    bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0.45)); h = bpy.context.object; h.scale = (2.6, 0.3, 0.3); h.data.materials.append(casco)
+    bpy.ops.object.modifier_add(type="BEVEL"); h.modifiers[0].width = 0.08; h.modifiers[0].segments = 3
+    K.caja(sc, "proa_t", (0.6, 0.6, 0.6), casco, (2.75, 0, 0.45), (0, 0, R(45)), bisel=0.04)
+    K.caja(sc, "linea_r", (5.4, 0.61, 0.12), rojo, (0, 0, 0.2), bisel=0.01)
+    K.caja(sc, "cubierta1", (4.4, 0.5, 0.22), blanco, (-0.1, 0, 0.86), bisel=0.02)
+    K.caja(sc, "cubierta2", (3.4, 0.42, 0.18), blanco, (-0.2, 0, 1.06), bisel=0.02)
+    K.caja(sc, "puente", (0.5, 0.44, 0.2), blanco, (1.25, 0, 1.25), bisel=0.02)
+    luz = K.mat("ojo_buey", (1.0, 0.85, 0.5), 0.3)
+    if PO == "c":
+        luz.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, 0.8, 0.45, 1); luz.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 6.0
+    for k in range(26):
+        K.esfera(sc, f"ojo{k}", 0.025, luz, (-2.3 + k * 0.18, -0.305, 0.55)); K.esfera(sc, f"ojoc{k}", 0.022, luz, (-2.1 + k * 0.16, -0.255, 0.88))
+    for k in range(4):
+        x = 0.75 - k * 0.62
+        K.cilindro(sc, f"chim{k}", 0.13, 0.6, ocre, (x, 0, 1.45), (0, R(-8), 0)); K.cilindro(sc, f"chimn{k}", 0.135, 0.1, neg, (x - 0.04, 0, 1.73), (0, R(-8), 0))
+    for x in (1.7, -1.9): K.cilindro(sc, f"mastil{x}", 0.015, 1.4, K.mat("mastil", (0.3, 0.25, 0.2), 0.5), (x, 0, 1.5))
+    for o in set(sc.objects) - antes:
+        if o.parent is None: o.parent = root
+    if PO == "b": root.rotation_euler = (0, R(14), 0); root.location = (0, 0, -0.55)
+    foto((0, -9.0, 0.7), (0, 0, 0.8), 50, (900, 380), fuerza=1.3 if PO != "c" else 0.5)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "buque":                    # buque de guerra gris (crucero HMS Hawke) con torretas
+    gris = K.mat("gris_b", (0.32, 0.34, 0.36), 0.5)
+    bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0.3)); h = bpy.context.object; h.scale = (1.8, 0.22, 0.22); h.data.materials.append(gris)
+    K.caja(sc, "espolon", (0.45, 0.44, 0.44), gris, (1.9, 0, 0.3), (0, 0, R(45)), bisel=0.03)
+    K.caja(sc, "puente_b", (0.6, 0.3, 0.35), gris, (0.5, 0, 0.7), bisel=0.02)
+    for k, x in enumerate((1.1, -1.1)):
+        K.cilindro(sc, f"torreta{k}", 0.16, 0.15, gris, (x, 0, 0.6)); K.cilindro(sc, f"canon{k}", 0.03, 0.5, gris, (x + 0.25 * (1 if x > 0 else -1), 0, 0.62), (0, R(90), 0))
+    for k in range(2): K.cilindro(sc, f"chim_b{k}", 0.09, 0.5, K.mat("chim_b", (0.2, 0.2, 0.2), 0.5), (-0.1 - k * 0.35, 0, 0.85))
+    foto((0, -7.0, 0.5), (0, 0, 0.5), 50, (700, 300), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "iceberg":                  # iceberg facetado, blanco azulado
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(0, 0, 0.5)); ib = bpy.context.object
+    for v in ib.data.vertices: v.co *= random.uniform(0.75, 1.15)
+    ib.scale = (1.3, 0.9, 1.25); ib.data.materials.append(K.mat("hielo", (0.82, 0.92, 1.0), 0.15))
+    foto((0, -6.0, 0.8), (0, 0, 0.8), 50, (520, 480), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "lancha":                   # bote salvavidas de madera blanca
+    m = K.mat("bote", (0.92, 0.9, 0.85), 0.5)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(0, 0, 0.42)); b = bpy.context.object; b.scale = (0.9, 0.32, 0.42); b.data.materials.append(m)
+    bpy.ops.mesh.primitive_cube_add(size=4, location=(0, 0, 2.44)); c_ = bpy.context.object
+    mod = b.modifiers.new("corte", "BOOLEAN"); mod.object = c_; mod.operation = "DIFFERENCE"; bpy.context.view_layer.objects.active = b; bpy.ops.object.modifier_apply(modifier="corte"); bpy.data.objects.remove(c_)
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.035, location=(0, 0, 0.44)); t_ = bpy.context.object; t_.scale = (0.9, 0.32, 1); t_.data.materials.append(K.mat("borda", (0.5, 0.33, 0.18), 0.6))
+    for k in range(3): K.caja(sc, f"banco{k}", (0.08, 0.56, 0.03), K.mat("borda", (0.5, 0.33, 0.18), 0.6), (-0.5 + k * 0.5, 0, 0.36), bisel=0.005)
+    foto((0.3, -3.0, 1.0), (0, 0, 0.22), 50, (520, 320), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "mina":                     # mina naval con púas
+    m = K.mat("mina", (0.12, 0.12, 0.12), 0.35, metal=0.8)
+    K.esfera(sc, "mina", 0.3, m, (0, 0, 0.35))
+    for k in range(14):
+        th = math.acos(1 - 2 * (k + 0.5) / 14); ph = k * 2.39996
+        d = (math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th))
+        K.cilindro(sc, f"pua{k}", 0.025, 0.14, m, (d[0] * 0.33, d[1] * 0.33, 0.35 + d[2] * 0.33), (math.acos(d[2]), 0, math.atan2(d[1], d[0]) + R(90)))
+    K.cilindro(sc, "cadena", 0.01, 0.6, K.mat("cad", (0.3, 0.3, 0.3), 0.4, metal=1.0), (0, 0, -0.25))
+    foto((0, -2.4, 0.4), (0, 0, 0.25), 50, (360, 460), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "camarera":                 # camarera/enfermera de 1911: vestido negro, delantal y cofia blancos (a: de pie · b: con chaleco salvavidas)
+    piel = K.mat("piel_cm", (0.88, 0.7, 0.58), 0.5); negro = K.mat("vestido_cm", (0.05, 0.05, 0.07), 0.7); bl = K.mat("delantal_cm", (0.95, 0.95, 0.93), 0.7)
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.2, radius2=0.1, depth=0.6, location=(0, 0, 0.32)); bpy.context.object.data.materials.append(negro)
+    K.caja(sc, "delantal", (0.18, 0.02, 0.42), bl, (0, -0.16, 0.32), (R(-10), 0, 0), bisel=0.01)
+    K.cilindro(sc, "torso_cm", 0.1, 0.22, negro, (0, 0, 0.7))
+    if PO == "b": K.cilindro(sc, "chaleco", 0.125, 0.2, K.mat("chaleco", (0.9, 0.45, 0.1), 0.7), (0, 0, 0.7))
+    for sx in (-1, 1):
+        K.cilindro(sc, f"brazo_cm{sx}", 0.028, 0.3, negro, (sx * 0.13, 0, 0.66), (0, R(sx * 12), 0)); K.esfera(sc, f"mano_cm{sx}", 0.03, piel, (sx * 0.16, 0, 0.5))
+    K.esfera(sc, "cabeza_cm", 0.1, piel, (0, 0, 0.92)); K.esfera(sc, "pelo_cm", 0.104, K.mat("pelo_cm", (0.25, 0.14, 0.07), 0.6), (0, 0.02, 0.95), (1, 1, 0.9))
+    K.esfera(sc, "mono_cm", 0.05, K.mat("pelo_cm", (0.25, 0.14, 0.07), 0.6), (0, 0.06, 1.03))
+    K.caja(sc, "cofia", (0.17, 0.08, 0.04), bl, (0, -0.02, 1.02), (R(-20), 0, 0), bisel=0.01)
+    for sx in (-1, 1): K.esfera(sc, f"ojo_cm{sx}", 0.012, K.mat("ojo_cm", (0.03, 0.02, 0.02), 0.2), (sx * 0.035, -0.094, 0.93))
+    K.esfera(sc, "boca_cm", 0.01, K.mat("boca_cm", (0.7, 0.3, 0.3), 0.4), (0, -0.098, 0.88), (2, 1, 0.6))
+    sombra(); foto((0, -2.4, 0.6), (0, 0, 0.55), 50, (300, 460), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

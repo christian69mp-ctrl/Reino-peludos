@@ -1112,5 +1112,59 @@
    180.0,
    319.7
   ]
+ },
+ "lancha_a": {
+  "ancla": [
+   260.0,
+   208.5
+  ]
+ },
+ "iceberg_a": {
+  "ancla": [
+   260.0,
+   336.3
+  ]
+ },
+ "transatlantico_a": {
+  "ancla": [
+   450.0,
+   301.2
+  ]
+ },
+ "transatlantico_b": {
+  "ancla": [
+   450.0,
+   301.2
+  ]
+ },
+ "transatlantico_c": {
+  "ancla": [
+   450.0,
+   301.2
+  ]
+ },
+ "buque_a": {
+  "ancla": [
+   350.0,
+   219.4
+  ]
+ },
+ "mina_a": {
+  "ancla": [
+   180.0,
+   295.9
+  ]
+ },
+ "camarera_a": {
+  "ancla": [
+   150.0,
+   375.7
+  ]
+ },
+ "camarera_b": {
+  "ancla": [
+   150.0,
+   375.7
+  ]
  }
 }

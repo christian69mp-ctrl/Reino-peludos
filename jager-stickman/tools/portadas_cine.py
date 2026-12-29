@@ -117,6 +117,12 @@ def p_pollo(ctx):                      # el tocón con el hacha y la silueta del
     TC.sprite(ctx, "pollo_d", 470, 1760, 1.35, sil=1)
 
 
+def p_violet(ctx):                     # el transatlántico hundiéndose y ella a salvo en el bote
+    TC.sprite(ctx, "transatlantico_b", 430, 1330, 1.0)
+    TC.sprite(ctx, "camarera_b", 330, 1560, 0.8)
+    TC.sprite(ctx, "lancha_a", 330, 1620, 1.0)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -141,6 +147,7 @@ PORT = [
     ("t5_07_wombat", "B", ["LO HACE", "EN CUBOS"], "t4_escenarios/bush_a", (540, 1250, 1.15), p_wombat, "agachado", "sorprendido", (800, 1900, 1.9)),
     ("t5_08_pulpo", "C", ["TRES CORAZONES", "Y SANGRE AZUL"], "t4_escenarios/mar_a", (540, 1150, 1.12), p_pulpo, "flipando", "flipando", (810, 1900, 1.9)),
     ("t6_01_pollo", "A", ["VIVIÓ 18 MESES", "SIN CABEZA"], "t4_escenarios/granja_a", (540, 1300, 1.2), p_pollo, "senalar", "asustado", (820, 1900, 1.9)),
+    ("t6_02_violet", "B", ["SOBREVIVIÓ", "A LOS TRES"], "t4_escenarios/oceano_a", (540, 1250, 1.1), p_violet, "biceps", "picaro", (820, 1900, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

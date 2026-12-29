@@ -609,6 +609,38 @@ elif ES == "granja":                   # granja de Colorado, 1945: hierba, valla
     bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 3.2; s_.data.color = (1.0, 0.92, 0.78)
     cam((0.3, -3.2, 1.4), (0.3, 14, 2.4), 24, 8.0, niebla=(0.85, 0.85, 0.8), niebla_ini=15.0, niebla_prof=90.0, niebla_fuerza=0.03)
     CERCA = -100.0
+elif ES == "oceano":                   # alta mar (toma a: noche helada con estrellas · b: día gris de guerra, 1916)
+    noche = TOMA == "a"
+    bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 100, 0)); o = bpy.context.object
+    bpy.ops.object.modifier_add(type="SUBSURF"); o.modifiers[0].levels = 0
+    agua = K.mat("agua_o", (0.005, 0.02, 0.05) if noche else (0.05, 0.1, 0.13), 0.08)
+    b_ = agua.node_tree.nodes["Principled BSDF"]; nt = agua.node_tree
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 60.0; nz.inputs["Detail"].default_value = 6.0
+    bm = nt.nodes.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = 0.35
+    nt.links.new(nz.outputs["Fac"], bm.inputs["Height"]); nt.links.new(bm.outputs["Normal"], b_.inputs["Normal"])
+    o.data.materials.append(agua)
+    if noche:
+        w = bpy.data.worlds.new("noche"); sc.world = w; wn = w.node_tree
+        vz = wn.nodes.new("ShaderNodeTexVoronoi"); vz.inputs["Scale"].default_value = 420.0
+        rmp = wn.nodes.new("ShaderNodeValToRGB"); rmp.color_ramp.elements[0].position = 0.0; rmp.color_ramp.elements[1].position = 0.035
+        rmp.color_ramp.elements[0].color = (1, 1, 1, 1); rmp.color_ramp.elements[1].color = (0, 0, 0, 1)
+        mx = wn.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+        tc = wn.nodes.new("ShaderNodeTexCoord"); sep = wn.nodes.new("ShaderNodeSeparateXYZ"); wn.links.new(tc.outputs["Generated"], sep.inputs[0])
+        grad = wn.nodes.new("ShaderNodeValToRGB"); grad.color_ramp.elements[0].color = (0.04, 0.07, 0.16, 1); grad.color_ramp.elements[1].color = (0.0, 0.005, 0.02, 1)
+        grad.color_ramp.elements[0].position = 0.5; grad.color_ramp.elements[1].position = 0.62
+        wn.links.new(sep.outputs["Z"], grad.inputs[0]); wn.links.new(vz.outputs["Distance"], rmp.inputs[0])
+        ad = wn.nodes.new("ShaderNodeMix"); ad.data_type = "RGBA"; ad.blend_type = "ADD"; ad.inputs[0].default_value = 0.9
+        wn.links.new(grad.outputs["Color"], ad.inputs[6]); wn.links.new(rmp.outputs["Color"], ad.inputs[7])
+        wn.links.new(ad.outputs[2], wn.nodes["Background"].inputs["Color"]); wn.nodes["Background"].inputs["Strength"].default_value = 1.0
+        bpy.ops.object.light_add(type="SUN", rotation=(R(70), 0, R(20))); s_ = bpy.context.object; s_.data.energy = 0.5; s_.data.color = (0.6, 0.7, 1.0)
+        K.esfera(sc, "luna_o", 3.0, K.mat("luna_o", (1, 1, 0.9), 0.5), (-30, 160, 30))
+        lm = bpy.data.materials["luna_o"].node_tree.nodes["Principled BSDF"]; lm.inputs["Emission Color"].default_value = (1, 0.97, 0.85, 1); lm.inputs["Emission Strength"].default_value = 4.0
+        cam((0.0, -3.0, 1.6), (0, 30, 2.6), 24, 8.0, niebla=(0.02, 0.04, 0.08), niebla_ini=30.0, niebla_prof=200.0, niebla_fuerza=0.15)
+    else:
+        K.cielo(sc, "kloofendal_overcast_puresky_2k.hdr", 0.7)
+        bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(30))); s_ = bpy.context.object; s_.data.energy = 2.0; s_.data.color = (0.95, 0.95, 1.0)
+        cam((0.0, -3.0, 1.6), (0, 30, 2.6), 24, 8.0, niebla=(0.6, 0.65, 0.7), niebla_ini=20.0, niebla_prof=160.0, niebla_fuerza=0.25)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))
