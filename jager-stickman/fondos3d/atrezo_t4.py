@@ -1495,6 +1495,39 @@ elif SP == "pecera":                   # pecera rectangular de acuario con arena
     for k in range(4): K.esfera(sc, f"alga{k}", 0.08, K.mat("alga", (0.15, 0.55, 0.2), 0.6), (0.55, 0.1, 0.18 + k * 0.13), (0.6, 0.6, 1.4))
     foto((0, -4.0, 0.6), (0, 0, 0.5), 50, (700, 480), fuerza=1.3)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "capsula":                  # cápsula FOTON: esfera de reentrada con módulo cilíndrico, antenas y la muestra pegada por fuera
+    metal = K.mat("capsula_m", (0.75, 0.75, 0.72), 0.35, metal=0.7); osc = K.mat("capsula_o", (0.25, 0.22, 0.2), 0.6)
+    K.esfera(sc, "esfera_c", 0.9, metal, (0, 0, 1.4)); K.cilindro(sc, "modulo_c", 0.75, 0.9, osc, (0, 0, 0.45), v=48)
+    K.cilindro(sc, "anillo_c", 0.8, 0.08, metal, (0, 0, 0.92), v=48)
+    for k in range(3): K.cilindro(sc, f"antena_c{k}", 0.015, 0.7, metal, (0.5 * math.cos(k * 2.1), 0.5 * math.sin(k * 2.1), 2.4), (R(20) * math.cos(k * 2.1), R(20) * math.sin(k * 2.1), 0))
+    K.cilindro(sc, "escotilla", 0.25, 0.04, osc, (0, -0.88, 1.5), (R(90), 0, 0))
+    K.caja(sc, "biopan", (0.35, 0.06, 0.25), K.mat("biopan", (0.85, 0.65, 0.15), 0.4, metal=0.8), (0.45, -0.78, 1.0), (0, 0, R(-25)), bisel=0.02)
+    foto((0, -6.0, 1.3), (0, 0, 1.2), 50, (560, 680), fuerza=1.1)
+    PUNTOS["ancla"] = (0, 0, 1.2)
+elif SP == "tardigrado":               # tardígrado regordete de 8 patas (a: andando · b: «tonel», bolita seca y arrugada)
+    piel = K.mat("tardi", (0.88, 0.72, 0.55), 0.55, sheen=0.4); garra = K.mat("garra_t", (0.3, 0.2, 0.12), 0.4)
+    if PO == "a":
+        for k in range(5): K.esfera(sc, f"seg_t{k}", 0.3 - abs(k - 2) * 0.03, piel, (-0.5 + k * 0.25, 0, 0.36), (0.75, 0.9, 0.85))
+        K.esfera(sc, "cabeza_t", 0.22, piel, (-0.78, 0, 0.36), (0.9, 0.85, 0.85)); K.cilindro(sc, "boca_t", 0.06, 0.08, K.mat("boca_t", (0.55, 0.35, 0.3), 0.5), (-0.98, 0, 0.33), (0, R(90), 0))
+        for sy in (-1, 1):
+            K.esfera(sc, f"ojo_t{sy}", 0.03, K.mat("ojo_t", (0.05, 0.03, 0.02), 0.2), (-0.88, sy * 0.1, 0.48))
+            for k in range(4):
+                x = -0.45 + k * 0.3; z = 0.1 + 0.03 * math.sin(k * 1.7 + sy)
+                K.esfera(sc, f"pata_t{sy}{k}", 0.08, piel, (x, sy * 0.22, z), (0.9, 0.9, 1.3))
+                for g in range(2): K.cilindro(sc, f"garra_t{sy}{k}{g}", 0.008, 0.07, garra, (x - 0.03 + g * 0.05, sy * 0.25 - 0.03, 0.02), (R(70), 0, 0))
+    else:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.3, location=(0, 0, 0.26)); b = bpy.context.object; b.scale = (1.2, 0.95, 0.8); b.data.materials.append(K.mat("tonel", (0.7, 0.55, 0.38), 0.7))
+        tx = bpy.data.textures.new("arruga", "CLOUDS"); tx.noise_scale = 0.08; d = b.modifiers.new("arr", "DISPLACE"); d.texture = tx; d.strength = 0.05
+        b.modifiers.new("sub", "SUBSURF").levels = 2
+    sombra(); foto((-0.3, -2.8, 1.1), (-0.15, 0, 0.3), 50, (640, 420), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "lupa":                     # lupa con mango de madera
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.42, minor_radius=0.04, location=(0, 0, 1.0), rotation=(R(90), 0, 0)); bpy.context.object.data.materials.append(K.mat("aro_l", (0.15, 0.15, 0.15), 0.4, metal=0.5))
+    vid = K.mat("lente", (0.75, 0.9, 1.0), 0.05); g = vid.node_tree.nodes["Principled BSDF"]; g.inputs["Alpha"].default_value = 0.35; g.inputs["Emission Color"].default_value = (0.8, 0.92, 1.0, 1); g.inputs["Emission Strength"].default_value = 0.3
+    K.cilindro(sc, "lente", 0.39, 0.03, vid, (0, 0, 1.0), (R(90), 0, 0), v=64)
+    K.cilindro(sc, "mango_l", 0.06, 0.6, K.mat("mango_l", (0.45, 0.25, 0.1), 0.6), (0.45, 0, 0.45), (0, R(-31), 0))
+    foto((0, -3.0, 0.8), (0.1, 0, 0.8), 50, (420, 560), fuerza=1.2)
+    PUNTOS["ancla"] = (0, 0, 1.0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

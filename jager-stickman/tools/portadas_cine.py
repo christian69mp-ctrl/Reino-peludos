@@ -168,6 +168,16 @@ def p_mantis(ctx):                     # galera mantis en silueta con halo verde
     TC.burbuja_pop(ctx, px, py, 1.3, 0.2, 0.0)
 
 
+def p_tardigrado(ctx):                 # la cápsula en órbita con el tardígrado en silueta pegado por fuera, con halo
+    import cairo as _c
+    x, y, sc = 400, 1230, 1.15
+    TC.sprite(ctx, "capsula_a", x, y, sc)
+    tx, ty = x + 95 * sc, y + 10 * sc
+    g = _c.RadialGradient(tx, ty, 0, tx, ty, 120); g.add_color_stop_rgba(0, 0.6, 1.0, 0.8, 0.8); g.add_color_stop_rgba(1, 0.6, 1.0, 0.8, 0)
+    ctx.save(); ctx.set_source(g); ctx.arc(tx, ty, 120, 0, 7); ctx.fill(); ctx.restore()
+    TC.sprite(ctx, "tardigrado_a", tx, ty + 30, 0.2, sil=1)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -197,6 +207,7 @@ PORT = [
     ("t6_04_zanzibar", "A", ["DURÓ 38", "MINUTOS"], "t4_escenarios/zanzibar_a", (540, 1250, 1.12), p_zanzibar, "mirar_lejos", "sorprendido", (830, 1900, 1.9)),
     ("t6_05_hipo", "B", ["68 AÑOS", "SIN PARAR"], "t4_escenarios/granja_a", (540, 1250, 1.15), p_hipo, "brazos_cruzados", "picaro", (840, 1910, 1.9)),
     ("t6_06_mantis", "C", ["EL PUÑETAZO", "MÁS RÁPIDO"], "t4_escenarios/mar_b", (540, 1300, 1.15), p_mantis, "dab", "flipando", (850, 1920, 1.9)),
+    ("t6_07_tardigrado", "A", ["SOBREVIVIÓ", "AL ESPACIO"], "t4_escenarios/orbita_a", (520, 1250, 1.12), p_tardigrado, "celebrar", "flipando", (830, 1920, 1.9)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 

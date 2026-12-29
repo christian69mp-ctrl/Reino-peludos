@@ -512,6 +512,24 @@ elif ES == "luna":                     # superficie lunar: regolito gris, cráte
     bpy.ops.object.light_add(type="SUN", rotation=(R(70), 0, R(60))); s_ = bpy.context.object; s_.data.energy = 4.5
     cam((0.3, -3.0, 1.4), (0, 30, 3.5), 24, 8.0, niebla_fuerza=0.0)
     CERCA = -100.0
+elif ES == "orbita":                   # órbita baja: cielo negro con estrellas, el borde azul de la Tierra abajo y el Sol
+    w = bpy.data.worlds.new("espacio_o"); sc.world = w; w.node_tree.nodes["Background"].inputs["Color"].default_value = (0, 0, 0.005, 1)
+    est = K.mat("estrella", (1, 1, 1), 0.5); e = est.node_tree.nodes["Principled BSDF"]; e.inputs["Emission Color"].default_value = (1, 1, 1, 1); e.inputs["Emission Strength"].default_value = 6.0
+    for k in range(260):
+        K.esfera(sc, f"est{k}", random.uniform(0.03, 0.09), est, (random.uniform(-60, 60), 80, random.uniform(-10, 70)))
+    tm_ = bpy.data.materials.new("tierra_o"); tm_.use_nodes = True; nt = tm_.node_tree; bs = nt.nodes["Principled BSDF"]
+    vo = nt.nodes.new("ShaderNodeTexNoise"); vo.inputs["Scale"].default_value = 4.0; vo.inputs["Detail"].default_value = 8.0; rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].color = (0.02, 0.1, 0.4, 1); rp.color_ramp.elements[1].position = 0.58; rp.color_ramp.elements[1].color = (0.12, 0.35, 0.1, 1)
+    e3 = rp.color_ramp.elements.new(0.66); e3.color = (0.95, 0.95, 0.97, 1)
+    nt.links.new(vo.outputs["Fac"], rp.inputs["Fac"]); nt.links.new(rp.outputs["Color"], bs.inputs["Base Color"])
+    K.esfera(sc, "tierra_o", 40.0, tm_, (0, 70, -38)); o_ = bpy.context.object; o_.modifiers.new("sub", "SUBSURF").levels = 3; bpy.ops.object.shade_smooth()
+    atm = K.mat("atm", (0.3, 0.6, 1.0), 0.5); a = atm.node_tree.nodes["Principled BSDF"]; a.inputs["Alpha"].default_value = 0.25; a.inputs["Emission Color"].default_value = (0.3, 0.6, 1.0, 1); a.inputs["Emission Strength"].default_value = 1.5
+    K.esfera(sc, "atm_o", 41.0, atm, (0, 70, -38)); o_ = bpy.context.object; o_.modifiers.new("sub", "SUBSURF").levels = 3; bpy.ops.object.shade_smooth()
+    sol = K.mat("sol_o", (1, 0.95, 0.8), 0.5); so = sol.node_tree.nodes["Principled BSDF"]; so.inputs["Emission Color"].default_value = (1, 0.95, 0.8, 1); so.inputs["Emission Strength"].default_value = 30.0
+    K.esfera(sc, "sol_o", 2.5, sol, (28, 90, 40))
+    bpy.ops.object.light_add(type="SUN", rotation=(R(60), 0, R(120))); s_ = bpy.context.object; s_.data.energy = 4.0
+    cam((0.0, -3.0, 1.4), (0, 30, 5.0), 24, 8.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 elif ES == "estrasburgo":              # plaza de Estrasburgo en 1518: casas de entramado, adoquines, la aguja de la catedral (toma b: con escenario y banderines)
     bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 10, 0)); bpy.context.object.data.materials.append(C.pbr("adoq_e", "cobblestone_floor_08", escala=0.35, tinte=(0.62, 0.58, 0.52)))
     yeso = C.pbr("yeso_e", "plastered_wall_04", escala=1.0, tinte=(0.95, 0.9, 0.8)); viga = K.mat("viga_e", (0.15, 0.08, 0.04), 0.6)
