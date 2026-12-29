@@ -1,0 +1,61 @@
+"""Portadas del estilo nuevo (D-087): imagen realista del reel (plano de Blender graduado y encuadrado en el objeto)
++ gags 2D + Jager pequeño en la esquina (o sin él) + titular grande. El feed se ordena por color: marco y titular
+en el color del ciclo A→B→C (naranja, azul, turquesa), en orden de publicación. Zona segura del feed de Instagram:
+recorte 3:4 central (y 240-1680), así que titular y objeto van dentro.
+Uso: python3 tools/portadas_cine.py [id ...] [--sin-jager]"""
+import os, sys
+import cairo
+from PIL import Image, ImageDraw, ImageFont
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R); sys.path.insert(0, f"{R}/tools")
+os.environ.setdefault("NO_CHDIR", "1")
+from jager import Pose, pose, draw_jager, rig  # noqa: E402
+from portadas_t3 import COL, FB, INK, WHITE, YEL  # noqa: E402
+import shorts_nativos as SN  # noqa: E402
+import sn_t4_01_pinguino as PING  # noqa: E402
+rig.JERSEY_NAME = ""
+W, H = 1080, 1920
+JAGER = "--sin-jager" not in sys.argv
+OUT = f"{R}/salida/reels_t3/portadas_cine"; os.makedirs(OUT, exist_ok=True)
+F3D = f"{R}/fondos3d"
+
+
+def p_pinguino(ctx):
+    PING.general(ctx, "01", 1.0)
+
+
+# orden de publicación y color del ciclo: (id, color, titular, plano, (fx, fy, zoom), gags, pose, expresión, x de Jager)
+PORT = [
+    ("t4_01_pinguino", "A", ["UN PINGÜINO", "ES GENERAL"], "t4_01_pinguino/01_recinto", (745, 980, 1.65), p_pinguino, "senalar", "flipando", 505),
+]
+
+
+def portada(pid, cl, tit, plano, cam, gags, ps, ex, jx):
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(s)
+    fx, fy, z = cam
+    ctx.save(); ctx.translate(W / 2, H / 2 + 120); ctx.scale(z, z); ctx.translate(-fx, -fy)
+    ctx.set_source_surface(SN._img_capa(f"{F3D}/{plano}/fondo.png", True)[0], 0, 0); ctx.paint()
+    gags(ctx)
+    if JAGER:
+        SN.sombra_contacto(ctx, jx, 1290, 70)
+        draw_jager(ctx, pose(ps, Pose(x=jx, ground=1290, scale=1.25), expr=ex, look_x=1))
+    ctx.restore()
+    SN._vineta(ctx)
+    p = f"{OUT}/_{pid}.png"; s.write_to_png(p); img = Image.open(p).convert("RGB"); os.remove(p)
+    d = ImageDraw.Draw(img); c = COL[cl]
+    d.rectangle([0, 0, W - 1, H - 1], outline=c, width=34)                       # marco de color: orden del feed
+    size = 150
+    while max(ImageFont.truetype(FB, size).getlength(x) for x in tit) > 940: size -= 4
+    f = ImageFont.truetype(FB, size); lh = size * 1.02; y0 = 290
+    d.rounded_rectangle([40, y0, W - 40, y0 + 2 * lh + 50], 30, fill=c)
+    for i, line in enumerate(tit):
+        w = f.getlength(line); d.text(((W - w) / 2, y0 + 12 + i * lh), line, font=f, fill=WHITE if i == 0 else YEL, stroke_width=9, stroke_fill=INK)
+    suf = "" if JAGER else "_sin_jager"
+    img.save(f"{OUT}/{pid}_portada{suf}.jpg", quality=92)
+    return img
+
+
+if __name__ == "__main__":
+    ids = [a for a in sys.argv[1:] if not a.startswith("--")]
+    for args in PORT:
+        if not ids or args[0] in ids:
+            portada(*args); print("ok", args[0])
