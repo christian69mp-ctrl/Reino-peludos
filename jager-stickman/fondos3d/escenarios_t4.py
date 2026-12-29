@@ -544,6 +544,28 @@ elif ES == "estrasburgo":              # plaza de Estrasburgo en 1518: casas de 
     bpy.ops.object.light_add(type="SUN", rotation=(R(55), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 3.0; s_.data.color = (1.0, 0.92, 0.8)
     cam((0.3, -3.0, 1.4), (0.3, 12, 3.4), 24, 8.0, niebla=(0.8, 0.8, 0.82), niebla_ini=15.0, niebla_prof=60.0, niebla_fuerza=0.04)
     CERCA = -100.0
+elif ES == "hipodromo":                # Belmont Park, 1923: pista de tierra, barandillas blancas, césped interior, tribuna con público
+    bpy.ops.mesh.primitive_plane_add(size=120, location=(0, 30, 0)); bpy.context.object.data.materials.append(K.mat("cesped_h", (0.1, 0.24, 0.05), 0.85))
+    K.caja(sc, "pista", (80, 6.0, 0.02), C.pbr("tierra_h", "gravel_floor_02", escala=0.5, tinte=(0.6, 0.42, 0.28)), (0, 3.5, 0.01), bisel=0.0)
+    bl = K.mat("baranda", (0.95, 0.95, 0.95), 0.4)
+    for y in (0.4, 6.6):
+        K.caja(sc, f"riel{y}", (80, 0.06, 0.06), bl, (0, y, 1.0), bisel=0.0)
+        for k in range(40): K.caja(sc, f"post{y}{k}", (0.06, 0.06, 1.0), bl, (-40 + k * 2, y, 0.5), bisel=0.0)
+    mad = K.mat("tribuna", (0.85, 0.82, 0.75), 0.6); techo = K.mat("techo_t", (0.2, 0.35, 0.25), 0.5)
+    for k in range(7):
+        K.caja(sc, f"grada{k}", (40, 1.0, 0.5), mad, (0, 13 + k * 0.9, 0.25 + k * 0.5), bisel=0.0)
+    K.caja(sc, "techo_trib", (42, 8.0, 0.15), techo, (0, 16, 6.5), bisel=0.0)
+    for k in range(9): K.cilindro(sc, f"pilar{k}", 0.12, 6.5, mad, (-20 + k * 5, 12.5, 3.25))
+    for k in range(260):               # público: bolitas de colores en las gradas
+        g = random.randint(0, 6); x = random.uniform(-19, 19)
+        col = random.choice(((0.2, 0.15, 0.1), (0.1, 0.1, 0.12), (0.5, 0.4, 0.3), (0.85, 0.82, 0.75), (0.3, 0.3, 0.35)))
+        K.esfera(sc, f"pub{k}", 0.17, K.mat(f"pub{k % 5}", col, 0.7), (x, 13 + g * 0.9, 0.75 + g * 0.5))
+        K.esfera(sc, f"cab{k}", 0.09, K.mat("cab_p", (0.85, 0.65, 0.5), 0.6), (x, 13 + g * 0.9, 1.0 + g * 0.5))
+    K.cilindro(sc, "poste_meta", 0.07, 3.0, K.mat("meta", (0.9, 0.15, 0.1), 0.4), (2.5, 0.4, 1.5))
+    K.cielo(sc, "cloudy_vondelpark_4k.hdr", 0.9, 200)
+    bpy.ops.object.light_add(type="SUN", rotation=(R(50), 0, R(-30))); s_ = bpy.context.object; s_.data.energy = 3.0; s_.data.color = (1.0, 0.93, 0.8)
+    cam((0.3, -3.2, 1.4), (0.3, 12, 2.6), 24, 8.0, niebla_fuerza=0.0)
+    CERCA = -100.0
 elif ES == "costa":                    # costa primitiva, hace 400 millones de años: roca desnuda, charcas, mar, volcán; NI UN ÁRBOL
     bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 20, 0)); g = bpy.context.object
     g.data.materials.append(C.pbr("roca_c", "aerial_rocks_02", escala=0.25, tinte=(0.55, 0.5, 0.45)))

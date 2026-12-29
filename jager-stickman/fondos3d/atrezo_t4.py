@@ -965,6 +965,85 @@ elif SP == "cronica":                  # crónica de 1518: libro abierto, pergam
     K.caja(sc, "capitular", (0.05, 0.05, 0.003), K.mat("capit", (0.7, 0.08, 0.06), 0.5), (-0.23, 0.13, 0.055), (0, R(6), 0), bisel=0.0)
     sombra(); foto((0, -0.7, 0.75), (0, 0.02, 0.03), 50, (600, 460), fuerza=1.2)
     PUNTOS["ancla"] = (0, 0, 0)
+elif SP in ("caballo", "rival"):       # caballo de carreras de perfil con jinete (a/b: galope · c: jinete desplomado · d: sin jinete, quieto)
+    rival = SP == "rival"
+    pelo = K.mat(f"pelo_{SP}", (0.32, 0.17, 0.08) if not rival else (0.12, 0.08, 0.06), 0.55, sheen=0.4)
+    crin = K.mat("crin", (0.05, 0.03, 0.02), 0.6)
+    seda = K.mat(f"seda_{SP}", (0.75, 0.08, 0.1) if not rival else (0.1, 0.25, 0.65), 0.4, sheen=0.3)
+    seda2 = K.mat(f"seda2_{SP}", (0.95, 0.95, 0.92), 0.4)
+    piel = K.mat("piel_j", (0.85, 0.63, 0.5), 0.5)
+    K.esfera(sc, "cuerpo_c", 0.5, pelo, (0, 0, 1.15), (1.45, 0.55, 0.58))
+    estira = {"a": 1.0, "b": -1.0}.get(PO, 0.0)
+    K.cilindro(sc, "cuello_c", 0.16, 0.75, pelo, (0.72, 0, 1.55), (0, R(38 - 8 * estira), 0))
+    K.esfera(sc, "cabeza_c", 0.17, pelo, (1.0, 0, 1.82 - 0.04 * estira), (1.6, 0.6, 0.7)); bpy.context.object.rotation_euler = (0, R(35), 0)
+    K.esfera(sc, "morro", 0.1, pelo, (1.2, 0, 1.68 - 0.04 * estira), (1.2, 0.8, 0.9))
+    for sy in (-1, 1):
+        bpy.ops.mesh.primitive_cone_add(radius1=0.04, depth=0.14, location=(0.9, sy * 0.06, 2.02)); bpy.context.object.data.materials.append(pelo)
+        K.esfera(sc, f"ojo_c{sy}", 0.022, K.mat("ojo_c", (0.02, 0.02, 0.02), 0.1), (1.04, sy * 0.1, 1.88))
+    for k in range(6):
+        K.esfera(sc, f"crin{k}", 0.06, crin, (0.55 + k * 0.07, 0.02, 1.62 + k * 0.07), (1.2, 0.5, 1.0))
+    bpy.ops.curve.primitive_bezier_curve_add(location=(0, 0, 0)); cu = bpy.context.object; p_ = cu.data.splines[0].bezier_points
+    p_[0].co = (-0.7, 0, 1.3); p_[0].handle_left = (-0.6, 0, 1.35); p_[0].handle_right = (-0.9, 0, 1.3)
+    p_[1].co = (-1.05, 0, 0.9 + 0.15 * abs(estira)); p_[1].handle_left = (-1.0, 0, 1.1); p_[1].handle_right = (-1.1, 0, 0.8)
+    cu.data.bevel_depth = 0.05; cu.data.materials.append(crin)
+    # patas: galope (a: estiradas · b: recogidas) o de pie
+    patas = {"a": ((0.55, 45), (0.45, 30), (-0.55, -40), (-0.45, -25)), "b": ((0.5, -20), (0.42, -35), (-0.5, 25), (-0.42, 40))}.get(PO, ((0.5, 0), (0.5, 0), (-0.5, 0), (-0.5, 0)))
+    for k, (x, ang) in enumerate(patas):
+        y = -0.15 if k % 2 == 0 else 0.15
+        a_ = R(ang); L = 0.85
+        cx = x + math.sin(a_) * L / 2; cz = 0.95 - math.cos(a_) * L / 2
+        K.cilindro(sc, f"pata{k}", 0.055, L, pelo, (cx, y, cz), (0, a_, 0))
+        K.esfera(sc, f"casco{k}", 0.06, K.mat("casco", (0.1, 0.08, 0.06), 0.5), (x + math.sin(a_) * L, y, 0.95 - math.cos(a_) * L), (1.1, 1, 0.7))
+    K.caja(sc, "silla", (0.45, 0.62, 0.06), K.mat("silla", (0.3, 0.15, 0.05), 0.5), (0.05, 0, 1.47), bisel=0.02)
+    K.caja(sc, "manta", (0.5, 0.64, 0.25), seda2, (0.05, 0, 1.38), bisel=0.02)
+    if PO in ("a", "b", "c", "e"):     # jinete
+        caido = PO == "c"
+        jin = bpy.data.objects.new("jinete", None); sc.collection.objects.link(jin); antes = set(sc.objects)
+        K.esfera(sc, "torso_j", 0.16, seda, (0.05, 0, 0.32), (1.3, 0.85, 0.75)); bpy.context.object.rotation_euler = (0, R(-30), 0)
+        for sy in (-1, 1):
+            K.cilindro(sc, f"muslo{sy}", 0.05, 0.3, seda2, (0.05, sy * 0.15, 0.12), (0, R(60), 0))
+            K.cilindro(sc, f"brazo_j{sy}", 0.04, 0.32, seda, (0.3, sy * 0.13, 0.32), (0, R(70 if not caido else 160), 0))
+        K.esfera(sc, "cabeza_j", 0.11, piel, (0.32, 0, 0.5) if not caido else (0.32, 0, 0.32))
+        K.esfera(sc, "gorra_j", 0.12, seda, (0.31, 0, 0.55) if not caido else (0.36, 0, 0.37), (1.05, 1.05, 0.8))
+        K.caja(sc, "visera_j", (0.12, 0.16, 0.02), seda, (0.44, 0, 0.5) if not caido else (0.47, 0, 0.32), bisel=0.01)
+        for sy in (-1, 1):
+            if caido:
+                K.caja(sc, f"ojo_j{sy}", (0.004, 0.03, 0.006), K.mat("ojo_j", (0.02, 0.02, 0.02), 0.1), (0.43, sy * 0.04, 0.32), bisel=0.0)
+            else:
+                K.esfera(sc, f"ojo_j{sy}", 0.014, K.mat("ojo_j", (0.02, 0.02, 0.02), 0.1), (0.42, sy * 0.04, 0.5))
+        for o in set(sc.objects) - antes:
+            if o.parent is None: o.parent = jin
+        jin.location = (0.05, 0, 1.5)
+        if caido: jin.rotation_euler = (0, R(25), 0)
+    sombra(); foto((0.1, -7.5, 1.2), (0.1, 0, 1.15), 50, (900, 760), fuerza=1.3)
+    PUNTOS.update(ancla=(0, 0, 0), jinete=(0.4, 0, 2.05), cabeza=(1.1, 0, 1.8))
+elif SP == "jockey":                   # el jinete en el suelo (tras caer), ojos cerrados
+    seda = K.mat("seda_caballo", (0.75, 0.08, 0.1), 0.4, sheen=0.3); seda2 = K.mat("seda2", (0.95, 0.95, 0.92), 0.4)
+    piel = K.mat("piel_j", (0.85, 0.63, 0.5), 0.5)
+    K.esfera(sc, "torso_j", 0.16, seda, (0, 0, 0.12), (1.4, 0.85, 0.6))
+    for sy in (-1, 1):
+        K.cilindro(sc, f"pierna_j{sy}", 0.05, 0.4, seda2, (-0.38, sy * 0.08, 0.06), (0, R(90), 0))
+        K.esfera(sc, f"bota{sy}", 0.06, K.mat("bota", (0.05, 0.03, 0.02), 0.3), (-0.6, sy * 0.08, 0.07), (1.4, 0.8, 0.8))
+        K.cilindro(sc, f"brazo_j{sy}", 0.04, 0.3, seda, (0.05, sy * 0.2, 0.08), (R(90), 0, R(20 * sy)))
+    K.esfera(sc, "cabeza_j", 0.11, piel, (0.3, 0, 0.12)); K.esfera(sc, "gorra_j", 0.12, seda, (0.33, 0, 0.17), (1.05, 1.05, 0.8))
+    for sy in (-1, 1): K.caja(sc, f"ojo_j{sy}", (0.03, 0.004, 0.006), K.mat("ojo_j", (0.02, 0.02, 0.02), 0.1), (0.3 + sy * 0.035, -0.105, 0.14), bisel=0.0)
+    sombra(); foto((0.0, -2.2, 0.5), (0.0, 0, 0.1), 50, (700, 360), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "valla":                    # valla de carreras de obstáculos: seto con barras blancas
+    seto = K.mat("seto_v", (0.12, 0.25, 0.06), 0.9)
+    for k in range(9): K.esfera(sc, f"seto{k}", 0.2, seto, (-0.8 + k * 0.2, 0, 0.45), (1.0, 1.4, 1.3))
+    K.caja(sc, "base_v", (1.9, 0.5, 0.2), K.mat("base_v", (0.25, 0.18, 0.1), 0.7), (0, 0, 0.1), bisel=0.02)
+    bl = K.mat("barra_v", (0.95, 0.95, 0.95), 0.4)
+    for k, z in enumerate((0.25, 0.55)): K.caja(sc, f"barra{k}", (2.0, 0.06, 0.07), bl, (0, -0.3, z), bisel=0.01)
+    for x in (-0.95, 0.95): K.caja(sc, f"poste{x}", (0.07, 0.07, 0.75), bl, (x, -0.3, 0.37), bisel=0.01)
+    sombra(); foto((0.6, -5.0, 0.8), (0, 0, 0.4), 50, (700, 380), fuerza=1.3)
+    PUNTOS["ancla"] = (0, 0, 0)
+elif SP == "aureola":                  # aureola dorada brillante
+    m = K.mat("aureola", (1, 0.85, 0.4), 0.2); m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1, 0.85, 0.4, 1)
+    m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.12, minor_radius=0.015, location=(0, 0, 0), rotation=(R(70), 0, 0)); bpy.context.object.data.materials.append(m)
+    foto((0, -1.0, 0.05), (0, 0, 0), 50, (300, 200), fuerza=1.0)
+    PUNTOS["ancla"] = (0, 0, 0)
 elif SP == "viga":                     # tramo suelto de viga de celosía remachada (la «chatarra»)
     hierro = K.mat("hierro_v", (0.2, 0.12, 0.07), 0.45, metal=0.5)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.12)); o = bpy.context.object; o.scale = (1.2, 0.22, 0.22)

@@ -98,6 +98,11 @@ def p_baile(ctx):                      # la plaza llena de siluetas que no puede
     BA.gente(ctx, 0.3, 22, 1.0, x_hueco=800)
 
 
+def p_jinete(ctx):                     # el caballo cruzando la meta y la copa
+    TC.sprite(ctx, "caballo_a", 420, 1620, 1.4)
+    TC.sprite(ctx, "copa_a", 250, 1860, 0.9)
+
+
 def p_emus(ctx):                       # el «enemigo» a contraluz: la portada no desvela, engancha
     TC.sprite(ctx, "emu_pie", 430, 1300, 0.78, False, 1.0)
 
@@ -118,6 +123,7 @@ PORT = [
     ("t5_03_conejos", "A", ["NAPOLEÓN HUYÓ", "DE ESTO"], "t4_escenarios/prado_a", (560, 1250, 1.2), p_conejos, "stop", "asustado", (800, 1880, 1.9)),
     ("t5_04_cleopatra", "B", ["VIVIÓ MÁS CERCA", "DE TI QUE DE ESTO"], "t4_escenarios/desierto_a", (540, 1150, 1.12), p_cleopatra, "senalarse", "picaro", (800, 1880, 1.9)),
     ("t5_05_baile", "C", ["NO PODÍAN", "PARAR"], "t4_escenarios/estrasburgo_a", (540, 1180, 1.1), p_baile, "mareado", "mareado", (800, 1880, 1.9)),
+    ("t5_06_jinete", "A", ["GANÓ LA CARRERA", "Y NO SE ENTERÓ"], "t4_escenarios/hipodromo_a", (540, 1250, 1.15), p_jinete, "victoria", "feliz", (820, 1880, 1.8)),
     ("t4_02_emus", "C", ["AUSTRALIA PERDIÓ", "CONTRA ESTO"], "t4_escenarios/trigal_a", (540, 1090, 1.1), p_emus, "miedo", "gritando", 830),
 ]
 
