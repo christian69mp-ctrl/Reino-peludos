@@ -21,9 +21,9 @@ Para Muse. Christian pide subirlos al canal de YouTube **Jager Stickman** (Short
 
 | # | Archivo | Color | Título YouTube Short | Texto Instagram (1.ª línea) |
 |---|---|---|---|---|
-| P11 | P11_azul_EIFFEL.mp4 | azul | Vendió algo enorme que no era suyo… DOS VECES 😳 | Lo vendió dos veces y nadie lo denunció 😳 |
+| P11 | P11_azul_EIFFEL.mp4 | azul | Vendió algo enorme que no era suyo… DOS VECES 😳 | Lo vendió dos veces… y el primer comprador no lo denunció por vergüenza 😳 |
 | P12 | P12_verde_TIBURON.mp4 | verde | Este animal ya existía ANTES que los árboles 🌳 | Ya existía antes que los árboles. Y sigue aquí. |
-| P13 | P13_naranja_CONEJOS.mp4 | naranja | Napoleón tuvo que HUIR de esto 🐾 | Conquistó media Europa… y huyó de ESTO |
+| P13 | P13_naranja_CONEJOS.mp4 | naranja | Napoleón tuvo que HUIR de esto 🐾 | Conquistó media Europa… y huyó de ESTO (según las memorias de uno de sus generales) |
 | P14 | P14_azul_CLEOPATRA.mp4 | azul | Vivió más cerca de TI que de las pirámides 👑 | Esta reina vivió más cerca de ti que de las pirámides |
 | P15 | P15_verde_BAILE.mp4 | verde | 1518: una ciudad entera NO PODÍA PARAR 😵 | Semanas sin poder parar. Y la «cura» lo empeoró. |
 | P16 | P16_naranja_JINETE.mp4 | naranja | Ganó la carrera de su vida… y NO SE ENTERÓ 🏇 | Ganó… y nunca se enteró |
@@ -35,7 +35,7 @@ Para Muse. Christian pide subirlos al canal de YouTube **Jager Stickman** (Short
 | # | Archivo | Color | Título YouTube Short | Texto Instagram (1.ª línea) |
 |---|---|---|---|---|
 | P19 | P19_naranja_POLLO.mp4 | naranja | Vivió 18 MESES sin cabeza 🤯 | Dieciocho meses… sin cabeza |
-| P20 | P20_azul_VIOLET.mp4 | azul | Sobrevivió a TRES naufragios… y volvía a embarcar 🚢 | Tres desastres en el mar. Y siempre volvía. |
+| P20 | P20_azul_VIOLET.mp4 | azul | Sobrevivió a TRES desastres en el mar… y volvía a embarcar 🚢 | Tres desastres en el mar. Y siempre volvía. |
 | P21 | P21_verde_MEDUSA.mp4 | verde | Este animal NO PUEDE morir de viejo ♾️ | En vez de morir… vuelve a ser un bebé |
 | P22 | P22_naranja_ZANZIBAR.mp4 | naranja | La guerra que duró 38 MINUTOS ⏱️ | Empezó a las 9:02. A las 9:40 había terminado. |
 | P23 | P23_azul_HIPO.mp4 | azul | 68 AÑOS sin parar de hacer esto 😮 | Empezó en 1922. Paró en 1990. |
