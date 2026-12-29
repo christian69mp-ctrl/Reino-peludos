@@ -10,6 +10,7 @@ import portadas_t3 as B  # noqa: E402
 from portadas_t3 import trazo, relleno, rrect, etiqueta, fondo, botella, W, H, COL, RED, YEL, WHITE, INK, FB, c01  # noqa: E402
 from jager import Pose, pose, draw_jager  # noqa: E402
 
+JAGER = "--sin-jager" not in sys.argv
 OUT = B.OUT.replace("portadas", "portadas_t4"); os.makedirs(OUT, exist_ok=True)
 Y = c01(YEL); NEG = (0.08, 0.08, 0.1)
 
@@ -184,8 +185,8 @@ PORT = [  # orden de publicación (ciclo A→B→C): (id, color, banner, pose, e
 def portada(pid, cl, banner, ps, ex, obj, jx):
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(s)
     fondo(ctx, COL[cl])
-    ctx.save(); ctx.translate(790, 1150); ctx.scale(0.86, 0.86); ctx.translate(-840, -1150); obj(ctx); ctx.restore()   # el objeto entero dentro del encuadre
-    draw_jager(ctx, pose(ps, Pose(x=jx, ground=2150, scale=4.3), expr=ex))
+    ctx.save(); ctx.translate(580, 1200); ctx.scale(1.3, 1.3); ctx.translate(-840, -1120); obj(ctx); ctx.restore()   # el OBJETO es el protagonista (regla de Christian: Jager solo si ayuda)
+    if JAGER: draw_jager(ctx, pose(ps, Pose(x=150, ground=1690, scale=1.55), expr=ex))   # pequeño en la esquina, con la reacción
     p = f"{OUT}/_{pid}.png"; s.write_to_png(p); img = Image.open(p).convert("RGB"); os.remove(p)
     d = ImageDraw.Draw(img); size = 150
     while max(ImageFont.truetype(FB, size).getlength(x) for x in banner) > 960: size -= 4
