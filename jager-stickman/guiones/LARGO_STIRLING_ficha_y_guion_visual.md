@@ -11,6 +11,18 @@
 
 ---
 
+## 0. REGLA DE ANIMACIÓN (Christian, 02-01 ~16:45)
+Cita: «No deben ser escenas estáticas, debe estar completamente animado, en ningún momento estático. Todo siguiendo el ritmo de la voz.»
+
+- **Ningún plano quieto.** Cada plano lleva a la vez tres capas de movimiento:
+  1. **La cámara**, que siempre se mueve: empuje, paneo, grúa o seguimiento; nunca un encuadre fijo.
+  2. **El entorno vivo**: el agua corre, la niebla se desplaza, las antorchas parpadean, los estandartes ondean, la hierba se mueve con el viento y el polvo o el barro salpican.
+  3. **Los personajes en acción**: los caballeros cruzan con un ciclo de marcha, los caballos cabecean, las lanzas bajan y suben, Cressingham cuenta monedas, Surrey tose o ronca.
+- **Jager siempre animado.** Camina entre los planos, gesticula en cada frase, parpadea, respira, reacciona y señala. No hay ningún momento en que esté en pose fija más de 0,5 s.
+- **Acción en la palabra.** Cada verbo de la narración («cruzan», «suena», «se hunde», «toman», «cae») coincide con su acción en el fotograma de esa palabra, usando las marcas de tiempo de la voz palabra a palabra, igual que en los reels.
+- **Los rótulos también se animan:** entran con golpe o con escritura, nunca aparecen de golpe y se quedan quietos.
+- **Control de calidad:** antes de entregar se pasa un detector de planos estáticos (diferencia entre fotogramas). Cualquier tramo de más de 0,5 s con movimiento casi nulo se rehace.
+
 ## 1. FICHA
 
 | Campo | Valor |
